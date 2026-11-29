@@ -170,15 +170,17 @@ export const apps = [
 
 // T-261129-019: 토스 미니앱 칸. 이름·한 줄 설명은 각 미니앱 공개 상세 쪽(tossminiapp.com/d/<이름>)의 og:title·og:description 첫 문장이다(2026-11-29 curl 200 실측).
 // 그림이 있는 제품(첫이름·메모요·한줄일기)은 공용 목록 그림을 쓰고, 나머지는 공용 목록의 글자 표식 예외로 첫 글자를 그린다.
+// T-261129-030: 글자 표식도 폰 앱 아이콘처럼 그린다(대종님 11/29 「모바일앱처럼 글자1개로」) — 앱별 테마색 바탕 + 흰 굵은 첫 글자.
+//   색 = 각 앱의 대표색: 토정 = 앱 --accent(회사 파랑과 같아 var), 결혼 #C2255C·아기 #D9480F = 앱 --accent, 글방 #0FB583 = 토스 콘솔 「글」 아이콘 바탕, 모여요 #3182F6 = 콘솔 아이콘 핀 색.
 export const miniApps = [
-  { ...productIcon('tojeong'), name: '천원 토정비결', description: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
+  { ...productIcon('tojeong'), letterColor: 'var(--accent)', name: '천원 토정비결', description: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
   { ...productIcon('cheotireum'), name: '첫이름', description: '사주와 한자로 고른 아기 이름.', href: 'https://tossminiapp.com/d/cheotireum' },
   { ...productIcon('memoyo'), name: '메모요', description: '빠르게 적고 쉽게 정리하는 메모장.', href: 'https://tossminiapp.com/d/memoyo' },
   { ...productIcon('hanjul'), name: '한줄일기', description: '하루 한 줄과 기분을 남겨요.', href: 'https://tossminiapp.com/d/hanjul' },
-  { ...productIcon('marriage-benefit'), name: '우리 결혼 지원금', description: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
-  { ...productIcon('baby-benefit'), name: '우리 아기 지원금', description: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
-  { ...productIcon('geulbang'), name: '글방', description: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
-  { ...productIcon('moyeoyo'), name: '모여요', description: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
+  { ...productIcon('marriage-benefit'), letterColor: '#C2255C', name: '우리 결혼 지원금', description: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
+  { ...productIcon('baby-benefit'), letterColor: '#D9480F', name: '우리 아기 지원금', description: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
+  { ...productIcon('geulbang'), letterColor: '#0FB583', name: '글방', description: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
+  { ...productIcon('moyeoyo'), letterColor: '#3182F6', name: '모여요', description: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
 ];
 
 // T-261129-019: 무료 웹 도구 칸. 이름 = 각 사이트 <title> 앞부분, 한 줄 설명 = description 메타(2026-11-29 curl 200 실측). 주소 끝 src=kdj-tools 로 유입을 센다.

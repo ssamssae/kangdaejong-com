@@ -102,7 +102,7 @@ const jsonLd = {
     {/* T-261129-019: 첫 화면 칸 순서 = 소개 → 만드는 도구 → 토스 미니앱 → 무료 웹 도구 → 생활에 가까운 앱 → 새로 쓴 책 → 만들며 배운 것 → 왕관. 카드·줄 모양은 앱 칸(.app-row)·목록 줄(.service-row)을 그대로 쓴다. */}
     <section id="miniapps" class="home-section" aria-labelledby="miniapps-title">
       <div class="section-title"><h2 id="miniapps-title">토스 미니앱</h2><span>토스 앱에서 설치 없이 바로 써요</span></div>
-      <div class="app-grid" data-mb-reveal>{miniApps.map(app => <article class="app-row" data-product-id={app.id}>{app.icon ? <img src={app.icon} srcset={srcsetFor(app)} alt="" width="48" height="48" loading="lazy" decoding="async"/> : <span class="app-letter" aria-hidden="true">{app.name.slice(0,1)}</span>}<div><h3>{app.name}</h3><p>{app.description}</p><div class="store-links"><a href={app.href} aria-label={`${app.name} 토스에서 열기`}>토스에서 열기 ↗</a></div></div></article>)}</div>
+      <div class="app-grid" data-mb-reveal>{miniApps.map(app => <article class="app-row" data-product-id={app.id}>{app.icon ? <img src={app.icon} srcset={srcsetFor(app)} alt="" width="48" height="48" loading="lazy" decoding="async"/> : <span class={app.letterColor ? 'app-letter app-letter--icon' : 'app-letter'} style={app.letterColor ? `--app-letter-bg:${app.letterColor}` : undefined} aria-hidden="true">{app.name.slice(0,1)}</span>}<div><h3>{app.name}</h3><p>{app.description}</p><div class="store-links"><a href={app.href} aria-label={`${app.name} 토스에서 열기`}>토스에서 열기 ↗</a></div></div></article>)}</div>
     </section>
     <section id="web-tools" class="home-section" aria-labelledby="web-tools-title">
       <div class="section-title"><h2 id="web-tools-title">무료 웹 도구</h2><span>설치 없이 브라우저에서 바로 써요</span></div>
