@@ -43,8 +43,7 @@ const jsonLd = {
       <p class="intro-label">만들고, 써 보고, 다듬어요.</p>
       <h1 id="intro-title">안녕하세요.<br/>만드는 사람 <span>강대종</span>이에요.</h1>
       <p class="intro-description">일할 때 필요한 도구부터 일상의 작은 앱까지.<br class="desktop-break"/> 직접 만들어 쓰는 것들을 이곳에 모았어요.</p>
-      <p class="intro-cta-row"><a class="intro-cta" href="https://cheotireum.kangdaejong.com/?src=kdj-hero" aria-label="첫이름, 아기 이름 짓기 1,000원">첫이름 · 아기 이름 짓기 1,000원 <span aria-hidden="true">↗</span></a></p>
-      <p class="intro-story"><a class="mb-link" href="/cheotireum-story/">글 · 1,000원 작명서를 만든 이야기 <span aria-hidden="true">→</span></a></p>{/* T-261129-019: 「새 글」 꼬리표는 시간이 지나면 낡아서 「글」로 둔다. */}
+      {/* T-261129-039: 대종님 11/29 「배치좀 바꿔봐 맨위에 첫이름 나오는게 맞냐」 — 첫 화면은 스튜디오 소개만 두고, 첫이름 직행 단추(T-261029-025)와 「만든 이야기」 링크는 뺐다. 이야기 링크는 만드는 도구의 첫이름 카드로 옮겼다. */}
       <div class="intro-links"><a class="mb-btn mb-btn--primary" href="#projects">프로젝트 둘러보기 <span aria-hidden="true">↓</span></a><a class="mb-btn mb-btn--secondary" href="/organization/">스튜디오 소개 <span aria-hidden="true">→</span></a><a class="mb-btn mb-btn--secondary" href="https://github.com/ssamssae" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
     </section>
     <section id="projects" class="home-section" aria-labelledby="projects-title">
@@ -85,6 +84,7 @@ const jsonLd = {
               <a href="https://cheotireum.kangdaejong.com/sample-report?src=kdj-sample">무료 샘플<span aria-hidden="true">↗</span></a>
               <a href="https://cheotireum.kangdaejong.com/hanja-check?src=kdj-hanja">한자 확인<span aria-hidden="true">↗</span></a>
               <a href="/cheotireum/">서비스 안내<span aria-hidden="true">→</span></a>
+              <a href="/cheotireum-story/">만든 이야기<span aria-hidden="true">→</span></a>
               {/* T-261129-019: 첫이름 앱 — App Store 1.0.7(id6791480413)·Google Play(com.daejongkang.cheotireum), 2026-11-29 curl 200. */}
               <a href={appStoreUrl('6791480413')} aria-label="첫이름 App Store">App Store<span aria-hidden="true">↗</span></a>
               <a href="https://play.google.com/store/apps/details?id=com.daejongkang.cheotireum" aria-label="첫이름 Google Play">Google Play<span aria-hidden="true">↗</span></a>

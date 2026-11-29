@@ -65,9 +65,12 @@ test('free web tools list five links tagged src=kdj-tools', async ({ page }) => 
   }
 });
 
-test('hero keeps a plain post label and links the studio page with the shared button', async ({ page }) => {
+test('hero shows the studio only and the cheotireum story lives in its card', async ({ page }) => {
+  // T-261129-039: 첫 화면 맨 위 첫이름 직행 단추를 뺐다. 이야기 링크는 첫이름 카드 안에 있다.
   await page.goto('/');
-  await expect(page.locator('.intro-story a')).toHaveText(/^글 · 1,000원 작명서를 만든 이야기/);
+  await expect(page.locator('.intro a.intro-cta, .intro .intro-story')).toHaveCount(0);
+  await expect(page.locator('.intro')).not.toContainText('첫이름');
+  await expect(page.locator('[data-product-id="cheotireum"].web-service-card .service-sublinks a[href="/cheotireum-story/"]')).toHaveText(/만든 이야기/);
   await expect(page.locator('.intro')).not.toContainText('새 글');
   const studio = page.locator('.intro-links').getByRole('link', { name: '스튜디오 소개' });
   await expect(studio).toHaveAttribute('href', '/organization/');
