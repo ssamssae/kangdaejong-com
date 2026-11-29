@@ -76,6 +76,8 @@ html:has(.simple-home){background:var(--bg);scroll-padding-top:calc(var(--mb-hea
 .simple-home .app-row{display:flex;gap:var(--tone-space-3);align-items:flex-start;border:0;border-radius:var(--tone-radius-card);background:var(--bg-elev);padding:var(--tone-card-padding)}
 .simple-home .app-row>img,.simple-home .app-letter{width:48px;height:48px;border:0;border-radius:var(--tone-radius-control);flex:0 0 48px;background:var(--bg);object-fit:cover}
 .simple-home .app-letter{display:grid;place-items:center;background:var(--accent-tint);color:var(--accent);font-size:var(--tone-subtitle-size)}
+/* T-261129-030: 토스 미니앱 글자 표식 = 폰 앱 아이콘 모양(앱 테마색 바탕 + 흰 굵은 첫 글자). 색은 home.ts letterColor. */
+.simple-home .app-letter--icon{background:var(--app-letter-bg);color:var(--cta-fg);font-size:var(--tone-title-size);font-weight:800}
 .simple-home .app-row>div{min-width:0}
 .simple-home .app-row h3{margin:0 0 var(--tone-space-1)}
 .simple-home .app-row p{color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all}
