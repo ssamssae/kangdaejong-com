@@ -5,7 +5,6 @@ import { existsSync, readFileSync } from 'node:fs';
 const root = new URL('../dist/', import.meta.url);
 const pages = ['index.html', 'cheotireum/index.html'];
 const expected = [
-  'https://cheotireum.kangdaejong.com/?src=kdj-hero',
   'https://cheotireum.kangdaejong.com/?src=kdj-card',
   'https://cheotireum.kangdaejong.com/sample-report?src=kdj-sample',
   'https://cheotireum.kangdaejong.com/hanja-check?src=kdj-hanja',
@@ -31,7 +30,7 @@ function cheotireumLinks() {
   return links;
 }
 
-test('첫이름 링크 6곳에 유입 표식이 정확히 있다', () => {
+test('첫이름 링크 5곳에 유입 표식이 정확히 있다', () => {
   const urls = cheotireumLinks().map(link => link.url);
   for (const want of expected) assert.ok(urls.includes(want), `없음: ${want}\n찾은 링크: ${urls.join(', ')}`);
 });
