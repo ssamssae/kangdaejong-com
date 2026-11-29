@@ -63,7 +63,7 @@ for(const [id,choice,saved,storageBlocked] of [
   }
 });
 
-for(const service of paidServices)test(`${service.slug}: public introduction keeps transactions and history on the original origin`,async({page,context,request})=>{
+for(const service of paidServices.filter(service=>!service.retired))test(`${service.slug}: public introduction keeps transactions and history on the original origin`,async({page,context,request})=>{
   const apiRequests=[];
   page.on('request',r=>{if(r.method()!=='GET'||new URL(r.url()).pathname.startsWith('/api/'))apiRequests.push(r.url());});
   await page.goto(`/${service.slug}/`);
@@ -80,6 +80,30 @@ for(const service of paidServices)test(`${service.slug}: public introduction kee
   await context.route(target.href,route=>route.fulfill({body:'Existing transaction app'}));
   await page.locator('[data-service-start]').click();
   await expect(page).toHaveURL(service.start);
+});
+
+// T-261129-035: 한장상호는 종료 — /sangho/ 는 200 종료 안내만, 결제로 가는 단추·sitemap 없음.
+test('sangho: retired introduction keeps the address with a closure notice and no checkout link',async({page,request})=>{
+  const service=paidServices.find(service=>service.slug==='sangho');
+  expect(service.retired?.date).toBe('2026-11-29');
+  expect(service.start).toBeUndefined();
+  const apiRequests=[];
+  page.on('request',r=>{if(r.method()!=='GET'||new URL(r.url()).pathname.startsWith('/api/'))apiRequests.push(r.url());});
+  const response=await page.goto('/sangho/');
+  expect(response.status()).toBe(200);
+  await expect(page.getByRole('heading',{level:1})).toHaveText('한장상호');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://kangdaejong.com/sangho/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex,follow');
+  await expect(page.getByRole('heading',{level:2,name:'서비스 종료'})).toBeVisible();
+  await expect(page.locator('[data-service-retired]')).toContainText('2026년 11월 29일에 신규 이용과 결제를 종료했어요. 기존 주문 결과는 받으신 결과 링크에서 계속 볼 수 있어요.');
+  await expect(page.locator('main').getByRole('link',{name:'제공 종료 안내 보기'})).toHaveAttribute('href','https://kangdaejong.com/work/products/#retired-products');
+  await expect(page.locator('[data-service-start]')).toHaveCount(0);
+  await expect(page.locator('main a[href*="sangho.kangdaejong.com"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('상호 한 장 받기');
+  await expect(page.locator('main')).not.toContainText('19,900');
+  expect(await page.locator('form,input,iframe').count()).toBe(0);
+  expect(apiRequests).toEqual([]);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('https://kangdaejong.com/sangho/');
 });
 
 for(const guide of GUIDE_NAMES)test(`${guide}: both languages, reload and guide links work under /product`,async({page,context})=>{

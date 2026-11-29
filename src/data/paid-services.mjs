@@ -12,12 +12,15 @@ export const paidServices = [
     policies:[['이용약관','terms.html'],['개인정보처리방침','privacy.html'],['환불정책','refund.html']],
   },
   {
+    // T-261129-035: 2026-11-29 신규 이용·결제 종료. 주소 /sangho/ 는 종료 안내로 남기고 결제로 가는 단추는 두지 않는다.
     slug:'sangho', name:'한장상호', kicker:'가게 이름 짓기',
-    description:'가게를 처음 여는 사람을 위한 상호 제안이에요.',
-    details:['업종과 원하는 느낌을 입력해요.','사장님의 사주를 함께 살펴 상호 후보를 골라요.','상호 후보를 한 장으로 받아봐요.'],
-    action:'상호 한 장 받기', start:'https://sangho.kangdaejong.com/checkout.html',
-    notice:'서비스 화면에서 입력 내용과 가격을 확인한 뒤 결제할 수 있어요.',
-    saved:'기존 주문은 주문할 때 사용한 서비스 화면과 결과 링크에서 확인해 주세요.',
+    description:'가게를 처음 여는 사람을 위한 상호 제안 서비스였어요. 지금은 신규 이용과 결제를 받지 않아요.',
+    retired:{
+      date:'2026-11-29', title:'서비스 종료',
+      notice:'2026년 11월 29일에 신규 이용과 결제를 종료했어요. 기존 주문 결과는 받으신 결과 링크에서 계속 볼 수 있어요.',
+      link:'https://kangdaejong.com/work/products/#retired-products', linkLabel:'제공 종료 안내 보기',
+    },
+    saved:'이미 결제하신 주문은 받으신 결과 링크와 결과 메일에서 확인해 주세요.',
     policies:[],
   },
   {

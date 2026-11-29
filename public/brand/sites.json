@@ -345,7 +345,8 @@
       "id": "sangho-transactions",
       "url": "https://sangho.kangdaejong.com/",
       "mode": "exception",
-      "reason": "Transaction app keeps its registered payment origin, browser order records, login and callbacks. Public introduction is https://kangdaejong.com/sangho/. No whole-root redirect because application entry can use a fragment.",
+      "reason": "Retired transaction app (T-261129-035, 2026-11-29): new use and payment answer HTTP 410 SERVICE_RETIRED; existing result links (/api/report, resend, success) stay on this origin. Public closure notice is https://kangdaejong.com/sangho/. No product reactivation.",
+      "lifecycle": "retired",
       "deployments": [
         "cloudflare-worker:hanjang-sangho-worker"
       ]
@@ -519,6 +520,7 @@
       "screens": [
         "/sangho/"
       ],
+      "lifecycle": "retired",
       "deployments": [
         "cloudflare-pages:kangdaejong-com"
       ],
