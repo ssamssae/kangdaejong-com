@@ -6,6 +6,13 @@ mkdir -p site-release-report
 python3 scripts/site-release/discover.py --output site-release-report/discovery.json
 export SITE_DISCOVERY="$PWD/site-release-report/discovery.json"
 bash tests/test_site_release.sh
+# T-261130-005: a public repo missing from catalog.json blocks the release (add it, or ignore it with a reason).
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  gh repo list ssamssae --visibility public --limit 200 --json name > site-release-report/public-repos.json
+  node scripts/check-catalog-public-repos.mjs site-release-report/public-repos.json
+else
+  echo "warn: gh unavailable — public repo vs catalog check skipped" >&2
+fi
 npm run build
 npm run build:protein
 npm run verify:shared-header
