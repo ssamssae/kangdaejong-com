@@ -89,7 +89,7 @@ for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
     await expect(icon).toHaveAttribute('src', 'https://kangdaejong.com/brand/products/cheotireum.webp');
     await expect(icon).toHaveAttribute('srcset', 'https://kangdaejong.com/brand/products/cheotireum.webp, https://kangdaejong.com/brand/products/cheotireum@2x.webp 2x');
     await expect.poll(() => icon.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-    await expect(card.locator('.project-note')).toHaveText('웹 서비스 · 작명서 1,000원');
+    await expect(card.locator('.project-note')).toHaveText('작명서 웹 1,000원 · 앱 1,200원');
     for (const [name, href] of [
       ['웹에서 시작하기', 'https://cheotireum.kangdaejong.com/?src=kdj-card'],
       ['무료 샘플', 'https://cheotireum.kangdaejong.com/sample-report?src=kdj-sample'],
@@ -115,7 +115,7 @@ for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
       await card.screenshot({ path: test.info().outputPath(`cheotireum-${width}-${theme}-${lang}.png`) });
     }
     await expect(card.locator('h3')).toHaveText('Cheotireum (First Name)');
-    await expect(card.locator('.project-note')).toHaveText('Web service · Naming report ₩1,000');
+    await expect(card.locator('.project-note')).toHaveText('Naming report · web ₩1,000 · app ₩1,200');
     await expect(card.locator('.service-sublinks a')).toHaveText(['Free sample↗', 'Hanja check↗', 'Service guide→', 'App Store↗', 'Google Play↗']);
     await expect(card.locator('p')).toHaveText('Create a baby naming report with Four Pillars, Five Elements, Hanja meanings, and pronunciation.');
     await expect(card.locator(':scope > a')).toHaveText('Start on the web↗');
