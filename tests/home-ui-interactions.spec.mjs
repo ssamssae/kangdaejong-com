@@ -29,7 +29,6 @@ test.describe('pressable tool cards', () => {
     for (const [name, href] of [
       ['텔레그램 브릿지', '#open-tools'],
       ['입타', '/ipta/'],
-      ['자비스', 'https://github.com/ssamssae/jarvis-mac'],
       ['쉬운 글 검사기', 'https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol'],
     ]) {
       await card(page, name).scrollIntoViewIfNeeded();
@@ -143,7 +142,7 @@ test.describe('scroll reveal', () => {
     await asVisitor(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    const apps = page.locator('.app-grid > .app-row');
+    const apps = page.locator('#products .app-grid > .app-row');
     await expect(apps.first()).toHaveCSS('opacity', '0');
     await apps.first().scrollIntoViewIfNeeded();
     await expect(apps.first()).toHaveCSS('opacity', '1');
@@ -154,8 +153,9 @@ test.describe('scroll reveal', () => {
     await asVisitor(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    const apps = page.locator('.app-grid > .app-row');
-    await apps.first().scrollIntoViewIfNeeded();
+    const apps = page.locator('#products .app-grid > .app-row');
+    // T-261129-019: 앱 칸 위에 미니앱·웹 도구 칸이 생겼다. 앱 칸 머리로 바로 옮겨야 위 칸 카드가 시간차 다섯 칸을 먼저 채우지 않는다.
+    await page.locator('#products').evaluate((section) => section.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await expect(apps.nth(2)).toHaveCSS('opacity', '1');
     const delays = await apps.evaluateAll((items) => items.slice(0, 3).map((item) => parseFloat(getComputedStyle(item).animationDelay)));
     expect(delays[0]).toBeLessThan(delays[1]);
@@ -174,10 +174,10 @@ test.describe('scroll reveal', () => {
   test('reduced motion and automated browsers see every card at once', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    await expect(page.locator('.app-grid > .app-row').last()).toHaveCSS('opacity', '1');
+    await expect(page.locator('#products .app-grid > .app-row').last()).toHaveCSS('opacity', '1');
     await asVisitor(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.locator('.app-grid > .app-row').last()).toHaveCSS('opacity', '1');
+    await expect(page.locator('#products .app-grid > .app-row').last()).toHaveCSS('opacity', '1');
   });
 });

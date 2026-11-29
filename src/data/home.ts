@@ -126,8 +126,8 @@ export const apps = [
     ...productIcon('oursai'),
     "description": "사진과 일기, 기념일로 둘만의 일상을 남겨요.",
     "appId": "6816725770",
-    "support": "/our-sai/",
-    "storeNote": "Android 준비 중"
+    "package": "com.woorisai.our_sai",
+    "support": "/our-sai/"
   },
   {
     "name": "노래찾기",
@@ -136,5 +136,56 @@ export const apps = [
     "appId": "6820080312",
     "support": "/support-noraechatgi/",
     "storeNote": "iPhone"
+  },
+  // T-261129-019: Google Play 에만 낸 앱 4개(iPhone 앱 없음). 설명 = 각 스토어 짧은 설명(2026-11-29 Play 쪽 200 실측). 그림은 공용 목록의 글자 표식 예외.
+  {
+    ...productIcon('halilyo'),
+    "name": "할일요",
+    "description": "오늘과 예정, 프로젝트로 할 일을 정리해요.",
+    "package": "com.daejongkang.halilyo",
+    "storeNote": "Android"
+  },
+  {
+    ...productIcon('moyeoyo'),
+    "name": "모여요",
+    "description": "모일 장소와 시간을 지도에서 함께 정해요.",
+    "package": "com.daejongkang.moyeoyo",
+    "storeNote": "Android"
+  },
+  {
+    ...productIcon('tongyeokyo'),
+    "name": "통역요",
+    "description": "한국어와 영어·중국어·일본어·스페인어·러시아어 대화를 폰 안에서 두 줄 자막으로 보여 줘요.",
+    "package": "com.daejongkang.tongyeokyo",
+    "storeNote": "Android"
+  },
+  {
+    ...productIcon('malhaejwo'),
+    "name": "말해줘",
+    "description": "글자로 쓰거나 작게 말하면, 폰 스피커가 크게 대신 말해 줘요.",
+    "package": "com.ssamssae.malhaejwo",
+    "storeNote": "Android"
   }
+];
+
+// T-261129-019: 토스 미니앱 칸. 이름·한 줄 설명은 각 미니앱 공개 상세 쪽(tossminiapp.com/d/<이름>)의 og:title·og:description 첫 문장이다(2026-11-29 curl 200 실측).
+// 그림이 있는 제품(첫이름·메모요·한줄일기)은 공용 목록 그림을 쓰고, 나머지는 공용 목록의 글자 표식 예외로 첫 글자를 그린다.
+export const miniApps = [
+  { ...productIcon('tojeong'), name: '천원 토정비결', description: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
+  { ...productIcon('cheotireum'), name: '첫이름', description: '사주와 한자로 고른 아기 이름.', href: 'https://tossminiapp.com/d/cheotireum' },
+  { ...productIcon('memoyo'), name: '메모요', description: '빠르게 적고 쉽게 정리하는 메모장.', href: 'https://tossminiapp.com/d/memoyo' },
+  { ...productIcon('hanjul'), name: '한줄일기', description: '하루 한 줄과 기분을 남겨요.', href: 'https://tossminiapp.com/d/hanjul' },
+  { ...productIcon('marriage-benefit'), name: '우리 결혼 지원금', description: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
+  { ...productIcon('baby-benefit'), name: '우리 아기 지원금', description: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
+  { ...productIcon('geulbang'), name: '글방', description: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
+  { ...productIcon('moyeoyo'), name: '모여요', description: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
+];
+
+// T-261129-019: 무료 웹 도구 칸. 이름 = 각 사이트 <title> 앞부분, 한 줄 설명 = description 메타(2026-11-29 curl 200 실측). 주소 끝 src=kdj-tools 로 유입을 센다.
+export const webTools = [
+  { id: 'yeonmal', name: '연말정산 미리 계산기 2026', description: '연봉과 올해 쓴 돈을 넣으면 2027년 1월 연말정산 환급·추가 납부를 미리 계산해요.', href: 'https://yeonmal.kangdaejong.com/?src=kdj-tools' },
+  { id: 'calendar', name: '2027 달력 만들기', description: '공휴일·대체공휴일·음력을 넣은 2027년 달력을 A4·탁상 크기 그림이나 PDF로 받아 인쇄해요.', href: 'https://calendar.kangdaejong.com/?src=kdj-tools' },
+  { id: 'jibang', name: '지방 만들기', description: '관계와 본관·성씨만 고르면 제사·차례에 쓰는 지방을 실제 크기 PDF로 만들어요.', href: 'https://jibang.kangdaejong.com/?src=kdj-tools' },
+  { id: 'docbox', name: '신분증 가리개', description: '신분증·등본 사진의 주민번호 뒷자리를 가리고 「제출용」 표시를 넣어 저장해요.', href: 'https://docbox.kangdaejong.com/?src=kdj-tools' },
+  { id: 'talkyear', name: '우리 방 결산', description: '카톡 대화 파일을 넣으면 사람별 말 수·자주 쓴 말·시간대를 보여 주고 올해 결산 카드를 만들어요.', href: 'https://talkyear.kangdaejong.com/?src=kdj-tools' },
 ];

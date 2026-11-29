@@ -13,10 +13,13 @@ test.beforeEach(async ({ page }) => {
 
 const ALLOWED_KO_IN_EN = [
   '한국어', // The language selector keeps each language's native name.
-  '텔레그램 브릿지', '입타', '자비스', '쉬운 글 검사기', '첫이름',
+  '텔레그램 브릿지', '입타', '쉬운 글 검사기', '첫이름',
   '한줄일기', '메모요', '나눠요', '약먹자', '심플 가계부',
-  '계산기알람', '살아있음', '우리 사이', '노래찾기',
+  '계산기알람', '살아있음', '우리 사이', '노래찾기', '할일요', '통역요', '말해줘',
   '1인회사 AI자동화', '혼자서 AI팀', '폰으로 내 컴퓨터 AI 부리기',
+  // T-261129-019: 토스 미니앱·무료 웹 도구 이름(영어 화면에서는 「이름 · English」로 둔다).
+  '천원 토정비결', '우리 결혼 지원금', '우리 아기 지원금', '글방', '모여요',
+  '연말정산 미리 계산기 2026', '2027 달력 만들기', '지방 만들기', '신분증 가리개', '우리 방 결산',
 ];
 const pageCopy = page => page.evaluate(() => {
   const roots = [document.body, ...[...document.querySelectorAll('mb-header, mb-footer')].map(host => host.shadowRoot).filter(Boolean)];
@@ -40,7 +43,7 @@ for (const width of [360, 390, 768, 1440]) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('안녕하세요.만드는 사람 강대종이에요.'); // T-261024-020: 공개 문구 = 해요체
     await expect(page.locator('#menu-picker')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: '만드는 도구' })).toBeVisible();
-    await expect(page.locator('#projects h3')).toHaveText(['텔레그램 브릿지', '입타', '자비스', '쉬운 글 검사기', '첫이름']);
+    await expect(page.locator('#projects h3')).toHaveText(['텔레그램 브릿지', '입타', '쉬운 글 검사기', '첫이름']); // T-261129-019: 자비스 카드 뺌
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(page.getByRole('link', { name: '설치 안내', exact: true })).toHaveAttribute('href', '#open-tools');
     await expect(page.getByRole('link', { name: '입타 알아보기' })).toHaveAttribute('href', '/ipta/');
@@ -92,6 +95,9 @@ for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
       ['무료 샘플', 'https://cheotireum.kangdaejong.com/sample-report?src=kdj-sample'],
       ['한자 확인', 'https://cheotireum.kangdaejong.com/hanja-check?src=kdj-hanja'],
       ['서비스 안내', '/cheotireum/'],
+      // T-261129-019: 첫이름 앱 스토어 링크
+      ['첫이름 App Store', 'https://apps.apple.com/kr/app/id6791480413?pt=128771490&ct=homepage&mt=8'],
+      ['첫이름 Google Play', 'https://play.google.com/store/apps/details?id=com.daejongkang.cheotireum'],
     ]) await expect(card.getByRole('link', { name })).toHaveAttribute('href', href);
 
     for (const lang of ['ko', 'en']) {
@@ -110,7 +116,7 @@ for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
     }
     await expect(card.locator('h3')).toHaveText('Cheotireum (First Name)');
     await expect(card.locator('.project-note')).toHaveText('Web service · Naming report ₩1,000');
-    await expect(card.locator('.service-sublinks a')).toHaveText(['Free sample↗', 'Hanja check↗', 'Service guide→']);
+    await expect(card.locator('.service-sublinks a')).toHaveText(['Free sample↗', 'Hanja check↗', 'Service guide→', 'App Store↗', 'Google Play↗']);
     await expect(card.locator('p')).toHaveText('Create a baby naming report with Four Pillars, Five Elements, Hanja meanings, and pronunciation.');
     await expect(card.locator(':scope > a')).toHaveText('Start on the web↗');
     await expect(card).not.toContainText(/[가-힣]/);

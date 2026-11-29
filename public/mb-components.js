@@ -4,7 +4,7 @@
   const BADGE = 'https://kangdaejong.com/brand/current/logo.svg';
   const BRAND_HREF = 'https://kangdaejong.com/';
 
-  // active = home|projects|products|contact|catalog|tools|protein|organization|founder|system|workshop|worklog|newsletter|timeline|work-system|lab
+  // active = home|projects|products|contact|catalog|tools|web-tools|protein|organization|founder|system|workshop|worklog|newsletter|timeline|work-system|lab
   const NAV_PRIMARY = [
     { key: 'projects', label: '프로젝트', href: 'https://kangdaejong.com/#projects' },
     { key: 'products', label: '앱', href: 'https://kangdaejong.com/#products' },
@@ -15,9 +15,11 @@
       { key: 'catalog', label: '전체 제품', href: 'https://kangdaejong.com/work/products/' },
       { key: 'tools', label: '공개 도구', href: 'https://kangdaejong.com/work/products/?category=tool#catalog' },
       { key: 'guides', label: '제품 사용 안내', href: 'https://kangdaejong.com/product/' },
+      // T-261129-019: 회사 홈 「무료 웹 도구」 칸(연말정산·달력·지방·신분증 가리개·우리 방 결산).
+      { key: 'web-tools', label: '무료 웹 도구', href: 'https://kangdaejong.com/#web-tools' },
     ] },
     { label: '회사 소개', items: [
-      { key: 'organization', label: '스튜디오 소개', description: '누가 만들고 책임지는지', href: 'https://kangdaejong.com/organization/' },
+      { key: 'organization', label: '스튜디오 소개', description: '조직도와 책임지는 사람', href: 'https://kangdaejong.com/organization/' },
       { key: 'founder', label: '대표 소개', description: '만드는 사람, 강대종', href: 'https://kangdaejong.com/founder/' },
       { key: 'system', label: '만드는 방식', description: '기획부터 출시까지의 원칙', href: 'https://kangdaejong.com/system/' },
     ] },

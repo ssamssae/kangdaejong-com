@@ -12,3 +12,8 @@
 /tools/text https://kangdaejong.com/work/products/#retired-products 301
 /tools/text/ https://kangdaejong.com/work/products/#retired-products 301
 /tools/text/* https://kangdaejong.com/work/products/#retired-products 301
+
+# 『변호사 없이 헌법소원』 접음 2026-11-27 (T-261129-019, 대종님 「내지 말자」); 소개 데이터·표지는 _retired/books-heonbeop/ 에 보관.
+/books/heonbeop-without-lawyer / 301
+/books/heonbeop-without-lawyer/ / 301
+/books/heonbeop-without-lawyer/* / 301

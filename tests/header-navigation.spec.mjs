@@ -11,7 +11,8 @@ const menu = page => page.getByRole('navigation', { name: '스튜디오 둘러�
 test('all secondary destinations are reachable in one panel', async ({ page }) => {
   await page.goto('/system/');
   await more(page).click();
-  await expect(menu(page).getByRole('link')).toHaveCount(13);
+  // T-261129-019: 「제품과 도구」에 「무료 웹 도구」를 더해 14개.
+  await expect(menu(page).getByRole('link')).toHaveCount(14);
   // T-261013-003: 오프보딩한 전자책 메뉴는 없다.
   await expect(menu(page).getByRole('link', { name: /^책·템플릿/ })).toHaveCount(0);
   // T-261019-026: 10/18 닫은 초소의 「초소」·「운영 정의」 메뉴는 없다.
@@ -20,6 +21,7 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
     ['스튜디오 소개', 'https://kangdaejong.com/organization/'],
     ['작업장', 'https://kangdaejong.com/work/'],
     ['제품 사용 안내', 'https://kangdaejong.com/product/'],
+    ['무료 웹 도구', 'https://kangdaejong.com/#web-tools'],
     ['개발·운영 시스템', 'https://kangdaejong.com/work/system/'],
     ['실험실', 'https://kangdaejong.com/work/lab/'],
     ['타임라인', 'https://kangdaejong.com/work/timeline/'],
@@ -28,6 +30,8 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', href);
   }
+  // T-261129-019: 스튜디오 소개 쪽에 조직도가 생겨 설명에 넣는다.
+  await expect(menu(page).getByRole('link', { name: /^스튜디오 소개/ })).toContainText('조직도');
 });
 
 test('newsletter opens the workshop newsletter page in the same tab', async ({ page, context }) => {
