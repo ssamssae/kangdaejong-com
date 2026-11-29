@@ -629,6 +629,15 @@
       ]
     },
     {
+      "id": "annae",
+      "url": "https://annae.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Standalone counter-notice QR web (창구 안내 QR, T-261128-006) on a Cloudflare Worker with its own product identity, no login and its own design; corporate shared theme and shared scripts are not loaded.",
+      "deployments": [
+        "cloudflare-worker:counter-qr"
+      ]
+    },
+    {
       "id": "ssot",
       "url": "https://moyeoyo.kangdaejong.com/",
       "mode": "exception",
