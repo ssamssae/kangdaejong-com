@@ -126,8 +126,8 @@ export const apps = [
     ...productIcon('oursai'),
     "description": "사진과 일기, 기념일로 둘만의 일상을 남겨요.",
     "appId": "6816725770",
-    "support": "/our-sai/",
-    "storeNote": "Android 준비 중"
+    "package": "com.woorisai.our_sai",
+    "support": "/our-sai/"
   },
   {
     "name": "노래찾기",
@@ -136,6 +136,35 @@ export const apps = [
     "appId": "6820080312",
     "support": "/support-noraechatgi/",
     "storeNote": "iPhone"
+  },
+  // T-261129-019: Google Play 에만 낸 앱 4개(iPhone 앱 없음). 설명 = 각 스토어 짧은 설명(2026-11-29 Play 쪽 200 실측). 그림은 공용 목록의 글자 표식 예외.
+  {
+    ...productIcon('halilyo'),
+    "name": "할일요",
+    "description": "오늘과 예정, 프로젝트로 할 일을 정리해요.",
+    "package": "com.daejongkang.halilyo",
+    "storeNote": "Android"
+  },
+  {
+    ...productIcon('moyeoyo'),
+    "name": "모여요",
+    "description": "모일 장소와 시간을 지도에서 함께 정해요.",
+    "package": "com.daejongkang.moyeoyo",
+    "storeNote": "Android"
+  },
+  {
+    ...productIcon('tongyeokyo'),
+    "name": "통역요",
+    "description": "한국어와 영어·중국어·일본어·스페인어·러시아어 대화를 폰 안에서 두 줄 자막으로 보여 줘요.",
+    "package": "com.daejongkang.tongyeokyo",
+    "storeNote": "Android"
+  },
+  {
+    ...productIcon('malhaejwo'),
+    "name": "말해줘",
+    "description": "글자로 쓰거나 작게 말하면, 폰 스피커가 크게 대신 말해 줘요.",
+    "package": "com.ssamssae.malhaejwo",
+    "storeNote": "Android"
   }
 ];
 

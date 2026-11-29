@@ -66,8 +66,8 @@ test('the header toggle switches the whole page to English and back without relo
  await expect(page.locator('h1')).toContainText('Daejong Kang');
  await expect(page.locator('#projects-title')).toHaveText('Tools I build');
  await expect(page.locator('.web-service-card h3')).toHaveText('Cheotireum (First Name)');
- await expect(page.locator('.text-tool-card:not(.web-service-card) h3')).toHaveText('쉬운 글 검사기 · Easy Writing Checker');
- await expect(page.locator('.text-tool-card:not(.web-service-card) > a')).toHaveText('Get it on the Chrome Web Store↗');
+ await expect(page.locator('[data-product-id="easy-writing"] h3')).toHaveText('쉬운 글 검사기 · Easy Writing Checker');
+ await expect(page.locator('[data-product-id="easy-writing"] > a')).toHaveText('Get it on the Chrome Web Store↗');
  await expect(page.locator('.book-action').first()).toHaveText('Read free ↗ · PDF, 69 pages');
  expect(await header(page).evaluate(e=>[...e.shadowRoot.querySelectorAll('.links a .link-title')].map(a=>a.textContent.trim()))).toEqual(['Projects','Apps','Contact']);
  const footerCopy=await page.locator('mb-footer').evaluate(el=>({blurb:el.shadowRoot.querySelector('.blurb').textContent,titles:[...el.shadowRoot.querySelectorAll('.sitemap h2')].map(node=>node.textContent),github:el.shadowRoot.querySelector('.sns a').getAttribute('aria-label'),columns:getComputedStyle(el.shadowRoot.querySelector('.sitemap')).gridTemplateColumns.split(' ').filter(Boolean).length}));
@@ -80,15 +80,15 @@ test('the header toggle switches the whole page to English and back without relo
  await toggle('ko').click();
  await expect(page.locator('html')).toHaveAttribute('lang','ko');
  await expect(page.locator('h1')).toHaveText('안녕하세요.만드는 사람 강대종이에요.');
- await expect(page.locator('.text-tool-card:not(.web-service-card) h3')).toHaveText('쉬운 글 검사기');
+ await expect(page.locator('[data-product-id="easy-writing"] h3')).toHaveText('쉬운 글 검사기');
  await expect(page.locator('.web-service-card h3')).toHaveText('첫이름');
  expect(await page.evaluate(()=>localStorage.getItem('mb-lang'))).toBe('ko');
 });
 
 test('product icons use catalog WebP aliases with 2x sources and valid JSON-LD is present',async({page})=>{
  await page.setViewportSize({width:1440,height:900}); await page.goto('/');
- // T-261129-019: 토스 미니앱 칸의 그림 3개(첫이름·메모요·한줄일기)가 더해졌다. 나머지 미니앱은 글자 표식(그림 없음).
- const images=page.locator('.app-row img, .project-icon'); await expect(images).toHaveCount(16);
+ // T-261129-019: 토스 미니앱 칸의 그림 3개(첫이름·메모요·한줄일기)가 더해지고 자비스 카드가 빠졌다. 그림 없는 미니앱·Android 앱은 글자 표식.
+ const images=page.locator('.app-row img, .project-icon'); await expect(images).toHaveCount(15);
  for(const image of await images.all()) {
   const id=await image.evaluate(el=>el.closest('[data-product-id]').dataset.productId);
   const entry=catalog.products.find(product=>product.id===id);
@@ -100,12 +100,11 @@ test('product icons use catalog WebP aliases with 2x sources and valid JSON-LD i
   expect(entry.files.icon.source).toMatch(/-96\.webp$/);
   expect(entry.files.icon2x.source).toMatch(/-192\.webp$/);
  }
- // T-261011-068 후속: 그록봇이 만든 브릿지 4칸 카드·자비스 아이콘·브릿지 타일 4개.
+ // T-261011-068 후속: 그록봇이 만든 브릿지 4칸 카드·브릿지 타일 5개. 자비스 카드는 T-261129-019 에서 뺐다.
  const bridge=page.locator('#projects .project-card').filter({has:page.getByRole('heading',{name:'텔레그램 브릿지',exact:true})});
  await expect(bridge.locator('.project-visual')).toHaveAttribute('alt','Claude, Codex, Grok, Cursor 네 가지 오픈소스 텔레그램 브릿지');
  await expect(bridge.locator('.project-mark')).toHaveCount(0);
- const jarvis=page.locator('#projects .project-card').filter({has:page.getByRole('heading',{name:'자비스',exact:true})});
- await expect(jarvis.locator('.project-icon')).toHaveAttribute('src',catalog.products.find(i=>i.id==='jarvis').icon);
+ await expect(page.locator('#projects .project-card').filter({has:page.getByRole('heading',{name:'자비스',exact:true})})).toHaveCount(0);
  await page.locator('#open-tools summary').click();
  const tiles=page.locator('.bridge-links .bridge-tile'); await expect(tiles).toHaveCount(5);
  for(const tile of await tiles.all()) { await expect.poll(()=>tile.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true); }

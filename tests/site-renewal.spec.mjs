@@ -32,7 +32,7 @@ const retiredTemplateRoutes = [
 test("home presents apps, books and all five bridges", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("강대종");
-  await expect(page.locator("#products .app-row")).toHaveCount(9);
+  await expect(page.locator("#products .app-row")).toHaveCount(13); // T-261129-019: Google Play 전용 앱 4개 더함
   await expect(page.locator("#miniapps .app-row")).toHaveCount(8); // T-261129-019: 토스 미니앱 칸
   await expect(page.locator(".book-row")).toHaveCount(3);
   await page.locator("#open-tools > summary").click();

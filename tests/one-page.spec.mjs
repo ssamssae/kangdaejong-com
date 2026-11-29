@@ -8,8 +8,9 @@ for (const width of [320, 390, 768, 1440]) {
     await page.goto('/');
     await expect(page.locator('h1')).toContainText('강대종');
     await expect(page.locator('.project-versions, .edition, .chapters')).toHaveCount(0);
-    await expect(page.locator('#projects .project-card')).toHaveCount(5);
-    await expect(page.locator('#products .app-row')).toHaveCount(9);
+    // T-261129-019: 자비스 카드를 빼고(5→4), Google Play 전용 앱 4개를 더했다(9→13).
+    await expect(page.locator('#projects .project-card')).toHaveCount(4);
+    await expect(page.locator('#products .app-row')).toHaveCount(13);
     await expect(page.locator('#books .book-row')).toHaveCount(3);
     await expect(page.locator('main')).not.toContainText(/단어요|한컵|포모도로|한장궁합|한장택일/);
     await expect(page.locator('main')).toContainText('첫이름');
@@ -64,7 +65,7 @@ test('without JavaScript primary content and links remain usable', async ({ brow
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
-  await expect(page.locator('#products .app-row')).toHaveCount(9);
+  await expect(page.locator('#products .app-row')).toHaveCount(13);
   await expect(page.locator('[data-product-id="cheotireum"] > a')).toHaveAttribute('href', 'https://cheotireum.kangdaejong.com/?src=kdj-card');
   await page.locator('#open-tools summary').click();
   await expect(page.locator('#open-tools a[href*="codex-telegram-bridge"]').first()).toBeVisible();
