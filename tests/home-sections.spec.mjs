@@ -49,8 +49,16 @@ for (const width of [390, 1440]) test(`Toss mini apps show eight cards that open
     // 그림이 있으면 공용 목록 그림, 없으면 첫 글자 표식 하나.
     expect(await card.locator('img, .app-letter').count()).toBe(1);
   }
-  // T-261129-041: 모여요는 실제 앱 아이콘 그림이 생겨 글자 표식은 4개다.
-  await expect(cards.locator('.app-letter')).toHaveCount(4);
+  // T-261129-041: 모여요는 실제 앱 아이콘 그림이 생겨 글자 표식은 4개였다.
+  // T-261129-055: 토정·결혼·아기·글방도 CSS 글자(칸의 43~44%) 대신 약먹자 「약」 비율 그림을 쓴다 — 8칸 모두 그림, 글자 표식 0.
+  await expect(cards.locator('.app-letter')).toHaveCount(0);
+  for (const id of ['tojeong', 'marriage-benefit', 'baby-benefit', 'geulbang']) {
+    const img = page.locator(`#miniapps .app-row[data-product-id="${id}"] img`);
+    await expect(img).toHaveAttribute('src', `https://kangdaejong.com/brand/products/${id}.webp`);
+    await expect(img).toHaveAttribute('srcset', `https://kangdaejong.com/brand/products/${id}.webp, https://kangdaejong.com/brand/products/${id}@2x.webp 2x`);
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

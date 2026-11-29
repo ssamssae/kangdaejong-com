@@ -173,14 +173,15 @@ export const apps = [
 // 그림이 있는 제품(첫이름·메모요·한줄일기·모여요)은 공용 목록 그림을 쓰고, 나머지는 공용 목록의 글자 표식 예외로 첫 글자를 그린다.
 // T-261129-030: 글자 표식도 폰 앱 아이콘처럼 그린다(대종님 11/29 「모바일앱처럼 글자1개로」) — 앱별 테마색 바탕 + 흰 굵은 첫 글자.
 //   색 = 각 앱의 대표색: 토정 = 앱 --accent(회사 파랑과 같아 var), 결혼 #C2255C·아기 #D9480F = 앱 --accent, 글방 #0FB583 = 토스 콘솔 「글」 아이콘 바탕. 모여요는 T-261129-041 부터 실제 앱 아이콘(파란 「모」)을 쓴다.
+// T-261129-055: CSS 글자 표식은 칸의 43~44% 라 그림 아이콘(58~59%)보다 작았다 → 토정·결혼·아기·글방도 같은 색 그대로 gen.py 그림(약먹자 「약」 비율)을 공용 목록에 등록했다. 이제 8칸 모두 그림이라 letterColor 는 쓰지 않는다.
 export const miniApps = [
-  { ...productIcon('tojeong'), letterColor: 'var(--accent)', name: '천원 토정비결', description: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
+  { ...productIcon('tojeong'), name: '천원 토정비결', description: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
   { ...productIcon('cheotireum'), name: '첫이름', description: '사주와 한자로 고른 아기 이름.', href: 'https://tossminiapp.com/d/cheotireum' },
   { ...productIcon('memoyo'), name: '메모요', description: '빠르게 적고 쉽게 정리하는 메모장.', href: 'https://tossminiapp.com/d/memoyo' },
   { ...productIcon('hanjul'), name: '한줄일기', description: '하루 한 줄과 기분을 남겨요.', href: 'https://tossminiapp.com/d/hanjul' },
-  { ...productIcon('marriage-benefit'), letterColor: '#C2255C', name: '우리 결혼 지원금', description: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
-  { ...productIcon('baby-benefit'), letterColor: '#D9480F', name: '우리 아기 지원금', description: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
-  { ...productIcon('geulbang'), letterColor: '#0FB583', name: '글방', description: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
+  { ...productIcon('marriage-benefit'), name: '우리 결혼 지원금', description: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
+  { ...productIcon('baby-benefit'), name: '우리 아기 지원금', description: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
+  { ...productIcon('geulbang'), name: '글방', description: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
   { ...productIcon('moyeoyo'), name: '모여요', description: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
 ];
 
