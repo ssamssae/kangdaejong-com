@@ -366,8 +366,8 @@
 
 - 근거: 대종님 2026-11-27 14:4x KST 승인 카드 「승인」. 원문 그대로 쓴다 — 이름 「쉬운 글 검사기」, 한 줄 소개(스토어 요약), 이용 정보 「무료 · 광고 없음 / 크롬 확장(PC) / 가입 없이 사용」, 단추 「크롬 웹스토어에서 받기」(`https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol`), 스토어와 같은 「가」 아이콘. 확장은 웹스토어에 0.1.0 으로 공개돼 있다.
 - 진입점: `/#projects` → 「만드는 도구」 → 「자비스」 다음, 「첫이름」 앞의 한 줄 카드(옛 복붙 정리기 자리와 같은 `.text-tool-card`). 카드 어디를 눌러도 웹스토어로 간다(`.mb-press-card`).
-- 아이콘: 확장 저장소 `easy-writing/icons/icon128.png`(442ee64, SHA256 `c0134987…`) → 96/192px WebP. 카탈로그 id `easy-writing`. 이용 정보는 `src/data/product-facts.json` 에도 같은 값으로 둔다.
-- 기대 결과: 이미지 아이콘은 쉬운 글 검사기를 포함해 13개다. 390/1440px 에서 칸이 넘치지 않는다. EN 전환 시 「쉬운 글 검사기 · Easy Writing Checker」·「Get it on the Chrome Web Store」로 바뀌고 한국어로 돌아오면 원문을 되살린다.
+- 아이콘: (처음) 확장 저장소 `easy-writing/icons/icon128.png`(442ee64, SHA256 `c0134987…`, 「가✓」) → 96/192px WebP. **T-261129-055 부터 홈 아이콘은 「쉬」 한 글자 그림**(아래 「홈페이지 글자 아이콘 6개 비율 통일」 절). 크롬 웹스토어 아이콘은 「가✓」 그대로다. 카탈로그 id `easy-writing`. 이용 정보는 `src/data/product-facts.json` 에도 같은 값으로 둔다.
+- 기대 결과: 이미지 아이콘은 쉬운 글 검사기를 포함해 13개다(당시. T-261129-055 뒤 홈 전체 24개). 390/1440px 에서 칸이 넘치지 않는다. EN 전환 시 「쉬운 글 검사기 · Easy Writing Checker」·「Get it on the Chrome Web Store」로 바뀌고 한국어로 돌아오면 원문을 되살린다.
 - 검증: `tests/easy-writing.spec.mjs`(홈 카드), `tests/theme-lang-layout.spec.mjs`, `tests/home-tone.spec.mjs`, `tests/home-ui-interactions.spec.mjs`.
 - 공개 배포: 머지 뒤 아테나가 `npm run deploy:site`.
 
@@ -378,3 +378,18 @@
 - 기대 결과: h1 「통역요 개인정보 처리 안내」, 폰 안 받아쓰기·번역(대화 소리·글 안 보냄)·구글 ML Kit 가 보내는 설치 식별자·진단 기록·기기 저장·네트워크·마이크 권한·문의 메일, canonical `https://kangdaejong.com/privacy-tongyeokyo/`.
 - 검증: `tests/tongyeokyo.spec.mjs`, `tests/audit-fixes.spec.mjs` 사이트맵 목록.
 - 공개 배포: 머지 뒤 아테나가 `npm run deploy:site`.
+
+## 홈페이지 글자 아이콘 6개 비율 통일 — T-261129-055
+
+- 근거: 대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(원문 `~/reports/T-261129-055/site-card-20261129.txt`, 볼칸). 「토스 미니앱 글자 크기가 전부 달라」「모바일앱도 크기 다른 아이콘 전부 통일」「쉬운글검사기 아이콘이 한 글자가 아니네」.
+- 기준: 약먹자 「약」 그림의 글자 높이 = 칸의 59%. 그림 크기는 192px 별칭 그림을 재서 판정(긴 변이 3%p 넘게 다르면 다시 그림). 측정 표 = 볼칸 `~/reports/T-261129-055/result.md`.
+- 바꾼 6개(바탕색은 그대로):
+  - 통역요 「통」 48% → 59% (옛 그림 = 안드로이드 런처 192px. 앱 런처 아이콘은 그대로).
+  - 천원 토정비결 「천」 44% → 59% · 우리 결혼 지원금 「우」 43% → 59% · 우리 아기 지원금 「우」 43% → 59% · 글방 「글」 43% → 58% — 지금까지 그림 없이 CSS 글자 표식(`.app-letter--icon`)이었다. 공용 목록(`catalog.json`)의 글자 표식 예외(`exception`)를 빼고 그림을 등록했다. `home.ts` 의 `letterColor` 는 뺐다.
+  - 쉬운 글 검사기 「가✓」 51% → 「쉬」 59% (앱 이름 첫 글자 규칙). 크롬 웹스토어 아이콘은 「가✓」 그대로(스토어 교체는 별도 승인).
+- 그대로 둔 것: 나머지 15개는 이미 같은 도구로 그린 그림이다. 노래찾기 「노」·모여요 「모」(높이 50%)는 납작한 글자라 같은 도구로 다시 그려도 같다. 천원 토정비결 바탕은 첫이름과 같은 파랑(#2F6FEB)이라 토스 미니앱 칸 1·2번이 같은 색이다 — 색은 이번에 안 바꿨다.
+- 파일: 원본 `public/product-icons/<id>-<sha8>-1024.png`(gen.py, 첫이름 #271 과 같은 방식) → `-96.webp`·`-192.webp`(PIL lanczos, q90, RGB). 공개 별칭 `public/brand/products/<id>.webp`·`@2x.webp` 는 `prepare.mjs` 가 같은 바이트로 다시 만든다. 옛 원본(`tongyeokyo-5c6fc4af-*`, `easy-writing-c0134987-*`)은 지우지 않고 남겼다.
+- 진입점: `/` → 「토스 미니앱」 8칸 · 「생활에 가까운 앱」 통역요 · 「만드는 도구」 쉬운 글 검사기 한 줄 카드. 로그인 없이 확인한다.
+- 기대 결과: 홈 이미지 아이콘은 24개(토스 8·모바일 13·만드는 도구 3)다. 토스 미니앱 칸 글자 표식은 0개다. 390/1440px 에서 칸이 넘치지 않는다. EN 전환 뒤에도 같은 그림이다.
+- 검증: `tests/home-sections.spec.mjs`(토스 8칸 그림·글자 표식 0), `tests/theme-lang-layout.spec.mjs`(아이콘 24개·별칭·2x), `tests/easy-writing.spec.mjs`(카드 아이콘 주소), `npm run build` 의 공용 목록 출처 해시 검사.
+- 공개 배포: 머지 뒤 아테나가 `npm run deploy:site`. 배포 뒤 운영 주소 그림 6개(`/brand/products/<id>.webp`) 200 을 확인한다.

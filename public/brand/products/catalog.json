@@ -237,17 +237,17 @@
     {
       "id": "easy-writing",
       "name": "쉬운 글 검사기",
-      "source": "https://github.com/ssamssae/chrome-extensions-dev/blob/442ee64bd85b0b7537b7bcb1f12f693783d9c8ea/easy-writing/icons/icon128.png",
-      "sourceSha256": "c0134987e09059148e9046f0121e07fe927347743db99ae820f0d8224250017f",
-      "sourceNote": "대종님 2026-11-27 승인 카드 「아이콘: 스토어와 같은 「가」 아이콘」(T-261122-018) — 크롬 웹스토어(https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol)에 올린 확장 0.1.0 의 128px PNG 그대로(비공개 저장소 chrome-extensions-dev 442ee64). 더 큰 원본이 없어 96px 는 줄이고 192px 는 늘렸다. 둘레 투명은 그대로 둔다. WebP = PIL lanczos, quality 90.",
+      "source": "https://kangdaejong.com/product-icons/easy-writing-6eebdd15-1024.png",
+      "sourceSha256": "6eebdd150d1e4340e4f7eedf33a3f4fbd84f507824b917cb7f0db88c54f3f912",
+      "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「쉬」·바탕 #1E6B54. 앱 이름 첫 글자 규칙으로 「가✓」(크롬 스토어 128px, 글자 51%) 대신 「쉬」. 이전 근거(2026-11-27 「스토어와 같은 「가」 아이콘」, T-261122-018)를 이 승인이 대신한다. 바탕 = 옛 그림 실측색. 크롬 웹스토어 아이콘(「가✓」)은 그대로(스토어 교체는 별도 승인). 1024 PNG = 이 저장소 public/product-icons/easy-writing-6eebdd15-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
       "files": {
         "icon": {
-          "source": "/product-icons/easy-writing-c0134987-96.webp",
-          "sha256": "18ded746bd626d772c3d965455614c3b8ef2d1b3a5596bec242540ff44e4f698"
+          "source": "/product-icons/easy-writing-6eebdd15-96.webp",
+          "sha256": "d53a3f93fa34f572ec75cf04c8c5ee30fa15e8469276ac2475b8b976c4ab5f79"
         },
         "icon2x": {
-          "source": "/product-icons/easy-writing-c0134987-192.webp",
-          "sha256": "0312574c7ba800a933fbd1024bd3903e80521c9d29ce4c41629185333b4e83c7"
+          "source": "/product-icons/easy-writing-6eebdd15-192.webp",
+          "sha256": "808bac85744ff737fb66ee4cb1ef018991f918c4ed6732e864c14456218ca61b"
         }
       },
       "icon": "https://kangdaejong.com/brand/products/easy-writing.webp",
@@ -330,22 +330,78 @@
     {
       "id": "tojeong",
       "name": "천원 토정비결",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://kangdaejong.com/product-icons/tojeong-95282801-1024.png",
+      "sourceSha256": "95282801fe8e8bf2e7a5939be53cccf6adcca8b7f04d5d67964db3306a35d777",
+      "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「천」·바탕 #2F6FEB. 바탕 = 앱 --accent(첫이름과 같은 파랑, 색은 이번에 안 바꿈). 옛 홈은 그림 없이 CSS 글자 표식(글자 44%). 1024 PNG = 이 저장소 public/product-icons/tojeong-95282801-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
+      "files": {
+        "icon": {
+          "source": "/product-icons/tojeong-95282801-96.webp",
+          "sha256": "7a8886186668dfc8e686645ffff2bd1023d3c59ce8852130e51719329d5420cd"
+        },
+        "icon2x": {
+          "source": "/product-icons/tojeong-95282801-192.webp",
+          "sha256": "744ff02c0b25fb9ac398bd3392100af57b8303b30c82b2f202df15a62898dfaa"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/tojeong.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/tojeong@2x.webp"
     },
     {
       "id": "marriage-benefit",
       "name": "우리 결혼 지원금",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://kangdaejong.com/product-icons/marriage-benefit-f3b20c9e-1024.png",
+      "sourceSha256": "f3b20c9e0b994a6a9303f2fbdaaa5d44d5e9a56ab82f7669219bcaa49c1c594e",
+      "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「우」·바탕 #C2255C. 바탕 = 앱 --accent. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/marriage-benefit-f3b20c9e-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
+      "files": {
+        "icon": {
+          "source": "/product-icons/marriage-benefit-f3b20c9e-96.webp",
+          "sha256": "54926b8df8a787d60c112b1abdfc8a7911669a188184dc484801548d37cb91a0"
+        },
+        "icon2x": {
+          "source": "/product-icons/marriage-benefit-f3b20c9e-192.webp",
+          "sha256": "e387d01e989b074c01d0d0a77939292f2c42d688894e2362c30f056c66a9bed4"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/marriage-benefit.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/marriage-benefit@2x.webp"
     },
     {
       "id": "baby-benefit",
       "name": "우리 아기 지원금",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://kangdaejong.com/product-icons/baby-benefit-5484241b-1024.png",
+      "sourceSha256": "5484241bddc23ff549a7103e4650bbea9ea5dadb806cf160481ecefea703d310",
+      "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「우」·바탕 #D9480F. 바탕 = 앱 --accent. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/baby-benefit-5484241b-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
+      "files": {
+        "icon": {
+          "source": "/product-icons/baby-benefit-5484241b-96.webp",
+          "sha256": "947806418fc8478859b3fb3a8279c769ef81c62c4c9b356b758f10bcbf96a7f9"
+        },
+        "icon2x": {
+          "source": "/product-icons/baby-benefit-5484241b-192.webp",
+          "sha256": "9b7ad1f6378a50b0883f555517764ed5daa6311a028b702a783383449ff0d492"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/baby-benefit.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/baby-benefit@2x.webp"
     },
     {
       "id": "geulbang",
       "name": "글방",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://kangdaejong.com/product-icons/geulbang-bfe6f1ee-1024.png",
+      "sourceSha256": "bfe6f1ee5ba1d3698860d67d423f21b151cd102ebef41682087b235e45dbd1a7",
+      "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「글」·바탕 #0FB583. 바탕 = 토스 콘솔 「글」 아이콘 바탕. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/geulbang-bfe6f1ee-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
+      "files": {
+        "icon": {
+          "source": "/product-icons/geulbang-bfe6f1ee-96.webp",
+          "sha256": "013bb5b5ee1ed4111f38d22672189fcd34e0241a95dac5ad22096ae909a3e75f"
+        },
+        "icon2x": {
+          "source": "/product-icons/geulbang-bfe6f1ee-192.webp",
+          "sha256": "8dac8562a8be3a2701524a18cb72558cab2bfba5c55f277324954aead39b62da"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/geulbang.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/geulbang@2x.webp"
     },
     {
       "id": "moyeoyo",
@@ -386,16 +442,17 @@
     {
       "id": "tongyeokyo",
       "name": "통역요",
-      "source": "https://github.com/ssamssae/tongyeokyo-android/blob/db9c37ec057cd556fb80d07f39099cf8a5757c8b/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-      "sourceSha256": "5c6fc4af64a6fc3e9ec3b0fbec6c10eb811b389422844490e8ef62a7c1a636f2",
+      "source": "https://kangdaejong.com/product-icons/tongyeokyo-66645f1d-1024.png",
+      "sourceSha256": "66645f1dcb60ac66338fd9dfa46ef204a1f0006cb4075e0c16cc411a56d8030a",
+      "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「통」·바탕 #0D9487. 바탕 = 옛 홈 그림(안드로이드 런처 192px, 글자 48%) 실측색. 앱 자체 런처 아이콘은 그대로이고 홈 그림만 바꾼다. 1024 PNG = 이 저장소 public/product-icons/tongyeokyo-66645f1d-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
       "files": {
         "icon": {
-          "source": "/product-icons/tongyeokyo-5c6fc4af-96.webp",
-          "sha256": "8743365f63606b03137ef861d2c8a1de343e0db36f8ba8126ba735a9053980d5"
+          "source": "/product-icons/tongyeokyo-66645f1d-96.webp",
+          "sha256": "ed6c36bbc392ead969c7b1af32c1d67f59dd1c09e20e956ca8342201917124eb"
         },
         "icon2x": {
-          "source": "/product-icons/tongyeokyo-5c6fc4af-192.webp",
-          "sha256": "d85b87216380ccf03a94f69ad68d1fccca4bff440f3d2ed8a8293f8a734bfd17"
+          "source": "/product-icons/tongyeokyo-66645f1d-192.webp",
+          "sha256": "48cab6ac974ad5ae4a64ec7ddfb97fb464b3c51fc1a49aa9c9e14a6ebc64e999"
         }
       },
       "icon": "https://kangdaejong.com/brand/products/tongyeokyo.webp",

@@ -17,7 +17,8 @@ test('쉬운 글 검사기 /privacy-easy-writing/ renders the no-send, no-storag
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-// T-261122-018: 회사 홈 「만드는 도구」 카드 — 대종님 2026-11-27 승인 카드 원문(이름·한 줄 소개·이용 정보·단추·「가」 아이콘)을 그대로 보여 준다.
+// T-261122-018: 회사 홈 「만드는 도구」 카드 — 대종님 2026-11-27 승인 카드 원문(이름·한 줄 소개·이용 정보·단추)을 그대로 보여 준다.
+// T-261129-055: 아이콘은 11/29 승인으로 「가」 → 앱 이름 첫 글자 「쉬」(공용 목록 easy-writing 그림, 주소는 그대로).
 for (const width of [390, 1440]) test(`home lists the 쉬운 글 검사기 Chrome extension card at ${width}px`, async ({ page }) => {
   await page.route('https://kangdaejong.com/brand/products/*.webp', route => route.fulfill({ path: fileURLToPath(new URL('../public' + new URL(route.request().url()).pathname, import.meta.url)) }));
   await page.setViewportSize({ width, height: 900 });
