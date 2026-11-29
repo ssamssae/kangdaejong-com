@@ -53,6 +53,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 제품 안내와 4종 브릿지 설명서는 `/product/`, 앱 지원은 `/apps/dutchpay/`·`/apps/memoyo/`·`/apps/yakmukja/`입니다.
 첫이름·한장상호·천원 토정비결의 회사 안내는 `/cheotireum/`·`/sangho/`·`/tojeong/`입니다.
+한장상호는 2026-11-29 신규 이용·결제를 종료해 `/sangho/`가 종료 안내(noindex)만 보여 줍니다. 기존 주문 결과 링크는 서비스 origin에 남깁니다(T-261129-035).
 결제·입력·주문 조회와 기존 Flutter 앱은 데이터·등록 주소를 보존하도록 기존 origin에서 실행합니다.
 이 주소는 회사 정적 페이지·작업장·대표 소개와 같은 `/sitemap.xml`에 포함됩니다.
 제품 프록시는 `workshop-router/product-guides.mjs`, 이전 제품 호스트의 301은 claude-automations의 `workers/product-docs/`가 담당합니다.
