@@ -11,18 +11,18 @@
       ],
       "icon": "https://kangdaejong.com/brand/products/cheotireum.webp",
       "icon2x": "https://kangdaejong.com/brand/products/cheotireum@2x.webp",
-      "source": "https://github.com/ssamssae/cheotireum/blob/6e7a6ee0f5bc805db9c955884ea09b04a9bb1dd7/web/brand-mark.svg",
+      "source": "https://kangdaejong.com/product-icons/cheotireum-55c591c5-1024.png",
       "files": {
         "icon": {
-          "source": "/product-icons/cheotireum-9d3168c9-96.webp",
-          "sha256": "340bf6c5d312ec962fe8dc68e118760d036a3aff1a5a7a52020a0c39a63fa233"
+          "source": "/product-icons/cheotireum-55c591c5-96.webp",
+          "sha256": "60e80946eec7f61fbfd38d3717eec8fb9a64e29e23952625f75b9984c662037b"
         },
         "icon2x": {
-          "source": "/product-icons/cheotireum-9d3168c9-192.webp",
-          "sha256": "2156c5cc7b6e0bd27a36e856e0f1fcfa7db14bde7e717297b10a30aa6faa9055"
+          "source": "/product-icons/cheotireum-55c591c5-192.webp",
+          "sha256": "c45f004a20c7f5122c328c388cd64f32353c0ab3a9e2da72fa13eb0f8d28ac8c"
         }
       },
-      "sourceSha256": "9d3168c986594ab8d4faea451adddcd7c1dfd960a4c322603c8f29a5159da695"
+      "sourceSha256": "55c591c56eb66c568a5e976ad54ce1774d1f835d4bee55524cb3a33838eccd2f"
     },
     {
       "id": "hanjul",
