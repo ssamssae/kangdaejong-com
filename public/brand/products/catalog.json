@@ -404,16 +404,16 @@
     {
       "id": "malhaejwo",
       "name": "말해줘",
-      "source": "https://github.com/ssamssae/malhaejwo/blob/3723846b24d15b3a6a0e1b34904c341a25ce015a/assets/icon/icon_1024.png",
-      "sourceSha256": "a8f495aa8b6821d5726998568a8be2c0be3faf7806a6cfb3fb18515c538b912e",
+      "source": "https://github.com/ssamssae/malhaejwo/blob/8129ba5a06350ca7763ebcb06d7eb6fbaebd34bc/assets/icon/icon_1024.png",
+      "sourceSha256": "6778e13879cd33c8ebb76c9770a3964b0055a276fef42d8c6193546397988f2b",
       "files": {
         "icon": {
-          "source": "/product-icons/malhaejwo-a8f495aa-96.webp",
-          "sha256": "08006d3f633f9fef079948af27ce477d0b4b307e5f4626ac41f119eac10de9f5"
+          "source": "/product-icons/malhaejwo-6778e138-96.webp",
+          "sha256": "b00a0ed246cc18d0836fa548756e3ff63f284c1c3c647c6c3c142000a57f7c3c"
         },
         "icon2x": {
-          "source": "/product-icons/malhaejwo-a8f495aa-192.webp",
-          "sha256": "76f34cbad4b0d60c65b70e17049aad01663be8ade9f5da4dc302cf486ecdfbe8"
+          "source": "/product-icons/malhaejwo-6778e138-192.webp",
+          "sha256": "762afdad2722ea5e32f7f8bdcb384936d068592bf129a5880360d2f5cb6f20a6"
         }
       },
       "icon": "https://kangdaejong.com/brand/products/malhaejwo.webp",
