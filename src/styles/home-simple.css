@@ -63,11 +63,14 @@ html:has(.simple-home){background:var(--bg);scroll-padding-top:calc(var(--mb-hea
 .simple-home .bridge-details video{display:block;max-width:100%;height:auto;max-height:380px;margin:auto;border-radius:var(--tone-radius-control);background:var(--bg-elev2)}
 .simple-home .video-note{color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);text-align:center;padding:var(--tone-space-2) 0 var(--tone-space-3)}
 .simple-home .service-list{margin-top:var(--tone-space-3);padding:0 var(--tone-card-padding);border-radius:var(--tone-radius-card);background:var(--bg-elev)}
-.simple-home .service-row{display:flex;align-items:center;justify-content:space-between;gap:var(--tone-space-2);min-height:var(--tone-control-height);padding:var(--tone-space-3) 0;border-top:1px solid var(--border);font-size:var(--tone-label-size)}
+.simple-home .service-row{display:flex;align-items:center;justify-content:space-between;gap:var(--tone-space-2);min-height:var(--tone-control-height);padding:var(--tone-space-3) 0;border-top:1px solid var(--border);color:var(--fg);font-size:var(--tone-label-size)}
 .simple-home .service-row:first-child{border-top:0}
 .simple-home .service-row>span:first-child{display:flex;align-items:center;gap:var(--tone-space-3)}
 .simple-home .service-row strong{font-weight:var(--tone-weight-bold)}
 .simple-home .service-row>span:first-child>span,.simple-home .service-note{color:var(--fg-dim);font-size:var(--tone-caption-size)}
+/* T-261129-019: 무료 웹 도구 줄 — 긴 설명은 낱말 단위로 줄을 바꾸고, 오른쪽 「열기 ↗」는 한 줄로 둔다. 이름은 다른 칸 제목처럼 본문색(올리면 링크색). */
+.simple-home .service-row>span:first-child>span{word-break:keep-all}
+.simple-home .service-note{flex:none;white-space:nowrap}
 /* 앱 카드(첫이름 landing .check-grid > .card). */
 .simple-home .app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-3);margin-top:var(--tone-space-4)}
 .simple-home .app-row{display:flex;gap:var(--tone-space-3);align-items:flex-start;border:0;border-radius:var(--tone-radius-card);background:var(--bg-elev);padding:var(--tone-card-padding)}

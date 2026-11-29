@@ -87,7 +87,8 @@ test('the header toggle switches the whole page to English and back without relo
 
 test('product icons use catalog WebP aliases with 2x sources and valid JSON-LD is present',async({page})=>{
  await page.setViewportSize({width:1440,height:900}); await page.goto('/');
- const images=page.locator('.app-row img, .project-icon'); await expect(images).toHaveCount(13);
+ // T-261129-019: 토스 미니앱 칸의 그림 3개(첫이름·메모요·한줄일기)가 더해졌다. 나머지 미니앱은 글자 표식(그림 없음).
+ const images=page.locator('.app-row img, .project-icon'); await expect(images).toHaveCount(16);
  for(const image of await images.all()) {
   const id=await image.evaluate(el=>el.closest('[data-product-id]').dataset.productId);
   const entry=catalog.products.find(product=>product.id===id);

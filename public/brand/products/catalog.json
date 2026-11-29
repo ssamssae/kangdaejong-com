@@ -326,6 +326,31 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/bridge-grokbot.webp"
+    },
+    {
+      "id": "tojeong",
+      "name": "천원 토정비결",
+      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+    },
+    {
+      "id": "marriage-benefit",
+      "name": "우리 결혼 지원금",
+      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+    },
+    {
+      "id": "baby-benefit",
+      "name": "우리 아기 지원금",
+      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+    },
+    {
+      "id": "geulbang",
+      "name": "글방",
+      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+    },
+    {
+      "id": "moyeoyo",
+      "name": "모여요",
+      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
     }
   ]
 }

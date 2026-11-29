@@ -17,6 +17,9 @@ const ALLOWED_KO_IN_EN = [
   '한줄일기', '메모요', '나눠요', '약먹자', '심플 가계부',
   '계산기알람', '살아있음', '우리 사이', '노래찾기',
   '1인회사 AI자동화', '혼자서 AI팀', '폰으로 내 컴퓨터 AI 부리기',
+  // T-261129-019: 토스 미니앱·무료 웹 도구 이름(영어 화면에서는 「이름 · English」로 둔다).
+  '천원 토정비결', '우리 결혼 지원금', '우리 아기 지원금', '글방', '모여요',
+  '연말정산 미리 계산기 2026', '2027 달력 만들기', '지방 만들기', '신분증 가리개', '우리 방 결산',
 ];
 const pageCopy = page => page.evaluate(() => {
   const roots = [document.body, ...[...document.querySelectorAll('mb-header, mb-footer')].map(host => host.shadowRoot).filter(Boolean)];

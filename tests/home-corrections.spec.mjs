@@ -9,7 +9,7 @@ for(const width of [390,1440]) test(`home corrections and organization tone at $
  await page.setViewportSize({width,height:900}); await page.goto('/');
  await expect(page.locator('main')).not.toContainText('문의노트');
  for(const name of ['한줄일기','메모요','나눠요','약먹자','심플 가계부','계산기알람','살아있음','우리 사이','노래찾기']) {
-  const row=page.locator('.app-row').filter({has:page.getByRole('heading',{name,exact:true})});
+  const row=page.locator('#products .app-row').filter({has:page.getByRole('heading',{name,exact:true})}); // T-261129-019: 메모요·한줄일기는 토스 미니앱 칸에도 있다
   const image=row.locator('img'); await expect(image).toHaveCount(1);
   await expect(image).toHaveAttribute('src',icons.products.find(i=>i.name===name)?.icon || 'missing-icon');
   await image.scrollIntoViewIfNeeded(); await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);

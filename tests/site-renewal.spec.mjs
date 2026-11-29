@@ -32,7 +32,8 @@ const retiredTemplateRoutes = [
 test("home presents apps, books and all five bridges", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("강대종");
-  await expect(page.locator(".app-row")).toHaveCount(9);
+  await expect(page.locator("#products .app-row")).toHaveCount(9);
+  await expect(page.locator("#miniapps .app-row")).toHaveCount(8); // T-261129-019: 토스 미니앱 칸
   await expect(page.locator(".book-row")).toHaveCount(3);
   await page.locator("#open-tools > summary").click();
   await expect(page.locator(".bridge-links > div")).toHaveCount(5);
@@ -82,7 +83,7 @@ test("retired templates stay unpublished and retain the existing edge redirects"
   await expect(page.getByRole('heading', { name: '페이지를 찾을 수 없어요.' })).toBeVisible();
   await expect(page.locator('#template-source, [data-copy-template], a[download]')).toHaveCount(0);
   await page.getByRole('link', { name: '홈으로 돌아가기' }).click();
-  await expect(page.locator('[data-product-id="cheotireum"]')).toBeVisible();
+  await expect(page.locator('#projects [data-product-id="cheotireum"]')).toBeVisible(); // T-261129-019: 토스 미니앱 칸에도 첫이름이 있다
 });
 
 test("shared components use the homepage palette for every consumer", async ({ page }) => {
