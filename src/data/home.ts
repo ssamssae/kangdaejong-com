@@ -138,6 +138,7 @@ export const apps = [
     "storeNote": "iPhone"
   },
   // T-261129-019: Google Play 에만 낸 앱 4개(iPhone 앱 없음). 설명 = 각 스토어 짧은 설명(2026-11-29 Play 쪽 200 실측). 그림은 공용 목록의 글자 표식 예외.
+  // T-261129-041: 네 앱 모두 실제 앱 아이콘(각 저장소 원본)을 공용 목록 그림으로 등록했다 — 글자 표식 예외 끝.
   {
     ...productIcon('halilyo'),
     "name": "할일요",
@@ -169,9 +170,9 @@ export const apps = [
 ];
 
 // T-261129-019: 토스 미니앱 칸. 이름·한 줄 설명은 각 미니앱 공개 상세 쪽(tossminiapp.com/d/<이름>)의 og:title·og:description 첫 문장이다(2026-11-29 curl 200 실측).
-// 그림이 있는 제품(첫이름·메모요·한줄일기)은 공용 목록 그림을 쓰고, 나머지는 공용 목록의 글자 표식 예외로 첫 글자를 그린다.
+// 그림이 있는 제품(첫이름·메모요·한줄일기·모여요)은 공용 목록 그림을 쓰고, 나머지는 공용 목록의 글자 표식 예외로 첫 글자를 그린다.
 // T-261129-030: 글자 표식도 폰 앱 아이콘처럼 그린다(대종님 11/29 「모바일앱처럼 글자1개로」) — 앱별 테마색 바탕 + 흰 굵은 첫 글자.
-//   색 = 각 앱의 대표색: 토정 = 앱 --accent(회사 파랑과 같아 var), 결혼 #C2255C·아기 #D9480F = 앱 --accent, 글방 #0FB583 = 토스 콘솔 「글」 아이콘 바탕, 모여요 #3182F6 = 콘솔 아이콘 핀 색.
+//   색 = 각 앱의 대표색: 토정 = 앱 --accent(회사 파랑과 같아 var), 결혼 #C2255C·아기 #D9480F = 앱 --accent, 글방 #0FB583 = 토스 콘솔 「글」 아이콘 바탕. 모여요는 T-261129-041 부터 실제 앱 아이콘(파란 「모」)을 쓴다.
 export const miniApps = [
   { ...productIcon('tojeong'), letterColor: 'var(--accent)', name: '천원 토정비결', description: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
   { ...productIcon('cheotireum'), name: '첫이름', description: '사주와 한자로 고른 아기 이름.', href: 'https://tossminiapp.com/d/cheotireum' },
@@ -180,7 +181,7 @@ export const miniApps = [
   { ...productIcon('marriage-benefit'), letterColor: '#C2255C', name: '우리 결혼 지원금', description: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
   { ...productIcon('baby-benefit'), letterColor: '#D9480F', name: '우리 아기 지원금', description: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
   { ...productIcon('geulbang'), letterColor: '#0FB583', name: '글방', description: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
-  { ...productIcon('moyeoyo'), letterColor: '#3182F6', name: '모여요', description: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
+  { ...productIcon('moyeoyo'), name: '모여요', description: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
 ];
 
 // T-261129-019: 무료 웹 도구 칸. 이름 = 각 사이트 <title> 앞부분, 한 줄 설명 = description 메타(2026-11-29 curl 200 실측). 주소 끝 src=kdj-tools 로 유입을 센다.

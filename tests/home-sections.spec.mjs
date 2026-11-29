@@ -49,7 +49,8 @@ for (const width of [390, 1440]) test(`Toss mini apps show eight cards that open
     // 그림이 있으면 공용 목록 그림, 없으면 첫 글자 표식 하나.
     expect(await card.locator('img, .app-letter').count()).toBe(1);
   }
-  await expect(cards.locator('.app-letter')).toHaveCount(5);
+  // T-261129-041: 모여요는 실제 앱 아이콘 그림이 생겨 글자 표식은 4개다.
+  await expect(cards.locator('.app-letter')).toHaveCount(4);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -144,6 +145,9 @@ test('Google Play only apps show an Android label and a live store link', async 
     const row = page.locator('#products .app-row').filter({ has: page.getByRole('heading', { name, exact: true }) });
     await expect(row).toHaveCount(1);
     await expect(row.locator('.app-status')).toHaveText('Android');
+    // T-261129-041: 실제 앱 아이콘 그림 하나, 작은 글자 표식은 없다.
+    await expect(row.locator('img')).toHaveCount(1);
+    await expect(row.locator('.app-letter')).toHaveCount(0);
     await expect(row.locator('a')).toHaveCount(1);
     await expect(row.getByRole('link', { name: `${name} Google Play` })).toHaveAttribute('href', `https://play.google.com/store/apps/details?id=${id}`);
   }

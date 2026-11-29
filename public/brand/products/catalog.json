@@ -350,22 +350,74 @@
     {
       "id": "moyeoyo",
       "name": "모여요",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://github.com/ssamssae/ssot-seongji-ait/blob/f8559270682769276ba6ad64873904482a31bd6c/app/public/icon.png",
+      "sourceSha256": "a7c5c4475c93a5655744b0b7019f0d1b78a7548284f35e9b8a1fa2ce047eeff4",
+      "files": {
+        "icon": {
+          "source": "/product-icons/moyeoyo-a7c5c447-96.webp",
+          "sha256": "c043469f3db03c56fde5d244b5e378bf1728568a1c18c840347136a9ce4bf5c3"
+        },
+        "icon2x": {
+          "source": "/product-icons/moyeoyo-a7c5c447-192.webp",
+          "sha256": "7253a29e2eef486d1ca3145daf276cae4ee713830bfe5cc30a8ee28a6db3d0f8"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/moyeoyo.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/moyeoyo@2x.webp"
     },
     {
       "id": "halilyo",
       "name": "할일요",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://github.com/ssamssae/todo_app/blob/8f79aa78f7b5568df7142f9d0c745152a2b0a638/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "sourceSha256": "f42f964b9345ff6ba0c17be5f99d910908942173b0aa11ae4a46e42b6b616c99",
+      "files": {
+        "icon": {
+          "source": "/product-icons/halilyo-f42f964b-96.webp",
+          "sha256": "670008a51c4bd7eee4aef91665df1c7421669fa80554c410fb6435543525c2a8"
+        },
+        "icon2x": {
+          "source": "/product-icons/halilyo-f42f964b-192.webp",
+          "sha256": "96c6ab55ef8f8cd0a5b94c4efc4f47276b7c031e6639a3d4c9aedc941edc5ba6"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/halilyo.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/halilyo@2x.webp"
     },
     {
       "id": "tongyeokyo",
       "name": "통역요",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://github.com/ssamssae/tongyeokyo-android/blob/db9c37ec057cd556fb80d07f39099cf8a5757c8b/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sourceSha256": "5c6fc4af64a6fc3e9ec3b0fbec6c10eb811b389422844490e8ef62a7c1a636f2",
+      "files": {
+        "icon": {
+          "source": "/product-icons/tongyeokyo-5c6fc4af-96.webp",
+          "sha256": "8743365f63606b03137ef861d2c8a1de343e0db36f8ba8126ba735a9053980d5"
+        },
+        "icon2x": {
+          "source": "/product-icons/tongyeokyo-5c6fc4af-192.webp",
+          "sha256": "d85b87216380ccf03a94f69ad68d1fccca4bff440f3d2ed8a8293f8a734bfd17"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/tongyeokyo.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/tongyeokyo@2x.webp"
     },
     {
       "id": "malhaejwo",
       "name": "말해줘",
-      "exception": "Letter mark: no approved product image in this catalog yet. Draw the first letter of the name (home .app-letter); do not copy store or Toss icons. T-261129-019"
+      "source": "https://github.com/ssamssae/malhaejwo/blob/3723846b24d15b3a6a0e1b34904c341a25ce015a/assets/icon/icon_1024.png",
+      "sourceSha256": "a8f495aa8b6821d5726998568a8be2c0be3faf7806a6cfb3fb18515c538b912e",
+      "files": {
+        "icon": {
+          "source": "/product-icons/malhaejwo-a8f495aa-96.webp",
+          "sha256": "08006d3f633f9fef079948af27ce477d0b4b307e5f4626ac41f119eac10de9f5"
+        },
+        "icon2x": {
+          "source": "/product-icons/malhaejwo-a8f495aa-192.webp",
+          "sha256": "76f34cbad4b0d60c65b70e17049aad01663be8ade9f5da4dc302cf486ecdfbe8"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/malhaejwo.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/malhaejwo@2x.webp"
     }
   ]
 }
