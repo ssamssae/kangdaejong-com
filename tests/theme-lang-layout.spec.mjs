@@ -90,7 +90,8 @@ test('product icons use catalog WebP aliases with 2x sources and valid JSON-LD i
  // T-261129-019: 토스 미니앱 칸의 그림 3개(첫이름·메모요·한줄일기)가 더해지고 자비스 카드가 빠졌다. 그림 없는 미니앱·Android 앱은 글자 표식.
  // T-261129-041: Android 앱 4개(할일요·모여요·통역요·말해줘)와 토스 모여요가 그림이 돼 20개.
  // T-261129-055: 토스 미니앱 토정·결혼·아기·글방도 글자 표식 대신 그림 → 24개(토스 8·모바일 13·만드는 도구 3).
- const images=page.locator('.app-row img, .project-icon'); await expect(images).toHaveCount(24);
+ // T-261130-005: 만드는 도구에 LED 스위치·맥 손·윈도 손·실시간 자막 → 28개(만드는 도구 7).
+ const images=page.locator('.app-row img, .project-icon'); await expect(images).toHaveCount(28);
  for(const image of await images.all()) {
   const id=await image.evaluate(el=>el.closest('[data-product-id]').dataset.productId);
   const entry=catalog.products.find(product=>product.id===id);

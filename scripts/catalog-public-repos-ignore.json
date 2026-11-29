@@ -1,0 +1,13 @@
+{
+  "note": "T-261130-005: 공개 저장소 중 홈 「만든 것」(public/brand/products/catalog.json)에 올리지 않는 것과 그 이유. 검사 = scripts/check-catalog-public-repos.mjs. 완성품이 되면 여기서 빼고 catalog 에 repo 칸과 함께 올린다.",
+  "ignore": [
+    { "name": "ARTEX", "reason": "다른 사람의 프로젝트(Autumn-27/ARTEX)를 원래 기록·라이선스 그대로 보관한 포크 — 우리가 만든 제품이 아님." },
+    { "name": "ai_cheer", "reason": "README 가 Flutter 기본 안내뿐인 초기 시험 앱 — 스토어에 낸 완성품이 아님." },
+    { "name": "claude-code-hooks", "reason": "Claude Code 설정에 넣는 훅 묶음(개발자용 부품) — 홈 「만든 것」은 바로 받아 쓰는 완성품만 둔다." },
+    { "name": "claude-telegram-kit", "reason": "Claude 텔레그램 브릿지와 같이 쓰는 훅 묶음(개발자용 부품) — 홈에서는 텔레그램 브릿지 카드가 대표한다." },
+    { "name": "daejong-page", "reason": "작업장 사이트(kangdaejong.com/work/)의 소스 — 제품이 아니라 사이트 자체." },
+    { "name": "kangdaejong-com", "reason": "이 회사 홈페이지의 소스 — 사이트 자체." },
+    { "name": "sns-temp-assets", "reason": "SNS 글에 붙일 그림을 잠깐 올려 두는 보관소 — 제품이 아님." },
+    { "name": "ssamssae.github.io", "reason": "대표 소개 페이지(kangdaejong.com/founder/)의 소스 — 사이트 자체." }
+  ]
+}

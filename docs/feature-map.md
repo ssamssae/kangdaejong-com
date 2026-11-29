@@ -393,3 +393,17 @@
 - 기대 결과: 홈 이미지 아이콘은 24개(토스 8·모바일 13·만드는 도구 3)다. 토스 미니앱 칸 글자 표식은 0개다. 390/1440px 에서 칸이 넘치지 않는다. EN 전환 뒤에도 같은 그림이다.
 - 검증: `tests/home-sections.spec.mjs`(토스 8칸 그림·글자 표식 0), `tests/theme-lang-layout.spec.mjs`(아이콘 24개·별칭·2x), `tests/easy-writing.spec.mjs`(카드 아이콘 주소), `npm run build` 의 공용 목록 출처 해시 검사.
 - 공개 배포: 머지 뒤 아테나가 `npm run deploy:site`. 배포 뒤 운영 주소 그림 6개(`/brand/products/<id>.webp`) 200 을 확인한다.
+
+## 만드는 도구 한 글자 아이콘·공개 저장소 4개 더하기 — T-261130-005
+
+- 근거: 대종님 2026-11-30 01:3x KST 텔레그램 「근데 왜 홈페이지에 윈도우 그 불끄는거 있잖아 LED 끄는 거 그 프로그램은 왜 안 보이던데 프로젝트에서」「그리고 그럼 풀 프로젝트들 도구들 아이콘도 최근에 바꾼 아이콘으로 바꿔줘 안 바껴 있으면」, 같은 날 범위 추가(공개 저장소 mac-hands·windows-hands·live-subtitle 도 올리고, 빠짐을 잡는 검사를 둔다).
+- 아이콘(공용 목록 `catalog.json`, 그림 = `letter_icon.py make`, 모두 `check` 통과):
+  - 바꾼 2개: Grok Bot 브릿지 영문 글자 타일 → 「봇」(바탕 = 옛 타일 실측색 #7D57C1. 브릿지 묶음은 엔진 이름 첫 글자 그·코·클·커인데 「그」는 Grok 과 겹친다) · Local 브릿지 글자 표식 예외 「>_」 → 「로」(Local → 로컬, 바탕 #795548 새로 고름).
+  - 새로 4개: LED 스위치 「L」 #0A84FF(앱 테마색) · 맥 손 「맥」 #48484A · 윈도 손 「윈」 #0067C0 · 실시간 자막 「자」 #2163EB(앱 실제 아이콘 make-icon.swift 와 같은 글자·색).
+  - 그대로 둔 것: 나머지 25개는 이미 한 글자 그림이다. 폰 앱 12개는 홈 그림 출처 파일이 각 앱 저장소 기본 가지의 지금 아이콘과 같은 파일(git blob 대조)이다.
+- 진입점: `/` → 「만드는 도구」 한 줄 카드 4개 추가(입타 다음, 쉬운 글 검사기 앞). LED 스위치 단추 = GitHub 릴리스 v2.0.0, 나머지 3개 = 저장소(릴리스 없음). 「텔레그램 브릿지 설치·시연」 펼침의 Grok Bot 타일은 「봇」. Local 브릿지는 작업장(`/work/products/`)에만 나온다.
+- 재발 방지: `scripts/check-catalog-public-repos.mjs` — 공개 저장소 목록(JSON, 파일 인자나 표준 입력)을 받아 catalog 항목의 `repo` 칸이나 `scripts/catalog-public-repos-ignore.json`(이유 필수)에 없는 저장소 이름을 내고 종료 1. 스크립트는 네트워크를 부르지 않는다.
+  `gh repo list ssamssae --visibility public --limit 200 --json name | npm run --silent verify:catalog-public-repos`
+- 기대 결과: 홈 이미지 아이콘 28개(토스 8·모바일 13·만드는 도구 7), `#projects .project-card` 8개. 390/1440px 에서 칸이 넘치지 않는다. EN 전환 뒤 「LED 스위치 · LED Switch」「Download on GitHub」 등으로 바뀌고 한국어로 돌아온다.
+- 검증: `tests/home-sections.spec.mjs`(새 카드 4개·「봇」 타일), `tests/theme-lang-layout.spec.mjs`(아이콘 28개·별칭·2x), `tests/one-page.spec.mjs`(카드 8개), `tests/home-tone.spec.mjs`(EN 화면 한글 허용 이름), `node --test tests/catalog-public-repos.test.mjs`, `npm run build` 의 출처 해시 검사.
+- 공개 배포: 머지 뒤 아테나가 `npm run deploy:site`. 배포 뒤 운영 주소 그림 6개(`/brand/products/<id>.webp` 와 2배 그림) 200 을 확인한다. 작업장은 빌드할 때 운영 목록을 읽으므로 daejong-page 를 다시 빌드해야 Local 브릿지 「로」·Grok Bot 「봇」이 작업장에도 보인다.

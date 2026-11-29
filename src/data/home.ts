@@ -57,6 +57,7 @@ export const tools = [
     release: "https://github.com/ssamssae/cursor-telegram-bridge/releases",
   },
   // T-261024-056: 웹 설명서(/product/…) 가 없어 설치 안내는 GitHub 설명서로 보낸다.
+  // T-261130-005: 아이콘을 영문 글자 타일 → 한 글자 「봇」(그·코·클·커 와 같은 모양, 「그」는 Grok 과 겹쳐 「그록봇」의 「봇」).
   {
     name: "Grok Bot Telegram Bridge",
     ...productIcon('bridge-grokbot'),

@@ -45,6 +45,7 @@
     {
       "id": "memoyo",
       "name": "메모요",
+      "repo": "https://github.com/ssamssae/simple-memo-app",
       "source": "https://github.com/ssamssae/simple-memo-app/blob/6f89148598d2f7b42b256b66433daa560dbcb4e5/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "0266ba85bce6fbf9c99e47df7909ae67b038b9d9405beded8358f5b4d4d0d120",
       "files": {
@@ -63,6 +64,7 @@
     {
       "id": "dutchpay",
       "name": "나눠요",
+      "repo": "https://github.com/ssamssae/dutch_pay_calculator",
       "source": "https://github.com/ssamssae/dutch_pay_calculator/blob/d5c4d7247580c9f0161c3e800c8bf81580b5957c/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "8cbe8141b38109bc64f8e0a765f5e5dfc62ce15caa232e0e342157db8e1f2239",
       "files": {
@@ -85,6 +87,7 @@
     {
       "id": "yakmeokja",
       "name": "약먹자",
+      "repo": "https://github.com/ssamssae/yakmukja",
       "source": "https://github.com/ssamssae/yakmukja/blob/62ae76fa707e77f6a3b7283098ebab48a24f364c/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "dfba3094d5505776f8a7c7e23863ec5b1c5100fd353d322c2893bb8415e046c0",
       "files": {
@@ -193,6 +196,7 @@
     {
       "id": "ipta",
       "name": "입타",
+      "repo": "https://github.com/ssamssae/ipta",
       "source": "https://github.com/ssamssae/ipta",
       "sourceSha256": "907fa5eba1aed1e9227deca9e6f149b64b899c56b8f5c414a3d6cdc61c21bcd8",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
@@ -254,8 +258,89 @@
       "icon2x": "https://kangdaejong.com/brand/products/easy-writing@2x.webp"
     },
     {
+      "id": "led-switch",
+      "name": "LED 스위치",
+      "repo": "https://github.com/ssamssae/led-switch",
+      "source": "https://kangdaejong.com/product-icons/led-switch-ac3acbf3-1024.png",
+      "sourceSha256": "ac3acbf3ea00699be2b1ecf257d0e1c2d131290402a4818305c4cbc9d753432b",
+      "sourceNote": "대종님 2026-11-30 01:3x KST 텔레그램 「LED 끄는 거 그 프로그램은 왜 안 보이던데 프로젝트에서」(T-261130-005) — 홈 「만드는 도구」에 공개 저장소 ssamssae/led-switch(릴리스 v2.0.0)를 더한다. 글자 = 앱 이름 「LED 스위치」 첫 글자. 바탕 = 앱 테마색(led-switch src/LEDSwitch/UI/Theme.xaml AccentBrush). 프로그램 자체 아이콘(app.ico, 청록 전원 표시)은 그대로다. 한 글자 아이콘 표준 도구(claude-skills app-icon letter_icon.py make·check, main 0f199b1)로 그림: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자, 글자 크기 = 한 변의 59%(check 통과). 글자 「L」·바탕 #0A84FF. 1024 PNG = 이 저장소 public/product-icons/led-switch-ac3acbf3-1024.png(생성 = 아테나 ~/icon-forge/T-261130-005/led-switch). WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/led-switch-ac3acbf3-96.webp",
+          "sha256": "955848de16dff2cfca8c88671382daa3bf9bea9de7698506e2785b77c59f6eb8"
+        },
+        "icon2x": {
+          "source": "/product-icons/led-switch-ac3acbf3-192.webp",
+          "sha256": "7fc6a06c9beb1697ae92e95dde51fe2f0607e1070ac4b9f2aaba32355770f490"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/led-switch.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/led-switch@2x.webp"
+    },
+    {
+      "id": "mac-hands",
+      "name": "맥 손",
+      "repo": "https://github.com/ssamssae/mac-hands",
+      "source": "https://kangdaejong.com/product-icons/mac-hands-6492b81f-1024.png",
+      "sourceSha256": "6492b81f3f6283e7e7e6d2b2fff2d5d6f6e2224eda71c782f13fd3a3ac8b7862",
+      "sourceNote": "대종님 2026-11-30 지시(T-261130-005 범위 추가 — 공개 저장소 중 빠진 완성품을 만든 것 목록에 올림). 글자 = 표시명 「맥 손」 첫 글자. 저장소에 앱 아이콘이 없어 바탕은 맥 회색으로 새로 골랐다. 한 글자 아이콘 표준 도구(claude-skills app-icon letter_icon.py make·check, main 0f199b1)로 그림: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자, 글자 크기 = 한 변의 59%(check 통과). 글자 「맥」·바탕 #48484A. 1024 PNG = 이 저장소 public/product-icons/mac-hands-6492b81f-1024.png(생성 = 아테나 ~/icon-forge/T-261130-005/mac-hands). WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/mac-hands-6492b81f-96.webp",
+          "sha256": "b9d09f30f3f5fc0f0d61a379edc4dbd29c120c0e340d5b86d3d12bed1a7a8313"
+        },
+        "icon2x": {
+          "source": "/product-icons/mac-hands-6492b81f-192.webp",
+          "sha256": "e7ed262951a74d316a97025c22b1527fe1413dd7e0fe0259c2c57e8496fa71e2"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/mac-hands.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/mac-hands@2x.webp"
+    },
+    {
+      "id": "windows-hands",
+      "name": "윈도 손",
+      "repo": "https://github.com/ssamssae/windows-hands",
+      "source": "https://kangdaejong.com/product-icons/windows-hands-8e155833-1024.png",
+      "sourceSha256": "8e1558330d430ece4fbefa3db8bd49f385d0393f3c12e0e394c44fbe93f1317d",
+      "sourceNote": "대종님 2026-11-30 지시(T-261130-005 범위 추가 — 공개 저장소 중 빠진 완성품을 만든 것 목록에 올림). 글자 = 표시명 「윈도 손」 첫 글자. 저장소에 앱 아이콘이 없어 바탕은 윈도 11 기본 강조 파랑으로 새로 골랐다. 한 글자 아이콘 표준 도구(claude-skills app-icon letter_icon.py make·check, main 0f199b1)로 그림: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자, 글자 크기 = 한 변의 59%(check 통과). 글자 「윈」·바탕 #0067C0. 1024 PNG = 이 저장소 public/product-icons/windows-hands-8e155833-1024.png(생성 = 아테나 ~/icon-forge/T-261130-005/windows-hands). WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/windows-hands-8e155833-96.webp",
+          "sha256": "be5772603257a98f6bb68ee35f67b73eefb4ffc6046c201d76ba9400a87d8128"
+        },
+        "icon2x": {
+          "source": "/product-icons/windows-hands-8e155833-192.webp",
+          "sha256": "bb10f3350aa1737919c3ef121400972e6d86c8d022312c207ad83de0646662a9"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/windows-hands.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/windows-hands@2x.webp"
+    },
+    {
+      "id": "live-subtitle",
+      "name": "실시간 자막",
+      "repo": "https://github.com/ssamssae/live-subtitle",
+      "source": "https://kangdaejong.com/product-icons/live-subtitle-445ab35b-1024.png",
+      "sourceSha256": "445ab35b13616a5555d44202bfc15e63f5a113e9fc790c6f6f9906e170efe652",
+      "sourceNote": "대종님 2026-11-30 지시(T-261130-005 범위 추가 — 공개 저장소 중 빠진 완성품을 만든 것 목록에 올림). 글자·바탕 = 앱 실제 아이콘과 같음(live-subtitle scripts/make-icon.swift: 흰 굵은 「자」(자막)·파랑 NSColor 0.13/0.39/0.92). 홈 아이콘과 앱 아이콘을 맞추려고 표시명 첫 글자 「실」 대신 앱 아이콘 글자를 쓴다. 한 글자 아이콘 표준 도구(claude-skills app-icon letter_icon.py make·check, main 0f199b1)로 그림: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자, 글자 크기 = 한 변의 59%(check 통과). 글자 「자」·바탕 #2163EB. 1024 PNG = 이 저장소 public/product-icons/live-subtitle-445ab35b-1024.png(생성 = 아테나 ~/icon-forge/T-261130-005/live-subtitle). WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/live-subtitle-445ab35b-96.webp",
+          "sha256": "6fa3ae1cd6ac51efbc912f7897b91799ff02c8572ea9444541ce2dc063cacfe6"
+        },
+        "icon2x": {
+          "source": "/product-icons/live-subtitle-445ab35b-192.webp",
+          "sha256": "3c253ad14ff7499a4c6d53a47d6dc9de435f6f8c3d6b2a542a4f54d802d5406f"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/live-subtitle.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/live-subtitle@2x.webp"
+    },
+    {
       "id": "bridge-grok",
       "name": "Grok Telegram Bridge",
+      "repo": "https://github.com/ssamssae/grok-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
       "files": {
@@ -270,6 +355,7 @@
     {
       "id": "bridge-codex",
       "name": "Codex Telegram Bridge",
+      "repo": "https://github.com/ssamssae/codex-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
       "files": {
@@ -284,6 +370,7 @@
     {
       "id": "bridge-claude",
       "name": "Claude Telegram Bridge",
+      "repo": "https://github.com/ssamssae/claude-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
       "files": {
@@ -298,6 +385,7 @@
     {
       "id": "bridge-cursor",
       "name": "Cursor Telegram Bridge",
+      "repo": "https://github.com/ssamssae/cursor-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
       "files": {
@@ -312,20 +400,42 @@
     {
       "id": "bridge-local",
       "name": "Local Telegram Bridge",
-      "exception": "No approved image was supplied. Preserve the existing >_ glyph; no inferred substitute."
+      "repo": "https://github.com/ssamssae/local-telegram-bridge",
+      "source": "https://kangdaejong.com/product-icons/bridge-local-2d4f50b0-1024.png",
+      "sourceSha256": "2d4f50b04dce93120cc5c8106cb046f0076f3f6f3d5d4857522c40a370358486",
+      "sourceNote": "대종님 2026-11-30 01:3x KST 텔레그램 「그럼 풀 프로젝트들 도구들 아이콘도 최근에 바꾼 아이콘으로 바꿔줘 안 바껴 있으면」(T-261130-005). 브릿지 묶음 규칙(엔진 이름 첫 글자: Grok 그·Codex 코·Claude 클·Cursor 커)대로 Local(로컬) → 「로」. 옛 그림이 없어(글자 표식 「>_」 예외) 바탕은 다른 브릿지와 겹치지 않는 갈색으로 새로 골랐다. 이전 예외는 이 지시가 대신한다. 한 글자 아이콘 표준 도구(claude-skills app-icon letter_icon.py make·check, main 0f199b1)로 그림: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자, 글자 크기 = 한 변의 59%(check 통과). 글자 「로」·바탕 #795548. 1024 PNG = 이 저장소 public/product-icons/bridge-local-2d4f50b0-1024.png(생성 = 아테나 ~/icon-forge/T-261130-005/bridge-local). WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/bridge-local-2d4f50b0-96.webp",
+          "sha256": "a951dda06e85b70a2aef598707ef0e83afe2e1ad40ef52715867cbf990dbb87f"
+        },
+        "icon2x": {
+          "source": "/product-icons/bridge-local-2d4f50b0-192.webp",
+          "sha256": "4cf34c3c519de890bed6f641209a7927718fde5893b8cb5573d3d9656786f25f"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/bridge-local.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/bridge-local@2x.webp"
     },
     {
       "id": "bridge-grokbot",
       "name": "Grok Bot Telegram Bridge",
-      "source": "https://github.com/ssamssae/kangdaejong-com/blob/main/public/product-icons/bridge-grokbot-aeed2c96-96.webp",
-      "sourceNote": "2026-10-24 tile drawn to match the four bridge tiles (solid color, Arial Bold), T-261024-056",
+      "repo": "https://github.com/ssamssae/grokbot-telegram-bridge",
+      "source": "https://kangdaejong.com/product-icons/bridge-grokbot-fe2a7ea9-1024.png",
+      "sourceSha256": "fe2a7ea93648f6a88cda357973b0b046e8ca9ee4cc06b2943d3e2e9b91334ca5",
+      "sourceNote": "대종님 2026-11-30 01:3x KST 텔레그램 「그럼 풀 프로젝트들 도구들 아이콘도 최근에 바꾼 아이콘으로 바꿔줘 안 바껴 있으면」(T-261130-005). 브릿지 묶음은 엔진 이름 첫 글자(그·코·클·커)인데 Grok Bot 의 「그」는 Grok 브릿지와 겹친다 → 「그록봇」을 가르는 글자 「봇」. 바탕 = 옛 타일(2026-10-24 Arial 글자 타일, T-261024-056) 실측색. 한 글자 아이콘 표준 도구(claude-skills app-icon letter_icon.py make·check, main 0f199b1)로 그림: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자, 글자 크기 = 한 변의 59%(check 통과). 글자 「봇」·바탕 #7D57C1. 1024 PNG = 이 저장소 public/product-icons/bridge-grokbot-fe2a7ea9-1024.png(생성 = 아테나 ~/icon-forge/T-261130-005/bridge-grokbot). WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
       "files": {
         "icon": {
-          "source": "/product-icons/bridge-grokbot-aeed2c96-96.webp",
-          "sha256": "7ab6ee9d8eb55389d00027e97309564bde83055d6278c168b921130fa6d11bab"
+          "source": "/product-icons/bridge-grokbot-fe2a7ea9-96.webp",
+          "sha256": "111c274078d4d615aadd0b051532f3e14cde08bf6eb105e816dd1678f1c0190a"
+        },
+        "icon2x": {
+          "source": "/product-icons/bridge-grokbot-fe2a7ea9-192.webp",
+          "sha256": "931ca1cc8978965d0979623e36e35f0f68b11154d363b7152b2e38e7f3ee6421"
         }
       },
-      "icon": "https://kangdaejong.com/brand/products/bridge-grokbot.webp"
+      "icon": "https://kangdaejong.com/brand/products/bridge-grokbot.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/bridge-grokbot@2x.webp"
     },
     {
       "id": "tojeong",
