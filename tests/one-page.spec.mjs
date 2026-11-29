@@ -9,7 +9,8 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator('h1')).toContainText('강대종');
     await expect(page.locator('.project-versions, .edition, .chapters')).toHaveCount(0);
     // T-261129-019: 자비스 카드를 빼고(5→4), Google Play 전용 앱 4개를 더했다(9→13).
-    await expect(page.locator('#projects .project-card')).toHaveCount(4);
+    // T-261130-005: LED 스위치·맥 손·윈도 손·실시간 자막 카드를 더했다(4→8).
+    await expect(page.locator('#projects .project-card')).toHaveCount(8);
     await expect(page.locator('#products .app-row')).toHaveCount(13);
     await expect(page.locator('#books .book-row')).toHaveCount(3);
     await expect(page.locator('main')).not.toContainText(/단어요|한컵|포모도로|한장궁합|한장택일/);

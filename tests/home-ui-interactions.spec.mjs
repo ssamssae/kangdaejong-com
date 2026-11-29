@@ -30,11 +30,18 @@ test.describe('pressable tool cards', () => {
       ['텔레그램 브릿지', '#open-tools'],
       ['입타', '/ipta/'],
       ['쉬운 글 검사기', 'https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol'],
+      // T-261130-005: 새 한 줄 카드 4개도 카드 전체가 그 링크다.
+      ['LED 스위치', 'https://github.com/ssamssae/led-switch/releases/tag/v2.0.0'],
+      ['맥 손', 'https://github.com/ssamssae/mac-hands'],
+      ['윈도 손', 'https://github.com/ssamssae/windows-hands'],
+      ['실시간 자막', 'https://github.com/ssamssae/live-subtitle'],
     ]) {
       await card(page, name).scrollIntoViewIfNeeded();
       expect(await linkUnderTitle(page, name), name).toBe(href);
     }
     // 설명 글자 자리를 사람처럼 누른다(덮개 링크가 클릭을 받는 것이 이 기능이다).
+    // T-261130-005: 카드가 8개로 늘어 마지막으로 본 카드와 입타 사이가 멀어졌다 — 누르기 전에 입타 카드를 화면에 둔다.
+    await card(page, '입타').scrollIntoViewIfNeeded();
     const description = await card(page, '입타').locator('p').boundingBox();
     await page.mouse.click(description.x + description.width / 2, description.y + description.height / 2);
     await expect(page).toHaveURL(/\/ipta\/$/);

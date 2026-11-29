@@ -168,3 +168,47 @@ test('home JSON-LD sameAs matches the shared footer SNS list', async ({ page }) 
   expect(graph.find(node => node['@type'] === 'Organization').sameAs).toEqual(footer);
   expect(footer).toHaveLength(9);
 });
+
+// ── T-261130-005: 만드는 도구에 공개 저장소 4개 + 그록봇 브릿지 한 글자 타일 ──
+const NEW_TOOLS = [
+  { id: 'led-switch', name: 'LED 스위치', en: 'LED 스위치 · LED Switch', note: '무료 · 윈도 PC', action: 'GitHub에서 받기', enAction: 'Download on GitHub', href: 'https://github.com/ssamssae/led-switch/releases/tag/v2.0.0' },
+  { id: 'mac-hands', name: '맥 손', en: '맥 손 · mac-hands', note: '무료 · 공개 소스 · 맥', action: 'GitHub에서 보기', enAction: 'View on GitHub', href: 'https://github.com/ssamssae/mac-hands' },
+  { id: 'windows-hands', name: '윈도 손', en: '윈도 손 · windows-hands', note: '무료 · 공개 소스 · 윈도 PC', action: 'GitHub에서 보기', enAction: 'View on GitHub', href: 'https://github.com/ssamssae/windows-hands' },
+  { id: 'live-subtitle', name: '실시간 자막', en: '실시간 자막 · Live Subtitle', note: '무료 · 공개 소스 · macOS 27 이상', action: 'GitHub에서 보기', enAction: 'View on GitHub', href: 'https://github.com/ssamssae/live-subtitle' },
+];
+for (const width of [390, 1440]) test(`making tools list LED 스위치, 맥 손, 윈도 손, 실시간 자막 with letter icons at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto('/');
+  for (const tool of NEW_TOOLS) {
+    const card = page.locator(`#projects article.text-tool-card[data-product-id="${tool.id}"]`);
+    await expect(card.locator('h3')).toHaveText(tool.name);
+    await expect(card.locator('.project-note')).toHaveText(tool.note);
+    await expect(card.getByRole('link', { name: tool.action })).toHaveAttribute('href', tool.href);
+    const icon = card.locator('img.project-icon');
+    await expect(icon).toHaveAttribute('src', `https://kangdaejong.com/brand/products/${tool.id}.webp`);
+    await expect(icon).toHaveAttribute('srcset', `https://kangdaejong.com/brand/products/${tool.id}.webp, https://kangdaejong.com/brand/products/${tool.id}@2x.webp 2x`);
+    await card.scrollIntoViewIfNeeded();
+    await expect.poll(() => icon.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+    expect(await card.evaluate(el => [...el.querySelectorAll('*')].every(child => { const r = child.getBoundingClientRect(), c = el.getBoundingClientRect(); return r.left >= c.left - 0.5 && r.right <= c.right + 0.5; }))).toBe(true);
+  }
+  await page.locator('mb-header .lang-button[data-lang="en"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  for (const tool of NEW_TOOLS) {
+    const card = page.locator(`#projects [data-product-id="${tool.id}"]`);
+    await expect(card.locator('h3')).toHaveText(tool.en);
+    await expect(card.locator(':scope > a')).toHaveText(`${tool.enAction}↗`);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.locator('mb-header .lang-button[data-lang="ko"]').click();
+  await expect(page.locator('#projects [data-product-id="led-switch"] h3')).toHaveText('LED 스위치');
+});
+
+test('Grok Bot bridge tile is the 「봇」 letter picture with a 2x source', async ({ page }) => {
+  await page.goto('/');
+  const id = 'bridge-grokbot';
+  const tile = page.locator(`#open-tools [data-product-id="${id}"] img.bridge-tile`);
+  await expect(tile).toHaveAttribute('src', `https://kangdaejong.com/brand/products/${id}.webp`);
+  await expect(tile).toHaveAttribute('srcset', `https://kangdaejong.com/brand/products/${id}.webp, https://kangdaejong.com/brand/products/${id}@2x.webp 2x`);
+  await page.locator('#open-tools summary').click();
+  await expect.poll(() => tile.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+});
