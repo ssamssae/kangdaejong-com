@@ -114,7 +114,7 @@ const jsonLd = {
     </section>
     <section id="web-tools" class="home-section" aria-labelledby="web-tools-title">
       <div class="section-title"><h2 id="web-tools-title">무료 웹 도구</h2><span>설치 없이 브라우저에서 바로 써요</span></div>
-      <div class="service-list" data-mb-reveal>{webTools.map(tool => <a class="service-row" href={tool.href} data-tool-id={tool.id}><span><strong>{tool.name}</strong><span>{tool.description}</span></span><span class="service-note">열기<span aria-hidden="true"> ↗</span></span></a>)}</div>
+      <div class="service-list" data-mb-reveal>{webTools.map(tool => <div class="service-item"><a class="service-row" href={tool.href} data-tool-id={tool.id}><span><strong>{tool.name}</strong><span>{tool.description}</span></span><span class="service-note">열기<span aria-hidden="true"> ↗</span></span></a>{tool.guides && <div class="service-sublinks service-guides">{tool.guides.map(guide => <a href={guide.href}>{guide.name}<span aria-hidden="true">↗</span></a>)}</div>}</div>)}</div>
     </section>
     <section id="products" class="home-section" aria-labelledby="apps-title">
       <span id="everyday" class="anchor-alias"></span>
