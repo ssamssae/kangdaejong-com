@@ -186,11 +186,12 @@ export const miniApps = [
   { ...productIcon('moyeoyo'), name: '모여요', description: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
 ];
 
+// T-261201-069: 도구마다 새 안내 쪽(guides) 링크 — 주소 끝 src=kdj-guides 로 유입을 센다(라이브 제목 12/01 22:4x 실측).
 // T-261129-019: 무료 웹 도구 칸. 이름 = 각 사이트 <title> 앞부분, 한 줄 설명 = description 메타(2026-11-29 curl 200 실측). 주소 끝 src=kdj-tools 로 유입을 센다.
 export const webTools = [
-  { id: 'yeonmal', name: '연말정산 미리 계산기 2026', description: '연봉과 올해 쓴 돈을 넣으면 2027년 1월 연말정산 환급·추가 납부를 미리 계산해요.', href: 'https://yeonmal.kangdaejong.com/?src=kdj-tools' },
-  { id: 'calendar', name: '2027 달력 만들기', description: '공휴일·대체공휴일·음력을 넣은 2027년 달력을 A4·탁상 크기 그림이나 PDF로 받아 인쇄해요.', href: 'https://calendar.kangdaejong.com/?src=kdj-tools' },
-  { id: 'jibang', name: '지방 만들기', description: '관계와 본관·성씨만 고르면 제사·차례에 쓰는 지방을 실제 크기 PDF로 만들어요.', href: 'https://jibang.kangdaejong.com/?src=kdj-tools' },
+  { id: 'yeonmal', name: '연말정산 미리 계산기 2026', description: '연봉과 올해 쓴 돈을 넣으면 2027년 1월 연말정산 환급·추가 납부를 미리 계산해요.', href: 'https://yeonmal.kangdaejong.com/?src=kdj-tools', guides: [{ name: '놓친 공제 돌려받기', href: 'https://yeonmal.kangdaejong.com/guide/claim-correction/?src=kdj-guides' }, { name: '환급금 들어오는 날', href: 'https://yeonmal.kangdaejong.com/guide/refund-date/?src=kdj-guides' }, { name: '맞벌이 공제 몰아주기', href: 'https://yeonmal.kangdaejong.com/guide/dual-income/?src=kdj-guides' }] },
+  { id: 'calendar', name: '2027 달력 만들기', description: '공휴일·대체공휴일·음력을 넣은 2027년 달력을 A4·탁상 크기 그림이나 PDF로 받아 인쇄해요.', href: 'https://calendar.kangdaejong.com/?src=kdj-tools', guides: [{ name: '2027 연휴 계산', href: 'https://calendar.kangdaejong.com/yeonhyu/?src=kdj-guides' }, { name: '2027 월급날 달력', href: 'https://calendar.kangdaejong.com/payday/?src=kdj-guides' }, { name: '음력 생일 양력 날짜', href: 'https://calendar.kangdaejong.com/eumnyeok/?src=kdj-guides' }] },
+  { id: 'jibang', name: '지방 만들기', description: '관계와 본관·성씨만 고르면 제사·차례에 쓰는 지방을 실제 크기 PDF로 만들어요.', href: 'https://jibang.kangdaejong.com/?src=kdj-tools', guides: [{ name: '제삿날 양력 날짜', href: 'https://jibang.kangdaejong.com/giil/?src=kdj-guides' }, { name: '제사·차례 순서', href: 'https://jibang.kangdaejong.com/sunseo/?src=kdj-guides' }, { name: '세뱃돈 봉투 쓰기', href: 'https://jibang.kangdaejong.com/sebae/?src=kdj-guides' }] },
   { id: 'docbox', name: '신분증 가리개', description: '신분증·등본 사진의 주민번호 뒷자리를 가리고 「제출용」 표시를 넣어 저장해요.', href: 'https://docbox.kangdaejong.com/?src=kdj-tools' },
-  { id: 'talkyear', name: '우리 방 결산', description: '카톡 대화 파일을 넣으면 사람별 말 수·자주 쓴 말·시간대를 보여 주고 올해 결산 카드를 만들어요.', href: 'https://talkyear.kangdaejong.com/?src=kdj-tools' },
+  { id: 'talkyear', name: '우리 방 결산', description: '카톡 대화 파일을 넣으면 사람별 말 수·자주 쓴 말·시간대를 보여 주고 올해 결산 카드를 만들어요.', href: 'https://talkyear.kangdaejong.com/?src=kdj-tools', guides: [{ name: '대화 내보내기 방법', href: 'https://talkyear.kangdaejong.com/export/?src=kdj-guides' }] },
 ];

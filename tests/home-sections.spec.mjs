@@ -64,7 +64,7 @@ for (const width of [390, 1440]) test(`Toss mini apps show eight cards that open
 
 test('free web tools list five links tagged src=kdj-tools', async ({ page }) => {
   await page.goto('/');
-  const links = page.locator('#web-tools a');
+  const links = page.locator('#web-tools a.service-row');
   await expect(links).toHaveCount(WEB_TOOLS.length);
   const hrefs = await links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')));
   expect(hrefs).toEqual(WEB_TOOLS.map(name => `https://${name}.kangdaejong.com/?src=kdj-tools`));
@@ -72,6 +72,19 @@ test('free web tools list five links tagged src=kdj-tools', async ({ page }) => 
     await expect(link.locator('strong')).not.toBeEmpty();
     expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
   }
+});
+
+test('free web tools show new guide pages under each tool tagged src=kdj-guides', async ({ page }) => {
+  // T-261201-069: 도구 줄 아래 새 안내 쪽 링크(연말정산 3·달력 3·지방 3·결산 1). 줄 링크 안에 링크를 넣지 않는다.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/');
+  const guides = page.locator('#web-tools .service-guides a');
+  await expect(guides).toHaveCount(10);
+  const hrefs = await guides.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')));
+  for (const href of hrefs) expect(href).toMatch(/^https:\/\/(yeonmal|calendar|jibang|talkyear)\.kangdaejong\.com\/[a-z/-]+\/\?src=kdj-guides$/);
+  await expect(page.locator('#web-tools a a')).toHaveCount(0);
+  await expect(page.locator('#web-tools .service-item:has(a[data-tool-id="docbox"]) .service-guides')).toHaveCount(0);
+  for (const link of await guides.all()) expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
 });
 
 test('hero shows the studio only and the cheotireum story lives in its card', async ({ page }) => {

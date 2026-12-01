@@ -61,6 +61,11 @@ html:has(.simple-home){background:var(--bg);scroll-padding-top:calc(var(--mb-hea
 .simple-home .service-list{margin-top:var(--tone-space-3);padding:0 var(--tone-card-padding);border-radius:var(--tone-radius-card);background:var(--bg-elev)}
 .simple-home .service-row{display:flex;align-items:center;justify-content:space-between;gap:var(--tone-space-2);min-height:var(--tone-control-height);padding:var(--tone-space-3) 0;border-top:1px solid var(--border);color:var(--fg);font-size:var(--tone-label-size)}
 .simple-home .service-row:first-child{border-top:0}
+/* T-261201-069: 줄을 .service-item 으로 감쌌다 — 선은 감싼 칸이 긋고, 새 안내 링크는 줄 아래에 둔다. */
+.simple-home .service-item{border-top:1px solid var(--border)}
+.simple-home .service-item:first-child{border-top:0}
+.simple-home .service-item>.service-row{border-top:0}
+.simple-home .service-guides{margin-top:0;padding-bottom:var(--tone-space-2)}
 .simple-home .service-row>span:first-child{display:flex;align-items:center;gap:var(--tone-space-3)}
 .simple-home .service-row strong{font-weight:var(--tone-weight-bold)}
 .simple-home .service-row>span:first-child>span,.simple-home .service-note{color:var(--fg-dim);font-size:var(--tone-caption-size)}
