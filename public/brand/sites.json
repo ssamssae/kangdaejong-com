@@ -607,6 +607,18 @@
       ]
     },
     {
+      "id": "toejik",
+      "url": "https://toejik.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Standalone in-browser severance pay (퇴직금) calculator web (T-261130-022) with its own product identity and a strict no-network CSP; corporate shared theme and shared scripts are not loaded.",
+      "aliases": [
+        "https://toejik-kangdaejong.pages.dev/"
+      ],
+      "deployments": [
+        "cloudflare-pages:toejik-kangdaejong"
+      ]
+    },
+    {
       "id": "talkyear",
       "url": "https://talkyear.kangdaejong.com/",
       "mode": "exception",
