@@ -17,3 +17,6 @@
 /books/heonbeop-without-lawyer / 301
 /books/heonbeop-without-lawyer/ / 301
 /books/heonbeop-without-lawyer/* / 301
+
+# 회사 AI 에이전트 창구 A2A 카드 2026-12-02 (T-261202-083): 회사 홈에서 찾을 수 있게 창구 쪽 카드로 넘긴다.
+/.well-known/agent-card.json https://agent.kangdaejong.com/.well-known/agent-card.json 302
