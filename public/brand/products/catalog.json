@@ -439,7 +439,7 @@
     },
     {
       "id": "tojeong",
-      "name": "천원 토정비결",
+      "name": "2027 신년 토정비결",
       "source": "https://kangdaejong.com/product-icons/tojeong-95282801-1024.png",
       "sourceSha256": "95282801fe8e8bf2e7a5939be53cccf6adcca8b7f04d5d67964db3306a35d777",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「천」·바탕 #2F6FEB. 바탕 = 앱 --accent(첫이름과 같은 파랑, 색은 이번에 안 바꿈). 옛 홈은 그림 없이 CSS 글자 표식(글자 44%). 1024 PNG = 이 저장소 public/product-icons/tojeong-95282801-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
