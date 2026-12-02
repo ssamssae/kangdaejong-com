@@ -652,6 +652,15 @@
       ]
     },
     {
+      "id": "agent-desk",
+      "url": "https://agent.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "AI agent desk (T-261202-076) on a Cloudflare Worker: machine-readable agent card and request endpoint for other AI agents, with no human-facing corporate page, so the corporate shared theme and page checks do not apply.",
+      "deployments": [
+        "cloudflare-worker:agent-desk"
+      ]
+    },
+    {
       "id": "ssot",
       "url": "https://moyeoyo.kangdaejong.com/",
       "mode": "exception",
