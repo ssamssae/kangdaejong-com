@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const MINI_APPS = [
-  ['천원 토정비결', 'https://tossminiapp.com/d/cheonwon-tojeong'],
+  ['2027 신년 토정비결', 'https://tossminiapp.com/d/cheonwon-tojeong'],
   ['첫이름', 'https://tossminiapp.com/d/cheotireum'],
   ['메모요', 'https://tossminiapp.com/d/memoyo'],
   ['한줄일기', 'https://tossminiapp.com/d/hanjul'],

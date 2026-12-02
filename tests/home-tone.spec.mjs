@@ -20,7 +20,7 @@ const ALLOWED_KO_IN_EN = [
   '계산기알람', '살아있음', '우리 사이', '노래찾기', '할일요', '통역요', '말해줘',
   '1인회사 AI자동화', '혼자서 AI팀', '폰으로 내 컴퓨터 AI 부리기',
   // T-261129-019: 토스 미니앱·무료 웹 도구 이름(영어 화면에서는 「이름 · English」로 둔다).
-  '천원 토정비결', '우리 결혼 지원금', '우리 아기 지원금', '글방', '모여요',
+  '2027 신년 토정비결', '우리 결혼 지원금', '우리 아기 지원금', '글방', '모여요',
   '연말정산 미리 계산기 2026', '2027 달력 만들기', '지방 만들기', '신분증 가리개', '우리 방 결산',
 ];
 const pageCopy = page => page.evaluate(() => {
@@ -118,7 +118,7 @@ for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
     }
     await expect(card.locator('h3')).toHaveText('Cheotireum (First Name)');
     await expect(card.locator('.project-note')).toHaveText('Naming report · web ₩1,000 · app ₩1,200');
-    await expect(card.locator('.service-sublinks a')).toHaveText(['Free sample↗', 'Hanja check↗', 'Service guide→', 'App Store↗', 'Google Play↗']);
+    await expect(card.locator('.service-sublinks a')).toHaveText(['Free sample↗', 'Hanja check↗', 'Service guide→', 'Making-of story→', 'App Store↗', 'Google Play↗']);
     await expect(card.locator('p')).toHaveText('Create a baby naming report with Four Pillars, Five Elements, Hanja meanings, and pronunciation.');
     await expect(card.locator(':scope > a')).toHaveText('Start on the web↗');
     await expect(card).not.toContainText(/[가-힣]/);

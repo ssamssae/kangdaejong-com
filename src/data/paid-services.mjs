@@ -24,7 +24,7 @@ export const paidServices = [
     policies:[],
   },
   {
-    slug:'tojeong', name:'천원 토정비결', kicker:'올해 운세',
+    slug:'tojeong', name:'2027 신년 토정비결', kicker:'올해 운세',
     description:'전통 토정비결에서 영감을 받은 AI 연간 운세예요. 한 해의 총운과 열두 달의 흐름을 읽어보세요.',
     details:['한 해의 총운과 분야별 흐름을 읽어요.','열두 달의 이야기를 차례로 살펴봐요.','먼저 공개 예시에서 풀이의 구성을 확인할 수 있어요.'],
     action:'입력 화면 열기', start:'https://tojeong.kangdaejong.com/#start',
@@ -32,11 +32,11 @@ export const paidServices = [
     notice:'현재 테스트 결제를 제공해요. 실제 판매는 준비 중이에요.',
     tossApp:{
       title:'토스 앱에서는 지금 볼 수 있어요',
-      description:'토스 앱 안의 미니앱 「천원 토정비결」에서 내 띠를 누르면 2027년 한 줄 운세를 무료로 봐요. 생일을 넣는 1년 풀이는 990원이에요.',
+      description:'토스 앱 안의 미니앱 「2027 신년 토정비결」에서 내 띠를 누르면 2027년 한 줄 운세를 무료로 봐요. 생일을 넣는 1년 풀이는 990원이에요.',
       action:'토스 앱에서 열기',
       href:'intoss://cheonwon-tojeong',
       qr:'/qr/cheonwon-tojeong.svg',
-      qrAlt:'토스 앱에서 천원 토정비결을 여는 QR',
+      qrAlt:'토스 앱에서 2027 신년 토정비결을 여는 QR',
       qrNote:'휴대폰 카메라로 찍으면 토스 앱에서 열려요',
       disclaimer:'풀이 글은 생성형 AI가 써요. 전통 토정비결에서 영감을 받은 재미·참고용 글이고, 실제 괘 계산이나 사주 분석은 아니에요.',
     },
