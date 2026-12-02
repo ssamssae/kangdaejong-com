@@ -13,7 +13,25 @@ function fail(message) {
 }
 
 function skipWs(source, index) {
-  while (index < source.length && /\s/.test(source[index])) index += 1;
+  while (index < source.length) {
+    const char = source[index];
+    if (/\s/.test(char)) {
+      index += 1;
+      continue;
+    }
+    if (char === '/' && source[index + 1] === '/') {
+      index += 2;
+      while (index < source.length && source[index] !== '\n' && source[index] !== '\r') index += 1;
+      continue;
+    }
+    if (char === '/' && source[index + 1] === '*') {
+      const end = source.indexOf('*/', index + 2);
+      if (end < 0) fail('주석이 닫히지 않음');
+      index = end + 2;
+      continue;
+    }
+    break;
+  }
   return index;
 }
 
