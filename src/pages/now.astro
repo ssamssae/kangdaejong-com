@@ -1,0 +1,126 @@
+---
+// T-261203-096: 「지금까지」 한눈 쪽 — 해 본 것·접은 것·하는 중인 것·매출. 모양은 organization.astro 를 따른다(숫자는 공용 톤 값만).
+import "../styles/home-simple.css";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLessons } from "../data/now";
+---
+<SiteLayout title="지금까지" description="강대종 1인 스튜디오가 해 본 것·접은 것·하는 중인 것과 매출을 한 장에 모았어요." canonical="https://kangdaejong.com/now/" minimal bodyClass="simple-home">
+  <mb-header active="organization" tone="studio"></mb-header>
+  <main id="main-content" class="home-width">
+    <section class="intro" aria-labelledby="now-page-title">
+      <p class="eyebrow">{nowHead.eyebrow}</p>
+      <h1 id="now-page-title">{nowHead.title}</h1>
+      <p class="lead">{nowHead.lead}</p>
+      <p class="as-of">{nowHead.asOf}</p>
+    </section>
+
+    <section class="stats" aria-label="숫자 한눈">
+      <ul class="stat-list">
+        {nowStats.map((stat) => (
+          <li class="stat"><p class="stat-value">{stat.value}</p><p class="stat-label">{stat.label}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="active-title">
+      <h2 id="active-title">하는 중</h2>
+      {nowActive.map((group) => (
+        <div class="group">
+          <h3>{group.title}</h3>
+          <ul class="item-list">
+            {group.items.map((item) => (
+              <li class="item">
+                <p class="item-name">
+                  {item.href ? <a class="mb-link" href={item.href} target="_blank" rel="noopener">{item.name} ↗</a> : <span>{item.name}</span>}
+                </p>
+                <p class="item-line">{item.line}</p>
+                <p class="item-status">{item.status}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="block" aria-labelledby="dropped-title">
+      <h2 id="dropped-title">접은 것</h2>
+      <div class="table-wrap">
+        <table class="mb-table fold-table" data-now-dropped>
+          <thead><tr><th scope="col">이름</th><th scope="col">무엇</th><th scope="col">언제</th><th scope="col">까닭</th></tr></thead>
+          <tbody>
+            {nowDropped.map((row) => (
+              <tr><th scope="row" data-label="이름">{row.name}</th><td data-label="무엇">{row.what}</td><td data-label="언제">{row.when}</td><td data-label="까닭">{row.why}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="revenue-title">
+      <h2 id="revenue-title">매출</h2>
+      <div class="table-wrap">
+        <table class="mb-table fold-table" data-now-revenue>
+          <thead><tr><th scope="col">기간</th><th scope="col">들어온 돈</th><th scope="col">비고</th></tr></thead>
+          <tbody>
+            {nowRevenue.map((row) => (
+              <tr><th scope="row" data-label="기간">{row.period}</th><td data-label="들어온 돈">{row.amount}</td><td data-label="비고">{row.note}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="state">
+        <h3>지금 상태</h3>
+        <ol>
+          {nowState.map((line) => <li>{line}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="lessons-title">
+      <h2 id="lessons-title">배운 것</h2>
+      <ol class="lessons">
+        {nowLessons.map((line) => <li>{line}</li>)}
+      </ol>
+    </section>
+  </main>
+  <mb-footer tone="studio"></mb-footer>
+</SiteLayout>
+<style>
+/* T-261203-096: organization 과 같은 톤 — 숫자는 공용 톤 값만, 색은 공용 이름만. */
+.eyebrow{margin:0 0 var(--tone-space-1);color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);letter-spacing:normal}
+.lead{margin:var(--tone-space-3) 0 0!important;color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line)}
+.as-of{margin:var(--tone-space-2) 0 0;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line)}
+.stat-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--tone-space-3);margin:0;padding:0;list-style:none}
+.stat{margin:0;padding:var(--tone-card-padding);background:var(--bg-elev);border-radius:var(--tone-radius-card)}
+.stat p{margin:0}
+.stat-value{color:var(--fg);font:var(--tone-weight-bold) var(--tone-title-size)/var(--tone-title-line) var(--tone-font)}
+.stat-label{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);word-break:keep-all}
+.block{margin-top:var(--tone-section-gap);padding-top:var(--tone-section-gap);border-top:1px solid var(--border)}
+.block h2{margin:0 0 var(--tone-space-3)}
+.group+.group{margin-top:var(--tone-space-5)}
+.group h3,.state h3{margin:0 0 var(--tone-space-2);color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font)}
+.item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2);margin:0;padding:0;list-style:none}
+.item{margin:0;padding:var(--tone-card-padding);background:var(--bg-elev);border-radius:var(--tone-radius-card);min-width:0}
+.item p{margin:0}
+.item-name{color:var(--fg);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);overflow-wrap:anywhere}
+.item-name .mb-link.mb-link{min-height:0;color:var(--accent-hover)}
+.item-line{margin-top:var(--tone-space-1)!important;color:var(--fg);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all;overflow-wrap:anywhere}
+.item-status{margin-top:var(--tone-space-2)!important;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line)}
+.table-wrap{max-width:100%;overflow-x:auto}
+.fold-table th,.fold-table td{word-break:keep-all;overflow-wrap:anywhere}
+.mb-table.mb-table.fold-table tbody th{color:var(--fg)}
+.state{margin-top:var(--tone-space-5)}
+.state ol,.lessons{margin:0;padding-left:var(--tone-space-5);color:var(--fg);font-size:var(--tone-body-size);line-height:var(--tone-body-line)}
+.state li+li,.lessons li+li{margin-top:var(--tone-space-1)}
+@media(max-width:760px){
+.stat-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2)}
+.block{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}
+.item-list{grid-template-columns:1fr}
+/* 760px 아래: 표를 줄마다 카드로 접는다 — 칸 이름은 data-label 로 앞에 붙인다. 가로로 넘치지 않는다. */
+.fold-table,.fold-table tbody,.fold-table tr,.fold-table th,.fold-table td{display:block;width:auto}
+.fold-table thead{display:none}
+.fold-table tr{margin-top:var(--tone-space-2);padding:var(--tone-space-3);background:var(--bg-elev);border-radius:var(--tone-radius-card)}
+.mb-table.mb-table.fold-table tbody th,.mb-table.mb-table.fold-table td{padding:var(--tone-space-1) 0;border-bottom:0}
+.fold-table [data-label]::before{content:attr(data-label);display:block;color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font)}
+}
+</style>
