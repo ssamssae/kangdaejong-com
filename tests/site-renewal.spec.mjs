@@ -63,7 +63,7 @@ test("system remains local and offers an explicit deep-document link", async ({ 
   expect(response?.status()).toBe(200);
   await page.waitForTimeout(250);
   expect(new URL(page.url()).pathname).toBe("/system/");
-  await expect(page.getByRole("heading", { level: 1, name: "작게 만들고, 확인하고, 오래 돌봐요." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "대표는 목표만 말하고, AI 사장이 정해서 돌려요." })).toBeVisible();
   await expect(page.locator('main a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
   await expect(page.getByRole("link", { name: "운영 시스템 자세히 보기" })).toHaveAttribute("href", "https://kangdaejong.com/work/system/");
   await expect(page.locator('meta[http-equiv="refresh"]')).toHaveCount(0);

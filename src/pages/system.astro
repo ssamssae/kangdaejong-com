@@ -4,36 +4,40 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 const destination = "https://kangdaejong.com/work/system/";
 const steps = [
   {
-    title: "작은 문제부터 만들어요.",
-    description: "한 번에 많은 기능을 약속하기보다, 지금 해결할 한 가지 일을 정하고 제품의 범위를 작게 잡아요.",
+    title: "대표는 목표만 말해요.",
+    description: "대표는 「돈 벌어 줘」, 「이거 해 줘」처럼 목표만 말해요. 무엇을 먼저 할지 같은 고를 거리는 대표에게 되돌려 묻지 않아요.",
   },
   {
-    title: "실제로 눌러 보고 확인해요.",
-    description: "빌드와 자동 검사를 통과하는 데서 끝내지 않고, 화면·링크·다운로드·모바일 동작을 직접 확인해요.",
+    title: "AI 사장이 무엇을 할지 정해요.",
+    description: "AI 사장은 매출과 방문자 숫자를 보고 일의 순서를 정해요. 돈이 들어오는 상품에 자리를 먼저 주고, 숫자로 확인되지 않는 일은 줄여요.",
   },
   {
-    title: "출시 뒤에도 고쳐 가요.",
-    description: "생활 도구는 한 번의 출시보다 꾸준한 유지가 중요해요. 기록을 남기고 문제를 작게 되돌릴 수 있게 운영해요.",
+    title: "AI 일꾼이 만들고 올려요.",
+    description: "여러 컴퓨터의 AI 일꾼이 맡은 일을 만들고, 다른 AI가 검수해요. 검수를 통과한 웹은 바로 배포하고, 홍보 글은 하루 정한 양 안에서 올려요. 밤에도 낮처럼 돌아요.",
+  },
+  {
+    title: "숫자를 보고 다시 골라요.",
+    description: "AI 사장은 20분마다 일꾼이 노는 자리가 없는지 보고, 매주 월요일 매출과 방문자로 계획을 다시 정해요. 효과가 없는 일은 접고, 되는 일에 더 붙여요.",
   },
 ];
 
-const description = "마이너스베타스튜디오가 제품을 작게 만들고, 확인하고, 오래 유지하는 공개 원칙.";
+const description = "마이너스베타스튜디오는 대표가 목표를 말하면 AI 사장이 할 일을 정하고, AI 일꾼이 만들어 올리는 방식으로 운영해요.";
 ---
 
 <SiteLayout title="만드는 방식" description={description} canonical="https://kangdaejong.com/system/" active="system" bodyClass="studio-page">
   <main id="main-content" class="studio-width" tabindex="-1">
     <section class="studio-hero" aria-labelledby="page-title">
       <p class="studio-label">만들고 운영하는 방식</p>
-      <h1 id="page-title">작게 만들고, 확인하고,<br/><span>오래 돌봐요.</span></h1>
-      <p class="studio-lead">생활 가까운 제품을 무리 없이 계속 운영하기 위한 약속이에요.</p>
+      <h1 id="page-title">대표는 목표만 말하고,<br/><span>AI 사장이 정해서 돌려요.</span></h1>
+      <p class="studio-lead">대표 강대종은 「돈 벌어 줘」라고 목표를 말해요. 무엇을 만들고 무엇을 접을지는 AI 사장이 숫자를 보고 정하고, AI 일꾼들이 만들어 올려요.</p>
     </section>
     <section class="studio-section" aria-labelledby="sequence-title">
-      <h2 id="sequence-title">제품이 오래 남게 하는 세 단계.</h2>
-      <div class="studio-cards">{steps.map((step,index)=><article class="studio-card"><span class="step-number">0{index+1}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}</div>
+      <h2 id="sequence-title">일이 도는 네 단계.</h2>
+      <div class="system-sequence"><div class="studio-cards">{steps.map((step,index)=><article class="studio-card"><span class="step-number">0{index+1}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}</div></div>
     </section>
     <section class="studio-section" aria-labelledby="boundary-title">
-      <h2 id="boundary-title">자동화가 넘지 않는 선.</h2>
-      <p class="boundary-copy">AI와 자동화 도구는 조사와 반복 작업을 도와요. 대표가 미리 정한 범위 안의 일만 사람 확인 없이 진행하고, 범위 밖의 큰 일은 사람이 근거를 보고 결정해요.</p>
+      <h2 id="boundary-title">대표가 직접 정하는 것.</h2>
+      <div class="system-boundary"><p class="boundary-copy">새로 돈이 드는 일, 계약과 가입, 되돌리기 어려운 일은 대표가 승인 카드 한 번으로 정해요. 그 밖의 일은 AI 사장이 정해서 하고, 끝나면 결과를 화면 사진과 숫자로 보고해요.</p></div>
     </section>
     <section class="studio-section" aria-label="시스템 관련 링크">
       <h2>더 자세한 작업 기록</h2><p class="boundary-copy">운영 문서와 작업 기록은 공개 작업장에서 볼 수 있어요.</p>
