@@ -6,7 +6,12 @@ test('통역요 /privacy-tongyeokyo/ renders the on-device policy and ML Kit dis
   await expect(page.locator('h1')).toHaveText('통역요 개인정보 처리 안내');
   const main = page.locator('main');
   await expect(main).toContainText('운영자: 마이너스베타스튜디오 (대표 강대종)');
-  await expect(main).toContainText('적용일: 2026년 11월 27일 · 대상: Android 앱 1.0.0 (com.daejongkang.tongyeokyo)');
+  // T-261204-099: 대상은 「1.0.0 이상」 꼴로 쓴다 — 「이상」 없는 낡은 판 표기(예: 「대상: Android 앱 1.0.0 (」)가 돌아오면 실패한다.
+  await expect(main).toContainText('적용일: 2026년 11월 27일 · 고친 날: 2026년 12월 4일 · 대상: Android 앱 1.0.0 이상 (com.daejongkang.tongyeokyo)');
+  await expect(main).not.toContainText(/대상: Android 앱 \d+\.\d+\.\d+(?!\d| 이상)/);
+  await expect(main).toContainText('받아쓰기 모델과 번역 언어 모델이 폰에 없으면 처음 한 번 인터넷으로 받습니다.');
+  await expect(main).toContainText('받기 전에 모바일 데이터로 받을지 먼저 묻습니다.');
+  await expect(main).toContainText('앱 안 메뉴(⋯)의 「개인정보처리방침」을 누르면 바깥 브라우저로 이 안내가 열립니다.');
   await expect(main).toContainText('대화의 소리와 글은 인터넷으로 보내지 않습니다.');
   await expect(main).toContainText('진단 기록에는 대화 글이 들어 있지 않습니다.');
   await expect(main).toContainText('앱은 안드로이드 자동 백업을 켜 두지 않습니다.');
