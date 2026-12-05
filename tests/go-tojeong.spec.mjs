@@ -118,6 +118,84 @@ test('a failing signal does not stop the share link from leaving', async ({ page
   await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
 });
 
+// T-261206-012: 주소에 정확히 ?p=free 가 있을 때만 큰 단추가 앱의 무료 길(intoss://cheonwon-tojeong/free)을 열고,
+// 두 신호 끝에 &p=free 가 붙는다. 그 밖의 p 값·없음이면 단추·신호가 지금과 같다.
+const FREE_APP = 'intoss://cheonwon-tojeong/free';
+
+test('?p=free points the big button at the free route and tags the signal with p=free', async ({ page }) => {
+  const beacons = await trap(page);
+  await page.goto('/go/tojeong/?src=blog&p=free');
+  await expect(appButton(page)).toHaveCount(1);
+  await expect(appButton(page)).toHaveAttribute('href', FREE_APP);
+  await page.waitForLoadState('networkidle');
+  expect(beacons).toHaveLength(0);
+  await holdNavigation(page);
+  await appButton(page).click();
+  await expect.poll(() => beacons.length).toBe(1);
+  const url = new URL(beacons[0].url());
+  expect(url.origin + url.pathname).toBe(BEACON);
+  expect(url.search).toBe('?src=blog&to=app&p=free');
+  expect(beacons[0].method()).toBe('POST');
+  expect(beacons[0].postData()).toBeNull();
+});
+
+test('?p=free share link still leaves for the share address and its signal carries p=free', async ({ page }) => {
+  const beacons = await trap(page);
+  await page.goto('/go/tojeong/?src=blog&p=free');
+  await expect(shareLink(page)).toHaveAttribute('href', SHARE);
+  await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
+  await expect.poll(() => beacons.length).toBe(1);
+  expect(new URL(beacons[0].url()).search).toBe('?src=blog&to=share&p=free');
+});
+
+test('a missing or other p value leaves the button and the signal exactly as before', async ({ page }) => {
+  const beacons = await trap(page);
+  const cases = ['?src=blog', '?src=blog&p=FREE', '?src=blog&p=paid', '?src=blog&p=', '?src=blog&p=paid&p=free', '?src=blog&p=free%20'];
+  for (const query of cases) {
+    beacons.length = 0;
+    await page.goto(`/go/tojeong/${query}`);
+    await expect(appButton(page), query).toHaveAttribute('href', APP);
+    await expect(shareLink(page), query).toHaveAttribute('href', SHARE);
+    await holdNavigation(page);
+    await appButton(page).click();
+    await expect.poll(() => beacons.length, query).toBe(1);
+    expect(new URL(beacons[0].url()).search, query).toBe('?src=blog&to=app');
+  }
+  // 공유 링크 신호도 p 가 없다.
+  beacons.length = 0;
+  await page.goto('/go/tojeong/?src=blog&p=paid');
+  await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
+  await expect.poll(() => beacons.length).toBe(1);
+  expect(new URL(beacons[0].url()).search).toBe('?src=blog&to=share');
+});
+
+test('?p=free changes nothing else: same words, title, share link, canonical, robots and no price words', async ({ page }) => {
+  await page.goto('/go/tojeong/');
+  const plain = {
+    text: await page.locator('main').innerText(),
+    title: await page.title(),
+    description: await page.locator('meta[name="description"]').getAttribute('content'),
+  };
+  await page.goto('/go/tojeong/?src=blog&p=free');
+  await expect(appButton(page)).toHaveAttribute('href', FREE_APP);
+  const text = await page.locator('main').innerText();
+  expect(text).toBe(plain.text);
+  expect(text).not.toMatch(/원/);
+  expect(await page.title()).toBe(plain.title);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', plain.description);
+  await expect(shareLink(page)).toHaveAttribute('href', SHARE);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kangdaejong.com/go/tojeong/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('?p=free still ships the plain first-screen link in the built HTML', async ({ page }) => {
+    await page.goto('/go/tojeong/?src=blog&p=free');
+    await expect(appButton(page)).toHaveAttribute('href', APP);
+  });
+});
+
 test('fits a 390px phone without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/go/tojeong/');
