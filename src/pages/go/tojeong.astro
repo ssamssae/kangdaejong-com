@@ -1,0 +1,37 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+// T-261205-015: 블로그·SNS 글에서 토스 미니앱 「2027 신년 토정비결」로 보내는 다리 쪽. 검색에는 안 나온다(noindex → 사이트맵 제외).
+// 큰 단추 = intoss:// 링크. S24 삼성 인터넷 실측(12/05): 웹 쪽 안 링크로 누르면 토스 앱이 확인 창 없이 바로 열린다.
+//   주소창에 직접 치면 안 열리므로 반드시 링크로 둔다.
+// 공유 링크 = 토스 미니앱 웹 소개 쪽을 거쳐 「토스에서 보기」를 한 번 더 눌러야 열린다(같은 실측). 그래서 단추 아래 대안으로만 둔다.
+// 신호: 단추·링크를 누를 때만 v.kangdaejong.com 으로 내용 없는 POST 를 한 번 보낸다(src = 주소의 ?src, to = app|share).
+//   쿠키(credentials omit)·referrer(no-referrer)·본문은 보내지 않는다. 신호가 실패해도 이동은 막지 않는다.
+//   visit-beacon Worker 가 이 경로·Origin(https://kangdaejong.com)을 허용하기 전에는 403/404 로 끝나 숫자가 안 쌓인다.
+// 가격 문구는 넣지 않는다.
+const app = "intoss://cheonwon-tojeong";
+const share = "https://tossminiapp.com/s/3E7LbGzi";
+---
+<SiteLayout title="토스 앱에서 2027 신년 토정비결 열기" description="토스 미니앱 「2027 신년 토정비결」을 토스 앱에서 여는 페이지예요." canonical="https://kangdaejong.com/go/tojeong/" robots="noindex">
+<main id="main-content" data-go>
+<h1>2027 신년 토정비결</h1>
+<p>아래 단추를 누르면 토스 앱에서 미니앱이 열려요.</p>
+<a class="mb-btn mb-btn--primary mb-btn--block go-open" href={app} data-go-to="app">토스 앱 『2027 신년 토정비결』 열기</a>
+<p class="go-fallback">토스 앱이 안 열리면 <a href={share} data-go-to="share">미니앱 안내 페이지에서 열기</a></p>
+<p class="go-note">안내 페이지에서 「토스에서 보기」를 한 번 더 누르면 토스 앱으로 이어져요.</p>
+<script is:inline>
+(() => {
+  const BEACON = 'https://v.kangdaejong.com/go-tojeong';
+  const raw = new URLSearchParams(location.search).get('src') || '';
+  const src = /^[A-Za-z0-9_-]{1,32}$/.test(raw) ? raw : 'unknown';
+  const send = (to) => {
+    try {
+      fetch(`${BEACON}?src=${src}&to=${to}`, { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true }).catch(() => {});
+    } catch { /* 신호가 실패해도 단추 이동은 그대로 */ }
+  };
+  for (const link of document.querySelectorAll('[data-go] [data-go-to]')) {
+    link.addEventListener('click', () => send(link.dataset.goTo === 'share' ? 'share' : 'app'));
+  }
+})();
+</script>
+</main></SiteLayout>
+<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}</style>
