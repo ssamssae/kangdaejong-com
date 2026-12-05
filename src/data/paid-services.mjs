@@ -29,8 +29,7 @@ export const paidServices = [
     details:['한 해의 총운과 분야별 흐름을 읽어요.','열두 달의 이야기를 차례로 살펴봐요.','먼저 공개 예시에서 풀이의 구성을 확인할 수 있어요.'],
     action:'입력 화면 열기', start:'https://tojeong.kangdaejong.com/#start',
     sample:'https://tojeong.kangdaejong.com/example', sampleLabel:'풀이 예시 보기',
-    notice:'토스 앱 미니앱 「2027 신년 토정비결」에서 1년 풀이를 990원에 판매 중이에요.',
-    noticeLink:{href:'https://tossminiapp.com/s/3E7LbGzi', label:'토스 앱에서 열기'},
+    notice:'1년 풀이는 1,000원이에요. 입력 화면에서 바로 결제할 수 있어요.',
     tossApp:{
       title:'토스 앱에서는 지금 볼 수 있어요',
       description:'토스 앱 안의 미니앱 「2027 신년 토정비결」에서 내 띠를 누르면 2027년 한 줄 운세를 무료로 봐요. 생일을 넣는 1년 풀이는 990원이에요.',

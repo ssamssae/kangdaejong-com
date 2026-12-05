@@ -72,8 +72,7 @@ for(const service of paidServices.filter(service=>!service.retired))test(`${serv
   await expect(page.locator('[data-service-start]')).toHaveAttribute('href',service.start);
   if(service.sample)await expect(page.locator('[data-service-sample]')).toHaveAttribute('href',service.sample);
   if(service.history)await expect(page.locator('[data-service-history]')).toHaveAttribute('href',service.history);
-  if(service.slug==='tojeong')await expect(page.locator('main')).toContainText('토스 앱 미니앱 「2027 신년 토정비결」에서 1년 풀이를 990원에 판매 중이에요.');
-  if(service.slug==='tojeong')await expect(page.locator('[data-service-notice-link]')).toHaveAttribute('href','https://tossminiapp.com/s/3E7LbGzi');
+  if(service.slug==='tojeong')await expect(page.locator('main')).toContainText('1년 풀이는 1,000원이에요. 입력 화면에서 바로 결제할 수 있어요.');
   if(service.slug==='tojeong'){await expect(page.locator('main')).not.toContainText('테스트 결제');await expect(page.locator('main')).not.toContainText('준비 중');}
   expect(await page.locator('form,input,iframe').count()).toBe(0);
   expect(apiRequests).toEqual([]);
