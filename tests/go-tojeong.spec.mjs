@@ -322,7 +322,11 @@ test('when the page stays visible after pressing the big button, the share link 
   expect(Math.round(after.height)).toBe(Math.round(button.height));
   expect(button.y + button.height).toBeLessThanOrEqual(after.y);
   const look = el => { const style = getComputedStyle(el); return [style.backgroundColor, style.color, style.textDecorationLine]; };
-  expect(await shareLink(page).evaluate(look)).toEqual(await appButton(page).evaluate(look));
+  // .mb-btn 의 배경색 전환이 끝날 때까지 기다린다(붙은 바로 뒤에는 중간 색이 잡힐 수 있다). 두 단추를 매번 함께 다시 잰다.
+  const looks = async () => { const [share, app] = await Promise.all([shareLink(page).evaluate(look), appButton(page).evaluate(look)]); return { share, app }; };
+  await expect.poll(async () => { const { share, app } = await looks(); return share.join('|') === app.join('|'); }).toBe(true);
+  const settled = await looks();
+  expect(settled.share).toEqual(settled.app);
   // 글자·주소는 그대로이고 옆으로 넘치지 않는다.
   await expect(shareLink(page)).toHaveAttribute('href', SHARE);
   await expect(appButton(page)).toHaveAttribute('href', APP);
