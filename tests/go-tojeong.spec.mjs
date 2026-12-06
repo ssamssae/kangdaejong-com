@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 // T-261205-015: 블로그·SNS 글에서 토스 미니앱 「2027 신년 토정비결」로 보내는 다리 쪽(/go/tojeong/).
@@ -510,4 +511,64 @@ test('the QR picture and its note are hidden on a 390px phone', async ({ page })
   expect(text).not.toContain(QR_NOTE);
   expect(text).not.toMatch(/원/);
   await expect(appButton(page)).toBeVisible();
+});
+
+// T-261207-013 (리뷰 r10 결함 4): 카톡·스레드에 이 쪽 링크를 붙이면 회사 공용 카드 대신 토정 전용 그림(1200×630)과 그 설명 글이 보인다.
+// 그림 주소는 레이아웃 기본값처럼 절대 주소다. 꼬리(?v=)가 있으면 그림 파일 내용 sha256 앞 16자다. 설명 글에 가격 낱말(원)은 없다.
+const SHARE_IMAGE_PATH = '/product-screens/tojeong-share/tojeong.png';
+const SHARE_IMAGE = `https://kangdaejong.com${SHARE_IMAGE_PATH}`;
+const COMPANY_ALT = '마이너스베타스튜디오 — 만들고';
+
+async function sharePreview(page) {
+  return {
+    image: await page.locator('meta[property="og:image"]').getAttribute('content'),
+    twitter: await page.locator('meta[name="twitter:image"]').getAttribute('content'),
+    alt: await page.locator('meta[property="og:image:alt"]').getAttribute('content'),
+  };
+}
+
+function expectTojeongPreview(preview, note) {
+  const url = new URL(preview.image);
+  expect(`${url.origin}${url.pathname}`, note).toBe(SHARE_IMAGE);
+  expect(url.search, note).toMatch(/^(\?v=[0-9a-f]{16})?$/);
+  if (url.search) {
+    const hash = createHash('sha256').update(readFileSync(new URL(`../public${SHARE_IMAGE_PATH}`, import.meta.url))).digest('hex').slice(0, 16);
+    expect(url.search, note).toBe(`?v=${hash}`);
+  }
+  expect(preview.twitter, note).toBe(preview.image);
+  expect(preview.alt, note).toContain('토정비결');
+  expect(preview.alt, note).not.toMatch(/원/);
+  expect(preview.alt, note).not.toContain(COMPANY_ALT);
+}
+
+test('a shared link shows the Tojeong picture and its words instead of the company card', async ({ page }) => {
+  await page.goto('/go/tojeong/');
+  expectTojeongPreview(await sharePreview(page));
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+});
+
+test('?p=free shares the same Tojeong picture and words', async ({ page }) => {
+  await page.goto('/go/tojeong/');
+  const plain = await sharePreview(page);
+  for (const query of ['?p=free', '?src=blog&p=free']) {
+    await page.goto(`/go/tojeong/${query}`);
+    const free = await sharePreview(page);
+    expect(free, query).toEqual(plain);
+    expectTojeongPreview(free, query);
+  }
+});
+
+test('the shared picture ships in the build and the test server serves it as a 1200×630 PNG', async ({ page }) => {
+  await page.goto('/go/tojeong/');
+  const { pathname } = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'));
+  expect(pathname).toBe(SHARE_IMAGE_PATH);
+  expect(existsSync(new URL(`../dist${pathname}`, import.meta.url))).toBe(true);
+  const response = await page.request.get(pathname);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toMatch(/^image\/png/);
+  // PNG 머리(IHDR)의 가로·세로가 레이아웃이 적는 og:image:width·height(1200·630)와 같다.
+  const body = await response.body();
+  expect(body.readUInt32BE(16)).toBe(1200);
+  expect(body.readUInt32BE(20)).toBe(630);
 });
