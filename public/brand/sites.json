@@ -365,7 +365,7 @@
       "url": "https://tojeong.kangdaejong.com/",
       "mode": "exception",
       "reason": "Transaction app keeps its registered payment origin, browser order records, login and callbacks. Public introduction is https://kangdaejong.com/tojeong/. No whole-root redirect because application entry can use a fragment.",
-      "deployments": []
+      "deployments": ["cloudflare-worker:tojeong-web"]
     },
     {
       "id": "visit-beacon",
