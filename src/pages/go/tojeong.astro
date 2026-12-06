@@ -12,6 +12,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 // T-261206-153 (리뷰 r10 결함 5·7): 공용 헤더·푸터를 뺀다(minimal — 큰 단추가 첫 화면 맨 위에. 「본문으로 건너뛰기」는 남는다).
 //   큰 단추·큰 단추 꼴 대안 링크는 높이를 풀어(최소 56px) 좁은 폭·큰 글자에서 두 줄이 되어도 글이 단추 안에 들어간다.
 //   PC 폭(900px 이상)에서만 QR(/qr/cheonwon-tojeong.svg = intoss://cheonwon-tojeong 첫 화면, ?p=free 여도 같음)을 보인다. 폰 폭에서는 숨긴다.
+// T-261207-012: PC 폭(900px 이상)에서는 큰 단추를 눌러도 intoss:// 로 넘어가지 않는다(에고 Chromium 실측: ERR_UNKNOWN_URL_SCHEME 오류 화면). 이동을 막고 QR 을 강조한다. 신호(app)는 그대로 첫 누름 1번.
 // T-261206-012: 주소에 정확히 ?p=free 가 있으면 큰 단추가 intoss://cheonwon-tojeong/free(앱 #/free 길 — 서버 스위치가 꺼져 있으면 앱이 첫 화면을 그림, T-261206-010)로 열리고 두 신호의 p 조각이 free 가 된다(T-261206-059).
 //   그 밖의 p 값·없음이면 단추·신호가 그대로다. 공유 링크는 늘 미니앱 첫 화면이다(무료 길 공유 링크는 아직 없음). 무료 링크(?p=free)는 무료 길 스위치를 켠 뒤에만 글에 쓴다.
 const app = "intoss://cheonwon-tojeong";
@@ -42,27 +43,42 @@ const share = "https://tossminiapp.com/s/3E7LbGzi";
   };
   // T-261206-136: 신호는 같은 페이지 보기에서 to(app·share)별 첫 누름만 보낸다(연타가 여러 번 세어지지 않게). 이동(기본 href)은 매번 그대로다.
   const sent = new Set();
-  // T-261206-136: 큰 단추를 누르고 1.5초가 지나도 이 쪽이 계속 보이면(= 토스가 안 열림) 대안 링크를 큰 단추 꼴로 바꾼다.
-  //   그 사이 쪽이 숨겨지면(토스가 열림) 바꾸지 않는다. 글자·href 는 그대로다.
+  // T-261206-136 → T-261207-012: 큰 단추를 누르고 2.5초(WAIT_MS)가 지나도 이 쪽이 계속 보이면(= 토스가 안 열림) 대안 링크를 큰 단추 꼴로 바꾼다.
+  //   그 사이 쪽이 숨겨지거나(visibilitychange) pagehide·window blur 가 하나라도 오면(토스가 열림) 바꾸지 않는다. 글자·href 는 그대로다.
+  //   1.5초 → 2.5초: S24 실측(12/07)에서 토스가 1.5초보다 늦게 열린 적이 있다. 큰 단추를 다시 누르면 판정을 새로 시작한다.
+  const WAIT_MS = 2500;
   let timer = 0;
-  let hidden = false;
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') hidden = true; });
+  let away = false;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') away = true; });
+  window.addEventListener('pagehide', () => { away = true; });
+  window.addEventListener('blur', () => { away = true; });
   const watch = () => {
-    hidden = false;
+    away = false;
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (hidden || document.visibilityState !== 'visible') return;
+      if (away || document.visibilityState !== 'visible') return;
       for (const alt of document.querySelectorAll('[data-go] [data-go-to="share"]')) alt.classList.add('mb-btn', 'mb-btn--primary', 'mb-btn--block', 'go-strong');
-    }, 1500);
+    }, WAIT_MS);
+  };
+  // T-261207-012: PC 폭(QR 이 보이는 아래 <style> 의 (min-width:900px)와 같은 조건)에서는 큰 단추가 intoss:// 로 넘어가지 않게 막고 QR 을 강조한다.
+  //   대안 링크 큰 단추 꼴 바꾸기(watch)도 돌리지 않는다. 폰 폭은 그대로(intoss:// 이동 + watch).
+  const wide = window.matchMedia('(min-width: 900px)');
+  const pointAtQr = () => {
+    for (const box of document.querySelectorAll('[data-go] .go-qr')) {
+      box.classList.add('go-qr--strong');
+      box.scrollIntoView({ block: 'nearest' });
+    }
   };
   for (const link of document.querySelectorAll('[data-go] [data-go-to]')) {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (event) => {
       const to = link.dataset.goTo === 'share' ? 'share' : 'app';
       if (!sent.has(to)) { sent.add(to); send(to); }
-      if (to === 'app') watch();
+      if (to !== 'app') return;
+      if (wide.matches) { event.preventDefault(); pointAtQr(); return; }
+      watch();
     });
   }
 })();
 </script>
 </main></SiteLayout>
-<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261206-136: 토스가 안 열렸을 때 대안 링크를 큰 단추 꼴로. */.go-fallback a.go-strong{display:flex;margin-top:var(--tone-space-1);color:var(--cta-fg);text-decoration:none}/* T-261206-153: 단추 높이를 풀어 두 줄이 되어도 글이 단추 안에(최소 높이는 그대로). */.go-open,.go-fallback a.go-strong{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}/* T-261206-153: QR 은 PC 폭에서만. */.go-qr{display:none}@media (min-width:900px){.go-qr{display:block;margin-top:var(--tone-space-5)}.go-qr img{display:block;margin-bottom:var(--tone-space-1)}}</style>
+<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261206-136: 토스가 안 열렸을 때 대안 링크를 큰 단추 꼴로. */.go-fallback a.go-strong{display:flex;margin-top:var(--tone-space-1);color:var(--cta-fg);text-decoration:none}/* T-261206-153: 단추 높이를 풀어 두 줄이 되어도 글이 단추 안에(최소 높이는 그대로). */.go-open,.go-fallback a.go-strong{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}/* T-261206-153: QR 은 PC 폭에서만. */.go-qr{display:none}@media (min-width:900px){.go-qr{display:block;margin-top:var(--tone-space-5)}.go-qr img{display:block;margin-bottom:var(--tone-space-1)}/* T-261207-012: PC 폭에서 큰 단추를 누르면 QR 을 테두리·굵은 안내 글자로 강조한다. */.go-qr.go-qr--strong{padding:var(--tone-space-3);border:var(--tone-focus-width) solid var(--accent);border-radius:var(--tone-radius-card)}.go-qr--strong span{font-weight:var(--tone-weight-bold);color:var(--fg)}}</style>
