@@ -9,18 +9,22 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 //   쿠키(credentials omit)·referrer(no-referrer)·본문은 보내지 않는다. 신호가 실패해도 이동은 막지 않는다.
 //   visit-beacon Worker 가 이 경로·Origin(https://kangdaejong.com)을 허용하기 전에는 403/404 로 끝나 숫자가 안 쌓인다.
 // 가격 문구는 넣지 않는다.
+// T-261206-153 (리뷰 r10 결함 5·7): 공용 헤더·푸터를 뺀다(minimal — 큰 단추가 첫 화면 맨 위에. 「본문으로 건너뛰기」는 남는다).
+//   큰 단추·큰 단추 꼴 대안 링크는 높이를 풀어(최소 56px) 좁은 폭·큰 글자에서 두 줄이 되어도 글이 단추 안에 들어간다.
+//   PC 폭(900px 이상)에서만 QR(/qr/cheonwon-tojeong.svg = intoss://cheonwon-tojeong 첫 화면, ?p=free 여도 같음)을 보인다. 폰 폭에서는 숨긴다.
 // T-261206-012: 주소에 정확히 ?p=free 가 있으면 큰 단추가 intoss://cheonwon-tojeong/free(앱 #/free 길 — 서버 스위치가 꺼져 있으면 앱이 첫 화면을 그림, T-261206-010)로 열리고 두 신호의 p 조각이 free 가 된다(T-261206-059).
 //   그 밖의 p 값·없음이면 단추·신호가 그대로다. 공유 링크는 늘 미니앱 첫 화면이다(무료 길 공유 링크는 아직 없음). 무료 링크(?p=free)는 무료 길 스위치를 켠 뒤에만 글에 쓴다.
 const app = "intoss://cheonwon-tojeong";
 const share = "https://tossminiapp.com/s/3E7LbGzi";
 ---
-<SiteLayout title="토스 앱에서 2027 신년 토정비결 열기" description="토스 미니앱 「2027 신년 토정비결」을 토스 앱에서 여는 페이지예요." canonical="https://kangdaejong.com/go/tojeong/" robots="noindex">
+<SiteLayout title="토스 앱에서 2027 신년 토정비결 열기" description="토스 미니앱 「2027 신년 토정비결」을 토스 앱에서 여는 페이지예요." canonical="https://kangdaejong.com/go/tojeong/" robots="noindex" minimal>
 <main id="main-content" data-go>
 <h1>2027 신년 토정비결</h1>
 <p>아래 단추를 누르면 토스 앱에서 미니앱이 열려요.</p>
 <a class="mb-btn mb-btn--primary mb-btn--block go-open" href={app} data-go-to="app">토스 앱 『2027 신년 토정비결』 열기</a>
 <p class="go-fallback">토스 앱이 안 열리면 <a href={share} data-go-to="share">미니앱 안내 페이지에서 열기</a></p>
 <p class="go-note">안내 페이지에서 「토스에서 보기」를 한 번 더 누르면 토스 앱으로 이어져요.</p>
+<p class="go-qr"><img src="/qr/cheonwon-tojeong.svg" alt="토스 앱에서 2027 신년 토정비결을 여는 QR" width="132" height="132" loading="lazy" decoding="async" /><span>휴대폰 카메라로 찍으면 토스 앱에서 열려요</span></p>
 <script is:inline>
 (() => {
   const BEACON = 'https://v.kangdaejong.com/go-tojeong';
@@ -61,4 +65,4 @@ const share = "https://tossminiapp.com/s/3E7LbGzi";
 })();
 </script>
 </main></SiteLayout>
-<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261206-136: 토스가 안 열렸을 때 대안 링크를 큰 단추 꼴로. */.go-fallback a.go-strong{display:flex;margin-top:var(--tone-space-1);color:var(--cta-fg);text-decoration:none}</style>
+<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261206-136: 토스가 안 열렸을 때 대안 링크를 큰 단추 꼴로. */.go-fallback a.go-strong{display:flex;margin-top:var(--tone-space-1);color:var(--cta-fg);text-decoration:none}/* T-261206-153: 단추 높이를 풀어 두 줄이 되어도 글이 단추 안에(최소 높이는 그대로). */.go-open,.go-fallback a.go-strong{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}/* T-261206-153: QR 은 PC 폭에서만. */.go-qr{display:none}@media (min-width:900px){.go-qr{display:block;margin-top:var(--tone-space-5)}.go-qr img{display:block;margin-bottom:var(--tone-space-1)}}</style>
