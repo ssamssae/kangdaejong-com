@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 
 // T-261205-015: 블로그·SNS 글에서 토스 미니앱 「2027 신년 토정비결」로 보내는 다리 쪽(/go/tojeong/).
 // 큰 단추 = intoss:// 링크(삼성 인터넷 실측: 웹 쪽 안 링크로 누르면 토스가 바로 열림), 그 아래 = 공유 링크.
-// 단추·링크를 누르면 ?src=<출처> 를 실은 내용 없는 신호를 v.kangdaejong.com 으로 보낸다.
+// 단추·링크를 누르면 v.kangdaejong.com/go-tojeong/<p>/<src>/<to> 로 질의 없는 내용 없는 신호를 보낸다(T-261206-059: 옛 ?src=…&to=… 질의 꼴 → 경로 꼴).
 // 신호는 page.route 로 가로채 실제로 보내지 않는다.
 const APP = 'intoss://cheonwon-tojeong';
 const SHARE = 'https://tossminiapp.com/s/3E7LbGzi';
@@ -12,6 +12,27 @@ const BUTTON = '토스 앱 『2027 신년 토정비결』 열기';
 
 const appButton = page => page.getByRole('link', { name: BUTTON });
 const shareLink = page => page.locator('main a[data-go-to="share"]');
+
+// T-261206-059: visit-beacon Worker 규칙(claude-automations workers/visit-beacon/worker.mjs 의 BRIDGE_ROUTE)과 같은 정규식.
+// 이 밖의 경로는 Worker 가 404 로 끝내 숫자가 안 쌓인다. 모든 신호를 이 규칙으로 확인한다.
+const BRIDGE_ROUTE = /^\/go-tojeong\/(?:base|free)\/[A-Za-z0-9_-]{1,32}\/(?:app|share)$/;
+
+// 신호 하나가 POST <BEACON>/<p>/<src>/<to> 꼴인지 본다 — 질의 없음·본문 없음·Worker 규칙 통과.
+function expectSignal(request, p, src, to, note) {
+  const url = new URL(request.url());
+  expect(request.url(), note).toBe(`${BEACON}/${p}/${src}/${to}`);
+  expect(url.search, note).toBe('');
+  expect(url.pathname, note).toMatch(BRIDGE_ROUTE);
+  expect(request.method(), note).toBe('POST');
+  expect(request.postData(), note).toBeNull();
+}
+
+// 한 번 누름 = 신호 1개. 옛 꼴·새 꼴이 같이 나가면 발행기가 두 번 센다. 두 번째 신호가 뒤늦게 오지 않는지 잠깐 기다린 뒤 센다.
+async function expectOneSignal(page, beacons, note) {
+  await expect.poll(() => beacons.length, note).toBe(1);
+  await page.waitForTimeout(300);
+  expect(beacons, note).toHaveLength(1);
+}
 
 // 신호와 공유 링크 이동을 가로챈다. 바깥으로 나가는 요청은 없다.
 async function trap(page) {
@@ -57,22 +78,17 @@ test('bridge page stays out of search: robots noindex, own canonical, not in the
   expect(sitemap).not.toContain('go/tojeong');
 });
 
-test('pressing the button sends one bodiless signal carrying ?src, without cookies or referrer', async ({ page }) => {
+test('pressing the button sends one bodiless signal to /go-tojeong/base/<src>/app, without cookies or referrer', async ({ page }) => {
   const beacons = await trap(page);
   await page.goto('/go/tojeong/?src=blog-01');
   await page.waitForLoadState('networkidle');
   expect(beacons).toHaveLength(0);
   await holdNavigation(page);
   await appButton(page).click();
-  await expect.poll(() => beacons.length).toBe(1);
+  await expectOneSignal(page, beacons);
   const request = beacons[0];
-  const url = new URL(request.url());
-  expect(url.origin + url.pathname).toBe(BEACON);
-  expect(url.searchParams.get('src')).toBe('blog-01');
-  expect(url.searchParams.get('to')).toBe('app');
-  expect(request.url()).toContain('src=blog-01');
-  expect(request.method()).toBe('POST');
-  expect(request.postData()).toBeNull();
+  expectSignal(request, 'base', 'blog-01', 'app');
+  expect(request.url()).toBe('https://v.kangdaejong.com/go-tojeong/base/blog-01/app');
   const headers = await request.allHeaders();
   expect(headers.cookie).toBeUndefined();
   expect(headers.referer).toBeUndefined();
@@ -82,10 +98,8 @@ test('the share link also sends the signal and still leaves for the share addres
   const beacons = await trap(page);
   await page.goto('/go/tojeong/?src=threads_2027');
   await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
-  await expect.poll(() => beacons.length).toBe(1);
-  const url = new URL(beacons[0].url());
-  expect(url.searchParams.get('src')).toBe('threads_2027');
-  expect(url.searchParams.get('to')).toBe('share');
+  await expectOneSignal(page, beacons);
+  expectSignal(beacons[0], 'base', 'threads_2027', 'share');
 });
 
 test('a strange, too long or missing src is sent as unknown', async ({ page }) => {
@@ -97,8 +111,7 @@ test('a strange, too long or missing src is sent as unknown', async ({ page }) =
     await holdNavigation(page);
     await appButton(page).click();
     await expect.poll(() => beacons.length, query).toBe(1);
-    const url = new URL(beacons[0].url());
-    expect(url.searchParams.get('src'), query).toBe('unknown');
+    expectSignal(beacons[0], 'base', 'unknown', 'app', query);
     expect(beacons[0].url(), query).not.toContain('<');
   }
   // 32자는 그대로 보낸다.
@@ -108,7 +121,7 @@ test('a strange, too long or missing src is sent as unknown', async ({ page }) =
   await holdNavigation(page);
   await appButton(page).click();
   await expect.poll(() => beacons.length).toBe(1);
-  expect(new URL(beacons[0].url()).searchParams.get('src')).toBe(longest);
+  expectSignal(beacons[0], 'base', longest, 'app');
 });
 
 test('a failing signal does not stop the share link from leaving', async ({ page }) => {
@@ -118,11 +131,11 @@ test('a failing signal does not stop the share link from leaving', async ({ page
   await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
 });
 
-// T-261206-012: 주소에 정확히 ?p=free 가 있을 때만 큰 단추가 앱의 무료 길(intoss://cheonwon-tojeong/free)을 열고,
-// 두 신호 끝에 &p=free 가 붙는다. 그 밖의 p 값·없음이면 단추·신호가 지금과 같다.
+// T-261206-012: 주소에 정확히 ?p=free 가 있을 때만 큰 단추가 앱의 무료 길(intoss://cheonwon-tojeong/free)을 연다.
+// T-261206-059: 그때 두 신호의 p 조각이 free(/go-tojeong/free/<src>/<to>)가 된다. 그 밖의 p 값·없음이면 단추는 그대로, 신호 p 조각은 base 다.
 const FREE_APP = 'intoss://cheonwon-tojeong/free';
 
-test('?p=free points the big button at the free route and tags the signal with p=free', async ({ page }) => {
+test('?p=free points the big button at the free route and sends the signal down /go-tojeong/free/<src>/app', async ({ page }) => {
   const beacons = await trap(page);
   await page.goto('/go/tojeong/?src=blog&p=free');
   await expect(appButton(page)).toHaveCount(1);
@@ -131,24 +144,20 @@ test('?p=free points the big button at the free route and tags the signal with p
   expect(beacons).toHaveLength(0);
   await holdNavigation(page);
   await appButton(page).click();
-  await expect.poll(() => beacons.length).toBe(1);
-  const url = new URL(beacons[0].url());
-  expect(url.origin + url.pathname).toBe(BEACON);
-  expect(url.search).toBe('?src=blog&to=app&p=free');
-  expect(beacons[0].method()).toBe('POST');
-  expect(beacons[0].postData()).toBeNull();
+  await expectOneSignal(page, beacons);
+  expectSignal(beacons[0], 'free', 'blog', 'app');
 });
 
-test('?p=free share link still leaves for the share address and its signal carries p=free', async ({ page }) => {
+test('?p=free share link still leaves for the share address and its signal goes to /go-tojeong/free/<src>/share', async ({ page }) => {
   const beacons = await trap(page);
   await page.goto('/go/tojeong/?src=blog&p=free');
   await expect(shareLink(page)).toHaveAttribute('href', SHARE);
   await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
-  await expect.poll(() => beacons.length).toBe(1);
-  expect(new URL(beacons[0].url()).search).toBe('?src=blog&to=share&p=free');
+  await expectOneSignal(page, beacons);
+  expectSignal(beacons[0], 'free', 'blog', 'share');
 });
 
-test('a missing or other p value leaves the button and the signal exactly as before', async ({ page }) => {
+test('a missing or other p value leaves the button as before and sends the signal down /go-tojeong/base/<src>/<to>', async ({ page }) => {
   const beacons = await trap(page);
   const cases = ['?src=blog', '?src=blog&p=FREE', '?src=blog&p=paid', '?src=blog&p=', '?src=blog&p=paid&p=free', '?src=blog&p=free%20'];
   for (const query of cases) {
@@ -159,14 +168,41 @@ test('a missing or other p value leaves the button and the signal exactly as bef
     await holdNavigation(page);
     await appButton(page).click();
     await expect.poll(() => beacons.length, query).toBe(1);
-    expect(new URL(beacons[0].url()).search, query).toBe('?src=blog&to=app');
+    expectSignal(beacons[0], 'base', 'blog', 'app', query);
   }
-  // 공유 링크 신호도 p 가 없다.
+  // 공유 링크 신호도 base 길이다.
   beacons.length = 0;
   await page.goto('/go/tojeong/?src=blog&p=paid');
   await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
   await expect.poll(() => beacons.length).toBe(1);
-  expect(new URL(beacons[0].url()).search).toBe('?src=blog&to=share');
+  expectSignal(beacons[0], 'base', 'blog', 'share');
+});
+
+// T-261206-059: 유료·무료 길 × 이상한 src × 단추·공유 링크의 모든 신호가 Worker 규칙 경로에 맞고 질의가 없다.
+test('every signal path matches the visit-beacon Worker route rule and carries no query string', async ({ page }) => {
+  const beacons = await trap(page);
+  const queries = ['', '?src=blog-01', '?src=<x>', `?src=${'a'.repeat(33)}`, `?src=${'A'.repeat(31)}9`, '?src=blog&p=free', '?src=blog&p=FREE', '?src=blog&p=paid&p=free', '?p=free'];
+  const sent = [];
+  for (const query of queries) {
+    beacons.length = 0;
+    await page.goto(`/go/tojeong/${query}`);
+    await holdNavigation(page);
+    await appButton(page).click();
+    await expect.poll(() => beacons.length, `${query} app`).toBe(1);
+    sent.push([`${query} app`, beacons[0].url()]);
+    beacons.length = 0;
+    await page.goto(`/go/tojeong/${query}`);
+    await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
+    await expect.poll(() => beacons.length, `${query} share`).toBe(1);
+    sent.push([`${query} share`, beacons[0].url()]);
+  }
+  expect(sent).toHaveLength(queries.length * 2);
+  for (const [note, address] of sent) {
+    const url = new URL(address);
+    expect(url.origin, note).toBe('https://v.kangdaejong.com');
+    expect(url.search, note).toBe('');
+    expect(url.pathname, note).toMatch(BRIDGE_ROUTE);
+  }
 });
 
 test('?p=free changes nothing else: same words, title, share link, canonical, robots and no price words', async ({ page }) => {
