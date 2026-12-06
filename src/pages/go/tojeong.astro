@@ -36,10 +36,29 @@ const share = "https://tossminiapp.com/s/3E7LbGzi";
       fetch(`${BEACON}/${p}/${src}/${to}`, { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true }).catch(() => {});
     } catch { /* 신호가 실패해도 단추 이동은 그대로 */ }
   };
+  // T-261206-136: 신호는 같은 페이지 보기에서 to(app·share)별 첫 누름만 보낸다(연타가 여러 번 세어지지 않게). 이동(기본 href)은 매번 그대로다.
+  const sent = new Set();
+  // T-261206-136: 큰 단추를 누르고 1.5초가 지나도 이 쪽이 계속 보이면(= 토스가 안 열림) 대안 링크를 큰 단추 꼴로 바꾼다.
+  //   그 사이 쪽이 숨겨지면(토스가 열림) 바꾸지 않는다. 글자·href 는 그대로다.
+  let timer = 0;
+  let hidden = false;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') hidden = true; });
+  const watch = () => {
+    hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (hidden || document.visibilityState !== 'visible') return;
+      for (const alt of document.querySelectorAll('[data-go] [data-go-to="share"]')) alt.classList.add('mb-btn', 'mb-btn--primary', 'mb-btn--block', 'go-strong');
+    }, 1500);
+  };
   for (const link of document.querySelectorAll('[data-go] [data-go-to]')) {
-    link.addEventListener('click', () => send(link.dataset.goTo === 'share' ? 'share' : 'app'));
+    link.addEventListener('click', () => {
+      const to = link.dataset.goTo === 'share' ? 'share' : 'app';
+      if (!sent.has(to)) { sent.add(to); send(to); }
+      if (to === 'app') watch();
+    });
   }
 })();
 </script>
 </main></SiteLayout>
-<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}</style>
+<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261206-136: 토스가 안 열렸을 때 대안 링크를 큰 단추 꼴로. */.go-fallback a.go-strong{display:flex;margin-top:var(--tone-space-1);color:var(--cta-fg);text-decoration:none}</style>

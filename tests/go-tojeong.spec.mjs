@@ -240,3 +240,148 @@ test('fits a 390px phone without sideways scrolling', async ({ page }) => {
   const box = await appButton(page).boundingBox();
   expect(box.height).toBeGreaterThanOrEqual(44);
 });
+
+// T-261206-136 (리뷰 r10 결함 3): 신호는 같은 페이지 보기에서 to(app·share)별 첫 누름만 보낸다. 이동(기본 href)은 매번 그대로다.
+test('pressing the big button twice sends one app signal; the share link then sends its own one', async ({ page }) => {
+  const beacons = await trap(page);
+  await page.goto('/go/tojeong/?src=blog-01');
+  await holdNavigation(page);
+  // 누를 때마다 링크 누름이 그대로 일어나는지 센다(시험에서는 holdNavigation 이 실제 이동만 막는다).
+  await page.evaluate(() => {
+    window.__presses = [];
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-go-to]');
+      if (link) window.__presses.push(link.getAttribute('href'));
+    }, true);
+  });
+  await appButton(page).click();
+  await appButton(page).click();
+  await appButton(page).click();
+  await expectOneSignal(page, beacons, 'app x3');
+  expectSignal(beacons[0], 'base', 'blog-01', 'app');
+  await shareLink(page).click();
+  await shareLink(page).click();
+  await expect.poll(() => beacons.length, 'share x2').toBe(2);
+  await page.waitForTimeout(300);
+  expect(beacons).toHaveLength(2);
+  expectSignal(beacons[1], 'base', 'blog-01', 'share');
+  // 다섯 번 누름 모두 링크의 원래 주소 그대로였다(href 가 안 바뀜).
+  expect(await page.evaluate(() => window.__presses)).toEqual([APP, APP, APP, SHARE, SHARE]);
+});
+
+test('a new page view sends the app signal again', async ({ page }) => {
+  const beacons = await trap(page);
+  for (let view = 0; view < 2; view += 1) {
+    beacons.length = 0;
+    await page.goto('/go/tojeong/?src=blog-01');
+    await holdNavigation(page);
+    await appButton(page).click();
+    await appButton(page).click();
+    await expectOneSignal(page, beacons, `view ${view}`);
+  }
+});
+
+test('the second press of the share link still leaves for the share address without a second signal', async ({ page }) => {
+  const beacons = await trap(page);
+  await page.goto('/go/tojeong/?src=blog-01');
+  // 첫 누름은 이동만 막아 같은 페이지 보기에 머문다.
+  await page.evaluate(() => document.addEventListener('click', event => event.preventDefault(), { once: true }));
+  await shareLink(page).click();
+  await expectOneSignal(page, beacons, 'first press');
+  await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
+  await page.waitForTimeout(300);
+  expect(beacons).toHaveLength(1);
+});
+
+// T-261206-136 (리뷰 r10 결함 2): 큰 단추를 누르고 1.5초가 지나도 쪽이 계속 보이면(= 토스가 안 열림) 대안 링크가 큰 단추 꼴이 된다.
+const STRONG = /(^|\s)go-strong(\s|$)/;
+
+test('the share link is a plain text link until the big button is pressed', async ({ page }) => {
+  await trap(page);
+  await page.goto('/go/tojeong/');
+  await page.waitForTimeout(1900);
+  await expect(shareLink(page)).not.toHaveClass(STRONG);
+});
+
+test('when the page stays visible after pressing the big button, the share link turns into a big button', async ({ page }) => {
+  await trap(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/go/tojeong/?src=blog-01');
+  const words = await page.locator('main').innerText();
+  const before = await shareLink(page).boundingBox();
+  await holdNavigation(page);
+  await appButton(page).click();
+  // 누른 바로 뒤에는 아직 그대로다.
+  await page.waitForTimeout(700);
+  await expect(shareLink(page)).not.toHaveClass(STRONG);
+  await expect(shareLink(page)).toHaveClass(STRONG, { timeout: 3000 });
+  const [button, after] = await Promise.all([appButton(page).boundingBox(), shareLink(page).boundingBox()]);
+  // 큰 단추와 같은 폭·높이의 단추 꼴이고, 여전히 큰 단추 아래에 있다.
+  expect(after.width).toBeGreaterThan(before.width);
+  expect(Math.round(after.width)).toBe(Math.round(button.width));
+  expect(Math.round(after.height)).toBe(Math.round(button.height));
+  expect(button.y + button.height).toBeLessThanOrEqual(after.y);
+  const look = el => { const style = getComputedStyle(el); return [style.backgroundColor, style.color, style.textDecorationLine]; };
+  expect(await shareLink(page).evaluate(look)).toEqual(await appButton(page).evaluate(look));
+  // 글자·주소는 그대로이고 옆으로 넘치지 않는다.
+  await expect(shareLink(page)).toHaveAttribute('href', SHARE);
+  await expect(appButton(page)).toHaveAttribute('href', APP);
+  expect((await page.locator('main').innerText()).replace(/\s+/g, ' ')).toBe(words.replace(/\s+/g, ' '));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('the share link turned into a big button still leaves for the share address', async ({ page }) => {
+  await trap(page);
+  await page.goto('/go/tojeong/?src=blog-01');
+  // 큰 단추 누름의 이동만 막는다(맞춤 스킴). 대안 링크 누름은 그대로 둔다.
+  await page.evaluate(() => document.addEventListener('click', event => event.preventDefault(), { once: true }));
+  await appButton(page).click();
+  await expect(shareLink(page)).toHaveClass(STRONG, { timeout: 3000 });
+  await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
+});
+
+test('when the page gets hidden after pressing the big button (Toss opened), the share link stays a plain link', async ({ page }) => {
+  await trap(page);
+  await page.goto('/go/tojeong/?src=blog-01');
+  await holdNavigation(page);
+  await appButton(page).click();
+  // 토스가 열려 쪽이 숨겨졌다가, 손님이 금방 돌아와 다시 보이는 흐름.
+  await page.evaluate(() => {
+    const set = state => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state }); document.dispatchEvent(new Event('visibilitychange')); };
+    set('hidden');
+    setTimeout(() => set('visible'), 400);
+  });
+  await page.waitForTimeout(2200);
+  expect(await page.evaluate(() => document.visibilityState)).toBe('visible');
+  await expect(shareLink(page)).not.toHaveClass(STRONG);
+});
+
+test('when the page is still hidden 1.5 seconds after the press, the share link stays a plain link', async ({ page }) => {
+  await trap(page);
+  await page.goto('/go/tojeong/?src=blog-01');
+  await holdNavigation(page);
+  await page.evaluate(() => Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }));
+  await appButton(page).click();
+  await page.waitForTimeout(2200);
+  await expect(shareLink(page)).not.toHaveClass(STRONG);
+});
+
+test('pressing the share link alone never turns it into a big button', async ({ page }) => {
+  await trap(page);
+  await page.goto('/go/tojeong/?src=blog-01');
+  await holdNavigation(page);
+  await shareLink(page).click();
+  await page.waitForTimeout(2200);
+  await expect(shareLink(page)).not.toHaveClass(STRONG);
+});
+
+test.describe('without JavaScript (T-261206-136)', () => {
+  test.use({ javaScriptEnabled: false });
+  test('both links keep their plain href and the share link stays a plain text link', async ({ page }) => {
+    await page.goto('/go/tojeong/?src=blog-01');
+    await expect(appButton(page)).toHaveAttribute('href', APP);
+    await expect(shareLink(page)).toHaveAttribute('href', SHARE);
+    await expect(shareLink(page)).toBeVisible();
+    await expect(shareLink(page)).not.toHaveClass(STRONG);
+  });
+});
