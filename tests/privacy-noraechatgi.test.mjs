@@ -38,3 +38,21 @@ test('그대로 맞는 문장과 연락처·적용일 줄은 남아 있다', () 
   assert.match(page, /href="mailto:minusbetastudio@gmail\.com"/);
   assert.match(page, /적용일: \d{4}년 \d{1,2}월 \d{1,2}일 · 대상: /);
 });
+
+// T-261207-039: 다음 판(ssamssae/noraechatgi main 688a686 lib/main.dart)의 기록 지우기·되돌리기·공유와 맞춘다.
+test('앱에 있는 기록 지우기를 없다고 적지 않는다', () => {
+  assert.doesNotMatch(page, /기록을 지우는 단추가 없습니다/, '‘찾은 노래’ 줄을 밀어 지운다 (Dismissible)');
+});
+
+test('기록 줄을 왼쪽으로 밀어 지우고 ‘되돌리기’로 되살린다고 밝힌다', () => {
+  assert.match(page, /왼쪽으로 밀면[^<.]*지웁니다/, 'DismissDirection.endToStart');
+  assert.match(page, /‘되돌리기’[^<.]*되살립니다/, "SnackBarAction(label: '되돌리기')");
+});
+
+test('결과 화면 ‘공유’는 iPhone 공유 화면으로만 넘기고 운영자는 받지 않는다고 밝힌다', () => {
+  const paragraphs = [...page.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+  const share = paragraphs.find((p) => p.includes('‘공유’'));
+  assert.ok(share, "‘공유’ 단추 문단이 있다 (Key('share'))");
+  assert.match(share, /공유 화면/, 'UIActivityViewController');
+  assert.match(share, /운영자는[^<.]*받지 않습니다/);
+});
