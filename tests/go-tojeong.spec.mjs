@@ -385,3 +385,125 @@ test.describe('without JavaScript (T-261206-136)', () => {
     await expect(shareLink(page)).not.toHaveClass(STRONG);
   });
 });
+
+// T-261206-153 (리뷰 r10 결함 5): 320px 폭·글자 200%에서도 큰 단추 글이 단추 안에 다 들어가고 옆으로 넘치지 않는다.
+// 글자 크기 값이 px 라 html font-size 만으로는 안 커질 수 있어, 쪽 글자(html)와 두 단추의 글자를 함께 2배로 키운다.
+const enlarge = page => page.evaluate(() => {
+  const links = [...document.querySelectorAll('main a[data-go-to]')];
+  const sizes = links.map(link => parseFloat(getComputedStyle(link).fontSize));
+  document.documentElement.style.fontSize = '200%';
+  links.forEach((link, index) => { link.style.fontSize = `${sizes[index] * 2}px`; });
+});
+// 단추 안 글 상자(Range)가 단추 상자 안에 있는지 잰다.
+const fit = link => link.evaluate(el => {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const text = range.getBoundingClientRect();
+  const box = el.getBoundingClientRect();
+  const pick = rect => ({ top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, height: rect.height });
+  return { scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, scrollHeight: el.scrollHeight, clientHeight: el.clientHeight, text: pick(text), box: pick(box), fontSize: parseFloat(getComputedStyle(el).fontSize) };
+});
+function expectFits(measure, note) {
+  expect(measure.scrollWidth, note).toBeLessThanOrEqual(measure.clientWidth);
+  expect(measure.scrollHeight, note).toBeLessThanOrEqual(measure.clientHeight);
+  expect(measure.text.height, note).toBeGreaterThan(0);
+  expect(measure.text.height, note).toBeLessThanOrEqual(measure.box.height);
+  expect(measure.text.top, note).toBeGreaterThanOrEqual(measure.box.top - 0.5);
+  expect(measure.text.bottom, note).toBeLessThanOrEqual(measure.box.bottom + 0.5);
+  expect(measure.text.left, note).toBeGreaterThanOrEqual(measure.box.left - 0.5);
+  expect(measure.text.right, note).toBeLessThanOrEqual(measure.box.right + 0.5);
+}
+const noSidewaysScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+for (const width of [320, 360]) {
+  test(`at ${width}px the big button keeps its words inside, also with text at 200%`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('/go/tojeong/');
+    await expect(appButton(page)).toHaveText(BUTTON);
+    const plain = await fit(appButton(page));
+    expectFits(plain, 'plain');
+    expect(plain.box.height).toBeGreaterThanOrEqual(56);
+    expect(await noSidewaysScroll(page)).toBe(true);
+    await enlarge(page);
+    const big = await fit(appButton(page));
+    expect(big.fontSize).toBeGreaterThanOrEqual(plain.fontSize * 2 - 0.5);
+    expectFits(big, '200%');
+    // 글이 여러 줄이 되어 단추가 커졌다(56px 고정이 아니다).
+    expect(big.box.height).toBeGreaterThan(plain.box.height);
+    expect(big.box.right).toBeLessThanOrEqual(width);
+    expect(await noSidewaysScroll(page)).toBe(true);
+    await expect(appButton(page)).toHaveText(BUTTON);
+  });
+}
+
+test('at 320px with text at 200% the share link turned into a big button also keeps its words inside', async ({ page }) => {
+  await trap(page);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/go/tojeong/');
+  await holdNavigation(page);
+  await appButton(page).click();
+  await expect(shareLink(page)).toHaveClass(STRONG, { timeout: 3000 });
+  expectFits(await fit(shareLink(page)), 'plain');
+  await enlarge(page);
+  const big = await fit(shareLink(page));
+  expectFits(big, '200%');
+  expect(big.box.height).toBeGreaterThanOrEqual(56);
+  expect(big.box.right).toBeLessThanOrEqual(320);
+  expectFits(await fit(appButton(page)), 'app 200%');
+  expect(await noSidewaysScroll(page)).toBe(true);
+});
+
+// T-261206-153 (리뷰 r10 결함 7): 공용 헤더·푸터가 없어 큰 단추가 첫 화면 위쪽에 온다. 「본문으로 건너뛰기」는 남는다.
+test('no shared header or footer; the skip link stays and the big button sits near the top', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/go/tojeong/');
+  await page.waitForLoadState('load');
+  await expect(page.locator('mb-header')).toHaveCount(0);
+  await expect(page.locator('mb-footer')).toHaveCount(0);
+  await expect(page.locator('a.skip-link[href="#main-content"]')).toHaveCount(1);
+  await expect(page.locator('main#main-content')).toHaveCount(1);
+  const [heading, button] = await Promise.all([page.locator('main h1').boundingBox(), appButton(page).boundingBox()]);
+  // 쪽 맨 위에는 제목뿐이다(헤더가 있으면 제목이 그 높이만큼 내려간다).
+  expect(heading.y).toBeLessThan(60);
+  expect(button.y + button.height).toBeLessThan(300);
+});
+
+// T-261206-153 (리뷰 r10 결함 7): PC 폭에서만 QR 그림과 한 줄 안내가 보인다. 폰 폭에서는 숨긴다. 가격 말은 없다.
+const qr = page => page.locator('main img[src="/qr/cheonwon-tojeong.svg"]');
+const QR_NOTE = '휴대폰 카메라로 찍으면 토스 앱에서 열려요';
+
+test('the QR picture shows on a 1280px screen with its one-line note, below the links', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const response = await page.goto('/go/tojeong/');
+  expect(response.status()).toBe(200);
+  await expect(qr(page)).toHaveCount(1);
+  await expect(qr(page)).toBeVisible();
+  await expect(qr(page)).toHaveAttribute('alt', '토스 앱에서 2027 신년 토정비결을 여는 QR');
+  await expect(qr(page)).toHaveAttribute('loading', 'lazy');
+  await expect(page.getByText(QR_NOTE)).toBeVisible();
+  // 그림이 실제로 읽혔고(깨진 그림 아님) 찍을 만한 크기다.
+  await expect.poll(() => qr(page).evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(appButton(page)).toBeVisible();
+  const [picture, share, button] = await Promise.all([qr(page).boundingBox(), shareLink(page).boundingBox(), appButton(page).boundingBox()]);
+  expect(picture.width).toBeGreaterThanOrEqual(120);
+  expect(Math.round(picture.width)).toBe(Math.round(picture.height));
+  expect(share.y + share.height).toBeLessThanOrEqual(picture.y);
+  expect(button.y + button.height).toBeLessThanOrEqual(picture.y);
+  const text = await page.locator('main').innerText();
+  expect(text).toContain(QR_NOTE);
+  expect(text).not.toMatch(/원/);
+  expect(await qr(page).getAttribute('alt')).not.toMatch(/원/);
+  expect(await noSidewaysScroll(page)).toBe(true);
+});
+
+test('the QR picture and its note are hidden on a 390px phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/go/tojeong/');
+  await expect(qr(page)).toHaveCount(1);
+  await expect(qr(page)).toBeHidden();
+  await expect(page.getByText(QR_NOTE)).toBeHidden();
+  const text = await page.locator('main').innerText();
+  expect(text).not.toContain(QR_NOTE);
+  expect(text).not.toMatch(/원/);
+  await expect(appButton(page)).toBeVisible();
+});
