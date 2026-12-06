@@ -56,3 +56,22 @@ test('결과 화면 ‘공유’는 iPhone 공유 화면으로만 넘기고 운�
   assert.match(share, /공유 화면/, 'UIActivityViewController');
   assert.match(share, /운영자는[^<.]*받지 않습니다/);
 });
+
+// T-261207-045: 기록 파일은 Library/Application Support(백업 제외 없음, noraechatgi main 688a686 lib/song_history.dart) — iPhone 백업에 들어간다.
+const storedSection = page.split('<h2>앱이 저장하는 정보</h2>')[1]?.split('<h2>')[0] ?? '';
+const storedParagraphs = [...storedSection.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+const backupParagraph = storedParagraphs.find((p) => /iCloud 백업[^<.]*컴퓨터 백업[^<.]*함께 들어갈 수 있습니다/.test(p));
+
+test('찾은 노래 기록을 이 iPhone ‘안에만’ 저장한다고 적지 않는다', () => {
+  assert.doesNotMatch(page, /안에만 저장/, 'Application Support 는 iCloud·컴퓨터 백업 대상이고 앱은 백업 제외를 하지 않는다');
+});
+
+test('‘앱이 저장하는 정보’ 문단은 기록 파일이 iCloud 백업·컴퓨터 백업에 들어갈 수 있다고 밝힌다', () => {
+  assert.ok(storedParagraphs.length > 0, '‘앱이 저장하는 정보’ 아래 문단이 있다');
+  assert.ok(backupParagraph, '‘앱이 저장하는 정보’ 문단 가운데 하나에 iCloud 백업·컴퓨터 백업 문장이 있다');
+});
+
+test('백업 문장과 같은 문단에서 운영자는 그 백업을 받지 않는다고 밝힌다', () => {
+  assert.ok(backupParagraph, '백업 문장이 든 문단이 있다');
+  assert.match(backupParagraph, /운영자는[^<.]*받지 않습니다/);
+});
