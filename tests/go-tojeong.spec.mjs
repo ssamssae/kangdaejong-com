@@ -15,7 +15,8 @@ const shareLink = page => page.locator('main a[data-go-to="share"]');
 
 // T-261206-059: visit-beacon Worker 규칙(claude-automations workers/visit-beacon/worker.mjs 의 BRIDGE_ROUTE)과 같은 정규식.
 // 이 밖의 경로는 Worker 가 404 로 끝내 숫자가 안 쌓인다. 모든 신호를 이 규칙으로 확인한다.
-const BRIDGE_ROUTE = /^\/go-tojeong\/(?:base|free)\/[A-Za-z0-9_-]{1,32}\/(?:app|share)$/;
+// T-261207-061: p 조각에 상품 직행 값 6개(gilil·ireum·gunghap·saju·samjae·sinnyeon)를 더한다. Worker 규칙은 다른 PR 이 같은 값 목록으로 바꾼다.
+const BRIDGE_ROUTE = /^\/go-tojeong\/(?:base|free|gilil|ireum|gunghap|saju|samjae|sinnyeon)\/[A-Za-z0-9_-]{1,32}\/(?:app|share)$/;
 
 // 신호 하나가 POST <BEACON>/<p>/<src>/<to> 꼴인지 본다 — 질의 없음·본문 없음·Worker 규칙 통과.
 function expectSignal(request, p, src, to, note) {
@@ -178,10 +179,84 @@ test('a missing or other p value leaves the button as before and sends the signa
   expectSignal(beacons[0], 'base', 'blog', 'share');
 });
 
+// T-261207-061: 상품 직행. ?p= 가 정확히 하나이고 아래 6개 중 하나면 큰 단추가 그 상품 첫 화면(intoss://cheonwon-tojeong/p/<값>)을 열고,
+//   두 신호의 p 조각이 그 값(/go-tojeong/<값>/<src>/<to>)이 된다. 공유 링크·QR 은 그대로(늘 미니앱 첫 화면).
+//   대소문자 다름·목록 밖 값(suri 등)·여러 개·빈 값·앞뒤 빈칸은 지금처럼 첫 화면·base 다.
+const PRODUCTS = ['gilil', 'ireum', 'gunghap', 'saju', 'samjae', 'sinnyeon'];
+const productApp = product => `${APP}/p/${product}`;
+
+for (const product of PRODUCTS) {
+  test(`?p=${product} points the big button at the ${product} product screen and sends one signal down /go-tojeong/${product}/<src>/app`, async ({ page }) => {
+    const beacons = await trap(page);
+    await page.goto(`/go/tojeong/?src=blog-${product}&p=${product}`);
+    await expect(appButton(page)).toHaveCount(1);
+    await expect(appButton(page)).toHaveAttribute('href', productApp(product));
+    await expect(shareLink(page)).toHaveAttribute('href', SHARE);
+    await page.waitForLoadState('networkidle');
+    expect(beacons).toHaveLength(0);
+    await holdNavigation(page);
+    await appButton(page).click();
+    await expectOneSignal(page, beacons, `${product} app`);
+    expectSignal(beacons[0], product, `blog-${product}`, 'app', product);
+  });
+
+  test(`?p=${product} share link still leaves for the share address and its signal goes to /go-tojeong/${product}/<src>/share`, async ({ page }) => {
+    const beacons = await trap(page);
+    await page.goto(`/go/tojeong/?src=blog-${product}&p=${product}`);
+    await expect(shareLink(page)).toHaveAttribute('href', SHARE);
+    await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
+    await expectOneSignal(page, beacons, `${product} share`);
+    expectSignal(beacons[0], product, `blog-${product}`, 'share', product);
+  });
+}
+
+test('a product value in other case, outside the list, given twice, empty or with a space falls back to the first screen and base', async ({ page }) => {
+  const beacons = await trap(page);
+  const cases = ['?p=GILIL', '?p=Ireum', '?p=suri', '?p=tojeong', '?p=gilil&p=ireum', '?p=gilil&p=gilil', '?p=ireum&p=free', '?p=gilil%20', '?p=%20gilil', '?p=gilil/', '?p=p/gilil', '?p='];
+  for (const query of cases) {
+    beacons.length = 0;
+    await page.goto(`/go/tojeong/${query}`);
+    await expect(appButton(page), query).toHaveAttribute('href', APP);
+    await expect(shareLink(page), query).toHaveAttribute('href', SHARE);
+    await holdNavigation(page);
+    await appButton(page).click();
+    await expect.poll(() => beacons.length, query).toBe(1);
+    expectSignal(beacons[0], 'base', 'unknown', 'app', query);
+  }
+});
+
+test('?p=<product> changes nothing else: same words, title, share link, canonical, robots and no price words', async ({ page }) => {
+  await page.goto('/go/tojeong/');
+  const plain = {
+    text: await page.locator('main').innerText(),
+    title: await page.title(),
+    description: await page.locator('meta[name="description"]').getAttribute('content'),
+  };
+  for (const product of PRODUCTS) {
+    await page.goto(`/go/tojeong/?src=blog&p=${product}`);
+    await expect(appButton(page), product).toHaveAttribute('href', productApp(product));
+    const text = await page.locator('main').innerText();
+    expect(text, product).toBe(plain.text);
+    expect(text, product).not.toMatch(/원/);
+    expect(await page.title(), product).toBe(plain.title);
+    await expect(page.locator('meta[name="description"]'), product).toHaveAttribute('content', plain.description);
+    await expect(shareLink(page), product).toHaveAttribute('href', SHARE);
+    await expect(page.locator('link[rel="canonical"]'), product).toHaveAttribute('href', 'https://kangdaejong.com/go/tojeong/');
+    await expect(page.locator('meta[name="robots"]'), product).toHaveAttribute('content', /noindex/);
+    // QR 은 늘 미니앱 첫 화면 그림이다.
+    await expect(page.locator('main img[src="/qr/cheonwon-tojeong.svg"]'), product).toHaveCount(1);
+  }
+});
+
 // T-261206-059: 유료·무료 길 × 이상한 src × 단추·공유 링크의 모든 신호가 Worker 규칙 경로에 맞고 질의가 없다.
+// T-261207-061: 상품 직행 값 6개와 그 이상한 꼴도 같이 본다.
 test('every signal path matches the visit-beacon Worker route rule and carries no query string', async ({ page }) => {
   const beacons = await trap(page);
-  const queries = ['', '?src=blog-01', '?src=<x>', `?src=${'a'.repeat(33)}`, `?src=${'A'.repeat(31)}9`, '?src=blog&p=free', '?src=blog&p=FREE', '?src=blog&p=paid&p=free', '?p=free'];
+  const queries = [
+    '', '?src=blog-01', '?src=<x>', `?src=${'a'.repeat(33)}`, `?src=${'A'.repeat(31)}9`, '?src=blog&p=free', '?src=blog&p=FREE', '?src=blog&p=paid&p=free', '?p=free',
+    '?src=blog-gilil&p=gilil', '?src=blog-ireum&p=ireum', '?src=blog&p=gunghap', '?src=blog&p=saju', '?src=blog&p=samjae', '?src=blog&p=sinnyeon', '?p=gilil&src=<x>',
+    '?src=blog&p=GILIL', '?src=blog&p=suri', '?src=blog&p=gilil&p=ireum', '?src=blog&p=gilil%20',
+  ];
   const sent = [];
   for (const query of queries) {
     beacons.length = 0;
@@ -228,6 +303,11 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('?p=free still ships the plain first-screen link in the built HTML', async ({ page }) => {
     await page.goto('/go/tojeong/?src=blog&p=free');
+    await expect(appButton(page)).toHaveAttribute('href', APP);
+  });
+  // T-261207-061: 상품 직행도 쪽 스크립트가 바꾼다. 스크립트가 없으면 첫 화면 링크 그대로다.
+  test('?p=gilil still ships the plain first-screen link in the built HTML', async ({ page }) => {
+    await page.goto('/go/tojeong/?src=blog-gilil&p=gilil');
     await expect(appButton(page)).toHaveAttribute('href', APP);
   });
 });
@@ -626,4 +706,33 @@ test('on a 390px phone the big button still leaves for intoss:// (the page does 
   await expect(appButton(page)).toHaveAttribute('href', APP);
   await expect(qrBox(page)).not.toHaveClass(QR_STRONG);
   await expectOneSignal(page, beacons, '390 app');
+});
+
+// T-261207-061: 상품 직행이어도 PC 폭 동작은 같다 — 이동을 막고 QR(늘 미니앱 첫 화면)을 강조한다. 신호 p 조각만 상품 값이다.
+test('on a 1280px screen ?p=gilil still points at the QR instead of opening intoss:// and sends one gilil signal', async ({ page }) => {
+  const beacons = await trap(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/go/tojeong/?src=blog-gilil&p=gilil');
+  await expect(appButton(page)).toHaveAttribute('href', productApp('gilil'));
+  await readPrevented(page, { hold: false });
+  await appButton(page).click();
+  expect(await page.evaluate(() => window.__prevented)).toEqual([true]);
+  await expect(page).toHaveURL(/\/go\/tojeong\/\?src=blog-gilil&p=gilil$/);
+  await expect(qrBox(page)).toHaveClass(QR_STRONG);
+  await expect(qr(page)).toBeVisible();
+  await expectOneSignal(page, beacons, '1280 gilil app');
+  expectSignal(beacons[0], 'gilil', 'blog-gilil', 'app');
+});
+
+// T-261207-061: 폰 폭에서 상품 직행 단추도 쪽이 막지 않고 intoss://cheonwon-tojeong/p/<값> 으로 넘어간다.
+test('on a 390px phone ?p=ireum still leaves for the ireum product screen (the page does not stop it)', async ({ page }) => {
+  const beacons = await trap(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/go/tojeong/?src=blog-ireum&p=ireum');
+  await readPrevented(page, { hold: true });
+  await appButton(page).click();
+  expect(await page.evaluate(() => window.__prevented)).toEqual([false]);
+  await expect(appButton(page)).toHaveAttribute('href', productApp('ireum'));
+  await expectOneSignal(page, beacons, '390 ireum app');
+  expectSignal(beacons[0], 'ireum', 'blog-ireum', 'app');
 });
