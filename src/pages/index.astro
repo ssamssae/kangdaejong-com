@@ -49,8 +49,6 @@ const jsonLd = {
   <mb-header active="home" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width" tabindex="-1">
     <section class="intro" aria-labelledby="intro-title">
-      {/* T-261207-057: 신년 철 토정 띠 한 줄 — 소개 칸 맨 위(main 첫 칸은 그대로 소개). 철 끝 뒤에는 보는 시점에 숨는다. */}
-      <TojeongSeasonBand />
       <p class="intro-label">만들고, 써 보고, 다듬어요.</p>
       <h1 id="intro-title">안녕하세요.<br/>만드는 사람 <span>강대종</span>이에요.</h1>
       <p class="intro-description">일할 때 필요한 도구부터 일상의 작은 앱까지.<br class="desktop-break"/> 직접 만들어 쓰는 것들을 이곳에 모았어요.</p>
@@ -113,6 +111,8 @@ const jsonLd = {
     {/* T-261129-019: 첫 화면 칸 순서 = 소개 → 만드는 도구 → 토스 미니앱 → 무료 웹 도구 → 생활에 가까운 앱 → 새로 쓴 책 → 만들며 배운 것 → 왕관. 카드·줄 모양은 앱 칸(.app-row)·목록 줄(.service-row)을 그대로 쓴다. */}
     <section id="miniapps" class="home-section" aria-labelledby="miniapps-title">
       <div class="section-title"><h2 id="miniapps-title">토스 미니앱</h2><span>토스 앱에서 설치 없이 바로 써요</span></div>
+      {/* T-261207-057: 신년 철 토정 띠 한 줄 — 첫 화면 맨 위는 스튜디오 소개만 두므로(T-261129-039) 토정 카드가 있는 이 칸의 제목 아래·카드 목록 앞에 둔다. 철 끝 뒤에는 보는 시점에 숨는다. */}
+      <TojeongSeasonBand />
       <div class="app-grid" data-mb-reveal>{miniApps.map(app => <article class="app-row" data-product-id={app.id}>{app.icon ? <img src={app.icon} srcset={srcsetFor(app)} alt="" width="48" height="48" loading="lazy" decoding="async"/> : <span class={app.letterColor ? 'app-letter app-letter--icon' : 'app-letter'} style={app.letterColor ? `--app-letter-bg:${app.letterColor}` : undefined} aria-hidden="true">{app.name.slice(0,1)}</span>}<div><h3>{app.name}</h3><p>{app.description}</p><div class="store-links"><a href={app.href} aria-label={`${app.name} 토스에서 열기`}>토스에서 열기 ↗</a></div></div></article>)}</div>
     </section>
     <section id="web-tools" class="home-section" aria-labelledby="web-tools-title">

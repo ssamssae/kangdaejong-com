@@ -1,8 +1,9 @@
-// T-261207-057: 회사 홈 첫 화면 신년 토정 띠 한 줄.
-//   ① 소개 칸 맨 위에 보이고 누르면 /go/tojeong/?src=home 으로 간다.
+// T-261207-057: 회사 홈 신년 토정 띠 한 줄.
+//   ① 토스 미니앱 칸 제목 바로 아래(카드 목록 앞)에 보이고 누르면 /go/tojeong/?src=home 으로 간다.
+//      첫 화면 맨 위 소개 칸에는 띠를 두지 않는다(T-261129-039: 첫 화면 맨 위는 스튜디오 소개만).
 //   ② 철 끝(2027-02-08T00:00:00+09:00)은 빌드 시점이 아니라 보는 시점 기준 — page.clock 으로 브라우저 시각을 바꿔 확인한다.
 //   ③ 자바스크립트가 꺼져 있어도 띠가 보인다.
-//   ④ 360px 폭에서 한 줄~두 줄 안에 들어가고 가로 넘침이 없다(첫 화면 사진은 시험 출력 폴더의 home-band-360.png).
+//   ④ 360px 폭에서 한 줄~두 줄 안에 들어가고 가로 넘침이 없다(띠로 스크롤한 화면 사진은 시험 출력 폴더의 home-band-360.png).
 //   ⑤ 영어 화면에서는 띠 글도 영어로 바뀌고, 한국어로 돌아오면 원래 글이 된다.
 import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,13 @@ const END = '2027-02-08T00:00:00+09:00';
 const HREF = '/go/tojeong/?src=home';
 const KO_TITLE = '2027 토정비결 · 토스에서 990원';
 const IN_SEASON = new Date('2026-12-07T10:00:00+09:00');
-const band = page => page.locator('#main-content .intro [data-tojeong-band]');
+const MINI_APP_COUNT = 8;
+const band = page => page.locator('#miniapps [data-tojeong-band]');
+// 띠가 들어가도 미니앱 칸 제목과 카드 8개는 그대로 남는다.
+const expectMiniAppsIntact = async page => {
+  await expect(page.locator('#miniapps-title')).toHaveText('토스 미니앱');
+  await expect(page.locator('#miniapps .app-row')).toHaveCount(MINI_APP_COUNT);
+};
 
 test.beforeEach(async ({ page }) => {
   // 공용 머리글(언어 단추)은 라이브가 아니라 이 저장소의 사본으로 띄운다.
@@ -21,13 +28,18 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
-test('band sits at the top of the intro and opens the tojeong bridge with src=home', async ({ page }) => {
+test('band sits right under the Toss mini apps title and opens the tojeong bridge with src=home', async ({ page }) => {
   await page.clock.setFixedTime(IN_SEASON);
   await page.goto('/');
   await expect(page.locator('#main-content > *').first()).toHaveClass(/intro/);
-  await expect(page.locator('#main-content .intro > *').first()).toHaveAttribute('data-tojeong-band', '');
+  await expect(page.locator('#main-content .intro [data-tojeong-band]')).toHaveCount(0);
+  await expect(page.locator('[data-tojeong-band]')).toHaveCount(1);
   await expect(band(page)).toHaveCount(1);
-  const link = page.getByRole('link', { name: new RegExp(KO_TITLE) });
+  await expect(page.locator('#miniapps > .section-title + *')).toHaveAttribute('data-tojeong-band', '');
+  await expect(page.locator('#miniapps > [data-tojeong-band] ~ .app-grid')).toHaveCount(1);
+  await expectMiniAppsIntact(page);
+  const link = page.locator('#miniapps').getByRole('link', { name: new RegExp(KO_TITLE) });
+  await link.scrollIntoViewIfNeeded();
   await expect(link).toBeVisible();
   await expect(link).toBeInViewport();
   await expect(link).toHaveAttribute('href', HREF);
@@ -52,6 +64,7 @@ for (const [label, time, shown] of [
   await page.clock.setFixedTime(time);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expectMiniAppsIntact(page);
   if (shown) {
     await expect(band(page)).toBeVisible();
   } else {
@@ -76,7 +89,9 @@ test('band fits one or two lines at 360px without horizontal overflow', async ({
   await page.clock.setFixedTime(IN_SEASON);
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
+  await band(page).scrollIntoViewIfNeeded();
   await expect(band(page)).toBeVisible();
+  await expect(band(page)).toBeInViewport();
   const lines = await band(page).evaluate(node => {
     const range = document.createRange();
     const tops = new Set();
