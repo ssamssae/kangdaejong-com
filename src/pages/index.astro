@@ -3,6 +3,7 @@ import '../styles/home-simple.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import InsightBanner from '../components/InsightBanner.astro';
 import ThroneBanner from '../components/ThroneBanner.astro';
+import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
 import { productIcon } from '../lib/product-icons.mjs';
 import { appStoreUrl } from '../lib/app-store-link.mjs';
 import { currentProjects } from '../data/project-versions';
@@ -48,6 +49,8 @@ const jsonLd = {
   <mb-header active="home" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width" tabindex="-1">
     <section class="intro" aria-labelledby="intro-title">
+      {/* T-261207-057: 신년 철 토정 띠 한 줄 — 소개 칸 맨 위(main 첫 칸은 그대로 소개). 철 끝 뒤에는 보는 시점에 숨는다. */}
+      <TojeongSeasonBand />
       <p class="intro-label">만들고, 써 보고, 다듬어요.</p>
       <h1 id="intro-title">안녕하세요.<br/>만드는 사람 <span>강대종</span>이에요.</h1>
       <p class="intro-description">일할 때 필요한 도구부터 일상의 작은 앱까지.<br class="desktop-break"/> 직접 만들어 쓰는 것들을 이곳에 모았어요.</p>

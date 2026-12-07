@@ -1,0 +1,50 @@
+---
+// T-261207-057: 회사 홈 첫 화면 맨 위 신년 토정 띠 한 줄. 누르면 토정 다리 쪽(/go/tojeong/)으로 가고 출처는 ?src=home 으로 남는다.
+//   다리 쪽은 src 를 /^[A-Za-z0-9_-]{1,32}$/ 로 받는다(src/pages/go/tojeong.astro) — home 은 규칙 안 값이다.
+// 철 끝(END)은 빌드 시점이 아니라 보는 시점으로 판정한다: 아래 인라인 스크립트가 브라우저 시각이 END 이후면 띠를 뺀다.
+//   자바스크립트가 꺼져 있으면 띠는 늘 보인다(철이 끝난 뒤 이 부품을 홈에서 빼는 정리는 따로 한다).
+// 990원 = 생일을 넣은 1년 풀이 값(src/data/now.ts·src/data/paid-services.mjs 와 같은 사실).
+// 영어 화면: 공용 사전(src/data/i18n-en.json) 대신 이 부품이 <html lang> 을 보고 글을 바꾼다.
+//   data-i18n-skip = 공용 전환(lang-toggle-core.js)이 이 띠의 글을 건드리지 않게 한다.
+// 색·모양·글자·간격은 공용 톤 값만 쓴다(인사이트 배너와 같은 연한 파란 면).
+const END = '2027-02-08T00:00:00+09:00';
+const HREF = '/go/tojeong/?src=home';
+const copy = {
+  ko: { title: '2027 토정비결 · 토스에서 990원', sub: '생일을 넣어 보는 2027년 한 해 풀이예요' },
+  en: { title: '2027 Tojeong Fortune · 990 won in Toss', sub: 'A 2027 year reading from your birthday' },
+};
+---
+<a class="tojeong-band" href={HREF} data-tojeong-band data-end={END} data-en-title={copy.en.title} data-en-sub={copy.en.sub} data-i18n-skip>
+  <span class="tojeong-band-copy">
+    <strong class="tojeong-band-title">{copy.ko.title}</strong>
+    <span class="tojeong-band-sub">{copy.ko.sub}</span>
+  </span>
+  <span class="tojeong-band-arrow" aria-hidden="true">→</span>
+</a>
+<script is:inline>
+(() => {
+  const band = document.querySelector('[data-tojeong-band]');
+  if (!band) return;
+  // 보는 시점의 브라우저 시각이 철 끝 이후면 띠를 뺀다.
+  if (Date.now() >= Date.parse(band.dataset.end)) { band.remove(); return; }
+  const title = band.querySelector('.tojeong-band-title');
+  const sub = band.querySelector('.tojeong-band-sub');
+  const ko = { title: title.textContent, sub: sub.textContent };
+  const en = { title: band.dataset.enTitle, sub: band.dataset.enSub };
+  const apply = () => {
+    const text = document.documentElement.lang === 'en' ? en : ko;
+    if (title.textContent !== text.title) title.textContent = text.title;
+    if (sub.textContent !== text.sub) sub.textContent = text.sub;
+  };
+  apply();
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
+
+<style>
+  .tojeong-band { display: flex; align-items: center; justify-content: space-between; gap: var(--tone-space-2); margin: 0 0 var(--tone-space-4); padding: var(--tone-space-2) var(--tone-space-3); background: var(--accent-tint); color: var(--accent-text); border-radius: var(--tone-radius-control); }
+  .tojeong-band-copy { display: flex; flex-direction: column; min-width: 0; }
+  .tojeong-band-title { font: var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font); word-break: keep-all; }
+  .tojeong-band-sub { color: var(--accent-text-3); font: var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font); word-break: keep-all; }
+  .tojeong-band-arrow { flex-shrink: 0; font-weight: var(--tone-weight-bold); }
+</style>
