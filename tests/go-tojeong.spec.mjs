@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test';
 // T-261205-015: 블로그·SNS 글에서 토스 미니앱 「2027 신년 토정비결」로 보내는 다리 쪽(/go/tojeong/).
 // 큰 단추 = intoss:// 링크(삼성 인터넷 실측: 웹 쪽 안 링크로 누르면 토스가 바로 열림), 그 아래 = 공유 링크.
 // 단추·링크를 누르면 v.kangdaejong.com/go-tojeong/<p>/<src>/<to> 로 질의 없는 내용 없는 신호를 보낸다(T-261206-059: 옛 ?src=…&to=… 질의 꼴 → 경로 꼴).
+// T-261207-065: 경로가 5조각 /<p>/<src>/<to>/<br> 이 된다. to 에 land(쪽을 열면 한 번)가 더해지고, br = 브라우저 종류 이름(naver·ios·samsung·chrome·other)이다.
 // 신호는 page.route 로 가로채 실제로 보내지 않는다.
 const APP = 'intoss://cheonwon-tojeong';
 const SHARE = 'https://tossminiapp.com/s/3E7LbGzi';
@@ -11,17 +12,23 @@ const BEACON = 'https://v.kangdaejong.com/go-tojeong';
 const BUTTON = '토스 앱 『2027 신년 토정비결』 열기';
 
 const appButton = page => page.getByRole('link', { name: BUTTON });
-const shareLink = page => page.locator('main a[data-go-to="share"]');
+const shareLink = page => page.locator('main .go-fallback a[data-go-to="share"]');
+// T-261207-065: 네이버 앱 안에서만 보이는 안내 한 줄·공유 주소 글자 링크 한 줄(같은 share 신호).
+const shareAddress = page => page.locator('main .go-naver-url a[data-go-to="share"]');
+const naverNote = page => page.locator('main .go-naver-note');
 
 // T-261206-059: visit-beacon Worker 규칙(claude-automations workers/visit-beacon/worker.mjs 의 BRIDGE_ROUTE)과 같은 정규식.
 // 이 밖의 경로는 Worker 가 404 로 끝내 숫자가 안 쌓인다. 모든 신호를 이 규칙으로 확인한다.
 // T-261207-061: p 조각에 상품 직행 값 6개(gilil·ireum·gunghap·saju·samjae·sinnyeon)를 더한다. Worker 규칙은 다른 PR 이 같은 값 목록으로 바꾼다.
-const BRIDGE_ROUTE = /^\/go-tojeong\/(?:base|free|gilil|ireum|gunghap|saju|samjae|sinnyeon)\/[A-Za-z0-9_-]{1,32}\/(?:app|share)$/;
+// T-261207-065: 신호 계약 5조각 — to 에 land 를 더하고 br(naver·samsung·chrome·ios·other) 조각을 붙인다. Worker 규칙은 다른 PR(T-261207-066)이 같은 꼴로 바꾼다.
+const BRIDGE_ROUTE = /^\/go-tojeong\/(?:base|free|gilil|ireum|gunghap|saju|samjae|sinnyeon)\/[A-Za-z0-9_-]{1,32}\/(?:land|app|share)\/(?:naver|samsung|chrome|ios|other)$/;
+// 시험 기본 기기(playwright.config 의 Pixel 7 = 안드로이드 크롬 UA)의 br.
+const DEFAULT_BR = 'chrome';
 
-// 신호 하나가 POST <BEACON>/<p>/<src>/<to> 꼴인지 본다 — 질의 없음·본문 없음·Worker 규칙 통과.
-function expectSignal(request, p, src, to, note) {
+// 신호 하나가 POST <BEACON>/<p>/<src>/<to>/<br> 꼴인지 본다 — 질의 없음·본문 없음·Worker 규칙 통과.
+function expectSignal(request, p, src, to, note, br = DEFAULT_BR) {
   const url = new URL(request.url());
-  expect(request.url(), note).toBe(`${BEACON}/${p}/${src}/${to}`);
+  expect(request.url(), note).toBe(`${BEACON}/${p}/${src}/${to}/${br}`);
   expect(url.search, note).toBe('');
   expect(url.pathname, note).toMatch(BRIDGE_ROUTE);
   expect(request.method(), note).toBe('POST');
@@ -35,11 +42,22 @@ async function expectOneSignal(page, beacons, note) {
   expect(beacons, note).toHaveLength(1);
 }
 
+// T-261207-065: 쪽을 열기만 해도 land 신호가 가므로, trap 을 안 쓰는 시험에서도 신호가 실제로 나가지 않게 기본으로 막는다.
+//   (뒤에 건 page.route 가 먼저 돈다 — trap·실패 시험의 가로채기가 이 기본보다 앞선다.)
+test.beforeEach(async ({ page }) => {
+  await page.route('https://v.kangdaejong.com/**', route => route.fulfill({ status: 204 }));
+});
+
 // 신호와 공유 링크 이동을 가로챈다. 바깥으로 나가는 요청은 없다.
+// T-261207-065: to 조각으로 나눠 담는다. beacons = 누름 신호(app·share — to 를 못 읽는 이상한 신호도 여기 들어가 꼴 검사에서 걸린다),
+//   beacons.lands = 도착(land) 신호. 누름 신호만 세는 시험은 그대로 beacons 를 센다.
 async function trap(page) {
   const beacons = [];
+  beacons.lands = [];
   await page.route('https://v.kangdaejong.com/**', route => {
-    beacons.push(route.request());
+    const request = route.request();
+    const to = new URL(request.url()).pathname.split('/')[4];
+    (to === 'land' ? beacons.lands : beacons).push(request);
     return route.fulfill({ status: 204 });
   });
   await page.route('https://tossminiapp.com/**', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>share</title>' }));
@@ -66,7 +84,7 @@ test('one big button opens the Toss mini app, the share link sits below it, no p
   expect(text).not.toMatch(/원/);
   expect(await page.title()).not.toMatch(/원/);
   await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /원/);
-  // 처음 열 때 신호를 보내지 않는다.
+  // 처음 열 때 쪽이 스스로 다른 곳(intoss:// 등)으로 넘어가지 않는다.
   expect(page.url()).toMatch(/\/go\/tojeong\/$/);
 });
 
@@ -79,7 +97,7 @@ test('bridge page stays out of search: robots noindex, own canonical, not in the
   expect(sitemap).not.toContain('go/tojeong');
 });
 
-test('pressing the button sends one bodiless signal to /go-tojeong/base/<src>/app, without cookies or referrer', async ({ page }) => {
+test('pressing the button sends one bodiless signal to /go-tojeong/base/<src>/app/<br>, without cookies or referrer', async ({ page }) => {
   const beacons = await trap(page);
   await page.goto('/go/tojeong/?src=blog-01');
   await page.waitForLoadState('networkidle');
@@ -89,7 +107,7 @@ test('pressing the button sends one bodiless signal to /go-tojeong/base/<src>/ap
   await expectOneSignal(page, beacons);
   const request = beacons[0];
   expectSignal(request, 'base', 'blog-01', 'app');
-  expect(request.url()).toBe('https://v.kangdaejong.com/go-tojeong/base/blog-01/app');
+  expect(request.url()).toBe('https://v.kangdaejong.com/go-tojeong/base/blog-01/app/chrome');
   const headers = await request.allHeaders();
   expect(headers.cookie).toBeUndefined();
   expect(headers.referer).toBeUndefined();
@@ -258,20 +276,27 @@ test('every signal path matches the visit-beacon Worker route rule and carries n
     '?src=blog&p=GILIL', '?src=blog&p=suri', '?src=blog&p=gilil&p=ireum', '?src=blog&p=gilil%20',
   ];
   const sent = [];
+  // T-261207-065: 보기마다 오는 land 신호도 같이 본다(보기 2번 × land 1 + 누름 1).
   for (const query of queries) {
     beacons.length = 0;
+    beacons.lands.length = 0;
     await page.goto(`/go/tojeong/${query}`);
     await holdNavigation(page);
     await appButton(page).click();
     await expect.poll(() => beacons.length, `${query} app`).toBe(1);
+    await expect.poll(() => beacons.lands.length, `${query} land 1`).toBe(1);
+    sent.push([`${query} land 1`, beacons.lands[0].url()]);
     sent.push([`${query} app`, beacons[0].url()]);
     beacons.length = 0;
+    beacons.lands.length = 0;
     await page.goto(`/go/tojeong/${query}`);
     await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
     await expect.poll(() => beacons.length, `${query} share`).toBe(1);
+    await expect.poll(() => beacons.lands.length, `${query} land 2`).toBe(1);
+    sent.push([`${query} land 2`, beacons.lands[0].url()]);
     sent.push([`${query} share`, beacons[0].url()]);
   }
-  expect(sent).toHaveLength(queries.length * 2);
+  expect(sent).toHaveLength(queries.length * 4);
   for (const [note, address] of sent) {
     const url = new URL(address);
     expect(url.origin, note).toBe('https://v.kangdaejong.com');
@@ -353,11 +378,15 @@ test('a new page view sends the app signal again', async ({ page }) => {
   const beacons = await trap(page);
   for (let view = 0; view < 2; view += 1) {
     beacons.length = 0;
+    beacons.lands.length = 0;
     await page.goto('/go/tojeong/?src=blog-01');
     await holdNavigation(page);
     await appButton(page).click();
     await appButton(page).click();
     await expectOneSignal(page, beacons, `view ${view}`);
+    // T-261207-065: land 도 보기마다 한 번이다.
+    expect(beacons.lands, `view ${view} land`).toHaveLength(1);
+    expectSignal(beacons.lands[0], 'base', 'blog-01', 'land', `view ${view} land`);
   }
 });
 
@@ -386,7 +415,7 @@ const timeStrong = page => page.evaluate(() => {
   document.addEventListener('click', event => {
     if (event.target.closest('a[data-go-to="app"]')) window.__pressedAt = performance.now();
   }, true);
-  const alt = document.querySelector('main a[data-go-to="share"]');
+  const alt = document.querySelector('main .go-fallback a[data-go-to="share"]');
   new MutationObserver(() => {
     if (!window.__strongAt && alt.classList.contains('go-strong')) window.__strongAt = performance.now();
   }).observe(alt, { attributes: true, attributeFilter: ['class'] });
@@ -735,4 +764,220 @@ test('on a 390px phone ?p=ireum still leaves for the ireum product screen (the p
   await expect(appButton(page)).toHaveAttribute('href', productApp('ireum'));
   await expectOneSignal(page, beacons, '390 ireum app');
   expectSignal(beacons[0], 'ireum', 'blog-ireum', 'app');
+});
+
+// T-261207-065: 도착(land) 신호 · 브라우저 종류(br) · 네이버 앱 안 큰 단추.
+//   쪽을 열면 land 신호가 같은 보기에서 한 번 간다. 누름 신호(app·share)는 지금처럼 to 별 첫 누름 한 번이다. 모두 5조각 /<p>/<src>/<to>/<br>.
+//   br 판정(navigator.userAgent, 위에서부터 먼저 맞는 것): NAVER( → naver · iPhone/iPad/iPod → ios · SamsungBrowser/ → samsung
+//   · Chrome/ 이 있고 「; wv)」가 없음 → chrome · 그 밖 → other. UA 원문·그 일부는 신호에 없다(주소가 계약 꼴과 글자까지 같다).
+const UAS = [
+  ['Naver app on Android', 'naver', 'Mozilla/5.0 (Linux; Android 14; SM-S921N Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.135 Mobile Safari/537.36 NAVER(inapp; search; 2000; 12.10.3)'],
+  ['Samsung Internet', 'samsung', 'Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36'],
+  ['Chrome on Android', 'chrome', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'],
+  ['Safari on iPhone', 'ios', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'],
+  ['Firefox on Android', 'other', 'Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0'],
+];
+// 규칙 순서(네이버가 iOS 보다 먼저)·「; wv)」 거름·iPad 를 보는 덧붙임 경우. land 의 br 만 본다.
+const MORE_UAS = [
+  ['Naver app on iPhone', 'naver', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 NAVER(inapp; search; 2000; 12.6.6)'],
+  ['an Android in-app web view', 'other', 'Mozilla/5.0 (Linux; Android 14; SM-S921N Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.135 Mobile Safari/537.36'],
+  ['Chrome on iPad', 'ios', 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1'],
+];
+const NAVER_NOTE = '네이버 앱에서는 토스가 바로 안 열릴 수 있어요. 아래 단추를 눌러 주세요.';
+
+for (const [name, br, userAgent] of UAS) {
+  test.describe(`${name} (br=${br})`, () => {
+    test.use({ userAgent });
+
+    test(`opening the page sends one land signal, then the first presses send one app and one share signal, all /<p>/<src>/<to>/${br}`, async ({ page }) => {
+      const beacons = await trap(page);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto('/go/tojeong/?src=blog-01');
+      expect(await page.evaluate(() => navigator.userAgent)).toBe(userAgent);
+      // 열기만 했을 때 = land 1개, 누름 신호 0개.
+      await expect.poll(() => beacons.lands.length, `${name} land`).toBe(1);
+      await page.waitForTimeout(300);
+      expect(beacons.lands).toHaveLength(1);
+      expect(beacons).toHaveLength(0);
+      expectSignal(beacons.lands[0], 'base', 'blog-01', 'land', `${name} land`, br);
+      const headers = await beacons.lands[0].allHeaders();
+      expect(headers.cookie).toBeUndefined();
+      expect(headers.referer).toBeUndefined();
+      // 큰 단추 두 번 = app 1개.
+      await holdNavigation(page);
+      await appButton(page).click();
+      await appButton(page).click();
+      await expectOneSignal(page, beacons, `${name} app`);
+      expectSignal(beacons[0], 'base', 'blog-01', 'app', `${name} app`, br);
+      // 대안 링크 두 번 = share 1개. land 는 그대로 1개다.
+      await shareLink(page).click();
+      await shareLink(page).click();
+      await expect.poll(() => beacons.length, `${name} share`).toBe(2);
+      await page.waitForTimeout(300);
+      expect(beacons).toHaveLength(2);
+      expectSignal(beacons[1], 'base', 'blog-01', 'share', `${name} share`, br);
+      expect(beacons.lands).toHaveLength(1);
+      for (const request of [...beacons.lands, ...beacons]) {
+        const url = new URL(request.url());
+        expect(url.pathname, name).toMatch(BRIDGE_ROUTE);
+        expect(url.pathname.split('/'), name).toHaveLength(6);
+      }
+    });
+
+    if (br === 'naver') {
+      test('the share link is a big button from the start, with the note above it and the address line below it', async ({ page }) => {
+        await trap(page);
+        await page.setViewportSize({ width: 360, height: 780 });
+        await page.goto('/go/tojeong/?src=blog-01');
+        // 아무것도 누르기 전에 이미 큰 단추 꼴이다.
+        await expect(shareLink(page)).toHaveClass(STRONG);
+        await expect(shareLink(page)).toBeVisible();
+        await expect(shareLink(page)).toHaveAttribute('href', SHARE);
+        await expect(naverNote(page)).toBeVisible();
+        await expect(naverNote(page)).toHaveText(NAVER_NOTE);
+        await expect(shareAddress(page)).toHaveCount(1);
+        await expect(shareAddress(page)).toBeVisible();
+        await expect(shareAddress(page)).toHaveText(SHARE);
+        await expect(shareAddress(page)).toHaveAttribute('href', SHARE);
+        // 주소 글자 줄은 글자 링크 그대로다(큰 단추 꼴 아님).
+        await expect(shareAddress(page)).not.toHaveClass(STRONG);
+        // 큰 단추(intoss://)는 그대로 맨 위에 있다.
+        await expect(appButton(page)).toHaveAttribute('href', APP);
+        const [button, note, share, address] = await Promise.all([appButton(page), naverNote(page), shareLink(page), shareAddress(page)].map(el => el.boundingBox()));
+        expect(button.y + button.height).toBeLessThanOrEqual(note.y);
+        expect(note.y + note.height).toBeLessThanOrEqual(share.y);
+        expect(share.y + share.height).toBeLessThanOrEqual(address.y);
+        // 큰 단추와 같은 폭의 단추 꼴이다.
+        expect(Math.round(share.width)).toBe(Math.round(button.width));
+        expect(share.height).toBeGreaterThanOrEqual(44);
+        expect(address.height).toBeGreaterThanOrEqual(44);
+        const text = await page.locator('main').innerText();
+        expect(text).toContain(NAVER_NOTE);
+        expect(text).toContain(SHARE);
+        expect(text).not.toMatch(/원/);
+        expect(await noSidewaysScroll(page)).toBe(true);
+      });
+
+      test('the address line sends the one share signal and leaves for the share address', async ({ page }) => {
+        const beacons = await trap(page);
+        await page.goto('/go/tojeong/?src=blog-01');
+        await Promise.all([page.waitForURL(SHARE), shareAddress(page).click()]);
+        await expectOneSignal(page, beacons, 'address line');
+        expectSignal(beacons[0], 'base', 'blog-01', 'share', 'address line', 'naver');
+      });
+
+      test('the address line and the big-button share link share one share signal per page view', async ({ page }) => {
+        const beacons = await trap(page);
+        await page.goto('/go/tojeong/?src=blog-01');
+        await holdNavigation(page);
+        await shareLink(page).click();
+        await shareAddress(page).click();
+        await expectOneSignal(page, beacons, 'share link + address line');
+        expectSignal(beacons[0], 'base', 'blog-01', 'share', 'share link + address line', 'naver');
+      });
+
+      test('after pressing the big button and waiting 2.5 seconds, only the share link is a big button; the address line stays a text link', async ({ page }) => {
+        await trap(page);
+        await page.setViewportSize({ width: 360, height: 780 });
+        await page.goto('/go/tojeong/?src=blog-01');
+        await holdNavigation(page);
+        await appButton(page).click();
+        await page.waitForTimeout(WAIT_MS + 500);
+        await expect(shareLink(page)).toHaveClass(STRONG);
+        await expect(shareAddress(page)).not.toHaveClass(STRONG);
+        await expect(shareAddress(page)).toBeVisible();
+      });
+
+      test('a failing signal leaves the Naver screen as it is', async ({ page }) => {
+        await page.route('https://v.kangdaejong.com/**', route => route.abort('connectionrefused'));
+        await page.route('https://tossminiapp.com/**', route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>share</title>' }));
+        await page.goto('/go/tojeong/?src=blog-01');
+        await expect(shareLink(page)).toHaveClass(STRONG);
+        await expect(naverNote(page)).toBeVisible();
+        await expect(shareAddress(page)).toBeVisible();
+        await expect(appButton(page)).toHaveAttribute('href', APP);
+        await Promise.all([page.waitForURL(SHARE), shareLink(page).click()]);
+      });
+    } else {
+      test('the screen stays as before: no note, no address line, a plain share link until the big button is pressed', async ({ page }) => {
+        await trap(page);
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto('/go/tojeong/?src=blog-01');
+        await expect(shareLink(page)).toBeVisible();
+        await expect(shareLink(page)).not.toHaveClass(STRONG);
+        await expect(naverNote(page)).toBeHidden();
+        await expect(shareAddress(page)).toHaveCount(1);
+        await expect(shareAddress(page)).toBeHidden();
+        const text = await page.locator('main').innerText();
+        expect(text).not.toContain(NAVER_NOTE);
+        expect(text).not.toContain(SHARE);
+        // 큰 단추를 누르고 2.5초 뒤 큰 단추 꼴이 되는 것은 대안 링크뿐이고, 주소 글자 줄은 숨은 채 그대로다.
+        await holdNavigation(page);
+        await appButton(page).click();
+        await expect(shareLink(page)).toHaveClass(STRONG, { timeout: WAIT_MS + 1500 });
+        await expect(shareAddress(page)).toBeHidden();
+        await expect(shareAddress(page)).not.toHaveClass(STRONG);
+      });
+    }
+  });
+}
+
+for (const [name, br, userAgent] of MORE_UAS) {
+  test.describe(`${name} (br=${br})`, () => {
+    test.use({ userAgent });
+    test(`the land signal carries br=${br}`, async ({ page }) => {
+      const beacons = await trap(page);
+      await page.goto('/go/tojeong/?src=blog-01');
+      await expect.poll(() => beacons.lands.length, name).toBe(1);
+      expectSignal(beacons.lands[0], 'base', 'blog-01', 'land', name, br);
+    });
+  });
+}
+
+test('the land signal follows the same p and src rules as the press signals', async ({ page }) => {
+  const beacons = await trap(page);
+  for (const [query, p, src] of [
+    ['?src=blog-01', 'base', 'blog-01'],
+    ['?src=blog&p=free', 'free', 'blog'],
+    ['?src=blog-gilil&p=gilil', 'gilil', 'blog-gilil'],
+    ['?src=blog&p=sinnyeon', 'sinnyeon', 'blog'],
+    ['?p=GILIL&src=<x>', 'base', 'unknown'],
+    ['', 'base', 'unknown'],
+  ]) {
+    beacons.lands.length = 0;
+    await page.goto(`/go/tojeong/${query}`);
+    await expect.poll(() => beacons.lands.length, query).toBe(1);
+    expectSignal(beacons.lands[0], p, src, 'land', query);
+  }
+});
+
+test('the land signal goes out once per page view even at PC width, and the page never sends the old 4-part path', async ({ page }) => {
+  const beacons = await trap(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/go/tojeong/?src=blog-01');
+  await expect.poll(() => beacons.lands.length).toBe(1);
+  await appButton(page).click();
+  await shareLink(page).evaluate(el => el.addEventListener('click', event => event.preventDefault(), { once: true }));
+  await shareLink(page).click();
+  await expect.poll(() => beacons.length).toBe(2);
+  await page.waitForTimeout(300);
+  expect(beacons.lands).toHaveLength(1);
+  expect(beacons).toHaveLength(2);
+  expectSignal(beacons.lands[0], 'base', 'blog-01', 'land');
+  expectSignal(beacons[0], 'base', 'blog-01', 'app');
+  expectSignal(beacons[1], 'base', 'blog-01', 'share');
+});
+
+test.describe('without JavaScript (T-261207-065)', () => {
+  test.use({ javaScriptEnabled: false, userAgent: UAS[0][2] });
+  test('the Naver note and address line stay hidden and no signal goes out', async ({ page }) => {
+    const beacons = await trap(page);
+    await page.goto('/go/tojeong/?src=blog-01');
+    await expect(naverNote(page)).toBeHidden();
+    await expect(shareAddress(page)).toBeHidden();
+    await expect(shareLink(page)).toBeVisible();
+    await page.waitForTimeout(300);
+    expect(beacons).toHaveLength(0);
+    expect(beacons.lands).toHaveLength(0);
+  });
 });
