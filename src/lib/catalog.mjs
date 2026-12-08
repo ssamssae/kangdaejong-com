@@ -123,11 +123,11 @@ export function featuredActions(p) {
     ...(p.guides || []).map((g) => ({ label: g.name, href: guideHref(g.href) })),
     ...(p.links.page ? [{ label: p.kind === 'service' ? '서비스 안내' : '안내', href: p.links.page }] : []),
     ...(p.links.toss && cta.href !== p.links.toss ? [{ label: '토스에서 열기', href: p.links.toss }] : []),
-    ...(p.links.appStoreId ? [{ label: 'App Store', href: appStoreHref(p.links.appStoreId), aria: `${p.name} App Store` }] : []),
-    ...(p.links.playPackage ? [{ label: 'Google Play', href: playHref(p.links.playPackage), aria: `${p.name} Google Play` }] : []),
-  ];
+    ...(p.links.appStoreId ? [{ label: 'App Store', href: appStoreHref(p.links.appStoreId) }] : []),
+    ...(p.links.playPackage ? [{ label: 'Google Play', href: playHref(p.links.playPackage) }] : []),
+  ].map((l) => ({ ...l, aria: `${p.name} ${l.label}` }));
   // 홈 카드는 짧게: 작은 링크는 앞에서 3개까지(나머지 스토어·안내 링크는 /products/ 한 줄에 다 있다).
-  return { cta, links: links.slice(0, 3) };
+  return { cta: { ...cta, aria: `${p.name} ${cta.label}` }, links: links.slice(0, 3) };
 }
 
 const KIND_LABEL = { toss: '토스 미니앱', service: '웹 서비스', app: '휴대폰 앱', web: '무료 웹 도구', tool: '공개 도구', book: '책', content: '콘텐츠' };

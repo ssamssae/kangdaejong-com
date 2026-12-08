@@ -20,14 +20,16 @@ const retired = all.find((g) => g.key === 'retired');
       <p class="intro-label">제품</p>
       <h1 id="products-title">만든 것 전부</h1>
       <p class="lead">지금 운영하는 {c.live}개와 접은 {c.retired}개를 한곳에 모았어요. 눌러서 바로 써 보세요.</p>
-      <ul class="chip-nav" aria-label="제품 갈래">
-        {all.map((g) => <li><a href={`#${g.key}`}>{g.title}<span>{g.items.length}</span></a></li>)}
-      </ul>
+      <nav aria-label="제품 갈래">
+        <ul class="chip-nav">
+          {all.map((g) => <li><a href={`#${g.key}`}>{g.title} <span>{g.items.length}</span></a></li>)}
+        </ul>
+      </nav>
     </section>
 
     {live.map((g) => (
       <section id={g.key} class="p-group" aria-labelledby={`${g.key}-title`}>
-        <div class="p-group-head"><h2 id={`${g.key}-title`}>{g.title}<span>{g.items.length}</span></h2></div>
+        <div class="p-group-head"><h2 id={`${g.key}-title`}>{g.title} <span>{g.items.length}</span></h2></div>
         <p class="p-group-lead">{g.lead}</p>
         <div class="p-list">{g.items.map((p) => <ProductRow p={p} group={g.key} />)}</div>
         {g.key === 'open-tools' && (
@@ -43,13 +45,13 @@ const retired = all.find((g) => g.key === 'retired');
 
     <section id="retired" class="p-group" aria-labelledby="retired-title">
       <span id="retired-products" class="anchor-alias"></span>
-      <div class="p-group-head"><h2 id="retired-title">{retired.title}<span>{retired.items.length}</span></h2></div>
+      <div class="p-group-head"><h2 id="retired-title">{retired.title} <span>{retired.items.length}</span></h2></div>
       <p class="p-group-lead">{retired.lead} 왜 접었는지도 적어 둬요.</p>
       <details class="mb-faq p-fold" data-retired-fold>
         <summary>접은 것 {retired.items.length}개 보기</summary>
         <div class="p-list">{retired.items.map((p) => <ProductRow p={p} group="retired" />)}</div>
       </details>
-      <a class="p-more" href="/now/">해 본 것·매출까지 보기 →</a>
+      <a class="p-more" href="/now/">해 본 것·매출까지 보기<span aria-hidden="true"> →</span></a>
     </section>
   </main>
   <script>

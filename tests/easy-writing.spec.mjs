@@ -28,7 +28,7 @@ for (const width of [390, 1440]) test(`products lists the 쉬운 글 검사기 C
   const card = page.locator('#open-tools .p-row[data-product-id="easy-writing"]');
   await expect(card.locator('h3')).toHaveText('쉬운 글 검사기');
   await expect(card.locator('.p-line')).toHaveText(entry.oneLine);
-  await expect(card.locator('.p-meta')).toContainText(entry.price);
+  await expect(card.locator('.p-meta').first()).toContainText(entry.price);
   const link = card.getByRole('link', { name: '쉬운 글 검사기 크롬 웹스토어에서 받기' });
   await expect(link).toHaveAttribute('href', 'https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol');
   const icon = card.locator('img.p-mark');

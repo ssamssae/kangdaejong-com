@@ -17,7 +17,8 @@ const picks = featured();
 // 숫자 기준일 = 이 판을 만든 날(KST). 숫자는 빌드할 때 정본에서 센다.
 const asOf = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
 const roads = [
-  { key: 'products', title: '제품', href: '/products/', line: '앱·웹 도구·공개 도구를 한곳에', meta: '운영 중', n: c.live },
+  // 숫자는 아래 숫자 줄 한 곳에만 둔다(갈림길에 같은 44를 되풀이하지 않는다 — design-audit 12/08).
+  { key: 'products', title: '제품', href: '/products/', line: '만든 것을 갈래별로 모았어요', meta: '토스·스토어·웹·공개 도구' },
   { key: 'now', title: '지금까지', href: '/now/', line: '해 본 것, 접은 것, 매출', meta: '접은 것', n: c.retired },
   { key: 'organization', title: '회사', href: '/organization/', line: '조직도와 일하는 방식', meta: '사람 1명 · AI 일꾼' },
   { key: 'work', title: '기록', href: 'https://kangdaejong.com/work/', line: '작업일지·뉴스레터·인사이트', meta: '날마다 적어요' },
@@ -61,6 +62,9 @@ const jsonLd = {
       </ul>
     </nav>
 
+    {/* T-261207-057 신년 토정 띠(src=home) — 대표 제품 칸 안에 두면 바로 아래 토정 카드와 겹쳐 「대표 4개」로 읽혀서(design-audit 12/08) 갈림길 바로 아래로 옮겼다. */}
+    <div class="season-slot"><TojeongSeasonBand /></div>
+
     <section class="stats-row" aria-labelledby="stats-title">
       <h2 id="stats-title" class="anchor-alias">숫자 한눈</h2>
       <dl class="stat-grid">
@@ -68,23 +72,23 @@ const jsonLd = {
         <div><dt>토스 미니앱</dt><dd>{c.toss}</dd></div>
         <div><dt>스토어 앱</dt><dd>{c.store}</dd></div>
       </dl>
-      <div class="stats-foot"><p><time>{asOf}</time> <span>기준 · 제품 목록에서 자동으로 세요</span></p><a href="/now/">지금까지 보기 →</a></div>
+      <div class="stats-foot"><p><time>{asOf}</time> <span>기준 · 제품 목록에서 자동으로 세요</span></p></div>
     </section>
 
     <section id="projects" class="home-section home-feat" aria-labelledby="projects-title">
       <div class="section-title"><h2 id="projects-title">대표 제품</h2><span>지금 힘을 싣는 것</span></div>
-      <TojeongSeasonBand />
       <div class="feat-list">
         {picks.map((p) => {
           const { cta, links } = featuredActions(p);
           return (
             <article class="feat-card mb-card" data-product-id={p.id}>
-              <div class="feat-top"><ProductMark p={p} lazy={false} /><span class="mb-chip">{kindLabel(p)}</span></div>
+              <div class="feat-top"><ProductMark p={p} /><span class="mb-chip">{kindLabel(p)}</span></div>
               <h3>{p.name}</h3>
               <p class="p-line">{p.oneLine}</p>
               {p.price && <p class="p-meta">{p.price}</p>}
-              <a class="mb-btn mb-btn--primary feat-cta" href={cta.href}>{cta.label} <span aria-hidden="true">↗</span></a>
               {links.length > 0 && <div class="p-actions">{links.map((l) => <a href={l.href} aria-label={l.aria}>{l.label}<span aria-hidden="true">{l.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
+              {/* 큰 단추는 카드 맨 아래 — 세 카드의 단추 높이가 맞는다. */}
+              <a class="mb-btn mb-btn--primary feat-cta" href={cta.href} aria-label={cta.aria}>{cta.label} <span aria-hidden="true">↗</span></a>
             </article>
           );
         })}

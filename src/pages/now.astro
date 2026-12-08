@@ -112,6 +112,8 @@ const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "
 .state li+li,.lessons li+li{margin-top:var(--tone-space-1)}
 @media(max-width:760px){
 .stat-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2)}
+/* 다섯째 칸이 혼자 남지 않게 두 칸을 다 쓴다(design-audit 12/08). */
+.stat:last-child:nth-child(odd){grid-column:1/-1}
 .block{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}
 /* 760px 아래: 표를 줄마다 카드로 접는다 — 칸 이름은 data-label 로 앞에 붙인다. 가로로 넘치지 않는다. */
 .fold-table,.fold-table tbody,.fold-table tr,.fold-table th,.fold-table td{display:block;width:auto}
