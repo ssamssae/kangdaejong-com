@@ -3,14 +3,16 @@ import {appSupport} from '../src/data/app-support.mjs';
 import {paidServices} from '../src/data/paid-services.mjs';
 import {handleProductRequest,GUIDE_NAMES} from '../workshop-router/product-guides.mjs';
 
-for(const [id,support] of Object.entries(appSupport))test(`${id}: home entry, privacy and saved web-app origin survive language changes`,async({page,context})=>{
-  await page.goto('/');
-  const row=page.locator(`[data-product-id="${id}"]`);
-  await row.getByRole('link',{name:/앱 안내와 지원/}).click();
+// T-261208-062: 앱 줄은 홈에서 /products/#apps 로 옮겼다. 지원 쪽이 새로 생긴 다섯 앱(한줄일기·모여요·할일요·통역요·말해줘)은 옛 웹 버전이 없다.
+for(const [id,support] of Object.entries(appSupport))test(`${id}: products entry, privacy and saved web-app origin survive language changes`,async({page,context})=>{
+  await page.goto('/products/');
+  const row=page.locator(`#apps [data-product-id="${id}"]`);
+  await row.getByRole('link',{name:/앱 안내·지원/}).click();
   await expect(page).toHaveURL(new RegExp(`/apps/${support.slug}/$`));
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',`https://kangdaejong.com/apps/${support.slug}/`);
-  await expect(page.locator('[data-app-web]')).toHaveAttribute('href',support.web);
-  await expect(page.locator('[data-app-privacy]')).toHaveAttribute('href',support.privacy);
+  if(support.web)await expect(page.locator('[data-app-web]')).toHaveAttribute('href',support.web);
+  else await expect(page.locator('[data-app-web]')).toHaveCount(0);
+  if(support.privacy)await expect(page.locator('[data-app-privacy]')).toHaveAttribute('href',support.privacy);
   if(support.iosPrivacy)await expect(page.getByRole('link',{name:'iOS 개인정보처리방침 ↗'})).toHaveAttribute('href',support.iosPrivacy);
   const koreanTitle=await page.title();
   await page.getByRole('button',{name:'EN',exact:true}).click();
@@ -22,6 +24,7 @@ for(const [id,support] of Object.entries(appSupport))test(`${id}: home entry, pr
   await page.getByRole('button',{name:'한국어',exact:true}).click();
   await expect(page).toHaveTitle(koreanTitle);
   // Navigation is intercepted before loading the real app; no saved data is touched.
+  if(!support.web)return;
   await context.route(support.web,route=>route.fulfill({body:'Existing web app'}));
   await page.locator('[data-app-web]').click();
   await expect(page).toHaveURL(support.web);
@@ -33,7 +36,7 @@ for(const [id,choice,saved,storageBlocked] of [
   ['yakmeokja','en',null,true],
 ])test(`${id}: first language choice survives a delayed translation module`,async({page})=>{
   const support=appSupport[id];
-  await page.goto('/');
+  await page.goto('/products/');
   if(saved)await page.evaluate(value=>localStorage.setItem('mb-lang',value),saved);
   if(storageBlocked)await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage unavailable','SecurityError');}}));
   let release;
@@ -45,7 +48,7 @@ for(const [id,choice,saved,storageBlocked] of [
     await route.continue();
   });
   try{
-    await page.locator(`[data-product-id="${id}"] a[href="/apps/${support.slug}/"]`).click({noWaitAfter:true});
+    await page.locator(`#apps [data-product-id="${id}"] a[href="/apps/${support.slug}/"]`).click({noWaitAfter:true});
     await expect(page).toHaveURL(new RegExp(`/apps/${support.slug}/$`));
     await expect.poll(()=>moduleRequested).toBe(true);
     if(choice==='ko')await page.getByRole('button',{name:'EN',exact:true}).click();

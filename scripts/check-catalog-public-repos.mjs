@@ -8,7 +8,7 @@
 //   node scripts/check-catalog-public-repos.mjs --json repos.json [--catalog <catalog.json>]
 // 플래그 없음: 종료 0 = 모두 덮임 · 1 = 빠진 저장소 있음(이름을 한 줄씩) · 2 = 입력 오류.
 // --json: catalog 대조에 더해 /now/ 빠짐과 빈 링크를 stdout JSON 한 개로 낸다.
-//   /now/ 「하는 중」 목록 = 같은 catalog 의 show.now 줄(T-261208-062 U1 — 전에는 src/data/now.ts 글을 읽었다).
+//   /now/ 「하는 중」 목록 = 같은 catalog 에서 src/lib/catalog.mjs nowItems() 가 고른 줄(T-261208-062 — 전에는 src/data/now.ts 글을 읽었다).
 //   키 = missingCatalog, missingNow, emptyHref, staleNowEmptyHref, ok.
 //   종료 0 = 네 배열이 모두 빔 · 1 = 하나라도 있음 · 2 = 입력 오류.
 import fs from 'node:fs';
@@ -81,7 +81,7 @@ function catalogNamesByRepo(catalog) {
   return names;
 }
 
-// /now/ 「하는 중」 칸 = catalog show.now 줄을 편 목록({name, line, status, href}). 줄이 없으면 입력 오류다.
+// /now/ 「하는 중」 칸 = catalog 에서 nowItems() 가 고른 줄을 편 목록({name, line, status, href}). 줄이 없으면 입력 오류다.
 export function nowItems(catalog) {
   return catalogNowItems(catalog?.products || []);
 }
@@ -126,7 +126,7 @@ function main(argv) {
   const has = flag => { const i = args.indexOf(flag); if (i < 0) return false; args.splice(i, 1); return true; };
   const catalogPath = take('--catalog') || DEFAULT_CATALOG;
   const ignorePath = take('--ignore') || DEFAULT_IGNORE;
-  if (args.includes('--now')) { console.error('check-catalog-public-repos: --now is gone — the /now/ list is read from the catalog show.now rows (T-261208-062)'); return 2; }
+  if (args.includes('--now')) { console.error('check-catalog-public-repos: --now is gone — the /now/ list is read from the catalog live rows (T-261208-062)'); return 2; }
   const json = has('--json');
   const input = args[0] && args[0] !== '-' ? args[0] : 0; // 0 = stdin
   let result;

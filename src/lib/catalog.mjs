@@ -92,8 +92,8 @@ export const platformLabel = (p) => (p.platforms || []).map((x) => PLATFORM[x]).
 // /products/ 한 줄의 단추. 묶음마다 그 묶음에 맞는 단추를 먼저 둔다. web 주소에는 src 꼬리표를 붙여 유입을 센다.
 export function actionsFor(p, groupKey, { src = 'kdj-products' } = {}) {
   const out = [];
-  const add = (key, label, extra = {}) => { const href = hrefOf(p, key); if (href && !out.some((a) => a.href === href)) out.push({ key, label, href, ...extra }); };
-  const web = () => { if (p.links?.web) out.push({ key: 'web', label: p.kind === 'content' ? '보러 가기' : '웹에서 열기', href: p.links.web.startsWith('/') ? p.links.web : withSrc(p.links.web, groupKey === 'web-tools' ? 'kdj-tools' : src) }); };
+  const add = (key, label, extra = {}) => { const href = hrefOf(p, key); if (href && !out.some((a) => a.href === href)) out.push({ key, label, href, label2: `${p.name} ${label}`, ...extra }); };
+  const web = () => { if (p.links?.web) out.push({ key: 'web', label: p.kind === 'content' ? '보러 가기' : '웹에서 열기', label2: `${p.name} ${p.kind === 'content' ? '보러 가기' : '웹에서 열기'}`, href: p.links.web.startsWith('/') ? p.links.web : withSrc(p.links.web, groupKey === 'web-tools' ? 'kdj-tools' : src) }); };
   if (groupKey === 'miniapps') add('toss', '토스에서 열기');
   if (groupKey === 'apps') { add('appStoreId', 'App Store', { label2: `${p.name} App Store` }); add('playPackage', 'Google Play', { label2: `${p.name} Google Play` }); }
   if (groupKey === 'web-tools' || p.kind === 'service' || p.kind === 'content') web();
@@ -101,7 +101,7 @@ export function actionsFor(p, groupKey, { src = 'kdj-products' } = {}) {
     if (p.links?.store) add('store', '크롬 웹스토어에서 받기');
     if (p.links?.page) add('page', '알아보기');
     if (p.links?.guide) add('guide', '설치 안내');
-    else if (p.id.startsWith('bridge-') && BRIDGE_GUIDES.has(p.id)) out.push({ key: 'guide', label: '설치 안내', href: `/product/${p.repo.split('/').pop()}/` });
+    else if (p.id.startsWith('bridge-') && BRIDGE_GUIDES.has(p.id)) out.push({ key: 'guide', label: '설치 안내', label2: `${p.name} 설치 안내`, href: `/product/${p.repo.split('/').pop()}/` });
     add('release', '받기');
     if (!p.links?.release && !p.links?.store) add('repo', 'GitHub에서 보기');
   }
@@ -126,7 +126,8 @@ export function featuredActions(p) {
     ...(p.links.appStoreId ? [{ label: 'App Store', href: appStoreHref(p.links.appStoreId), aria: `${p.name} App Store` }] : []),
     ...(p.links.playPackage ? [{ label: 'Google Play', href: playHref(p.links.playPackage), aria: `${p.name} Google Play` }] : []),
   ];
-  return { cta, links };
+  // 홈 카드는 짧게: 작은 링크는 앞에서 3개까지(나머지 스토어·안내 링크는 /products/ 한 줄에 다 있다).
+  return { cta, links: links.slice(0, 3) };
 }
 
 const KIND_LABEL = { toss: '토스 미니앱', service: '웹 서비스', app: '휴대폰 앱', web: '무료 웹 도구', tool: '공개 도구', book: '책', content: '콘텐츠' };

@@ -19,7 +19,7 @@ const meta = group === 'retired'
     {group === 'retired' && <p class="p-why">{p.retiredReason}</p>}
     {meta.length > 0 && <p class="p-meta">{meta.join(' · ')}</p>}
     {main.length > 0 && <div class="p-actions">{main.map((a) => a.pdf
-      ? <><a href={a.href} target="_blank" rel="noopener" type="application/pdf">{a.label}<span aria-hidden="true"> ↗</span></a><a href={a.href} download={a.href.split('/').pop()} type="application/pdf" aria-label={`${p.name} PDF 내려받기`}>PDF 내려받기<span aria-hidden="true"> ⤓</span></a></>
+      ? <><a href={a.href} target="_blank" rel="noopener" type="application/pdf" aria-label={a.label2}>{a.label}<span aria-hidden="true"> ↗</span></a><a href={a.href} download={a.href.split('/').pop()} type="application/pdf" aria-label={`${p.name} PDF 내려받기`}>PDF 내려받기<span aria-hidden="true"> ⤓</span></a></>
       : <a href={a.href} aria-label={a.label2}>{a.label}<span aria-hidden="true">{a.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
     {guides.length > 0 && <div class="p-guides" aria-label={`${p.name} 안내 글`}>{guides.map((a) => <a href={a.href}>{a.label}<span aria-hidden="true"> ↗</span></a>)}</div>}
   </div>

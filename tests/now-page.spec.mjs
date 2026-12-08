@@ -5,7 +5,9 @@ import { readFileSync } from "node:fs";
 // 데이터 길이는 src/data/now.ts 원문에서 센다(.mjs 시험이 .ts 를 직접 불러오지 않게).
 const nowSource = readFileSync(new URL("../src/data/now.ts", import.meta.url), "utf8");
 const arrayBlock = (name) => nowSource.split(`export const ${name}`)[1].split("\n];")[0];
-const nowDropped = arrayBlock("nowDropped").match(/\{ name: /g);
+// T-261208-062: 「접은 것」은 제품 정본(catalog.json)의 status retired 줄에서 자동으로 나온다.
+import { counts } from "../src/lib/catalog.mjs";
+const nowDropped = { length: counts().retired };
 const nowRevenue = arrayBlock("nowRevenue").match(/\{ period: /g);
 
 async function visitNow(page) {

@@ -1,7 +1,7 @@
 /archive / 301
 /archive/ / 301
 
-# T-261208-062 U4: 접은 것 안내는 회사 홈 /products/#retired 한 곳(전에는 작업장 /work/products/#retired-products).
+# T-261208-062 U4: 접은 것 안내는 회사 홈 /products/#retired 한 곳(전에는 작업장 제품 목록의 제공 종료 칸).
 # Free template publication ended 2026-10-04; sources kept outside public/.
 /ebook-automation-workshop/vol1/templates/* /products/#retired 301
 /ai-team-ebook/vol2/templates/* /products/#retired 301

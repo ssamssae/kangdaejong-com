@@ -265,7 +265,7 @@
  "주요 메뉴": "Main menu",
  "둘러보기 닫기": "Close the Explore menu",
  "한국어": "Korean",
- "__intro_title_html": "Hello.<br/>I'm <span>Daejong Kang</span>, and I build things.",
+ "__intro_title_html": "Build it, use it, <span>polish it.</span>",
  "__title": "Daejong Kang — Small tools I build myself — Minus Beta Studio",
  "__description": "Daejong Kang's projects, all in one place: Telegram Bridge, 입타 voice typing, Toss mini apps and everyday apps, free web tools, and notes on what he learned while building them.",
  "언어 선택": "Language",
@@ -402,5 +402,14 @@
  "띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 990원이에요.": "A free one-line reading by zodiac sign, or a full-year reading from your birthday for 990 won.",
  "띠별 한 줄 무료 · 1년 풀이 990원": "Zodiac line free · Year reading 990 won",
  "사주와 한자로 아기 이름을 고르고 풀이를 봐요.": "Pick a baby name with saju and Hanja, and read what it means.",
- "무료": "Free"
+ "무료": "Free",
+ "하루 한 줄과 사진·기분을 남겨요.": "Leave one line a day with a photo and your mood.",
+ "생각날 때 바로 적는 메모장이에요.": "A notepad for writing things down the moment they come to mind.",
+ "모임 비용을 나누고 사다리·룰렛으로 정해요.": "Split group costs and settle it with a ladder game or roulette.",
+ "약 먹을 시간을 알려 줘요.": "Reminds you when it is time to take your medicine.",
+ "무료 다운로드 · 광고 제거 유료 · iPhone · Android · 토스": "Free download · Paid ad removal · iPhone · Android · Toss",
+ "무료 다운로드 · iPhone · Android": "Free download · iPhone · Android",
+ "Android · 토스": "Android · Toss",
+ "지원 링크": "Support links",
+ "다른 앱 보기 →": "Browse other apps →"
 }
