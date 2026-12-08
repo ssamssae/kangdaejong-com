@@ -22,7 +22,7 @@ const MINI_APPS = [
   ['한줄일기', 'https://tossminiapp.com/d/hanjul'],
   ['우리 결혼 지원금', 'https://tossminiapp.com/d/woori-gyeolhon-jiwon'],
   ['우리 아기 지원금', 'https://tossminiapp.com/d/woori-agi-jiwon'],
-  ['글방', 'https://tossminiapp.com/d/geulbang'],
+  ['글 써주는 AI', 'https://tossminiapp.com/d/geulbang'],
   ['모여요', 'https://tossminiapp.com/d/ssot-seongji'],
 ];
 const WEB_TOOLS = ['yeonmal', 'toejik', 'calendar', 'jibang', 'docbox', 'talkyear'];

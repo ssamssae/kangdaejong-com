@@ -1201,12 +1201,12 @@
     },
     {
       "id": "geulbang",
-      "name": "글방",
+      "name": "글 써주는 AI",
       "kind": "toss",
       "status": "live",
       "order": 60,
       "primary": "toss",
-      "oneLine": "필요한 글을 골라 받아요.",
+      "oneLine": "건배사·새해 인사말·자소서 첨삭을 골라 받아요.",
       "platforms": [
         "toss"
       ],
