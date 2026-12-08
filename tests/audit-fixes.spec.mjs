@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 test('sitemap advertises current canonical pages only', async () => {
   const xml=await readFile('dist/sitemap.xml','utf8');
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort();
-  const paths=['/','/apps/dutchpay/','/apps/memoyo/','/apps/yakmukja/','/books/ai-app-shift-worker/','/books/five-computers-one-assistant/','/cheotireum-story/','/cheotireum/','/ipta/','/now/','/organization/','/our-sai/','/our-sai/privacy/','/our-sai/support/','/our-sai/terms/','/privacy-minusbeta-stats/','/privacy-noraechatgi/','/privacy-sadariyo/','/privacy-stillhere/','/privacy-cheotireum-app/','/privacy-easy-writing/','/privacy-halilyo/','/privacy-hanjul-app/','/privacy-malhaejwo/','/privacy-tojeong-app/','/privacy-tongyeokyo/','/privacy-tongyeokyo-ios/','/protein/','/support-calcalarm/','/support-gagyebu/','/support-noraechatgi/','/support-stillhere/','/system/','/terms-location-stillhere/','/tojeong/'];
+  // T-261208-062: /products/ 와 지원 쪽 다섯(한줄일기·모여요·할일요·통역요·말해줘)이 새로 생겼다.
+  const paths=['/','/products/','/apps/dutchpay/','/apps/memoyo/','/apps/yakmukja/','/apps/hanjul/','/apps/moyeoyo/','/apps/halilyo/','/apps/tongyeokyo/','/apps/malhaejwo/','/books/ai-app-shift-worker/','/books/five-computers-one-assistant/','/cheotireum-story/','/cheotireum/','/ipta/','/now/','/organization/','/our-sai/','/our-sai/privacy/','/our-sai/support/','/our-sai/terms/','/privacy-minusbeta-stats/','/privacy-noraechatgi/','/privacy-sadariyo/','/privacy-stillhere/','/privacy-cheotireum-app/','/privacy-easy-writing/','/privacy-halilyo/','/privacy-hanjul-app/','/privacy-malhaejwo/','/privacy-tojeong-app/','/privacy-tongyeokyo/','/privacy-tongyeokyo-ios/','/protein/','/support-calcalarm/','/support-gagyebu/','/support-noraechatgi/','/support-stillhere/','/system/','/terms-location-stillhere/','/tojeong/'];
   expect(urls).toEqual(paths.map(p=>'https://kangdaejong.com'+p).sort());
 });
 test('unknown addresses have a usable custom 404 artifact', async ({page}) => {
@@ -26,10 +27,12 @@ test('download buttons keep readable contrast including hover', async ({page}) =
   }
 });
 test('mobile books show retirement status without false links', async ({page}) => {
-  await page.setViewportSize({width:320,height:850});await page.goto('/');
-  for(const status of await page.locator('.book-action').all())await expect(status).toBeVisible();
-  expect(await page.locator('.book-row strong').first().evaluate(e=>getComputedStyle(e,'::after').content)).not.toContain('↗');
+  // T-261208-062: 책·접은 것은 /products/ 로 옮겼다. 접은 줄에는 누르는 링크가 없다.
+  await page.setViewportSize({width:320,height:850});await page.goto('/products/#retired');
+  await expect(page.locator('#retired .p-row').first()).toBeVisible();
+  await expect(page.locator('#retired .p-row a')).toHaveCount(0);
+  for(const why of await page.locator('#retired .p-why').all())await expect(why).not.toBeEmpty();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await expect(page.locator('a[href*="callta.kangdaejong.com"]')).toHaveCount(0);
-  await expect(page.getByRole('link',{name:'인사이트 모아보기'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'인사이트 모아보기'})).toBeAttached();
 });

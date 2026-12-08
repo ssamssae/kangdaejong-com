@@ -4,26 +4,29 @@
   const BADGE = 'https://kangdaejong.com/brand/current/logo.svg';
   const BRAND_HREF = 'https://kangdaejong.com/';
 
-  // active = home|projects|products|contact|catalog|tools|web-tools|protein|organization|founder|system|workshop|worklog|newsletter|timeline|work-system|lab
+  // active = home|products|now|organization|workshop|catalog|miniapps|apps|web-tools|tools|founder|system|worklog|newsletter|timeline|work-system|lab|protein
+  // T-261208-062 U4: 새 메뉴 = 제품 · 지금까지 · 회사 · 기록(대종님 「갈아엎기」, 사장 결정 12/08). 제품 목록은 회사 홈 /products/ 한 쪽이 맡는다.
   const NAV_PRIMARY = [
-    { key: 'projects', label: '프로젝트', href: 'https://kangdaejong.com/#projects' },
-    { key: 'products', label: '앱', href: 'https://kangdaejong.com/#products' },
-    { key: 'contact', label: '연락', href: 'https://kangdaejong.com/#contact' },
+    { key: 'products', label: '제품', href: 'https://kangdaejong.com/products/' },
+    { key: 'now', label: '지금까지', href: 'https://kangdaejong.com/now/' },
+    { key: 'organization', label: '회사', href: 'https://kangdaejong.com/organization/' },
+    { key: 'workshop', label: '기록', href: 'https://kangdaejong.com/work/' },
   ];
   const NAV_GROUPS = [
-    { label: '제품과 도구', items: [
-      { key: 'catalog', label: '전체 제품', href: 'https://kangdaejong.com/work/products/' },
-      { key: 'tools', label: '공개 도구', href: 'https://kangdaejong.com/work/products/?category=tool#catalog' },
+    { label: '제품', items: [
+      { key: 'miniapps', label: '토스 미니앱', href: 'https://kangdaejong.com/products/#miniapps' },
+      { key: 'apps', label: '휴대폰 앱', href: 'https://kangdaejong.com/products/#apps' },
+      { key: 'web-tools', label: '무료 웹 도구', href: 'https://kangdaejong.com/products/#web-tools' },
+      { key: 'tools', label: '공개 도구', href: 'https://kangdaejong.com/products/#open-tools' },
       { key: 'guides', label: '제품 사용 안내', href: 'https://kangdaejong.com/product/' },
-      // T-261129-019: 회사 홈 「무료 웹 도구」 칸(연말정산·달력·지방·신분증 가리개·우리 방 결산).
-      { key: 'web-tools', label: '무료 웹 도구', href: 'https://kangdaejong.com/#web-tools' },
     ] },
-    { label: '회사 소개', items: [
+    { label: '회사', items: [
       { key: 'organization', label: '스튜디오 소개', description: '조직도와 책임지는 사람', href: 'https://kangdaejong.com/organization/' },
       { key: 'founder', label: '대표 소개', description: '만드는 사람, 강대종', href: 'https://kangdaejong.com/founder/' },
       { key: 'system', label: '만드는 방식', description: '기획부터 출시까지의 원칙', href: 'https://kangdaejong.com/system/' },
+      { key: 'now', label: '지금까지', description: '해 본 것, 접은 것, 매출', href: 'https://kangdaejong.com/now/' },
     ] },
-    { label: '작업과 기록', items: [
+    { label: '기록', items: [
       { key: 'workshop', label: '작업장', description: '최근 작업과 이야기 한눈에', href: 'https://kangdaejong.com/work/' },
       { key: 'worklog', label: '작업일지', description: '날마다 만든 것과 고친 것', href: 'https://kangdaejong.com/work/worklog/' },
       { key: 'newsletter', label: '뉴스레터', description: '과정에서 건진 이야기', href: 'https://kangdaejong.com/work/newsletter/' },
@@ -35,6 +38,14 @@
       { key: 'protein', label: '단백질', description: '아미노산 구조를 살펴보는 실험', href: 'https://kangdaejong.com/protein/' },
     ] },
   ];
+  // T-261208-062 U4: 미리보기 주소(<가지>.kangdaejong-com.pages.dev)·로컬에서는 이 저장소가 만드는 회사 쪽 링크를 같은 사이트 경로로 연다 —
+  //   미리보기에서 메뉴를 눌러도 운영 사이트로 빠지지 않게. 다른 원본(/work·/founder·/product)은 운영 주소 그대로 둔다.
+  const LOCAL_HOSTS = /(^|\.)kangdaejong-com\.pages\.dev$|^(127\.0\.0\.1|localhost)$/;
+  const localHref = (href) => {
+    if (!LOCAL_HOSTS.test(location.hostname) || !href.startsWith(BRAND_HREF)) return href;
+    const path = href.slice(BRAND_HREF.length - 1);
+    return /^\/(work|founder|product)(\/|$)/.test(path) ? href : path;
+  };
 
   const PALETTE_DEFAULT = `
     --mb-bg:var(--mb-host-bg); --mb-elev:var(--mb-host-elev); --mb-fg:var(--mb-host-fg); --mb-dim:var(--mb-host-dim); --mb-mute:var(--mb-host-mute);
@@ -71,8 +82,9 @@
         else if (active === 'system') active = 'work-system';
       }
       const localHome = location.pathname === '/' && location.hostname !== 'work.kangdaejong.com' && (location.hostname === 'kangdaejong.com' || location.hostname === '127.0.0.1' || location.hostname === 'localhost');
-      const makeLink = (item) => `<a href="${localHome && item.href.startsWith(BRAND_HREF + '#') ? item.href.slice(BRAND_HREF.length) : item.href}"${item.newWindow ? ' target="_blank" rel="noopener noreferrer"' : ''}${item.key === active ? ' class="active" aria-current="page"' : ''}><span class="link-title">${item.label}${item.newWindow ? '<span class="external-arrow" aria-hidden="true">↗</span>' : ''}${item.key === active ? '<span class="current">현재 위치</span>' : ''}</span>${item.description ? `<small>${item.description}</small>` : ''}</a>`;
-      const moreActive = NAV_GROUPS.some(group => group.items.some(item => item.key === active));
+      const makeLink = (item) => `<a href="${localHome && item.href.startsWith(BRAND_HREF + '#') ? item.href.slice(BRAND_HREF.length) : localHref(item.href)}"${item.newWindow ? ' target="_blank" rel="noopener noreferrer"' : ''}${item.key === active ? ' class="active" aria-current="page"' : ''}><span class="link-title">${item.label}${item.newWindow ? '<span class="external-arrow" aria-hidden="true">↗</span>' : ''}${item.key === active ? '<span class="current">현재 위치</span>' : ''}</span>${item.description ? `<small>${item.description}</small>` : ''}</a>`;
+      // 머리 메뉴에 있는 자리(제품·지금까지·회사·기록)는 머리 메뉴만 칠한다 — 둘러보기 단추까지 같이 칠하지 않는다.
+      const moreActive = !NAV_PRIMARY.some(item => item.key === active) && NAV_GROUPS.some(group => group.items.some(item => item.key === active));
       // T-261024-062: 실제 헤더 높이를 문서 변수 --mb-header-block 으로 알린다 — 고정 헤더 아래로 앵커·초점이 숨지 않게 호스트 문서(studio-page.css 등)가 scroll-padding 에 쓴다.
       //   휴대전화 두 줄 헤더·언어 버튼처럼 폭에 따라 높이가 달라져도 CSS 식 대신 실측값이 들어간다(ResizeObserver 가 첫 관측부터 알린다).
       const publishHeight = () => document.documentElement.style.setProperty('--mb-header-block', `${this.offsetHeight}px`);
@@ -136,7 +148,7 @@
         </style>
         <header class="header">
           <div class="inner">
-            <a class="brand" href="${BRAND_HREF}" aria-label="강대종 홈"><img src="${BADGE}" alt="" width="32" height="32"/><span>강대종<small>마이너스베타스튜디오</small></span></a>
+            <a class="brand" href="${localHref(BRAND_HREF)}" aria-label="강대종 홈"><img src="${BADGE}" alt="" width="32" height="32"/><span>강대종<small>마이너스베타스튜디오</small></span></a>
             <nav class="links" aria-label="주요 메뉴">${NAV_PRIMARY.map(makeLink).join('')}</nav>
             <div class="actions">
               ${this.hasAttribute('lang-toggle') ? `<div class="lang" role="group" aria-label="언어 선택"><button class="lang-button" type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="true" data-i18n-skip>KO</button><button class="lang-button" type="button" data-lang="en" lang="en" aria-pressed="false" data-i18n-skip>EN</button></div>` : ''}
@@ -219,10 +231,10 @@
   class MbFooter extends HTMLElement {
     connectedCallback() {
       if (this.shadowRoot) return;
-      // 첫 열 맨 위 프로젝트 링크는 머리말 기본 항목을 그대로 가리킨다. 묶음 목록은 복사하지 않는다.
-      const projectLink = NAV_PRIMARY.find((item) => item.href === 'https://kangdaejong.com/#projects');
+      // 첫 열 맨 위 = 「전체 제품」(/products/). 나머지는 둘러보기 묶음을 그대로 쓴다(복사하지 않는다).
+      const projectLink = NAV_PRIMARY.find((item) => item.key === 'products') && { key: 'catalog', label: '전체 제품', href: 'https://kangdaejong.com/products/' };
       const localHome = location.pathname === '/' && location.hostname !== 'work.kangdaejong.com' && (location.hostname === 'kangdaejong.com' || location.hostname === '127.0.0.1' || location.hostname === 'localhost');
-      const hrefFor = (href) => localHome && href.startsWith(BRAND_HREF + '#') ? href.slice(BRAND_HREF.length) : href;
+      const hrefFor = (href) => localHome && href.startsWith(BRAND_HREF + '#') ? href.slice(BRAND_HREF.length) : localHref(href);
       const columns = NAV_GROUPS.map((group, index) => {
         const items = index === 0 && projectLink ? [projectLink, ...group.items] : group.items;
         return `<section><h2>${group.label}</h2>${items.map((item) => `<a href="${hrefFor(item.href)}">${item.label}</a>`).join('')}</section>`;

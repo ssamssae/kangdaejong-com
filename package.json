@@ -34,7 +34,8 @@
     "deploy:work-route": "wrangler deploy --config workshop-router/wrangler.jsonc",
     "verify:site-release": "node scripts/site-release/check.mjs --dist dist",
     "verify:live-sites": "node scripts/site-release/live.mjs",
-    "deploy:site": "bash scripts/site-release/deploy.sh"
+    "deploy:site": "bash scripts/site-release/deploy.sh",
+    "deploy:preview": "bash scripts/site-release/deploy-preview.sh"
   },
   "dependencies": {
     "astro": "^6.3.3",

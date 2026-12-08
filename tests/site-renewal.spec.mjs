@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
-const routes = ["/", "/organization/", "/system/", "/cheotireum/"];
+const routes = ["/", "/products/", "/now/", "/organization/", "/system/", "/cheotireum/"];
 const retiredTemplateRoutes = [
   "/ai-team-ebook/vol2/templates/t01-task-queue/",
   "/ai-team-ebook/vol2/templates/t02-distribution-rules/",
@@ -29,14 +29,14 @@ const retiredTemplateRoutes = [
   "/ebook-automation-workshop/vol1/templates/t10-privacy-quality-check/",
 ];
 
-test("home presents apps, books and all five bridges", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("h1")).toContainText("강대종");
-  await expect(page.locator("#products .app-row")).toHaveCount(13); // T-261129-019: Google Play 전용 앱 4개 더함
-  await expect(page.locator("#miniapps .app-row")).toHaveCount(8); // T-261129-019: 토스 미니앱 칸
-  await expect(page.locator(".book-row")).toHaveCount(3);
-  await page.locator("#open-tools > summary").click();
-  await expect(page.locator(".bridge-links > div")).toHaveCount(5);
+// T-261208-062: 앱·미니앱·책·브릿지 목록은 홈에서 /products/ 로 옮겼다(개수는 정본 catalog.json 에서 센다 — redesign.spec.mjs).
+test("products presents apps, books and all six bridges", async ({ page }) => {
+  await page.goto("/products/");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator("#apps .p-row").first()).toBeVisible();
+  await expect(page.locator("#miniapps .p-row").first()).toBeVisible();
+  await expect(page.locator('#content .p-row[data-product-id^="book-"]')).toHaveCount(3);
+  await expect(page.locator('#open-tools .p-row[data-product-id^="bridge-"]')).toHaveCount(6);
   for (const name of ['codex', 'claude', 'cursor', 'grok']) {
     await expect(page.locator(`#open-tools a[href="/product/${name}-telegram-bridge/"]`)).toBeVisible();
     await expect(page.locator(`#open-tools a[href="https://github.com/ssamssae/${name}-telegram-bridge/releases"]`)).toBeVisible();
@@ -45,7 +45,7 @@ test("home presents apps, books and all five bridges", async ({ page }) => {
   await expect(page.locator('#open-tools a[href="https://github.com/ssamssae/grokbot-telegram-bridge/blob/main/README.ko.md"]')).toBeVisible();
   await expect(page.locator('#open-tools a[href="https://github.com/ssamssae/grokbot-telegram-bridge/releases"]')).toBeVisible();
   // T-261019-026: 10/18 닫은 초소 카드는 없다.
-  await expect(page.locator('.social-grid a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
 });
 
 test("organization explains public responsibility without publishing the internal roster", async ({ page }) => {
@@ -72,7 +72,8 @@ test("system remains local and offers an explicit deep-document link", async ({ 
 test("retired templates stay unpublished and retain the existing edge redirects", async ({ page, request }) => {
   const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
   for (const prefix of ['/ebook-automation-workshop/vol1/templates/', '/ai-team-ebook/vol2/templates/']) {
-    expect(redirects).toContain(`${prefix}* https://kangdaejong.com/work/products/#retired-products 301`);
+    // T-261208-062: 접은 것 안내는 회사 홈 /products/#retired 한 곳.
+    expect(redirects).toContain(`${prefix}* /products/#retired 301`);
   }
   // Astro preview does not apply Cloudflare's _redirects; retired files stay absent locally.
   for (const route of retiredTemplateRoutes) {
@@ -83,7 +84,7 @@ test("retired templates stay unpublished and retain the existing edge redirects"
   await expect(page.getByRole('heading', { name: '페이지를 찾을 수 없어요.' })).toBeVisible();
   await expect(page.locator('#template-source, [data-copy-template], a[download]')).toHaveCount(0);
   await page.getByRole('link', { name: '홈으로 돌아가기' }).click();
-  await expect(page.locator('#projects [data-product-id="cheotireum"]')).toBeVisible(); // T-261129-019: 토스 미니앱 칸에도 첫이름이 있다
+  await expect(page.locator('#projects [data-product-id="cheotireum"]')).toBeVisible(); // T-261208-062: 첫이름은 홈 대표 제품
 });
 
 test("shared components use the homepage palette for every consumer", async ({ page }) => {
@@ -136,7 +137,7 @@ test("static links, anchors, and images resolve on current home and service rout
     expect(response.status(), href).toBeLessThan(400);
   }
   expect(imageFailures).toEqual([]);
-  for (const id of ["products", "books", "open-tools", "company"]) {
+  for (const id of ["products", "books", "open-tools", "company", "projects"]) {
     await expect(page.locator(`body`)).not.toHaveCount(0);
     const response = await request.get(`/#${id}`);
     expect(response.status()).toBe(200);
@@ -148,8 +149,8 @@ test("home text colors meet WCAG AA contrast", async ({ page }) => {
   const colors = await page.evaluate(() => {
     const body = getComputedStyle(document.body);
     const muted = getComputedStyle(document.querySelector(".intro-description"));
-    const accent = getComputedStyle(document.querySelector(".intro-links a"));
-    // T-261024-020: 첫 링크는 파란 버튼(흰 글자)이라 버튼 바탕과 비교한다.
+    // T-261208-062: 새 판 첫 파란 단추 = 대표 카드의 큰 단추(흰 글자) — 버튼 바탕과 비교한다.
+    const accent = getComputedStyle(document.querySelector(".feat-cta"));
     return { background: body.backgroundColor, foreground: body.color, muted: muted.color, accent: accent.color, accentBackground: accent.backgroundColor };
   });
   const rgb = (value) => value.match(/[\d.]+/g).slice(0, 3).map(Number);

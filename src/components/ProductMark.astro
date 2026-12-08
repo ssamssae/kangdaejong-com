@@ -1,0 +1,9 @@
+---
+// T-261208-062: 제품 표식 하나 — 정본(catalog.json)의 승인 그림(icon·icon2x WebP)이 있으면 그 그림, 없으면 이름 첫 글자 표식(CSS).
+// 그림이 없는 제품(exception)은 <img> 를 두지 않는다 — 배포 검사(contract.mjs auditProductHtml)가 그 규칙을 본다.
+import { letterOf } from '../lib/catalog.mjs';
+const { p, size = 48, lazy = true } = Astro.props;
+---
+{p.icon
+  ? <img class="p-mark" src={p.icon} srcset={p.icon2x ? `${p.icon}, ${p.icon2x} 2x` : undefined} width={size} height={size} alt="" loading={lazy ? 'lazy' : undefined} decoding="async" />
+  : <span class="p-mark p-letter" aria-hidden="true">{letterOf(p)}</span>}

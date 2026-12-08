@@ -1,11 +1,12 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-test('home offers the three ebooks as free PDFs and no purchase links',async({page})=>{
- await page.goto('/');
+// T-261208-062: 책 세 권은 홈에서 /products/#content 로 옮겼다(접은 판매 기록은 #retired 에 남는다).
+test('products offers the three ebooks as free PDFs and no purchase links',async({page})=>{
+ await page.goto('/products/');
  await expect(page.locator('a[href="/ai-setup/"]')).toHaveCount(0);
  await expect(page.locator('main')).not.toContainText('99,000');
- await expect(page.locator('#books a.book-row[href^="/books/"][href$=".pdf"]')).toHaveCount(3);
- await expect(page.locator('#books')).not.toContainText('판매 종료');
+ await expect(page.locator('#content a[href^="/books/"][href$=".pdf"]:not([download])')).toHaveCount(3);
+ await expect(page.locator('#content')).not.toContainText('판매 종료');
  await expect(page.locator('a[href*="kmong.com/gig"]')).toHaveCount(0);
  await expect(page.locator('main')).not.toContainText('10,000');
  for(const href of ['/books/solo-company-ai-automation.pdf','/books/solo-ai-team.pdf','/books/phone-controls-my-computer-ai.pdf']){
@@ -22,9 +23,9 @@ test('old installation URL closes intake and leads to replacement',async({page})
  await expect(page.locator('main').getByRole('link',{name:'전체 제품 보기'})).toHaveAttribute('href','https://kangdaejong.com/work/products/');
 });
 test('retired digital products page is not built and moves to the retired list',async({page})=>{
- // T-261004-002(#134): 디지털 상품 쪽과 무료 양식은 작업장 제품 목록의 제공 종료 칸으로 옮겼다.
+ // T-261004-002(#134): 디지털 상품 쪽과 무료 양식은 제공 종료 칸으로 옮겼다 — T-261208-062 부터 회사 홈 /products/#retired.
  expect((await page.request.get('/digital-products/')).status()).toBe(404);
- expect(readFileSync(new URL('../public/_redirects',import.meta.url),'utf8')).toContain('/digital-products/ https://kangdaejong.com/work/products/#retired-products 301');
+ expect(readFileSync(new URL('../public/_redirects',import.meta.url),'utf8')).toContain('/digital-products/ /products/#retired 301');
 });
 for(const width of [390,1440])test(`digital and closed pages render at ${width}`,async({page},info)=>{
  await page.setViewportSize({width,height:900});
@@ -35,14 +36,14 @@ for(const width of [390,1440])test(`digital and closed pages render at ${width}`
  }
 });
 
-test('home keeps books and optional bridge video reachable on mobile',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');
- await expect(page.locator('main h1')).toContainText('강대종');
- await expect(page.locator('.book-row')).toHaveCount(3);
- // T-261120-020: 「전체 제품」 링크는 홈 연락 칸의 SNS 글 줄에서 공용 꼬리말 사이트맵으로 옮겨 갔다.
- await expect(page.locator('mb-footer a[href="https://kangdaejong.com/work/products/"]')).toBeAttached();
+test('products keeps books and optional bridge video reachable on mobile',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/products/');
+ await expect(page.locator('main h1')).toBeVisible();
+ await expect(page.locator('#content .p-row[data-product-id^="book-"]')).toHaveCount(3);
+ // T-261208-062: 꼬리말 「전체 제품」은 회사 홈 /products/ 를 가리킨다.
+ await expect(page.locator('mb-footer a[href$="/products/"]').first()).toBeAttached();
  await expect(page.locator('#open-tools video')).toBeHidden();
- await page.locator('#open-tools > summary').click();
+ await page.locator('#open-tools .p-fold > summary').click();
  await expect(page.locator('#open-tools video')).toBeVisible();
  await expect(page.locator('#open-tools video source')).toHaveAttribute('src',/bridge-iphone-20260923.mp4/);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

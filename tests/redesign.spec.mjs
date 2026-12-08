@@ -1,0 +1,135 @@
+// T-261208-062 회사 홈 새 판 — 홈(갈림길 4칸·숫자 3개·대표 3개)·/products/(묶음 6개)·/now/(자동 목록)·앱 지원 한 틀·새 메뉴.
+// 기대값은 모두 제품 정본(public/brand/products/catalog.json)에서 센다 — 화면 글을 시험에 손으로 베끼지 않는다.
+import { test, expect } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { counts, featured, groupItems, products, GROUPS } from '../src/lib/catalog.mjs';
+import { appSupport } from '../src/data/app-support.mjs';
+
+const c = counts();
+const shownLive = products.filter((p) => p.status !== 'retired' && !p.hidden);
+
+test.beforeEach(async ({ page }) => {
+  // 공용 머리말은 운영 주소에서 읽는다 — 시험은 이 가지의 파일을 쓴다(새 메뉴).
+  await page.route('https://kangdaejong.com/mb-components.js', (route) => route.fulfill({ path: fileURLToPath(new URL('../public/mb-components.js', import.meta.url)), contentType: 'text/javascript' }));
+});
+
+const noSideScroll = async (page) => {
+  const d = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: window.innerWidth }));
+  expect(d.sw).toBeLessThanOrEqual(d.w);
+};
+
+for (const width of [390, 1440]) {
+  test(`home ${width}px: company line, four roads, three numbers, three picks`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 } });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    expect((await page.goto('/'))?.status()).toBe(200);
+    await expect(page.locator('.hero .intro-label')).toContainText('마이너스베타스튜디오');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const roads = page.getByRole('navigation', { name: '갈림길' }).getByRole('link');
+    await expect(roads).toHaveCount(4);
+    expect(await roads.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(['/products/', '/now/', '/organization/', 'https://kangdaejong.com/work/']);
+    await expect(page.locator('.stat-grid dd')).toHaveText([String(c.live), String(c.toss), String(c.store)]);
+    const picks = featured();
+    expect(picks).toHaveLength(3);
+    await expect(page.locator('#projects .feat-card')).toHaveCount(3);
+    expect(await page.locator('#projects .feat-card').evaluateAll((cards) => cards.map((card) => card.dataset.productId))).toEqual(picks.map((p) => p.id));
+    for (const card of await page.locator('#projects .feat-card').all()) expect(await card.locator('.p-actions a').count()).toBeLessThanOrEqual(3);
+    await expect(page.locator('main a[href="/products/"]').first()).toBeVisible();
+    // 빈 링크 0.
+    for (const href of await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) expect(href && href !== '#').toBeTruthy();
+    await noSideScroll(page);
+    // 휴대폰 홈은 4화면 안.
+    if (width === 390) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 4);
+    expect(errors).toEqual([]);
+    await context.close();
+  });
+}
+
+for (const [from, to] of [['miniapps', 'miniapps'], ['web-tools', 'web-tools'], ['open-tools', 'open-tools'], ['products', 'apps'], ['books', 'content']]) {
+  test(`old home anchor #${from} lands on /products/#${to}`, async ({ page }) => {
+    await page.goto(`/#${from}`);
+    await expect(page).toHaveURL(new RegExp(`/products/#${to}$`));
+    await expect(page.locator(`#${to}`)).toBeVisible();
+  });
+}
+
+test('old home anchors #projects and #contact stay on the home', async ({ page }) => {
+  await page.goto('/#projects');
+  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page.locator('#projects')).toBeVisible();
+  await expect(page.locator('#contact')).toHaveCount(1);
+});
+
+test('products: six groups read straight from the catalog', async ({ page }) => {
+  expect((await page.goto('/products/'))?.status()).toBe(200);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://kangdaejong.com/products/');
+  await expect(page.locator('.chip-nav a')).toHaveCount(GROUPS.length);
+  for (const g of GROUPS) {
+    await expect(page.locator(`#${g.key}`)).toHaveCount(1);
+    await expect(page.locator(`#${g.key} .p-row`)).toHaveCount(groupItems(g.key).length);
+  }
+  for (const p of shownLive) expect(await page.locator(`.p-row[data-product-id="${p.id}"]`).count(), p.id).toBeGreaterThan(0);
+  for (const row of await page.locator('.p-group:not(#retired) .p-row').all()) expect(await row.locator('.p-actions a').count()).toBeGreaterThan(0);
+  for (const href of await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) expect(href && href !== '#').toBeTruthy();
+  await expect(page.locator('[data-retired-fold]')).not.toHaveAttribute('open', '');
+});
+
+test('products: #retired opens the folded list at 390px without side scroll', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto('/products/#retired');
+  await expect(page.locator('[data-retired-fold]')).toHaveAttribute('open', '');
+  await expect(page.locator('#retired .p-row').first()).toBeVisible();
+  await noSideScroll(page);
+  await context.close();
+});
+
+test('now: numbers and lists come from the catalog, open repos are listed', async ({ page }) => {
+  expect((await page.goto('/now/'))?.status()).toBe(200);
+  await expect(page.locator('.stat-value').nth(0)).toHaveText(String(c.live));
+  await expect(page.locator('.stat-value').nth(1)).toHaveText(String(c.toss));
+  await expect(page.locator('.stat-value').nth(2)).toHaveText(String(c.store));
+  await expect(page.locator('.stat-value').nth(3)).toHaveText(String(c.retired));
+  await expect(page.locator('[data-now-dropped] tbody tr')).toHaveCount(c.retired);
+  const tools = page.locator('[data-now-group="open-tools"] .name-list li');
+  await expect(tools).toHaveCount(groupItems('open-tools').length);
+  for (const p of products.filter((p) => p.repo && p.status === 'live' && !p.hidden)) await expect(page.locator('[data-now-group] .name-list li', { hasText: p.name }).first()).toBeVisible();
+});
+
+const supportPages = [
+  ...Object.entries(appSupport).map(([id, s]) => [id, `/apps/${s.slug}/`]),
+  ['calcalarm', '/support-calcalarm/'], ['gagyebu', '/support-gagyebu/'], ['noraechatgi', '/support-noraechatgi/'], ['stillhere', '/support-stillhere/'],
+];
+test('app support: eight /apps/ pages, including the five new ones', () => {
+  expect(Object.values(appSupport).map((s) => s.slug).sort()).toEqual(['dutchpay', 'halilyo', 'hanjul', 'malhaejwo', 'memoyo', 'moyeoyo', 'tongyeokyo', 'yakmukja']);
+});
+for (const [id, path] of supportPages) {
+  test(`app support ${path}: same frame, store and privacy links from the catalog`, async ({ page }) => {
+    const p = products.find((x) => x.id === id);
+    expect((await page.goto(path))?.status()).toBe(200);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://kangdaejong.com${path}`);
+    await expect(page.locator(`main.support-page[data-product-id="${id}"]`)).toHaveCount(1);
+    if (p.links.appStoreId) await expect(page.locator(`.downloads a[href*="id${p.links.appStoreId}"]`)).toHaveCount(1);
+    if (p.links.playPackage) await expect(page.locator(`.downloads a[href$="id=${p.links.playPackage}"]`)).toHaveCount(1);
+    if (p.links.privacy) await expect(page.locator('[data-app-privacy]')).toHaveAttribute('href', p.links.privacy);
+    await expect(page.locator('.help-links a[href^="mailto:"]')).toHaveCount(1);
+  });
+}
+
+test('header: four main menu items', async ({ page }) => {
+  await page.goto('/now/');
+  const nav = page.getByRole('navigation', { name: '주요 메뉴' });
+  await expect(nav.getByRole('link')).toHaveText([/^제품/, /^지금까지/, /^회사/, /^기록/]);
+  await expect(nav.getByRole('link', { name: /^지금까지/ })).toHaveAttribute('aria-current', 'page');
+});
+
+test('old product list addresses point at /products/#retired', () => {
+  const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
+  for (const from of ['/digital-products', '/digital-products/', '/tools/text', '/tools/text/', '/tools/text/*', '/ebook-automation-workshop/vol1/templates/*', '/ai-team-ebook/vol2/templates/*']) {
+    expect(redirects).toMatch(new RegExp(`^${from.replace(/[.*/]/g, (m) => `\\${m}`)} /products/#retired 301$`, 'm'));
+  }
+  expect(redirects).not.toContain('#retired-products');
+});

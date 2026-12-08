@@ -1,0 +1,46 @@
+---
+// T-261208-062 U2: 앱 지원 쪽 한 틀 — /apps/<앱>/ 과 /support-<앱>/ 이 같은 머리(그림·이름·한 줄·받기 단추)와 같은 줄 단추 목록(문의·처리방침·웹 버전)을 쓴다.
+// 레퍼런스 = Mobbin Linear 「Help」 판(줄 단추 목록). 값은 정본(catalog.json) 한 줄에서 읽고, 앱마다 다른 긴 도움말은 <slot /> 으로 그대로 둔다.
+// 주소·canonical·제목은 쪽마다 넘겨받는다 — 스토어에 등록된 주소가 그대로 200 이어야 한다.
+import '../styles/home-simple.css';
+import '../styles/company.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProductMark from './ProductMark.astro';
+import { appStoreHref, playHref, platformLabel } from '../lib/catalog.mjs';
+
+const { p, title, heading = title, description, canonical, langToggle = false, extraLinks = [], showWeb = true, contact = true } = Astro.props;
+const links = p.links;
+const privacyLabel = links.iosPrivacy ? 'Android 개인정보처리방침 ↗' : '개인정보처리방침 보기 ↗';
+const meta = [p.price, platformLabel(p)].filter(Boolean).join(' · ');
+---
+<SiteLayout title={title} description={description} canonical={canonical} active="products" bodyClass="simple-home" langToggle={langToggle}>
+  <main id="main-content" class="home-width support-page" data-app-name={p.name} data-product-id={p.id} tabindex="-1">
+    <header class="page-head support-head">
+      <ProductMark p={p} size={64} lazy={false} />
+      <p class="intro-label">앱 안내</p>
+      <h1>{heading}</h1>
+      <p class="lead">{p.oneLine}</p>
+      {meta && <p class="p-meta">{meta}</p>}
+      <div class="downloads">
+        {links.appStoreId && <a class="mb-btn mb-btn--primary" href={appStoreHref(links.appStoreId)}>App Store ↗</a>}
+        {links.playPackage && <a class={`mb-btn ${links.appStoreId ? 'mb-btn--secondary' : 'mb-btn--primary'}`} href={playHref(links.playPackage)}>Google Play ↗</a>}
+        {links.toss && <a class="mb-btn mb-btn--secondary" href={links.toss}>토스에서 열기 ↗</a>}
+      </div>
+    </header>
+    <ul class="help-links" aria-label="지원 링크">
+      <li><a href={`mailto:minusbetastudio@gmail.com?subject=${encodeURIComponent(p.name + ' 사용 문의')}`}>이메일로 문의하기 ↗</a></li>
+      {links.privacy && <li><a href={links.privacy} data-app-privacy>{privacyLabel}</a></li>}
+      {links.iosPrivacy && <li><a href={links.iosPrivacy}>iOS 개인정보처리방침 ↗</a></li>}
+      {extraLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {showWeb && links.legacyWeb && <li><a href={links.legacyWeb} data-app-web>웹 버전 열기 ↗</a></li>}
+    </ul>
+    <div class="support-body">
+      {showWeb && links.legacyWeb && <><h2>웹 버전</h2><p>기존 웹 버전을 쓰셨다면 같은 브라우저에서 열어 주세요.</p></>}
+      <slot />
+      {contact && <><h2>사용 문의</h2>
+      <p>앱 이름, 사용하는 기기와 문제가 생긴 순서를 알려주세요.</p>
+      <p><a href="mailto:minusbetastudio@gmail.com">minusbetastudio@gmail.com</a></p></>}
+    </div>
+    <p class="all-apps"><a class="mb-btn mb-btn--secondary" href="/products/#apps">다른 앱 보기 →</a></p>
+  </main>
+</SiteLayout>

@@ -1,0 +1,30 @@
+---
+// T-261208-062 U2: /products/ 한 줄(레퍼런스 = Mobbin Vercel 「Browse Models」 목록 줄: 표식 · 이름 · 한 줄 · 오른쪽 단추).
+// 값은 모두 정본(catalog.json)에서 온다 — 이 부품에 제품 글·주소를 손으로 적지 않는다.
+import ProductMark from './ProductMark.astro';
+import { actionsFor, platformLabel, monthLabel, statusLabel } from '../lib/catalog.mjs';
+const { p, group } = Astro.props;
+const actions = group === 'retired' ? [] : actionsFor(p, group);
+const main = actions.filter((a) => !a.small);
+const guides = actions.filter((a) => a.small);
+// 이용 정보는 두 줄: 값(가격·준비 중) 한 줄 + 쓰는 곳 한 줄. 묶음 이름과 같은 쓰는 곳(토스 미니앱 칸의 「토스」, 웹 도구 칸의 「웹」)은 되풀이하지 않는다(design-audit 12/08).
+const SAME = { miniapps: 'toss', 'web-tools': 'web' };
+const meta = group === 'retired'
+  ? [monthLabel(p.retiredAt), '접음']
+  : [p.status === 'review' ? statusLabel(p) : null, p.price].filter(Boolean);
+const where = group === 'retired' ? '' : platformLabel({ platforms: (p.platforms || []).filter((x) => x !== SAME[group]) });
+---
+<article class="p-row" data-product-id={p.id}>
+  <ProductMark p={p} />
+  <div class="p-body">
+    <h3>{p.name}</h3>
+    <p class="p-line">{p.oneLine}</p>
+    {group === 'retired' && <p class="p-why">{p.retiredReason}</p>}
+    {meta.length > 0 && <p class="p-meta">{meta.join(' · ')}</p>}
+    {where && <p class="p-meta p-where">{where}</p>}
+    {main.length > 0 && <div class="p-actions">{main.map((a) => a.pdf
+      ? <><a href={a.href} target="_blank" rel="noopener" type="application/pdf" aria-label={a.label2}>{a.label}<span aria-hidden="true"> ↗</span></a><a href={a.href} download={a.href.split('/').pop()} type="application/pdf" aria-label={`${p.name} PDF 내려받기`}>PDF 내려받기<span aria-hidden="true"> ⤓</span></a></>
+      : <a href={a.href} aria-label={a.label2}>{a.label}<span aria-hidden="true">{a.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
+    {guides.length > 0 && <div class="p-guides" role="group" aria-label={`${p.name} 안내 글`}>{guides.map((a) => <a href={a.href}>{a.label}<span aria-hidden="true"> ↗</span></a>)}</div>}
+  </div>
+</article>

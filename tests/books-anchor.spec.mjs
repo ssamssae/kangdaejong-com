@@ -1,13 +1,11 @@
 import {test,expect} from '@playwright/test';
-test('book links stay on the single home and legacy archive links arrive there', async ({page})=>{
- for (const route of ['/#books', '/archive/#books']) {
-  await page.goto(route);
-  await expect(page).toHaveURL(/\/#books$/);
-  await expect(page.locator('#books .book-row')).toHaveCount(3);
-  await expect(page.locator('#books')).toBeInViewport();
- }
+// T-261208-062: 옛 홈 #books 는 /products/#content(책·콘텐츠)로 이어진다.
+test('old home book links arrive at the books on /products/',async({page})=>{
+ await page.goto('/#books');
+ await expect(page).toHaveURL(/\/products\/#content$/);
+ await expect(page.locator('#content .p-row[data-product-id^="book-"]')).toHaveCount(3);
+ await expect(page.locator('#content')).toBeInViewport();
  await page.goto('/');
  await page.evaluate(()=>location.hash='books');
- await expect(page).toHaveURL(/\/#books$/);
- await expect(page.locator('#books')).toBeInViewport();
+ await expect(page).toHaveURL(/\/products\/#content$/);
 });

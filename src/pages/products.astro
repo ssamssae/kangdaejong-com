@@ -1,0 +1,68 @@
+---
+// T-261208-062 U2: 「제품」 — 회사가 만든 것 전부를 한 쪽에. 모든 줄·숫자·링크는 정본(public/brand/products/catalog.json)에서 온다.
+// 앵커 = 옛 홈 앵커 이름(#miniapps·#web-tools·#open-tools) + #apps·#content·#retired. 옛 주소 /digital-products·/tools/text·책 서식은
+// public/_redirects 가 #retired 로 보낸다(#retired-products 는 작업장 옛 링크 별칭).
+import '../styles/home-simple.css';
+import '../styles/company.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProductRow from '../components/ProductRow.astro';
+import InsightBanner from '../components/InsightBanner.astro';
+import { groups, counts } from '../lib/catalog.mjs';
+
+const all = groups();
+const c = counts();
+const live = all.filter((g) => g.key !== 'retired');
+const retired = all.find((g) => g.key === 'retired');
+---
+<SiteLayout title="제품" description={`마이너스베타스튜디오가 만든 것을 한곳에 모았어요. 토스 미니앱 ${c.toss}개, 휴대폰 앱 ${c.store}개, 무료 웹 도구, 공개 도구, 책과 접은 것까지.`} canonical="https://kangdaejong.com/products/" active="products" bodyClass="simple-home">
+  <main id="main-content" class="home-width" tabindex="-1">
+    <section class="page-head" aria-labelledby="products-title">
+      <p class="intro-label">제품</p>
+      <h1 id="products-title">만든 것 전부</h1>
+      <p class="lead">지금 운영하는 {c.live}개와 접은 {c.retired}개를 한곳에 모았어요. 눌러서 바로 써 보세요.</p>
+      <nav aria-label="제품 갈래">
+        <ul class="chip-nav">
+          {all.map((g) => <li><a href={`#${g.key}`}>{g.title} <span>{g.items.length}</span></a></li>)}
+        </ul>
+      </nav>
+    </section>
+
+    {live.map((g) => (
+      <section id={g.key} class="p-group" aria-labelledby={`${g.key}-title`}>
+        <div class="p-group-head"><h2 id={`${g.key}-title`}>{g.title} <span>{g.items.length}</span></h2></div>
+        <p class="p-group-lead">{g.lead}</p>
+        <div class="p-list">{g.items.map((p) => <ProductRow p={p} group={g.key} />)}</div>
+        {g.key === 'open-tools' && (
+          <details class="mb-faq p-fold">
+            <summary>텔레그램 브릿지 시연 영상</summary>
+            <video controls playsinline preload="none" width="768" height="500" poster="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.jpg" aria-label="텔레그램 브릿지 실제 시연"><source src="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.mp4" type="video/mp4"/><track kind="captions" src="/bridge-demo.ko.vtt" srclang="ko" label="한국어" default/><a href="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.mp4">시연 영상 보기</a></video>
+            <p class="video-note">2026.09.23 시연 · 대기 일부 생략 · 한국어 자막</p>
+          </details>
+        )}
+        {g.key === 'content' && <InsightBanner />}
+      </section>
+    ))}
+
+    <section id="retired" class="p-group" aria-labelledby="retired-title">
+      <span id="retired-products" class="anchor-alias"></span>
+      <div class="p-group-head"><h2 id="retired-title">{retired.title} <span>{retired.items.length}</span></h2></div>
+      <p class="p-group-lead">{retired.lead} 왜 접었는지도 적어 둬요.</p>
+      <details class="mb-faq p-fold" data-retired-fold>
+        <summary>접은 것 {retired.items.length}개 보기</summary>
+        <div class="p-list">{retired.items.map((p) => <ProductRow p={p} group="retired" />)}</div>
+      </details>
+      <a class="p-more" href="/now/">해 본 것·매출까지 보기<span aria-hidden="true"> →</span></a>
+    </section>
+  </main>
+  <script>
+    // 앵커(#retired 등)로 들어오면 그 칸의 접는 상자를 연다 — 옛 주소 리디렉트가 #retired 로 닿는다.
+    function openFold() {
+      let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (id === 'retired' || id === 'retired-products') {
+        const fold = document.querySelector<HTMLDetailsElement>('[data-retired-fold]');
+        if (fold) fold.open = true;
+      }
+    }
+    openFold(); window.addEventListener('hashchange', openFold);
+  </script>
+</SiteLayout>

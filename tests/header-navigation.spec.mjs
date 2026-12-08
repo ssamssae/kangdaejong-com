@@ -12,16 +12,20 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
   await page.goto('/system/');
   await more(page).click();
   // T-261129-019: 「제품과 도구」에 「무료 웹 도구」를 더해 14개.
-  await expect(menu(page).getByRole('link')).toHaveCount(14);
+  // T-261208-062: 새 묶음 = 제품 5 · 회사 4(지금까지 더함) · 기록 4 · 시스템과 실험 3 = 16개. 「전체 제품」은 머리 메뉴 「제품」이 맡는다.
+  await expect(menu(page).getByRole('link')).toHaveCount(16);
   // T-261013-003: 오프보딩한 전자책 메뉴는 없다.
   await expect(menu(page).getByRole('link', { name: /^책·템플릿/ })).toHaveCount(0);
   // T-261019-026: 10/18 닫은 초소의 「초소」·「운영 정의」 메뉴는 없다.
   await expect(menu(page).getByRole('link', { name: /^(초소|운영 정의)/ })).toHaveCount(0);
+  // 시험 서버(127.0.0.1)·미리보기 주소에서는 이 저장소가 만드는 회사 쪽 링크가 같은 사이트 경로로 바뀐다(mb-components.js localHref).
   for (const [label, href] of [
-    ['스튜디오 소개', 'https://kangdaejong.com/organization/'],
+    ['스튜디오 소개', '/organization/'],
+    ['지금까지', '/now/'],
     ['작업장', 'https://kangdaejong.com/work/'],
     ['제품 사용 안내', 'https://kangdaejong.com/product/'],
-    ['무료 웹 도구', 'https://kangdaejong.com/#web-tools'],
+    ['토스 미니앱', '/products/#miniapps'],
+    ['무료 웹 도구', '/products/#web-tools'],
     ['개발·운영 시스템', 'https://kangdaejong.com/work/system/'],
     ['실험실', 'https://kangdaejong.com/work/lab/'],
     ['타임라인', 'https://kangdaejong.com/work/timeline/'],
@@ -49,7 +53,7 @@ test('keyboard opens at the first destination and Escape restores the trigger', 
   await page.goto('/system/');
   await more(page).focus();
   await page.keyboard.press('ArrowDown');
-  await expect(menu(page).getByRole('link', { name: /^전체 제품/ })).toBeFocused();
+  await expect(menu(page).getByRole('link', { name: /^토스 미니앱/ })).toBeFocused();
   // The deep-document destination is on work.kangdaejong.com, not this local summary.
   await expect(menu(page).getByRole('link', { name: /^개발·운영 시스템/ })).not.toHaveAttribute('aria-current', 'page');
   await page.keyboard.press('Escape');
@@ -79,7 +83,7 @@ test('outside click and focus departure close the panel', async ({ page }) => {
   await page.mouse.click(2, 600);
   await expect(menu(page)).toBeHidden();
   await more(page).click();
-  await page.getByRole('link', { name: '연락', exact: true }).focus();
+  await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '제품', exact: true }).focus();
   await expect(menu(page)).toBeHidden();
 });
 
@@ -95,10 +99,11 @@ test("protein remains reachable from the shared menu and opens the company path"
   await context.route('https://kangdaejong.com/protein/', route => route.fulfill({ body: 'Protein atlas' }));
   await page.goto('/system/');
   const links = page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link');
-  await expect(links).toHaveText(['프로젝트', '앱', '연락']);
+  // T-261208-062: 새 머리 메뉴 = 제품 · 지금까지 · 회사 · 기록.
+  await expect(links).toHaveText(['제품', '지금까지', '회사', '기록']);
   await more(page).click();
   await menu(page).getByRole('link', { name: /^단백질(?: 현재 위치)? 아미노산 구조를 살펴보는 실험$/ }).click();
-  await expect(page).toHaveURL('https://kangdaejong.com/protein/');
+  await expect(page).toHaveURL(/\/protein\/$/);
 });
 
 // T-261024-062: 대종님 「헤더가 아래로 내려가면 안보이는데 틀고정 효과로 헤더가 항상 위로 보이게」 — 공용 헤더는 스크롤해도 화면 위에 붙고,
