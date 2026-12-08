@@ -8,3 +8,4 @@
 - styles/home-tone.css — 9/28 옛 톤 CSS(어느 쪽도 안 읽음).
 - tests/product-screen-zoom.cua.mjs — ProductExamples 수동 점검 스크립트.
 - tests/home-sections · home-tone · home-corrections · home-ui-interactions · one-page (.spec.mjs) — 옛 홈 한 쪽(앱 줄 13·미니앱 8·브릿지 접기·책 줄)에 묶인 시험. 새 판은 `tests/redesign.spec.mjs` 가 정본(catalog.json)에서 센 값으로 홈·/products/·/now/·앱 지원·메뉴를 본다.
+- 옮긴 것: home-corrections 는 같은 파일 이름(`tests/home-corrections.spec.mjs`)으로 새 판 자리를 보게 다시 썼어요 — CI 「Homepage icon consumer regression」 단계가 이 파일을 불러요. home-ui-interactions 의 누르는 카드(→ 홈 갈림길 4칸)·메일 주소 복사 토스트는 `tests/home-interactions.spec.mjs` 로 옮겼어요. 스크롤 리빌은 새 판이 안 써서 옮기지 않았어요.
