@@ -1,0 +1,51 @@
+---
+// T-261208-081: 공용 푸터(mb-footer) 바로 위의 비트코인 후원 줄. 공용 푸터(public/mb-components.js)는 다른 사이트도 읽어서 건드리지 않는다.
+// 주소는 공개 주소다. QR 그림(public/support/btc-qr.svg)의 내용 = bitcoin:<이 주소>.
+const btcAddress = "bc1qzrqgwkjjrtlxajlrgaspr6wrp3j77k4duy0j8g";
+---
+
+<section class="btc-support" aria-labelledby="btc-support-title">
+  <img class="btc-qr" src="/support/btc-qr.svg" alt="비트코인 후원 주소 QR 코드" width="111" height="111" loading="lazy" />
+  <div class="btc-text">
+    <p class="mb-eyebrow" id="btc-support-title">비트코인으로 응원하기</p>
+    <code class="btc-address">{btcAddress}</code>
+    <button type="button" class="mb-link" data-btc-copy={btcAddress} aria-live="polite">주소 복사</button>
+  </div>
+</section>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>("[data-btc-copy]");
+  copyButton?.addEventListener("click", () => {
+    navigator.clipboard?.writeText(copyButton.dataset.btcCopy ?? "").then(() => {
+      copyButton.textContent = "복사했어요";
+      setTimeout(() => (copyButton.textContent = "주소 복사"), 2000);
+    });
+  });
+</script>
+
+<style>
+  /* 폭 = 공용 푸터와 같은 식(좌우 --tone-gutter, 최대 --page-max = 공용 푸터의 --mb-max). 간격·글자는 톤 값만.
+     QR 그림은 한 칸 3px 로 떨어지는 고정 크기(111 = 37칸 × 3). */
+  .btc-support {
+    display: flex;
+    align-items: center;
+    gap: var(--tone-space-4);
+    width: min(calc(100% - var(--tone-gutter) * 2), var(--page-max));
+    margin: var(--tone-section-gap) auto 0;
+  }
+  .btc-qr {
+    flex: none;
+    width: 111px;
+    height: 111px;
+  }
+  .btc-text {
+    min-width: 0;
+  }
+  .btc-address {
+    display: block;
+    color: var(--fg);
+    font: var(--tone-label-size) / var(--tone-label-line) var(--mono); /* tone:code: 비트코인 주소 — 한 글자씩 대조·복사하는 기계 문자열 */
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+</style>

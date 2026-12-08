@@ -2,6 +2,7 @@
 import "../styles/tokens.css";
 import "../styles/site.css";
 import brandManifest from "../../public/brand/manifest.json";
+import BtcSupport from "../components/BtcSupport.astro";
 
 const {
   minimal = false,
@@ -37,6 +38,8 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : nu
 // T-261208-062 U4: 미리보기 빌드(npm run deploy:preview → SITE_PREVIEW=redesign)만 공용 머리말을 같은 사이트 경로로 읽는다 —
 //   운영 빌드는 그대로 운영 주소(https://kangdaejong.com/mb-components.js)를 읽어 작업장·대표소개와 같은 머리말을 쓴다.
 const componentsSrc = process.env.SITE_PREVIEW ? "/mb-components.js" : "https://kangdaejong.com/mb-components.js";
+// T-261208-081: 비트코인 후원 줄은 회사홈 빌드(site 없음)에만 — 같은 레이아웃을 쓰는 단백질 빌드(protein.kangdaejong.com)에는 넣지 않는다.
+const showBtcSupport = !minimal && !Astro.site;
 ---
 
 <!doctype html>
@@ -89,6 +92,7 @@ const componentsSrc = process.env.SITE_PREVIEW ? "/mb-components.js" : "https://
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
     {!minimal && <mb-header active={active} tone="studio" lang-toggle={langToggle || undefined}></mb-header>}
     <slot />
+    {showBtcSupport && <BtcSupport />}
     {!minimal && <mb-footer tone="studio"></mb-footer>}
   </body>
 </html>

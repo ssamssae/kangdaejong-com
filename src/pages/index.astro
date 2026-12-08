@@ -7,6 +7,7 @@
 import '../styles/home-simple.css';
 import '../styles/company.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import BtcSupport from '../components/BtcSupport.astro';
 import ThroneBanner from '../components/ThroneBanner.astro';
 import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
 import ProductMark from '../components/ProductMark.astro';
@@ -100,6 +101,7 @@ const jsonLd = {
     {/* T-261118-009: 왕좌 뺏기 = 맨 아래 구석의 글씨 없는 왕관 그림(대종님 「대놓고 표시하지 말고」). */}
     <ThroneBanner />
   </main>
+  <BtcSupport />
   <mb-footer tone="studio" id="contact"></mb-footer>
   <script>
     import '../scripts/lang-toggle.js';
