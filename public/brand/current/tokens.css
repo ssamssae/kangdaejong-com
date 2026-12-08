@@ -366,4 +366,6 @@ button.mb-link.mb-link { padding: 0; border: 0; background: none; cursor: pointe
   .mb-press-card.mb-press-card { transition: none; }
   .mb-press-card.mb-press-card:active { transform: none; }
   .mb-toast { transition: none; }
+  .mb-btn { transition: none; }
+  .mb-btn:active { transform: none; }
 }

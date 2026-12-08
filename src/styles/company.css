@@ -89,6 +89,13 @@
 .simple-home .support-body h2{margin:var(--tone-section-gap) 0 var(--tone-space-2);font-size:var(--tone-subtitle-size);line-height:var(--tone-subtitle-line)}
 .simple-home .support-body p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
 .simple-home .support-body a{color:var(--accent-hover);font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+/* 평상시 색이 올림 색과 같은 글자 링크. 마우스가 있는 화면에서만 밑줄로 알린다. 색·글꼴·크기는 그대로다. */
+@media(hover:hover){
+  .simple-home .p-actions a:not(.mb-btn):hover,
+  .simple-home .p-more:not(.mb-btn):hover,
+  .simple-home .stats-foot a:not(.mb-btn):hover,
+  .simple-home .support-body a:not(.mb-btn):hover{text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+}
 .simple-home .all-apps{margin-top:var(--tone-section-gap)}
 
 @media(min-width:760px){
