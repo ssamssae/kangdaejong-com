@@ -211,13 +211,6 @@ if(screens){
           await img.evaluate(e=>{e.loading='eager';});await img.evaluate(e=>e.decode());
           if(!await img.evaluate(e=>e.naturalWidth>0))errors.push('broken product icon');
         }
-        if(site.id==='work'&&route==='/work/products/'){
-          // T-261129-030: 검색 확인어 Jarvis → 메모요. 작업장 제품 목록에서 Jarvis 가 종료로 빠졌다(daejong-page #816, 2026-11-29 15:02 KST). 지금 목록 22개 중 메모요는 정확히 1개(실측).
-          await page.locator('[data-catalog-search]').fill('메모요');
-          if(await page.locator('[data-catalog-item]:visible').count()!==1)errors.push('product search failed');
-          await page.locator('[data-catalog-search]').fill('');
-          await page.locator('#catalog').scrollIntoViewIfNeeded();
-        }
         const screenshot=`${site.id}-${route.replaceAll('/','_')}-${colorScheme}-${width}.png`;
         await page.screenshot({path:path.join(out,screenshot),fullPage:true});
         results.push({url,status:errors.length?'failed':'passed',viewport:width,colorScheme,screenshot,bodyBackground:root.bg,errors});

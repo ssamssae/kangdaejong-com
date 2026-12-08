@@ -77,19 +77,13 @@
       ],
       "pages": [
         "/work/",
-        "/work/products/",
         "/work/privacy-miniexpense.html"
       ],
       "socialPages": [
         "/work/",
-        "/work/products/",
         "/work/privacy-miniexpense.html"
       ],
-      "productPages": [
-        "/work/products/"
-      ],
       "screens": [
-        "/work/products/",
         "/work/privacy-miniexpense.html"
       ],
       "deployments": [
@@ -235,24 +229,12 @@
     },
     {
       "id": "product",
-      "url": "https://kangdaejong.com/product/",
-      "mode": "shared",
-      "checks": [
-        "tokens",
-        "social"
-      ],
-      "pages": [
-        "/product/"
-      ],
-      "screens": [
-        "/product/"
-      ],
+      "url": "https://product.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "The product host root permanently redirects to https://kangdaejong.com/products/. Bridge guides stay on their own entries and are still checked.",
       "deployments": [
         "cloudflare-worker:product-bridge-docs",
         "cloudflare-route:workshop-router"
-      ],
-      "aliases": [
-        "https://product.kangdaejong.com/"
       ]
     },
     {
