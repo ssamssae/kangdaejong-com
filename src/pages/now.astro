@@ -3,6 +3,7 @@
 // T-261208-062 U3: 숫자·「하는 중」·「접은 것」은 정본(catalog.json)에서 자동. 「하는 중」은 이름만 한 줄로 모으고 자세한 줄은 /products/ 가 맡는다.
 import "../styles/home-simple.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import BtcSupport from "../components/BtcSupport.astro";
 import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLessons } from "../data/now";
 const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }).format(new Date());
 ---
@@ -80,6 +81,7 @@ const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "
       </ol>
     </section>
   </main>
+  <BtcSupport />
   <mb-footer tone="studio"></mb-footer>
 </SiteLayout>
 <style>
