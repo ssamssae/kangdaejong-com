@@ -50,7 +50,7 @@ test('missing pages remain 404/noindex and unsupported writes never reach the or
 });
 test('one complete sitemap combines three origins and excludes old-host URLs',async()=>{
   const r=await handle(new Request('https://kangdaejong.com/sitemap.xml'),async url=>new Response(xml(url.includes('pages.dev')?['https://kangdaejong.com/']:url.includes('founder.kangdaejong')?['https://kangdaejong.com/founder/']:['https://kangdaejong.com/work/','https://kangdaejong.com/work/worklog/'])));
-  assert.equal(r.status,200);const body=await r.text();assert.equal(sitemapLocations(body,'https://kangdaejong.com/').length,9);assert.doesNotMatch(body,/(work|founder|product|protein)\.kangdaejong/);
+  assert.equal(r.status,200);const body=await r.text();assert.equal(sitemapLocations(body,'https://kangdaejong.com/').length,8);assert.doesNotMatch(body,/(work|founder|product|protein)\.kangdaejong/);
   for(const name of ['claude','codex','cursor','grok'])assert.ok(body.includes(`https://kangdaejong.com/product/${name}-telegram-bridge/`));
   assert.equal((await handle(new Request('https://kangdaejong.com/work/sitemap.xml'),never)).headers.get('Location'),'https://kangdaejong.com/sitemap.xml');
 });

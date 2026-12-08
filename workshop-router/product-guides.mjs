@@ -2,7 +2,7 @@ export const PRODUCT_BASE = '/product';
 const COMPANY = 'https://kangdaejong.com';
 const PUBLIC_ORIGIN = COMPANY + PRODUCT_BASE;
 export const GUIDE_NAMES = ['claude','codex','cursor','grok'].map(engine => engine + '-telegram-bridge');
-export const PRODUCT_PAGES = [PUBLIC_ORIGIN + '/', ...GUIDE_NAMES.map(name => PUBLIC_ORIGIN + '/' + name + '/')];
+export const PRODUCT_PAGES = GUIDE_NAMES.map(name => PUBLIC_ORIGIN + '/' + name + '/');
 const UPSTREAM_ORIGIN = 'https://founder.kangdaejong.com';
 const GUIDE_PATH = /^\/(claude|codex|cursor|grok)-telegram-bridge(?:\/|$)/;
 
