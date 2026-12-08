@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const home = read('src/pages/index.astro');
-const data = read('src/data/home.ts');
+// T-261208-062 U1: 홈 데이터(이름·책·브릿지 주소)는 공용 제품 정본에서 온다 — home.ts 와 catalog.json 을 함께 본다.
+const data = read('src/data/home.ts') + read('public/brand/products/catalog.json');
 const archive = read('src/pages/archive.astro');
 const checks = [
  ['single home keeps all destinations', ['projects','products','books','open-tools','contact','company'].every(id => home.includes(`id="${id}"`))],

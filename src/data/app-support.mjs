@@ -1,6 +1,13 @@
 // The legacy web apps keep their origin so browser-saved data remains available.
-export const appSupport = {
-  dutchpay: {slug:'dutchpay',web:'https://founder.kangdaejong.com/dutch_pay_calculator/',privacy:'/work/privacy-dutchpay.html'},
-  memoyo: {slug:'memoyo',web:'https://founder.kangdaejong.com/simple-memo-app/',privacy:'/work/privacy-memoyo.html',iosPrivacy:'https://github.com/ssamssae/simple-memo-app/blob/main/docs/legal/privacy-policy.md'},
-  yakmeokja: {slug:'yakmukja',web:'https://founder.kangdaejong.com/yakmukja/',privacy:'/work/privacy-yakmukja.html'},
-};
+// T-261208-062 U1: 값은 공용 제품 정본(public/brand/products/catalog.json)의 links 에서 읽는다 —
+//   support 가 /apps/<slug>/ 인 앱만 이 지원 쪽을 갖는다(web = legacyWeb, privacy, iosPrivacy).
+import { products } from '../lib/catalog.mjs';
+
+export const appSupport = Object.fromEntries(products
+  .filter((p) => p.links?.support?.startsWith('/apps/'))
+  .map((p) => [p.id, {
+    slug: p.links.support.split('/')[2],
+    web: p.links.legacyWeb,
+    privacy: p.links.privacy,
+    ...(p.links.iosPrivacy ? { iosPrivacy: p.links.iosPrivacy } : {}),
+  }]));

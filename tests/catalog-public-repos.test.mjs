@@ -49,9 +49,9 @@ test('an ignore entry without a reason or a bad repo URL is an input error', () 
   assert.equal(run({ name: 'x' }).status, 2);
 });
 
-function nowSource(items) {
-  const lines = items.map(item => `      { name: "${item.name}", line: "설명", status: "${item.status}", href: "${item.href}" },`).join('\n');
-  return `export const nowActive = [\n  {\n    title: "묶음",\n    items: [\n${lines}\n    ],\n  },\n];\n`;
+// T-261208-062 U1: /now/ 「하는 중」 목록은 catalog show.now 줄에서 읽는다 — 시험 줄도 catalog 에 넣는다.
+function nowRows(items) {
+  return items.map((item, index) => ({ id: `now-row-${index}`, name: item.name, show: { now: { group: 'tools', order: index + 1, line: '설명', status: item.status, href: item.href } } }));
 }
 
 function runJson({ repos, catalog: catalogFile, ignore: ignoreFile, now, args = [] }) {
@@ -60,26 +60,24 @@ function runJson({ repos, catalog: catalogFile, ignore: ignoreFile, now, args = 
     repos: join(dir, 'repos.json'),
     catalog: join(dir, 'catalog.json'),
     ignore: join(dir, 'ignore.json'),
-    now: join(dir, 'now.ts'),
   };
-  writeFileSync(files.catalog, JSON.stringify(catalogFile));
+  writeFileSync(files.catalog, JSON.stringify({ ...catalogFile, products: [...catalogFile.products, ...now] }));
   writeFileSync(files.ignore, JSON.stringify(ignoreFile));
   writeFileSync(files.repos, JSON.stringify(repos));
-  writeFileSync(files.now, now);
-  const result = spawnSync(process.execPath, [SCRIPT, '--json', '--catalog', files.catalog, '--ignore', files.ignore, '--now', files.now, ...args, files.repos], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [SCRIPT, '--json', '--catalog', files.catalog, '--ignore', files.ignore, ...args, files.repos], { encoding: 'utf8' });
   let json;
   if (result.status !== 2) json = JSON.parse(result.stdout);
   return { ...result, json };
 }
 
-const quietNow = nowSource([{ name: '심사만', status: '심사 중', href: '' }]);
+const quietNow = nowRows([{ name: '심사만', status: '심사 중', href: '' }]);
 
 test('a public repo is covered on the now page by its href', () => {
   const result = runJson({
     repos: [{ name: 'ipta' }],
     catalog: { products: [{ id: 'ipta', name: '다른 이름', repo: 'https://github.com/ssamssae/ipta' }] },
     ignore: { ignore: [] },
-    now: nowSource([{ name: '입타', status: '공개', href: 'https://github.com/ssamssae/ipta' }]),
+    now: nowRows([{ name: '입타', status: '공개', href: 'https://github.com/ssamssae/ipta' }]),
   });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(result.json.missingNow, []);
@@ -94,7 +92,7 @@ test('a public repo is covered on the now page by the catalog product name, incl
       { id: 'halilyo', name: '할일요', repo: 'https://github.com/ssamssae/halilyo' },
     ] },
     ignore: { ignore: [] },
-    now: nowSource([
+    now: nowRows([
       { name: '맥 손', status: '공개', href: 'https://example.com/mac' },
       { name: '할일요 · 모여요', status: '심사 중', href: '' },
     ]),
@@ -127,7 +125,7 @@ test('--json exits 0 when catalog, now coverage, and links are all clear', () =>
     repos: [{ name: 'covered' }],
     catalog: { products: [{ id: 'covered', name: '보임', repo: 'https://github.com/ssamssae/covered' }] },
     ignore: { ignore: [] },
-    now: nowSource([{ name: '보임', status: '심사 중', href: 'https://example.com/covered' }]),
+    now: nowRows([{ name: '보임', status: '심사 중', href: 'https://example.com/covered' }]),
   });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(result.json, {
@@ -139,12 +137,12 @@ test('--json exits 0 when catalog, now coverage, and links are all clear', () =>
   });
 });
 
-test('--json exits 2 when now input is unreadable or a new exemption has no reason', () => {
+test('--json exits 2 when the catalog has no now rows, a new exemption has no reason, or the old --now flag is given', () => {
   const empty = runJson({
     repos: [{ name: 'covered' }],
     catalog: { products: [] },
     ignore: { ignore: [] },
-    now: 'export const nowActive = [\n];\n',
+    now: [],
   });
   assert.equal(empty.status, 2, empty.stderr);
   const blank = runJson({
@@ -154,6 +152,9 @@ test('--json exits 2 when now input is unreadable or a new exemption has no reas
     now: quietNow,
   });
   assert.equal(blank.status, 2, blank.stderr);
+  const old = runJson({ repos: [{ name: 'covered' }], catalog: { products: [] }, ignore: { ignore: [] }, now: quietNow, args: ['--now', 'src/data/now.ts'] });
+  assert.equal(old.status, 2, old.stderr);
+  assert.match(old.stderr, /--now is gone/);
 });
 
 test('without --json a repo covered by the catalog still passes even if it is absent from the now page', () => {

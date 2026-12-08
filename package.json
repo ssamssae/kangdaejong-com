@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/brand-tokens.mjs && node scripts/site-release/prepare.mjs && astro build && node scripts/generate-sitemap.mjs && node scripts/site-release/check.mjs --dist dist",
+    "build": "node scripts/verify-catalog.mjs && node scripts/brand-tokens.mjs && node scripts/site-release/prepare.mjs && astro build && node scripts/generate-sitemap.mjs && node scripts/site-release/check.mjs --dist dist",
     "verify:favicon-brand": "node scripts/verify-favicon-brand.mjs",
     "verify:shared-footer": "node scripts/verify-shared-footer-source.mjs",
     "verify:shared-header": "node scripts/verify-shared-header-source.mjs",
@@ -19,6 +19,7 @@
     "verify:palette-copies": "node scripts/verify-palette-copies.mjs && node scripts/verify-tone-copies.mjs",
     "verify:tone-copies": "node scripts/verify-tone-copies.mjs",
     "verify:appstore-campaign": "node scripts/verify-appstore-campaign.mjs",
+    "verify:catalog": "node scripts/verify-catalog.mjs",
     "verify:catalog-public-repos": "node scripts/check-catalog-public-repos.mjs",
     "test": "playwright test",
     "preview": "astro preview",
