@@ -8,12 +8,10 @@ const request=(path,init)=>new Request(origin+path,init);
 const never=()=>{throw Error('Unexpected origin fetch');};
 
 test('guide index and each canonical slash stay within the company path',async()=>{
-  const html=await (await handleProductRequest(request('/'),never)).text();
-  assert.ok(html.includes(`<link rel="canonical" href="${origin}/">`));
-  assert.ok(html.includes('https://kangdaejong.com/brand/current/social.png'));
-  assert.ok(html.includes('https://kangdaejong.com/brand/current/tokens.css'));
+  const index=await handleProductRequest(request('/'),never);
+  assert.equal(index.status,301);
+  assert.equal(index.headers.get('Location'),'https://kangdaejong.com/products/');
   for(const engine of ['claude','codex','cursor','grok']){
-    assert.ok(html.includes(`href="${origin}/${engine}-telegram-bridge/"`));
     for(const suffix of ['', '/index.html']){
       const r=await handleProductRequest(request(`/${engine}-telegram-bridge${suffix}?lang=ko`),never);
       assert.equal(r.status,301);assert.equal(r.headers.get('Location'),`${origin}/${engine}-telegram-bridge/?lang=ko`);
@@ -21,7 +19,7 @@ test('guide index and each canonical slash stay within the company path',async()
   }
   const http=await handle(new Request('http://kangdaejong.com/product/?x=1'),never);
   assert.equal(http.headers.get('Location'),origin+'/?x=1');
-  assert.equal((await handle(request('',{}),never)).headers.get('Location'),origin+'/');
+  assert.equal((await handle(request('',{}),never)).headers.get('Location'),'https://kangdaejong.com/products/');
 });
 
 test('real guide HTML links and metadata use one canonical page without losing language or anchors',async()=>{

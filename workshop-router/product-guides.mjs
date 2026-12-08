@@ -1,43 +1,10 @@
 export const PRODUCT_BASE = '/product';
-import {paidServices} from '../src/data/paid-services.mjs';
 const COMPANY = 'https://kangdaejong.com';
 const PUBLIC_ORIGIN = COMPANY + PRODUCT_BASE;
 export const GUIDE_NAMES = ['claude','codex','cursor','grok'].map(engine => engine + '-telegram-bridge');
 export const PRODUCT_PAGES = [PUBLIC_ORIGIN + '/', ...GUIDE_NAMES.map(name => PUBLIC_ORIGIN + '/' + name + '/')];
 const UPSTREAM_ORIGIN = 'https://founder.kangdaejong.com';
 const GUIDE_PATH = /^\/(claude|codex|cursor|grok)-telegram-bridge(?:\/|$)/;
-// T-261012-040: 링크 미리보기 = 회사홈 공용 다크 카드의 고정 주소(kangdaejong-com T-261012-041 계약, scripts/build_bridge_docs.py SHARE_CARD 와 같은 값).
-// T-261013-004: 색은 회사홈 공용 tokens.css 하나 — 아래 첫 화면은 그 파일을 읽고 이름(var(--fg) 등)만 쓴다.
-const SHARE_CARD = 'https://kangdaejong.com/brand/current/social.png';
-
-const INDEX = `<!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>제품 사용 안내 · 마이너스베타스튜디오</title>
-<meta name="description" content="텔레그램 브릿지 설치 설명서와 첫이름·한장상호·천원 토정비결의 이용 안내입니다.">
-<meta property="og:title" content="제품 사용 안내 · 마이너스베타스튜디오">
-<meta property="og:description" content="텔레그램 브릿지 설치 설명서와 첫이름·한장상호·천원 토정비결의 이용 안내입니다.">
-<meta property="og:url" content="${PUBLIC_ORIGIN}/">
-<link rel="canonical" href="${PUBLIC_ORIGIN}/">
-<meta property="og:image" content="${SHARE_CARD}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SHARE_CARD}">
-<link rel="stylesheet" href="https://kangdaejong.com/brand/current/tokens.css">
-<style>
-body{font:18px/1.6 system-ui,sans-serif;max-width:760px;margin:12vh auto;padding:0 24px;color:var(--fg);background:var(--bg)}
-h1{line-height:1.2}p{color:var(--fg-dim)}a{color:var(--accent)}li{margin:20px 0}
-</style></head><body><main>
-<p>PRODUCT GUIDES</p><h1>제품 사용 안내</h1><h2>Telegram Bridge</h2>
-<p>텔레그램으로 AI 코딩 도구에 작업을 보내세요.<br>Send work to your AI coding tools from Telegram.</p>
-<ul><li><a href="${PUBLIC_ORIGIN}/claude-telegram-bridge/">Claude Telegram Bridge</a></li>
-<li><a href="${PUBLIC_ORIGIN}/codex-telegram-bridge/">Codex Telegram Bridge</a></li>
-<li><a href="${PUBLIC_ORIGIN}/cursor-telegram-bridge/">Cursor Telegram Bridge</a></li>
-<li><a href="${PUBLIC_ORIGIN}/grok-telegram-bridge/">Grok Telegram Bridge</a></li></ul>
-<p>각 설명서에서 한국어와 English를 선택할 수 있습니다.<br>Each guide supports Korean and English.</p>
-<h2>서비스 안내</h2><ul>${paidServices.map(service=>`<li><a href="${COMPANY}/${service.slug}/">${service.name}</a></li>`).join('')}</ul>
-<p><a href="https://kangdaejong.com/">kangdaejong.com</a></p>
-</main></body></html>`;
 
 function localResponse(request, body, status, extraHeaders = {}) {
   return new Response(request.method === 'HEAD' ? null : body, {
@@ -79,11 +46,8 @@ export async function handleProductRequest(request, fetchUpstream = fetch) {
   if (!['GET', 'HEAD'].includes(request.method)) {
     return localResponse(request, 'Method not allowed', 405, { allow: 'GET, HEAD' });
   }
-  if (url.pathname === PRODUCT_BASE || path === '/index.html') return Response.redirect(PUBLIC_ORIGIN + '/' + url.search, 301);
+  if (url.pathname === PRODUCT_BASE || path === '/' || path === '/index.html') return Response.redirect(COMPANY + '/products/' + url.search, 301);
   if (path === '/sitemap.xml' || path === '/robots.txt') return Response.redirect(COMPANY + path, 301);
-  if (path === '/') {
-    return localResponse(request, INDEX, 200, { 'content-type': 'text/html; charset=utf-8' });
-  }
   if (!GUIDE_PATH.test(path)) {
     return localResponse(request, 'Not found', 404);
   }
