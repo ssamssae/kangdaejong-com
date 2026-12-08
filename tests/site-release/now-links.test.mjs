@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkNowEmptyHref, nowItems } from '../../scripts/check-catalog-public-repos.mjs';
 
-const realSource = readFileSync(new URL('../../src/data/now.ts', import.meta.url), 'utf8');
+// T-261208-062 U1: /now/ 「하는 중」 목록은 catalog show.now 줄이다(전에는 src/data/now.ts 글).
+const realCatalog = JSON.parse(readFileSync(new URL('../../public/brand/products/catalog.json', import.meta.url), 'utf8'));
 const realIgnore = JSON.parse(readFileSync(new URL('../../scripts/catalog-public-repos-ignore.json', import.meta.url), 'utf8'));
 
 function source(items) {
-  const lines = items.map(item => `      { name: "${item.name}", line: "설명", status: "${item.status}", href: "${item.href}" },`).join('\n');
-  return `export const nowActive = [\n  {\n    title: "묶음",\n    items: [\n${lines}\n    ],\n  },\n];\n`;
+  return { products: items.map((item, index) => ({ id: `row-${index}`, name: item.name, show: { now: { group: 'tools', order: index + 1, line: '설명', status: item.status, href: item.href } } })) };
 }
 
 test('the real now page has no live empty link outside the exemption list', () => {
-  const result = checkNowEmptyHref({ items: nowItems(realSource), ignore: realIgnore });
+  const result = checkNowEmptyHref({ items: nowItems(realCatalog), ignore: realIgnore });
   assert.deepEqual(result.emptyHref, []);
   assert.deepEqual(result.staleNowEmptyHref, []);
 });
@@ -57,11 +57,11 @@ test('an exemption is stale when the name is gone or the href is already filled'
   assert.deepEqual(filled.emptyHref, []);
 });
 
-test('nowActive with no items throws', () => {
-  assert.throws(() => nowItems('export const nowActive = [\n];\n'), /no items/);
+test('a catalog with no now rows throws', () => {
+  assert.throws(() => nowItems({ products: [] }), /no show\.now items/);
 });
 
-test('a nowActive name line without status and href throws', () => {
-  const broken = 'export const nowActive = [\n  { name: "입타", line: "설명" },\n];\n';
+test('a now row without status and href throws', () => {
+  const broken = { products: [{ id: 'ipta', name: '입타', show: { now: { group: 'tools', order: 1, line: '설명' } } }] };
   assert.throws(() => nowItems(broken), /cannot read status and href/);
 });

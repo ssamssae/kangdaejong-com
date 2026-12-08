@@ -5,20 +5,20 @@
 // 쓰는 법(이 스크립트는 네트워크를 부르지 않는다 — 목록은 gh 로 따로 받아 넘긴다):
 //   gh repo list ssamssae --visibility public --limit 200 --json name | npm run --silent verify:catalog-public-repos
 //   node scripts/check-catalog-public-repos.mjs repos.json [--catalog <catalog.json>] [--ignore <ignore.json>]
-//   node scripts/check-catalog-public-repos.mjs --json repos.json [--now <src/data/now.ts>]
+//   node scripts/check-catalog-public-repos.mjs --json repos.json [--catalog <catalog.json>]
 // 플래그 없음: 종료 0 = 모두 덮임 · 1 = 빠진 저장소 있음(이름을 한 줄씩) · 2 = 입력 오류.
 // --json: catalog 대조에 더해 /now/ 빠짐과 빈 링크를 stdout JSON 한 개로 낸다.
+//   /now/ 「하는 중」 목록 = 같은 catalog 의 show.now 줄(T-261208-062 U1 — 전에는 src/data/now.ts 글을 읽었다).
 //   키 = missingCatalog, missingNow, emptyHref, staleNowEmptyHref, ok.
 //   종료 0 = 네 배열이 모두 빔 · 1 = 하나라도 있음 · 2 = 입력 오류.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { nowItems as catalogNowItems } from '../src/lib/catalog.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DEFAULT_CATALOG = `${ROOT}public/brand/products/catalog.json`;
 export const DEFAULT_IGNORE = `${ROOT}scripts/catalog-public-repos-ignore.json`;
-export const DEFAULT_NOW = `${ROOT}src/data/now.ts`;
 const REPO_URL = /^https:\/\/github\.com\/ssamssae\/([A-Za-z0-9_.-]+)\/?$/;
-const NOW_ITEM = /\{\s*name:\s*"([^"]*)",\s*line:\s*"([^"]*)",\s*status:\s*"([^"]*)",\s*href:\s*"([^"]*)"\s*\}/;
 const LIVE_STATUS = ['운영 중', '공개', '판매 중'];
 
 export function catalogRepos(catalog) {
@@ -81,20 +81,9 @@ function catalogNamesByRepo(catalog) {
   return names;
 }
 
-// now.ts 는 TypeScript 라 불러오지 않고, nowActive 안의 한 줄 항목만 글자로 뽑는다.
-export function nowItems(source) {
-  const at = source.indexOf('export const nowActive');
-  if (at < 0) throw Error('now.ts: export const nowActive not found');
-  const rest = source.slice(at);
-  const end = rest.indexOf('\n];');
-  if (end < 0) throw Error('now.ts: nowActive block does not end');
-  const lines = rest.slice(0, end).split('\n').filter(line => line.includes('{ name:'));
-  if (lines.length === 0) throw Error('now.ts: nowActive has no items');
-  return lines.map(line => {
-    const match = NOW_ITEM.exec(line);
-    if (!match) throw Error(`now.ts: cannot read status and href from nowActive item: ${line.trim()}`);
-    return { name: match[1], line: match[2], status: match[3], href: match[4] };
-  });
+// /now/ 「하는 중」 칸 = catalog show.now 줄을 편 목록({name, line, status, href}). 줄이 없으면 입력 오류다.
+export function nowItems(catalog) {
+  return catalogNowItems(catalog?.products || []);
 }
 
 function nowNameParts(name) {
@@ -137,7 +126,7 @@ function main(argv) {
   const has = flag => { const i = args.indexOf(flag); if (i < 0) return false; args.splice(i, 1); return true; };
   const catalogPath = take('--catalog') || DEFAULT_CATALOG;
   const ignorePath = take('--ignore') || DEFAULT_IGNORE;
-  const nowPath = take('--now') || DEFAULT_NOW;
+  if (args.includes('--now')) { console.error('check-catalog-public-repos: --now is gone — the /now/ list is read from the catalog show.now rows (T-261208-062)'); return 2; }
   const json = has('--json');
   const input = args[0] && args[0] !== '-' ? args[0] : 0; // 0 = stdin
   let result;
@@ -148,7 +137,7 @@ function main(argv) {
     const ignore = JSON.parse(fs.readFileSync(ignorePath, 'utf8'));
     result = checkPublicRepos({ repos, catalog, ignore });
     if (json) {
-      const items = nowItems(fs.readFileSync(nowPath, 'utf8'));
+      const items = nowItems(catalog);
       const nowRepos = checkNowRepos({ repos, catalog, ignore, items });
       const empty = checkNowEmptyHref({ items, ignore });
       report = {

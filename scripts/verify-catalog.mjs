@@ -1,19 +1,17 @@
 // T-261208-062 U1: 회사 제품 정본(public/brand/products/catalog.json) 칸 검사 — 빌드 첫 단계.
 // 막는 것: 필수 칸 누락 · id·이름·스토어 id·토스 주소·저장소 겹침 · 운영 중인데 대표 링크 없음 · 빈 링크·https 아닌 링크 ·
-//          show 자리 순서 겹침 · /now/ 목록(src/data/now.ts nowActive)이 catalog 와 어긋남.
+//          show 자리 순서 겹침.
 // 쓰는 법:
-//   node scripts/verify-catalog.mjs                      정본 + now.ts 검사
-//   node scripts/verify-catalog.mjs --write              now.ts 의 nowActive 블록을 catalog 에서 다시 쓴다
-//   node scripts/verify-catalog.mjs --catalog <json>     다른 파일(시험 픽스처)만 검사(now.ts 는 --now 를 줄 때만)
+//   node scripts/verify-catalog.mjs                      정본 검사
+//   node scripts/verify-catalog.mjs --catalog <json>     다른 파일(시험 픽스처) 검사
 // 종료 0 = 통과 · 1 = 어긋남(한 줄씩) · 2 = 입력 오류.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { hasValidProductException } from './site-release/contract.mjs';
-import { NOW_GROUPS, renderNowActive, replaceNowBlock } from '../src/lib/catalog.mjs';
+import { NOW_GROUPS } from '../src/lib/catalog.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DEFAULT_CATALOG = `${ROOT}public/brand/products/catalog.json`;
-export const DEFAULT_NOW = `${ROOT}src/data/now.ts`;
 
 export const KINDS = ['toss', 'app', 'web', 'tool', 'content', 'book', 'service'];
 export const STATUSES = ['live', 'review', 'retired'];
@@ -142,9 +140,7 @@ export function summary(catalog) {
 function main(argv) {
   const args = [...argv];
   const take = (flag) => { const i = args.indexOf(flag); if (i < 0) return undefined; const [, value] = args.splice(i, 2); return value; };
-  const write = args.includes('--write');
   const catalogArg = take('--catalog');
-  const nowPath = take('--now') ?? (catalogArg ? undefined : DEFAULT_NOW);
   let catalog;
   try {
     catalog = JSON.parse(fs.readFileSync(catalogArg || DEFAULT_CATALOG, 'utf8'));
@@ -153,18 +149,12 @@ function main(argv) {
     return 2;
   }
   const errors = validateCatalog(catalog);
-  if (!errors.length && nowPath) {
-    const source = fs.readFileSync(nowPath, 'utf8');
-    const expected = replaceNowBlock(source, renderNowActive(catalog.products));
-    if (write && expected !== source) { fs.writeFileSync(nowPath, expected); console.log(`wrote ${nowPath}`); }
-    else if (expected !== source) errors.push(`${nowPath}: nowActive differs from catalog show.now — run node scripts/verify-catalog.mjs --write`);
-  }
   if (errors.length) {
     console.error('catalog check failed:');
     for (const error of errors) console.error(`  ${error}`);
     return 1;
   }
-  console.log(`Catalog checks passed: ${summary(catalog)}${nowPath ? ' · now.ts in sync' : ''}`);
+  console.log(`Catalog checks passed: ${summary(catalog)}`);
   return 0;
 }
 

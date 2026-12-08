@@ -1,5 +1,5 @@
 // T-261208-062 U1: 회사 제품 정본(public/brand/products/catalog.json)을 읽는 한 곳.
-// 홈(src/data/home.ts)·/now/(src/data/now.ts 생성)·앱 지원(src/data/app-support.mjs)이 같은 줄을 읽는다.
+// 홈(src/data/home.ts)·/now/(src/data/now.ts)·앱 지원(src/data/app-support.mjs)이 같은 줄을 읽는다.
 // show.<자리> = 지금 화면 글을 그대로 옮긴 칸이다. 새 홈·/products/(U2·U3)가 oneLine·links 로 바꾸면 그 자리 칸을 지운다.
 import catalog from '../../public/brand/products/catalog.json' with { type: 'json' };
 
@@ -47,37 +47,12 @@ export function nowActiveFromCatalog(list = products) {
   }));
 }
 
-// src/data/now.ts 안의 nowActive 블록 글. 한 항목 = 한 줄(name·line·status·href 순서) — 다른 검사가 이 꼴을 글자로 읽는다.
-export const NOW_BLOCK_START = '// <catalog:nowActive>';
-export const NOW_BLOCK_END = '// </catalog:nowActive>';
-export function renderNowActive(list = products) {
-  const q = (s) => JSON.stringify(s);
-  const groups = nowActiveFromCatalog(list).map((group) => [
-    '  {',
-    `    title: ${q(group.title)},`,
-    '    items: [',
-    ...group.items.map((i) => `      { name: ${q(i.name)}, line: ${q(i.line)}, status: ${q(i.status)}, href: ${q(i.href)} },`),
-    '    ],',
-    '  },',
-  ].join('\n'));
-  return [
-    `${NOW_BLOCK_START} 아래 목록은 public/brand/products/catalog.json 의 show.now 에서 만든다(T-261208-062). 손으로 고치지 말고 catalog 를 고친 뒤 \`node scripts/verify-catalog.mjs --write\`.`,
-    'export const nowActive: NowGroup[] = [',
-    ...groups,
-    '];',
-    NOW_BLOCK_END,
-  ].join('\n');
-}
-
-// now.ts 글에서 nowActive 블록(표시가 있으면 표시까지)을 새 블록으로 바꾼다.
-export function replaceNowBlock(source, block) {
-  const marker = source.indexOf(NOW_BLOCK_START);
-  const decl = source.indexOf('export const nowActive');
-  if (decl < 0) throw Error('now.ts: export const nowActive not found');
-  const start = marker >= 0 && marker < decl ? source.lastIndexOf('\n', marker) + 1 : decl;
-  const close = source.indexOf('\n];', decl);
-  if (close < 0) throw Error('now.ts: nowActive block does not end');
-  let end = close + 3;
-  if (source.startsWith(`\n${NOW_BLOCK_END}`, end)) end += NOW_BLOCK_END.length + 1;
-  return source.slice(0, start) + block + source.slice(end);
+// /now/ 「하는 중」 칸을 한 줄씩 편 목록(공개 저장소 검사 scripts/check-catalog-public-repos.mjs --json 이 읽는다).
+export function nowItems(list = products) {
+  const items = nowActiveFromCatalog(list).flatMap((group) => group.items);
+  if (items.length === 0) throw Error('catalog: no show.now items');
+  for (const item of items) {
+    if (![item.name, item.line, item.status, item.href].every((v) => typeof v === 'string')) throw Error(`catalog: cannot read status and href from show.now item: ${item.name}`);
+  }
+  return items;
 }
