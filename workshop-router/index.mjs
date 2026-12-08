@@ -11,6 +11,7 @@ const MAP_PATH = /^\/(?:work\/)?sitemap(?:-index|-\d+)?\.xml$/;
 // Only the representative page moves. GitHub project sites and app-ads.txt on
 // the old hostname retain their existing public URLs and origin responses.
 const FOUNDER_ASSETS = new Set(['renewal.css','i18n-en.js','lang-toggle.js','favicon.ico','favicon.svg','apple-touch-icon.png','badge_appstore_kr.svg','badge_googleplay_kr.svg','minusbeta-badge.svg']);
+const LEGACY_WORK_PRODUCTS = new Set(['/work/products','/work/products/','/work/products/index.html']);
 
 export function founderLocation(value) {
   const url = new URL(value);
@@ -88,6 +89,8 @@ export async function handle(request, fetcher=fetch) {
   if(url.pathname!==BASE&&!url.pathname.startsWith(BASE+'/')&&!isFounder&&url.pathname!=='/sitemap.xml')return fetcher(request);
   if(url.pathname===BASE)return redirect(COMPANY+BASE+'/'+url.search,request.method);
   if(url.pathname===FOUNDER_BASE||url.pathname===FOUNDER_BASE+'/index.html')return redirect(COMPANY+FOUNDER_BASE+'/'+url.search,request.method);
+  // The old workshop product list now goes to the single company product list. Other /work/ paths stay on the workshop origin.
+  if(LEGACY_WORK_PRODUCTS.has(url.pathname))return redirect(COMPANY+'/products/'+url.search,request.method);
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
   try{
     if(url.pathname==='/sitemap.xml')return await unifiedSitemap(fetcher,request.method);
