@@ -9,5 +9,6 @@
     { "name": "kangdaejong-com", "reason": "이 회사 홈페이지의 소스 — 사이트 자체." },
     { "name": "sns-temp-assets", "reason": "SNS 글에 붙일 그림을 잠깐 올려 두는 보관소 — 제품이 아님." },
     { "name": "ssamssae.github.io", "reason": "대표 소개 페이지(kangdaejong.com/founder/)의 소스 — 사이트 자체." }
-  ]
+  ],
+  "nowEmptyHref": []
 }

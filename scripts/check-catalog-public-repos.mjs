@@ -5,14 +5,21 @@
 // 쓰는 법(이 스크립트는 네트워크를 부르지 않는다 — 목록은 gh 로 따로 받아 넘긴다):
 //   gh repo list ssamssae --visibility public --limit 200 --json name | npm run --silent verify:catalog-public-repos
 //   node scripts/check-catalog-public-repos.mjs repos.json [--catalog <catalog.json>] [--ignore <ignore.json>]
-// 종료 0 = 모두 덮임 · 1 = 빠진 저장소 있음(이름을 한 줄씩) · 2 = 입력 오류.
+//   node scripts/check-catalog-public-repos.mjs --json repos.json [--now <src/data/now.ts>]
+// 플래그 없음: 종료 0 = 모두 덮임 · 1 = 빠진 저장소 있음(이름을 한 줄씩) · 2 = 입력 오류.
+// --json: catalog 대조에 더해 /now/ 빠짐과 빈 링크를 stdout JSON 한 개로 낸다.
+//   키 = missingCatalog, missingNow, emptyHref, staleNowEmptyHref, ok.
+//   종료 0 = 네 배열이 모두 빔 · 1 = 하나라도 있음 · 2 = 입력 오류.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DEFAULT_CATALOG = `${ROOT}public/brand/products/catalog.json`;
 export const DEFAULT_IGNORE = `${ROOT}scripts/catalog-public-repos-ignore.json`;
+export const DEFAULT_NOW = `${ROOT}src/data/now.ts`;
 const REPO_URL = /^https:\/\/github\.com\/ssamssae\/([A-Za-z0-9_.-]+)\/?$/;
+const NOW_ITEM = /\{\s*name:\s*"([^"]*)",\s*line:\s*"([^"]*)",\s*status:\s*"([^"]*)",\s*href:\s*"([^"]*)"\s*\}/;
+const LIVE_STATUS = ['운영 중', '공개', '판매 중'];
 
 export function catalogRepos(catalog) {
   const names = new Map();
@@ -44,26 +51,124 @@ export function checkPublicRepos({ repos, catalog, ignore }) {
   };
 }
 
+function reasonEntries(entries, label) {
+  const out = [];
+  for (const entry of entries || []) {
+    if (typeof entry?.name !== 'string' || typeof entry.reason !== 'string' || !entry.reason.trim()) {
+      throw Error(`${label} entry needs name and reason: ${JSON.stringify(entry)}`);
+    }
+    out.push(entry);
+  }
+  return out;
+}
+
+function repoNameFromHref(href) {
+  const match = REPO_URL.exec(href || '');
+  return match ? match[1].toLowerCase() : '';
+}
+
+function catalogNamesByRepo(catalog) {
+  const names = new Map();
+  for (const product of catalog.products || []) {
+    if (!product.repo) continue;
+    const match = REPO_URL.exec(product.repo);
+    if (!match) throw Error(`catalog ${product.id}: repo must be https://github.com/ssamssae/<name> (got ${product.repo})`);
+    const key = match[1].toLowerCase();
+    const list = names.get(key) || [];
+    if (typeof product.name === 'string' && product.name) list.push(product.name);
+    names.set(key, list);
+  }
+  return names;
+}
+
+// now.ts 는 TypeScript 라 불러오지 않고, nowActive 안의 한 줄 항목만 글자로 뽑는다.
+export function nowItems(source) {
+  const at = source.indexOf('export const nowActive');
+  if (at < 0) throw Error('now.ts: export const nowActive not found');
+  const rest = source.slice(at);
+  const end = rest.indexOf('\n];');
+  if (end < 0) throw Error('now.ts: nowActive block does not end');
+  const lines = rest.slice(0, end).split('\n').filter(line => line.includes('{ name:'));
+  if (lines.length === 0) throw Error('now.ts: nowActive has no items');
+  return lines.map(line => {
+    const match = NOW_ITEM.exec(line);
+    if (!match) throw Error(`now.ts: cannot read status and href from nowActive item: ${line.trim()}`);
+    return { name: match[1], line: match[2], status: match[3], href: match[4] };
+  });
+}
+
+function nowNameParts(name) {
+  return name.split(' · ').map(part => part.trim()).filter(Boolean);
+}
+
+export function checkNowRepos({ repos, catalog, ignore, items }) {
+  if (!Array.isArray(repos) || repos.some(repo => typeof repo?.name !== 'string')) throw Error('repo list must be a JSON array of {"name": ...}');
+  const skipped = new Set(reasonEntries(ignore.ignore, 'ignore').map(entry => entry.name.toLowerCase()));
+  const waived = new Set(reasonEntries(ignore.nowIgnore, 'nowIgnore').map(entry => entry.name.toLowerCase()));
+  const byHref = new Set(items.map(item => repoNameFromHref(item.href)).filter(Boolean));
+  const byName = new Set(items.flatMap(item => nowNameParts(item.name)));
+  const catalogNames = catalogNamesByRepo(catalog);
+  const missingNow = repos.filter(repo => {
+    const key = repo.name.toLowerCase();
+    if (skipped.has(key) || byHref.has(key) || waived.has(key)) return false;
+    return !(catalogNames.get(key) || []).some(name => byName.has(name));
+  }).map(repo => repo.name);
+  missingNow.sort();
+  return { missingNow };
+}
+
+export function checkNowEmptyHref({ items, ignore }) {
+  const exempt = reasonEntries(ignore.nowEmptyHref, 'nowEmptyHref');
+  const exemptNames = new Set(exempt.map(entry => entry.name));
+  const emptyHref = items
+    .filter(item => LIVE_STATUS.some(token => item.status.includes(token)) && item.href.trim() === '')
+    .filter(item => !exemptNames.has(item.name))
+    .map(item => item.name);
+  const staleNowEmptyHref = exempt.filter(entry => {
+    const matches = items.filter(item => item.name === entry.name);
+    return matches.length === 0 || matches.some(item => item.href.trim() !== '');
+  }).map(entry => entry.name);
+  return { emptyHref, staleNowEmptyHref };
+}
+
 function main(argv) {
   const args = [...argv];
   const take = flag => { const i = args.indexOf(flag); if (i < 0) return undefined; const [, value] = args.splice(i, 2); return value; };
+  const has = flag => { const i = args.indexOf(flag); if (i < 0) return false; args.splice(i, 1); return true; };
   const catalogPath = take('--catalog') || DEFAULT_CATALOG;
   const ignorePath = take('--ignore') || DEFAULT_IGNORE;
+  const nowPath = take('--now') || DEFAULT_NOW;
+  const json = has('--json');
   const input = args[0] && args[0] !== '-' ? args[0] : 0; // 0 = stdin
   let result;
+  let report;
   try {
     const repos = JSON.parse(fs.readFileSync(input, 'utf8'));
-    result = checkPublicRepos({
-      repos,
-      catalog: JSON.parse(fs.readFileSync(catalogPath, 'utf8')),
-      ignore: JSON.parse(fs.readFileSync(ignorePath, 'utf8')),
-    });
+    const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    const ignore = JSON.parse(fs.readFileSync(ignorePath, 'utf8'));
+    result = checkPublicRepos({ repos, catalog, ignore });
+    if (json) {
+      const items = nowItems(fs.readFileSync(nowPath, 'utf8'));
+      const nowRepos = checkNowRepos({ repos, catalog, ignore, items });
+      const empty = checkNowEmptyHref({ items, ignore });
+      report = {
+        missingCatalog: result.missing,
+        missingNow: nowRepos.missingNow,
+        emptyHref: empty.emptyHref,
+        staleNowEmptyHref: empty.staleNowEmptyHref,
+        ok: result.missing.length === 0 && nowRepos.missingNow.length === 0 && empty.emptyHref.length === 0 && empty.staleNowEmptyHref.length === 0,
+      };
+    }
   } catch (error) {
     console.error(`check-catalog-public-repos: ${error.message}`);
     return 2;
   }
   for (const name of result.both) console.error(`note: ${name} is in the catalog and the ignore list — remove it from the ignore list`);
   for (const name of result.staleIgnore) console.error(`note: ignore entry ${name} is not a public repo any more`);
+  if (json) {
+    console.log(JSON.stringify(report));
+    return report.ok ? 0 : 1;
+  }
   if (result.missing.length) {
     console.error(`public repos missing from catalog.json (add a product with "repo", or list it with a reason in scripts/catalog-public-repos-ignore.json):`);
     for (const name of result.missing) console.log(name);
