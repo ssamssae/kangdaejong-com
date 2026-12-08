@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "products": [
+    {
+      "id": "sample-app",
+      "name": "샘플 앱",
+      "kind": "app",
+      "status": "live",
+      "order": 10,
+      "primary": "appStoreId",
+      "oneLine": "시험용 앱이에요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "links": {
+        "appStoreId": "1234567890",
+        "playPackage": "com.example.sample",
+        "support": "/support-sample/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 1
+        },
+        "now": {
+          "group": "store",
+          "order": 1,
+          "status": "운영 중",
+          "href": "https://example.com/sample/"
+        }
+      },
+      "exception": "시험 픽스처 — 그림 없음"
+    },
+    {
+      "id": "sample-web",
+      "name": "샘플 웹",
+      "kind": "web",
+      "status": "live",
+      "order": 20,
+      "primary": "web",
+      "oneLine": "시험용 웹 도구예요.",
+      "links": {
+        "web": "https://web.example.com/",
+        "appStoreId": "1234567890"
+      },
+      "show": {
+        "now": {
+          "row": "sample-app"
+        }
+      },
+      "exception": "시험 픽스처 — 그림 없음"
+    },
+    {
+      "id": "sample-old",
+      "name": "옛 샘플",
+      "kind": "tool",
+      "status": "retired",
+      "retiredReason": "시험용으로 접었어요.",
+      "order": 900,
+      "hidden": true,
+      "oneLine": "접은 시험 도구예요.",
+      "links": {},
+      "exception": "시험 픽스처 — 그림 없음"
+    }
+  ]
+}

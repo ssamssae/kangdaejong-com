@@ -1,9 +1,49 @@
 {
   "schema": 1,
+  "note": "회사 제품 정본(T-261208-062). schema 는 1 그대로 둔다 — 작업장(daejong-page)이 schema 1 만 받는다. 칸 규칙과 검사 = scripts/verify-catalog.mjs(빌드 첫 단계). show.* 는 지금 화면 글을 그대로 옮긴 칸이라 /products/·새 홈(U2·U3)이 oneLine·links 로 바꾸면 지운다.",
   "products": [
     {
       "id": "cheotireum",
       "name": "첫이름",
+      "kind": "service",
+      "status": "live",
+      "order": 10,
+      "primary": "web",
+      "oneLine": "사주와 한자로 아기 이름을 고르고 풀이를 봐요.",
+      "platforms": [
+        "web",
+        "toss",
+        "ios",
+        "android"
+      ],
+      "price": "작명서 웹 1,000원 · 앱 1,200원",
+      "links": {
+        "web": "https://cheotireum.kangdaejong.com/",
+        "toss": "https://tossminiapp.com/d/cheotireum",
+        "appStoreId": "6791480413",
+        "playPackage": "com.daejongkang.cheotireum",
+        "page": "/cheotireum/",
+        "privacy": "/privacy-cheotireum-app/"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 2,
+          "line": "사주와 한자로 고른 아기 이름."
+        },
+        "now": {
+          "group": "toss",
+          "order": 2,
+          "status": "운영 중",
+          "href": "https://tossminiapp.com/d/cheotireum"
+        }
+      },
+      "facts": {
+        "price": "이름 풀이 무료 · 작명서 1,000원",
+        "platform": "웹 · iOS · Android",
+        "account": "주문 시 이메일 입력",
+        "source": "https://cheotireum.kangdaejong.com/",
+        "checkedAt": "2026-10-24"
+      },
       "category": "saas",
       "surfaces": [
         "home",
@@ -27,6 +67,47 @@
     {
       "id": "hanjul",
       "name": "한줄일기",
+      "kind": "app",
+      "status": "live",
+      "order": 10,
+      "primary": "appStoreId",
+      "oneLine": "하루 한 줄과 사진·기분을 남겨요.",
+      "platforms": [
+        "ios",
+        "android",
+        "toss"
+      ],
+      "price": "무료 다운로드 · 광고 제거 유료",
+      "account": "가입 없이 사용",
+      "links": {
+        "appStoreId": "6764308678",
+        "playPackage": "com.daejongkang.hanjul",
+        "toss": "https://tossminiapp.com/d/hanjul",
+        "privacy": "/privacy-hanjul-app/"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 4,
+          "line": "하루 한 줄과 기분을 남겨요."
+        },
+        "home.apps": {
+          "order": 1,
+          "line": "하루 한 줄과 사진으로 남기는 일기."
+        },
+        "now": {
+          "group": "toss",
+          "order": 3,
+          "status": "운영 중",
+          "href": "https://tossminiapp.com/d/hanjul"
+        }
+      },
+      "facts": {
+        "price": "무료 다운로드 · 광고 제거 유료",
+        "platform": "iOS · Android",
+        "account": "가입 없이 사용",
+        "source": "https://apps.apple.com/kr/app/id6764308678",
+        "checkedAt": "2026-09-22"
+      },
       "source": "https://github.com/ssamssae/hanjul/blob/f5a9fba369388bac0dff601fb5af37fd4506fea9/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "2da89b545c4959ce87170b997b3e811e57f0ee5ace8587199a4370ac9637e9ae",
       "files": {
@@ -45,6 +126,50 @@
     {
       "id": "memoyo",
       "name": "메모요",
+      "kind": "app",
+      "status": "live",
+      "order": 20,
+      "primary": "appStoreId",
+      "oneLine": "생각날 때 바로 적는 메모장이에요.",
+      "platforms": [
+        "ios",
+        "android",
+        "toss"
+      ],
+      "price": "무료 다운로드 · 광고 제거 유료",
+      "account": "가입 없이 사용",
+      "links": {
+        "appStoreId": "6762068073",
+        "playPackage": "com.daejongkang.simple_memo_app",
+        "toss": "https://tossminiapp.com/d/memoyo",
+        "support": "/apps/memoyo/",
+        "privacy": "/work/privacy-memoyo.html",
+        "iosPrivacy": "https://github.com/ssamssae/simple-memo-app/blob/main/docs/legal/privacy-policy.md",
+        "legacyWeb": "https://founder.kangdaejong.com/simple-memo-app/"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 3,
+          "line": "빠르게 적고 쉽게 정리하는 메모장."
+        },
+        "home.apps": {
+          "order": 2,
+          "line": "생각날 때 바로 적는 메모장."
+        },
+        "now": {
+          "group": "toss",
+          "order": 4,
+          "status": "운영 중",
+          "href": "https://tossminiapp.com/d/memoyo"
+        }
+      },
+      "facts": {
+        "price": "무료 다운로드 · 광고 제거 유료",
+        "platform": "iOS · Android",
+        "account": "가입 없이 사용",
+        "source": "https://apps.apple.com/kr/app/id6762068073",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/simple-memo-app",
       "source": "https://github.com/ssamssae/simple-memo-app/blob/6f89148598d2f7b42b256b66433daa560dbcb4e5/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "0266ba85bce6fbf9c99e47df7909ae67b038b9d9405beded8358f5b4d4d0d120",
@@ -64,6 +189,43 @@
     {
       "id": "dutchpay",
       "name": "나눠요",
+      "kind": "app",
+      "status": "live",
+      "order": 30,
+      "primary": "appStoreId",
+      "oneLine": "모임 비용을 나누고 사다리·룰렛으로 정해요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "price": "무료 다운로드",
+      "account": "가입 없이 사용",
+      "links": {
+        "appStoreId": "6762072499",
+        "playPackage": "com.daejongkang.dutchpay",
+        "support": "/apps/dutchpay/",
+        "privacy": "/work/privacy-dutchpay.html",
+        "legacyWeb": "https://founder.kangdaejong.com/dutch_pay_calculator/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 3,
+          "line": "모임 비용을 나누고 룰렛·사다리·제비뽑기로 정해요."
+        },
+        "now": {
+          "group": "store",
+          "order": 1,
+          "status": "운영 중",
+          "href": "https://kangdaejong.com/apps/dutchpay/"
+        }
+      },
+      "facts": {
+        "price": "무료 다운로드",
+        "platform": "iOS · Android",
+        "account": "가입 없이 사용",
+        "source": "https://apps.apple.com/kr/app/id6762072499",
+        "checkedAt": "2026-11-06"
+      },
       "repo": "https://github.com/ssamssae/dutch_pay_calculator",
       "source": "https://github.com/ssamssae/dutch_pay_calculator/blob/d5c4d7247580c9f0161c3e800c8bf81580b5957c/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "8cbe8141b38109bc64f8e0a765f5e5dfc62ce15caa232e0e342157db8e1f2239",
@@ -87,6 +249,43 @@
     {
       "id": "yakmeokja",
       "name": "약먹자",
+      "kind": "app",
+      "status": "live",
+      "order": 40,
+      "primary": "appStoreId",
+      "oneLine": "약 먹을 시간을 알려 줘요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "price": "무료 다운로드",
+      "account": "가입 없이 사용",
+      "links": {
+        "appStoreId": "6762100639",
+        "playPackage": "com.daejongkang.yakmukja",
+        "support": "/apps/yakmukja/",
+        "privacy": "/work/privacy-yakmukja.html",
+        "legacyWeb": "https://founder.kangdaejong.com/yakmukja/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 4,
+          "line": "약 먹을 시간을 알려드려요."
+        },
+        "now": {
+          "group": "store",
+          "order": 2,
+          "status": "운영 중",
+          "href": "https://kangdaejong.com/apps/yakmukja/"
+        }
+      },
+      "facts": {
+        "price": "무료 다운로드",
+        "platform": "iOS · Android",
+        "account": "가입 없이 사용",
+        "source": "https://apps.apple.com/kr/app/id6762100639",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/yakmukja",
       "source": "https://github.com/ssamssae/yakmukja/blob/62ae76fa707e77f6a3b7283098ebab48a24f364c/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "dfba3094d5505776f8a7c7e23863ec5b1c5100fd353d322c2893bb8415e046c0",
@@ -106,6 +305,42 @@
     {
       "id": "gagyebu",
       "name": "심플 가계부",
+      "kind": "app",
+      "status": "live",
+      "order": 50,
+      "primary": "appStoreId",
+      "oneLine": "수입과 지출을 가볍게 기록해요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "price": "무료 다운로드",
+      "account": "가입 없이 사용",
+      "links": {
+        "appStoreId": "6769037337",
+        "playPackage": "com.ssamssae.mini_expense",
+        "support": "/support-gagyebu/",
+        "privacy": "/work/privacy-mini-expense.html"
+      },
+      "show": {
+        "home.apps": {
+          "order": 5
+        },
+        "now": {
+          "group": "store",
+          "order": 3,
+          "line": "가입 없이 기기 안에서 적는 가계부예요.",
+          "status": "운영 중",
+          "href": "https://kangdaejong.com/support-gagyebu/"
+        }
+      },
+      "facts": {
+        "price": "무료 다운로드",
+        "platform": "iOS · Android",
+        "account": "가입 없이 사용",
+        "source": "https://apps.apple.com/kr/app/id6769037337",
+        "checkedAt": "2026-09-22"
+      },
       "source": "https://github.com/ssamssae/mini_expense/blob/94e7cd702394f72246c2c7fdfbebe37d54bcb14a/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "5cf08843afc95799d234ac9f115a77cbb21757f66977badaba805b359d479d47",
       "files": {
@@ -124,6 +359,32 @@
     {
       "id": "calcalarm",
       "name": "계산기알람",
+      "kind": "app",
+      "status": "live",
+      "order": 60,
+      "primary": "appStoreId",
+      "oneLine": "계산 문제를 풀어야 꺼지는 알람이에요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "links": {
+        "appStoreId": "6811111727",
+        "playPackage": "com.daejongkang.ireonayo",
+        "support": "/support-calcalarm/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 6,
+          "line": "계산 문제를 풀며 잠에서 깨요."
+        },
+        "now": {
+          "group": "store",
+          "order": 4,
+          "status": "운영 중",
+          "href": "https://kangdaejong.com/support-calcalarm/"
+        }
+      },
       "source": "https://github.com/ssamssae/motjayo/blob/6932b7c883f714a5144fc9d896afbd749e31d628/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "5714b3a3f675cc3e59e30cd7087f983d7738272cf4a5c28cab94ffcf77e8b3d6",
       "files": {
@@ -142,6 +403,33 @@
     {
       "id": "stillhere",
       "name": "살아있음",
+      "kind": "app",
+      "status": "live",
+      "order": 70,
+      "primary": "appStoreId",
+      "oneLine": "최대 5명과 하루 한 번 안부를 나눠요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "links": {
+        "appStoreId": "6812609143",
+        "playPackage": "com.daejongkang.stillhere",
+        "support": "/support-stillhere/",
+        "privacy": "/privacy-stillhere/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 7,
+          "line": "최대 5명과 하루 한 번 서로의 안부를 나눠요."
+        },
+        "now": {
+          "group": "store",
+          "order": 5,
+          "status": "운영 중",
+          "href": "https://apps.apple.com/kr/app/id6812609143?pt=128771490&ct=homepage&mt=8"
+        }
+      },
       "source": "https://github.com/ssamssae/stillhere/blob/42d64ebea07ad736b2ef021b11bd446f8c96d3f2/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "be2bf6f7fd5221427476666353f0917ac7431a8637a29ed7735bbdcb5d5e8dac",
       "files": {
@@ -160,6 +448,33 @@
     {
       "id": "oursai",
       "name": "우리 사이",
+      "kind": "app",
+      "status": "live",
+      "order": 80,
+      "primary": "appStoreId",
+      "oneLine": "사진·일기·기념일로 둘만의 일상을 남겨요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "links": {
+        "appStoreId": "6816725770",
+        "playPackage": "com.woorisai.our_sai",
+        "support": "/our-sai/",
+        "privacy": "/our-sai/privacy/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 8,
+          "line": "사진과 일기, 기념일로 둘만의 일상을 남겨요."
+        },
+        "now": {
+          "group": "store",
+          "order": 6,
+          "status": "운영 중",
+          "href": "https://kangdaejong.com/our-sai/"
+        }
+      },
       "source": "https://github.com/ssamssae/our-sai/blob/5ed84d031af2a075c5d4f2a0cae4a06792c685f7/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "6b00fd8f87339c9eec07ae0945ff21e4af7e35c91d84aa6e808c043e20943566",
       "files": {
@@ -178,6 +493,31 @@
     {
       "id": "noraechatgi",
       "name": "노래찾기",
+      "kind": "app",
+      "status": "live",
+      "order": 90,
+      "primary": "appStoreId",
+      "oneLine": "단추 한 번으로 주변 음악 제목을 찾아요.",
+      "platforms": [
+        "ios"
+      ],
+      "links": {
+        "appStoreId": "6820080312",
+        "support": "/support-noraechatgi/",
+        "privacy": "/privacy-noraechatgi/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 9,
+          "line": "버튼 한 번으로 주변 음악의 제목과 가수를 찾아요."
+        },
+        "now": {
+          "group": "store",
+          "order": 7,
+          "status": "운영 중 (iPhone)",
+          "href": "https://apps.apple.com/kr/app/id6820080312?pt=128771490&ct=homepage&mt=8"
+        }
+      },
       "source": "https://github.com/ssamssae/noraechatgi/blob/81c23a4de633b773ef8a3ccabc2e8d6161f3d861/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "86869ced139546f37b46dc1c7150e0863154adb4811855d1787d25182deeb47c",
       "files": {
@@ -196,6 +536,36 @@
     {
       "id": "ipta",
       "name": "입타",
+      "kind": "tool",
+      "status": "live",
+      "order": 10,
+      "primary": "page",
+      "oneLine": "Mac·Windows용 한국어 음성 입력이에요. 받아쓰기는 내 컴퓨터에서 해요.",
+      "platforms": [
+        "mac",
+        "windows"
+      ],
+      "price": "무료 · 외부 AI 비용 별도",
+      "account": "받아쓰기 가입 불필요 · 외부 AI는 별도",
+      "links": {
+        "page": "/ipta/",
+        "release": "https://github.com/ssamssae/ipta/releases"
+      },
+      "show": {
+        "now": {
+          "group": "tools",
+          "order": 1,
+          "status": "공개",
+          "href": "https://github.com/ssamssae/ipta"
+        }
+      },
+      "facts": {
+        "price": "무료 · 외부 AI 비용 별도",
+        "platform": "macOS 14+ · Windows 10/11 x64",
+        "account": "받아쓰기 가입 불필요 · 외부 AI는 별도",
+        "source": "https://github.com/ssamssae/ipta#readme",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/ipta",
       "source": "https://github.com/ssamssae/ipta",
       "sourceSha256": "907fa5eba1aed1e9227deca9e6f149b64b899c56b8f5c414a3d6cdc61c21bcd8",
@@ -219,6 +589,16 @@
     {
       "id": "jarvis",
       "name": "자비스",
+      "kind": "tool",
+      "status": "retired",
+      "retiredReason": "2026-11-03 음성 비서 실험을 끝냈어요. 저장소는 비공개예요.",
+      "order": 900,
+      "hidden": true,
+      "oneLine": "목소리로 부르는 맥 음성 비서 실험이었어요.",
+      "platforms": [
+        "mac"
+      ],
+      "links": {},
       "source": "https://github.com/ssamssae/jarvis-mac",
       "sourceSha256": "8a1b96859c14169402592b98cd09ab84e9755654d69d3cfb0392853274249ba6",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
@@ -241,6 +621,35 @@
     {
       "id": "easy-writing",
       "name": "쉬운 글 검사기",
+      "kind": "tool",
+      "status": "live",
+      "order": 20,
+      "primary": "store",
+      "oneLine": "어려운 문장을 쉬운 한국어로 고치게 도와주는 크롬 확장이에요.",
+      "platforms": [
+        "chrome"
+      ],
+      "price": "무료 · 광고 없음",
+      "account": "가입 없이 사용",
+      "links": {
+        "store": "https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol",
+        "privacy": "/privacy-easy-writing/"
+      },
+      "show": {
+        "now": {
+          "group": "tools",
+          "order": 3,
+          "status": "공개",
+          "href": "https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol"
+        }
+      },
+      "facts": {
+        "price": "무료 · 광고 없음",
+        "platform": "크롬 확장(PC)",
+        "account": "가입 없이 사용",
+        "source": "https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol",
+        "checkedAt": "2026-11-27"
+      },
       "source": "https://kangdaejong.com/product-icons/easy-writing-6eebdd15-1024.png",
       "sourceSha256": "6eebdd150d1e4340e4f7eedf33a3f4fbd84f507824b917cb7f0db88c54f3f912",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「쉬」·바탕 #1E6B54. 앱 이름 첫 글자 규칙으로 「가✓」(크롬 스토어 128px, 글자 51%) 대신 「쉬」. 이전 근거(2026-11-27 「스토어와 같은 「가」 아이콘」, T-261122-018)를 이 승인이 대신한다. 바탕 = 옛 그림 실측색. 크롬 웹스토어 아이콘(「가✓」)은 그대로(스토어 교체는 별도 승인). 1024 PNG = 이 저장소 public/product-icons/easy-writing-6eebdd15-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -260,6 +669,18 @@
     {
       "id": "led-switch",
       "name": "LED 스위치",
+      "kind": "tool",
+      "status": "live",
+      "order": 30,
+      "primary": "release",
+      "oneLine": "PC 부품의 RGB 불빛을 버튼 하나로 끄고 켜요. 인터넷에 연결하지 않아요.",
+      "platforms": [
+        "windows"
+      ],
+      "price": "무료",
+      "links": {
+        "release": "https://github.com/ssamssae/led-switch/releases/tag/v2.0.0"
+      },
       "repo": "https://github.com/ssamssae/led-switch",
       "source": "https://kangdaejong.com/product-icons/led-switch-ac3acbf3-1024.png",
       "sourceSha256": "ac3acbf3ea00699be2b1ecf257d0e1c2d131290402a4818305c4cbc9d753432b",
@@ -280,6 +701,24 @@
     {
       "id": "mac-hands",
       "name": "맥 손",
+      "kind": "tool",
+      "status": "live",
+      "order": 40,
+      "primary": "repo",
+      "oneLine": "클로드가 맥 앱 창을 보고 누르고 입력하게 해 주는 MCP 도구예요.",
+      "platforms": [
+        "mac"
+      ],
+      "price": "무료",
+      "links": {},
+      "show": {
+        "now": {
+          "group": "tools",
+          "order": 4,
+          "status": "공개",
+          "href": "https://github.com/ssamssae/mac-hands"
+        }
+      },
       "repo": "https://github.com/ssamssae/mac-hands",
       "source": "https://kangdaejong.com/product-icons/mac-hands-6492b81f-1024.png",
       "sourceSha256": "6492b81f3f6283e7e7e6d2b2fff2d5d6f6e2224eda71c782f13fd3a3ac8b7862",
@@ -300,6 +739,24 @@
     {
       "id": "windows-hands",
       "name": "윈도 손",
+      "kind": "tool",
+      "status": "live",
+      "order": 50,
+      "primary": "repo",
+      "oneLine": "클로드가 윈도 앱 창을 보고 누르고 입력하게 해 주는 MCP 도구예요.",
+      "platforms": [
+        "windows"
+      ],
+      "price": "무료",
+      "links": {},
+      "show": {
+        "now": {
+          "group": "tools",
+          "order": 5,
+          "status": "공개",
+          "href": "https://github.com/ssamssae/windows-hands"
+        }
+      },
       "repo": "https://github.com/ssamssae/windows-hands",
       "source": "https://kangdaejong.com/product-icons/windows-hands-8e155833-1024.png",
       "sourceSha256": "8e1558330d430ece4fbefa3db8bd49f385d0393f3c12e0e394c44fbe93f1317d",
@@ -320,6 +777,16 @@
     {
       "id": "live-subtitle",
       "name": "실시간 자막",
+      "kind": "tool",
+      "status": "live",
+      "order": 60,
+      "primary": "repo",
+      "oneLine": "맥에서 나오는 영어 소리를 이 맥 안에서 받아 적고 한국어 자막으로 띄워요.",
+      "platforms": [
+        "mac"
+      ],
+      "price": "무료",
+      "links": {},
       "repo": "https://github.com/ssamssae/live-subtitle",
       "source": "https://kangdaejong.com/product-icons/live-subtitle-445ab35b-1024.png",
       "sourceSha256": "445ab35b13616a5555d44202bfc15e63f5a113e9fc790c6f6f9906e170efe652",
@@ -340,6 +807,33 @@
     {
       "id": "bridge-grok",
       "name": "Grok Telegram Bridge",
+      "kind": "tool",
+      "status": "live",
+      "order": 110,
+      "primary": "repo",
+      "oneLine": "텔레그램으로 자기 컴퓨터의 Grok 세션을 사용하는 공개 브릿지.",
+      "platforms": [
+        "mac",
+        "linux",
+        "windows"
+      ],
+      "price": "브릿지 무료 · 연결 서비스 비용 별도",
+      "account": "Telegram · Grok 계정",
+      "links": {
+        "release": "https://github.com/ssamssae/grok-telegram-bridge/releases"
+      },
+      "show": {
+        "home.bridges": {
+          "order": 1
+        }
+      },
+      "facts": {
+        "price": "브릿지 무료 · 연결 서비스 비용 별도",
+        "platform": "macOS · Linux · Windows(WSL)",
+        "account": "Telegram · Grok 계정",
+        "source": "https://github.com/ssamssae/grok-telegram-bridge#readme",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/grok-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
@@ -355,6 +849,33 @@
     {
       "id": "bridge-codex",
       "name": "Codex Telegram Bridge",
+      "kind": "tool",
+      "status": "live",
+      "order": 120,
+      "primary": "repo",
+      "oneLine": "Codex CLI 세션에 텍스트와 미디어를 전달하고 진행 상황을 받는 공개 브릿지.",
+      "platforms": [
+        "mac",
+        "linux",
+        "windows"
+      ],
+      "price": "브릿지 무료 · 연결 서비스 비용 별도",
+      "account": "Telegram · Codex 이용 계정",
+      "links": {
+        "release": "https://github.com/ssamssae/codex-telegram-bridge/releases"
+      },
+      "show": {
+        "home.bridges": {
+          "order": 2
+        }
+      },
+      "facts": {
+        "price": "브릿지 무료 · 연결 서비스 비용 별도",
+        "platform": "macOS · Linux · Windows(기능 차이)",
+        "account": "Telegram · Codex 이용 계정",
+        "source": "https://github.com/ssamssae/codex-telegram-bridge#readme",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/codex-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
@@ -370,6 +891,41 @@
     {
       "id": "bridge-claude",
       "name": "Claude Telegram Bridge",
+      "kind": "tool",
+      "status": "live",
+      "order": 100,
+      "primary": "repo",
+      "oneLine": "Claude Code 세션을 텔레그램에 연결하는 공개 브릿지.",
+      "platforms": [
+        "mac",
+        "linux",
+        "windows"
+      ],
+      "price": "브릿지 무료 · 연결 서비스 비용 별도",
+      "account": "Telegram · Claude 계정",
+      "links": {
+        "release": "https://github.com/ssamssae/claude-telegram-bridge/releases"
+      },
+      "show": {
+        "home.bridges": {
+          "order": 3
+        },
+        "now": {
+          "group": "tools",
+          "order": 2,
+          "name": "텔레그램 브릿지",
+          "line": "텔레그램에서 내 컴퓨터의 AI 도구를 불러 써요.",
+          "status": "공개",
+          "href": "https://github.com/ssamssae/claude-telegram-bridge"
+        }
+      },
+      "facts": {
+        "price": "브릿지 무료 · 연결 서비스 비용 별도",
+        "platform": "macOS · Linux · Windows(WSL)",
+        "account": "Telegram · Claude 계정",
+        "source": "https://github.com/ssamssae/claude-telegram-bridge#readme",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/claude-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
@@ -385,6 +941,31 @@
     {
       "id": "bridge-cursor",
       "name": "Cursor Telegram Bridge",
+      "kind": "tool",
+      "status": "live",
+      "order": 130,
+      "primary": "repo",
+      "oneLine": "텔레그램으로 자기 컴퓨터의 Cursor 세션에 질문하고 답변을 받는 공개 브릿지.",
+      "platforms": [
+        "mac"
+      ],
+      "price": "브릿지 무료 · 연결 서비스 비용 별도",
+      "account": "Telegram · Cursor 계정",
+      "links": {
+        "release": "https://github.com/ssamssae/cursor-telegram-bridge/releases"
+      },
+      "show": {
+        "home.bridges": {
+          "order": 4
+        }
+      },
+      "facts": {
+        "price": "브릿지 무료 · 연결 서비스 비용 별도",
+        "platform": "macOS 중심",
+        "account": "Telegram · Cursor 계정",
+        "source": "https://github.com/ssamssae/cursor-telegram-bridge#readme",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/cursor-telegram-bridge",
       "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-icons",
       "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
@@ -400,6 +981,27 @@
     {
       "id": "bridge-local",
       "name": "Local Telegram Bridge",
+      "kind": "tool",
+      "status": "live",
+      "order": 140,
+      "primary": "repo",
+      "oneLine": "텔레그램으로 내 컴퓨터의 로컬 모델(Ollama·LM Studio)과 대화하는 공개 브릿지.",
+      "platforms": [
+        "mac",
+        "linux"
+      ],
+      "price": "브릿지 무료 · 로컬 모델 별도",
+      "account": "Telegram 계정 · 로컬 모델 필요",
+      "links": {
+        "release": "https://github.com/ssamssae/local-telegram-bridge/releases"
+      },
+      "facts": {
+        "price": "브릿지 무료 · 로컬 모델 별도",
+        "platform": "macOS · Linux",
+        "account": "Telegram 계정 · 로컬 모델 필요",
+        "source": "https://github.com/ssamssae/local-telegram-bridge#readme",
+        "checkedAt": "2026-09-22"
+      },
       "repo": "https://github.com/ssamssae/local-telegram-bridge",
       "source": "https://kangdaejong.com/product-icons/bridge-local-2d4f50b0-1024.png",
       "sourceSha256": "2d4f50b04dce93120cc5c8106cb046f0076f3f6f3d5d4857522c40a370358486",
@@ -420,6 +1022,33 @@
     {
       "id": "bridge-grokbot",
       "name": "Grok Bot Telegram Bridge",
+      "kind": "tool",
+      "status": "live",
+      "statusNote": "저장소는 공개 그대로(2026-12-08 gh 실측) · 우리 노드의 그록봇 앱은 2026-12-07 지움",
+      "order": 150,
+      "primary": "repo",
+      "oneLine": "텔레그램으로 그록봇 앱의 봇 하나와 대화하는 공개 브릿지.",
+      "platforms": [
+        "mac"
+      ],
+      "price": "브릿지 무료 · 그록봇 이용 비용 별도",
+      "account": "Telegram · 그록봇 계정",
+      "links": {
+        "release": "https://github.com/ssamssae/grokbot-telegram-bridge/releases",
+        "guide": "https://github.com/ssamssae/grokbot-telegram-bridge/blob/main/README.ko.md"
+      },
+      "show": {
+        "home.bridges": {
+          "order": 5
+        }
+      },
+      "facts": {
+        "price": "브릿지 무료 · 그록봇 이용 비용 별도",
+        "platform": "macOS (그록봇 데스크톱 앱)",
+        "account": "Telegram · 그록봇 계정",
+        "source": "https://github.com/ssamssae/grokbot-telegram-bridge#readme",
+        "checkedAt": "2026-10-24"
+      },
       "repo": "https://github.com/ssamssae/grokbot-telegram-bridge",
       "source": "https://kangdaejong.com/product-icons/bridge-grokbot-fe2a7ea9-1024.png",
       "sourceSha256": "fe2a7ea93648f6a88cda357973b0b046e8ca9ee4cc06b2943d3e2e9b91334ca5",
@@ -440,6 +1069,33 @@
     {
       "id": "tojeong",
       "name": "2027 신년 토정비결",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "누적 결제 9건 — 토스 미니앱 결제 기록(시험 계정 2건 뺌), 2026-12-08 실측",
+      "order": 10,
+      "primary": "toss",
+      "oneLine": "띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 990원이에요.",
+      "platforms": [
+        "toss"
+      ],
+      "price": "띠별 한 줄 무료 · 1년 풀이 990원",
+      "links": {
+        "toss": "https://tossminiapp.com/d/cheonwon-tojeong",
+        "page": "/tojeong/",
+        "privacy": "/privacy-tojeong-app/"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 1,
+          "line": "2027 정미년 한 해 풀이."
+        },
+        "now": {
+          "group": "toss",
+          "order": 1,
+          "status": "운영 중 · 누적 결제 9건",
+          "href": "https://tossminiapp.com/d/cheonwon-tojeong"
+        }
+      },
       "source": "https://kangdaejong.com/product-icons/tojeong-95282801-1024.png",
       "sourceSha256": "95282801fe8e8bf2e7a5939be53cccf6adcca8b7f04d5d67964db3306a35d777",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「천」·바탕 #2F6FEB. 바탕 = 앱 --accent(첫이름과 같은 파랑, 색은 이번에 안 바꿈). 옛 홈은 그림 없이 CSS 글자 표식(글자 44%). 1024 PNG = 이 저장소 public/product-icons/tojeong-95282801-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -454,11 +1110,37 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/tojeong.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/tojeong@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/tojeong@2x.webp",
+      "aliases": [
+        "천원 토정비결"
+      ]
     },
     {
       "id": "marriage-benefit",
       "name": "우리 결혼 지원금",
+      "kind": "toss",
+      "status": "live",
+      "order": 40,
+      "primary": "toss",
+      "oneLine": "동네별 결혼 지원금을 모아 봐요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/woori-gyeolhon-jiwon"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 5,
+          "line": "우리 동네 결혼 축하금 모아 보기."
+        },
+        "now": {
+          "group": "toss",
+          "order": 5,
+          "status": "운영 중",
+          "href": "https://tossminiapp.com/d/woori-gyeolhon-jiwon"
+        }
+      },
       "source": "https://kangdaejong.com/product-icons/marriage-benefit-f3b20c9e-1024.png",
       "sourceSha256": "f3b20c9e0b994a6a9303f2fbdaaa5d44d5e9a56ab82f7669219bcaa49c1c594e",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「우」·바탕 #C2255C. 바탕 = 앱 --accent. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/marriage-benefit-f3b20c9e-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -478,6 +1160,29 @@
     {
       "id": "baby-benefit",
       "name": "우리 아기 지원금",
+      "kind": "toss",
+      "status": "live",
+      "order": 50,
+      "primary": "toss",
+      "oneLine": "동네별 출산 지원금을 한눈에 봐요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/woori-agi-jiwon"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 6,
+          "line": "우리 동네 출산 지원금 한눈에 보기."
+        },
+        "now": {
+          "group": "toss",
+          "order": 6,
+          "status": "운영 중",
+          "href": "https://tossminiapp.com/d/woori-agi-jiwon"
+        }
+      },
       "source": "https://kangdaejong.com/product-icons/baby-benefit-5484241b-1024.png",
       "sourceSha256": "5484241bddc23ff549a7103e4650bbea9ea5dadb806cf160481ecefea703d310",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「우」·바탕 #D9480F. 바탕 = 앱 --accent. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/baby-benefit-5484241b-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -497,6 +1202,28 @@
     {
       "id": "geulbang",
       "name": "글방",
+      "kind": "toss",
+      "status": "live",
+      "order": 60,
+      "primary": "toss",
+      "oneLine": "필요한 글을 골라 받아요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/geulbang"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 7
+        },
+        "now": {
+          "group": "toss",
+          "order": 7,
+          "status": "운영 중",
+          "href": "https://tossminiapp.com/d/geulbang"
+        }
+      },
       "source": "https://kangdaejong.com/product-icons/geulbang-bfe6f1ee-1024.png",
       "sourceSha256": "bfe6f1ee5ba1d3698860d67d423f21b151cd102ebef41682087b235e45dbd1a7",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「글」·바탕 #0FB583. 바탕 = 토스 콘솔 「글」 아이콘 바탕. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/geulbang-bfe6f1ee-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -516,6 +1243,31 @@
     {
       "id": "moyeoyo",
       "name": "모여요",
+      "kind": "app",
+      "status": "live",
+      "order": 110,
+      "primary": "playPackage",
+      "oneLine": "모일 장소와 시간을 지도에서 함께 정해요.",
+      "platforms": [
+        "android",
+        "toss"
+      ],
+      "links": {
+        "playPackage": "com.daejongkang.moyeoyo",
+        "toss": "https://tossminiapp.com/d/ssot-seongji"
+      },
+      "show": {
+        "home.miniapps": {
+          "order": 8,
+          "line": "모일 곳과 시간을 같이 정해요."
+        },
+        "home.apps": {
+          "order": 11
+        },
+        "now": {
+          "row": "halilyo"
+        }
+      },
       "source": "https://github.com/ssamssae/ssot-seongji-ait/blob/f8559270682769276ba6ad64873904482a31bd6c/app/public/icon.png",
       "sourceSha256": "a7c5c4475c93a5655744b0b7019f0d1b78a7548284f35e9b8a1fa2ce047eeff4",
       "files": {
@@ -534,6 +1286,31 @@
     {
       "id": "halilyo",
       "name": "할일요",
+      "kind": "app",
+      "status": "live",
+      "order": 100,
+      "primary": "playPackage",
+      "oneLine": "오늘과 예정, 프로젝트로 할 일을 정리해요.",
+      "platforms": [
+        "android"
+      ],
+      "links": {
+        "playPackage": "com.daejongkang.halilyo",
+        "privacy": "/privacy-halilyo/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 10
+        },
+        "now": {
+          "group": "store",
+          "order": 8,
+          "name": "할일요 · 모여요 · 통역요 · 말해줘",
+          "line": "할 일 정리 · 모임 장소 정하기 · 두 줄 자막 통역 · 대신 말해 주기.",
+          "status": "운영 중 (Android)",
+          "href": "https://kangdaejong.com/#products"
+        }
+      },
       "source": "https://github.com/ssamssae/todo_app/blob/8f79aa78f7b5568df7142f9d0c745152a2b0a638/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "f42f964b9345ff6ba0c17be5f99d910908942173b0aa11ae4a46e42b6b616c99",
       "files": {
@@ -552,6 +1329,26 @@
     {
       "id": "tongyeokyo",
       "name": "통역요",
+      "kind": "app",
+      "status": "live",
+      "order": 120,
+      "primary": "playPackage",
+      "oneLine": "한국어와 영어·중국어·일본어·스페인어·러시아어 대화를 폰 안에서 두 줄 자막으로 보여 줘요.",
+      "platforms": [
+        "android"
+      ],
+      "links": {
+        "playPackage": "com.daejongkang.tongyeokyo",
+        "privacy": "/privacy-tongyeokyo/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 12
+        },
+        "now": {
+          "row": "halilyo"
+        }
+      },
       "source": "https://kangdaejong.com/product-icons/tongyeokyo-66645f1d-1024.png",
       "sourceSha256": "66645f1dcb60ac66338fd9dfa46ef204a1f0006cb4075e0c16cc411a56d8030a",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「통」·바탕 #0D9487. 바탕 = 옛 홈 그림(안드로이드 런처 192px, 글자 48%) 실측색. 앱 자체 런처 아이콘은 그대로이고 홈 그림만 바꾼다. 1024 PNG = 이 저장소 public/product-icons/tongyeokyo-66645f1d-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -571,6 +1368,26 @@
     {
       "id": "malhaejwo",
       "name": "말해줘",
+      "kind": "app",
+      "status": "live",
+      "order": 130,
+      "primary": "playPackage",
+      "oneLine": "글자로 쓰거나 작게 말하면, 폰 스피커가 크게 대신 말해 줘요.",
+      "platforms": [
+        "android"
+      ],
+      "links": {
+        "playPackage": "com.ssamssae.malhaejwo",
+        "privacy": "/privacy-malhaejwo/"
+      },
+      "show": {
+        "home.apps": {
+          "order": 13
+        },
+        "now": {
+          "row": "halilyo"
+        }
+      },
       "source": "https://github.com/ssamssae/malhaejwo/blob/8129ba5a06350ca7763ebcb06d7eb6fbaebd34bc/assets/icon/icon_1024.png",
       "sourceSha256": "6778e13879cd33c8ebb76c9770a3964b0055a276fef42d8c6193546397988f2b",
       "files": {
@@ -585,6 +1402,505 @@
       },
       "icon": "https://kangdaejong.com/brand/products/malhaejwo.webp",
       "icon2x": "https://kangdaejong.com/brand/products/malhaejwo@2x.webp"
+    },
+    {
+      "id": "toejik-toss",
+      "name": "퇴직금 계산기 세전액",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "2026-12-03 20:59 출시(20261203-9) · 토스 공개 상세 쪽 og:title 2026-12-08 curl 200",
+      "order": 70,
+      "primary": "toss",
+      "oneLine": "세전 월급으로 퇴직금을 미리 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/toejikgeum-miribogi"
+      },
+      "show": {
+        "now": {
+          "group": "toss",
+          "order": 8,
+          "status": "운영 중",
+          "href": "https://tossminiapp.com/d/toejikgeum-miribogi"
+        }
+      },
+      "exception": "아이콘 없음 — 12/03 출시한 미니앱이라 공용 그림이 아직 없어요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "yeonmal",
+      "name": "연말정산 미리 계산기 2026",
+      "kind": "web",
+      "status": "live",
+      "order": 10,
+      "primary": "web",
+      "oneLine": "연봉과 올해 쓴 돈을 넣으면 2027년 1월 연말정산 환급·추가 납부를 미리 계산해요.",
+      "platforms": [
+        "web"
+      ],
+      "price": "무료",
+      "links": {
+        "web": "https://yeonmal.kangdaejong.com/"
+      },
+      "guides": [
+        {
+          "name": "놓친 공제 돌려받기",
+          "href": "https://yeonmal.kangdaejong.com/guide/claim-correction/"
+        },
+        {
+          "name": "환급금 들어오는 날",
+          "href": "https://yeonmal.kangdaejong.com/guide/refund-date/"
+        },
+        {
+          "name": "맞벌이 공제 몰아주기",
+          "href": "https://yeonmal.kangdaejong.com/guide/dual-income/"
+        }
+      ],
+      "show": {
+        "home.webTools": {
+          "order": 1
+        },
+        "now": {
+          "group": "web",
+          "order": 1,
+          "name": "연말정산 미리 계산기",
+          "line": "연봉과 지출로 환급액을 미리 계산해요.",
+          "status": "운영 중",
+          "href": "https://yeonmal.kangdaejong.com/"
+        }
+      },
+      "exception": "아이콘 없음 — 홈 「무료 웹 도구」는 아이콘 없는 목록 줄로 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "toejik",
+      "name": "퇴직금 계산기 2026",
+      "kind": "web",
+      "status": "live",
+      "order": 20,
+      "primary": "web",
+      "oneLine": "입사일과 최근 3개월 세전 월급을 넣으면 예상 퇴직금을 계산해요.",
+      "platforms": [
+        "web"
+      ],
+      "price": "무료",
+      "links": {
+        "web": "https://toejik.kangdaejong.com/"
+      },
+      "guides": [
+        {
+          "name": "알바·일용직 퇴직금",
+          "href": "https://toejik.kangdaejong.com/guide/part-time/"
+        },
+        {
+          "name": "1년 미만 퇴직금",
+          "href": "https://toejik.kangdaejong.com/guide/under-one-year/"
+        },
+        {
+          "name": "퇴직금 세금 계산",
+          "href": "https://toejik.kangdaejong.com/guide/tax/"
+        }
+      ],
+      "show": {
+        "home.webTools": {
+          "order": 2
+        },
+        "now": {
+          "group": "web",
+          "order": 2,
+          "name": "퇴직금 계산기",
+          "line": "입사일과 세전 월급으로 퇴직금을 계산해요.",
+          "status": "운영 중",
+          "href": "https://toejik.kangdaejong.com/"
+        }
+      },
+      "exception": "아이콘 없음 — 홈 「무료 웹 도구」는 아이콘 없는 목록 줄로 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "calendar",
+      "name": "2027 달력 만들기",
+      "kind": "web",
+      "status": "live",
+      "order": 30,
+      "primary": "web",
+      "oneLine": "공휴일·대체공휴일·음력을 넣은 2027년 달력을 A4·탁상 크기 그림이나 PDF로 받아 인쇄해요.",
+      "platforms": [
+        "web"
+      ],
+      "price": "무료",
+      "links": {
+        "web": "https://calendar.kangdaejong.com/"
+      },
+      "guides": [
+        {
+          "name": "2027 연휴 계산",
+          "href": "https://calendar.kangdaejong.com/yeonhyu/"
+        },
+        {
+          "name": "2027 월급날 달력",
+          "href": "https://calendar.kangdaejong.com/payday/"
+        },
+        {
+          "name": "음력 생일 양력 날짜",
+          "href": "https://calendar.kangdaejong.com/eumnyeok/"
+        }
+      ],
+      "show": {
+        "home.webTools": {
+          "order": 3
+        },
+        "now": {
+          "group": "web",
+          "order": 3,
+          "line": "공휴일·음력을 넣은 달력을 인쇄해요.",
+          "status": "운영 중",
+          "href": "https://calendar.kangdaejong.com/"
+        }
+      },
+      "exception": "아이콘 없음 — 홈 「무료 웹 도구」는 아이콘 없는 목록 줄로 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "jibang",
+      "name": "지방 만들기",
+      "kind": "web",
+      "status": "live",
+      "order": 40,
+      "primary": "web",
+      "oneLine": "관계와 본관·성씨만 고르면 제사·차례에 쓰는 지방을 실제 크기 PDF로 만들어요.",
+      "platforms": [
+        "web"
+      ],
+      "price": "무료",
+      "links": {
+        "web": "https://jibang.kangdaejong.com/"
+      },
+      "guides": [
+        {
+          "name": "제삿날 양력 날짜",
+          "href": "https://jibang.kangdaejong.com/giil/"
+        },
+        {
+          "name": "제사·차례 순서",
+          "href": "https://jibang.kangdaejong.com/sunseo/"
+        },
+        {
+          "name": "세뱃돈 봉투 쓰기",
+          "href": "https://jibang.kangdaejong.com/sebae/"
+        }
+      ],
+      "show": {
+        "home.webTools": {
+          "order": 4
+        },
+        "now": {
+          "group": "web",
+          "order": 4,
+          "line": "제사·차례용 지방을 실제 크기 PDF로 만들어요.",
+          "status": "운영 중",
+          "href": "https://jibang.kangdaejong.com/"
+        }
+      },
+      "exception": "아이콘 없음 — 홈 「무료 웹 도구」는 아이콘 없는 목록 줄로 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "docbox",
+      "name": "신분증 가리개",
+      "kind": "web",
+      "status": "live",
+      "order": 50,
+      "primary": "web",
+      "oneLine": "신분증·등본 사진의 주민번호 뒷자리를 가리고 「제출용」 표시를 넣어 저장해요.",
+      "platforms": [
+        "web"
+      ],
+      "price": "무료",
+      "links": {
+        "web": "https://docbox.kangdaejong.com/"
+      },
+      "show": {
+        "home.webTools": {
+          "order": 5
+        },
+        "now": {
+          "group": "web",
+          "order": 5,
+          "name": "신분증 가리개 · 우리 방 결산",
+          "line": "주민번호 뒷자리 가리기 · 단톡방 대화 결산.",
+          "status": "운영 중",
+          "href": "https://kangdaejong.com/#web-tools"
+        }
+      },
+      "exception": "아이콘 없음 — 홈 「무료 웹 도구」는 아이콘 없는 목록 줄로 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "talkyear",
+      "name": "우리 방 결산",
+      "kind": "web",
+      "status": "live",
+      "order": 60,
+      "primary": "web",
+      "oneLine": "카톡 대화 파일을 넣으면 사람별 말 수·자주 쓴 말·시간대를 보여 주고 올해 결산 카드를 만들어요.",
+      "platforms": [
+        "web"
+      ],
+      "price": "무료",
+      "links": {
+        "web": "https://talkyear.kangdaejong.com/"
+      },
+      "guides": [
+        {
+          "name": "대화 내보내기 방법",
+          "href": "https://talkyear.kangdaejong.com/export/"
+        }
+      ],
+      "show": {
+        "home.webTools": {
+          "order": 6
+        },
+        "now": {
+          "row": "docbox"
+        }
+      },
+      "exception": "아이콘 없음 — 홈 「무료 웹 도구」는 아이콘 없는 목록 줄로 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "alba",
+      "name": "알바 급여 계산기",
+      "kind": "web",
+      "status": "live",
+      "statusNote": "검색 제외(noindex)·들어오는 링크 없음 — 2026-12-08 curl 200",
+      "order": 900,
+      "hidden": true,
+      "primary": "web",
+      "oneLine": "시급제 알바의 근태·주휴수당·세금 3.3%를 넣어 급여를 계산해요. 데이터는 이 브라우저에만 남아요.",
+      "platforms": [
+        "web"
+      ],
+      "price": "무료",
+      "links": {
+        "web": "/alba/"
+      },
+      "exception": "아이콘 없음 — 숨김(검색 제외·들어오는 링크 없음) 웹 도구라 목록 그림을 만들지 않아요."
+    },
+    {
+      "id": "shimi-sticker",
+      "name": "라인 스티커 「쉼이」",
+      "kind": "content",
+      "status": "live",
+      "statusNote": "1탄 판매 중 · 여러 세트 심사 중",
+      "order": 10,
+      "primary": "store",
+      "oneLine": "쉬는 캐릭터 쉼이의 스티커와 이모지예요. 일본어판·한국어판이 있어요.",
+      "platforms": [
+        "line"
+      ],
+      "links": {
+        "store": "https://line.me/S/sticker/38396236"
+      },
+      "show": {
+        "now": {
+          "group": "content",
+          "order": 1,
+          "status": "1탄 판매 중 · 여러 세트 심사 중",
+          "href": "https://line.me/S/sticker/38396236"
+        }
+      },
+      "exception": "아이콘 없음 — 지금은 /now/ 글 목록에만 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "shimpyo",
+      "name": "쉼표클럽",
+      "kind": "content",
+      "status": "live",
+      "order": 20,
+      "primary": "web",
+      "oneLine": "AI로 만든 노래예요. 유튜브에서 들어요.",
+      "platforms": [
+        "youtube"
+      ],
+      "price": "무료 공개",
+      "links": {
+        "web": "https://www.youtube.com/@쉼표클럽/videos"
+      },
+      "show": {
+        "now": {
+          "group": "content",
+          "order": 2,
+          "status": "무료 공개",
+          "href": "https://www.youtube.com/@쉼표클럽/videos"
+        }
+      },
+      "exception": "아이콘 없음 — 지금은 /now/ 글 목록에만 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "blog",
+      "name": "블로그·뉴스레터",
+      "kind": "content",
+      "status": "live",
+      "order": 30,
+      "primary": "web",
+      "oneLine": "만들며 배운 것을 적어요.",
+      "platforms": [
+        "blog"
+      ],
+      "links": {
+        "web": "https://blog.naver.com/ssamssae"
+      },
+      "show": {
+        "now": {
+          "group": "content",
+          "order": 3,
+          "status": "운영 중",
+          "href": "https://blog.naver.com/ssamssae"
+        }
+      },
+      "exception": "아이콘 없음 — 지금은 /now/ 글 목록에만 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "desklab",
+      "name": "데스크랩",
+      "kind": "content",
+      "status": "live",
+      "order": 40,
+      "primary": "web",
+      "oneLine": "책상·장비를 직접 사서 써 보고 적는 블로그예요.",
+      "platforms": [
+        "blog"
+      ],
+      "links": {
+        "web": "https://blog.naver.com/desk-lab"
+      },
+      "show": {
+        "now": {
+          "group": "content",
+          "order": 4,
+          "status": "운영 중",
+          "href": "https://blog.naver.com/desk-lab"
+        }
+      },
+      "exception": "아이콘 없음 — 지금은 /now/ 글 목록에만 보여요. 그림은 /products/ 를 만들 때 정해요(T-261208-062 U2)."
+    },
+    {
+      "id": "book-solo-company",
+      "name": "1인회사 AI자동화",
+      "kind": "book",
+      "status": "live",
+      "order": 10,
+      "primary": "pdf",
+      "oneLine": "1인 비즈니스의 구조화부터 콘텐츠, 자동화, 판매까지 실제 작업 흐름을 정리했어요.",
+      "platforms": [
+        "pdf"
+      ],
+      "price": "전자책 · 무료 공개",
+      "pages": 69,
+      "links": {
+        "pdf": "/books/solo-company-ai-automation.pdf"
+      },
+      "show": {
+        "home.books": {
+          "order": 1
+        }
+      },
+      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+    },
+    {
+      "id": "book-solo-ai-team",
+      "name": "혼자서 AI팀",
+      "kind": "book",
+      "status": "live",
+      "order": 20,
+      "primary": "pdf",
+      "oneLine": "혼자 일하면서 여러 AI 역할을 팀처럼 구성하고 운영하는 방법을 정리했어요.",
+      "platforms": [
+        "pdf"
+      ],
+      "price": "전자책 · 무료 공개",
+      "pages": 72,
+      "links": {
+        "pdf": "/books/solo-ai-team.pdf"
+      },
+      "show": {
+        "home.books": {
+          "order": 2
+        }
+      },
+      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+    },
+    {
+      "id": "book-phone-ai",
+      "name": "폰으로 내 컴퓨터 AI 부리기",
+      "kind": "book",
+      "status": "live",
+      "order": 30,
+      "primary": "pdf",
+      "oneLine": "텔레그램에 내 컴퓨터의 AI 도구를 연결하는 과정을 비개발자 눈높이로 정리한 안내서예요.",
+      "platforms": [
+        "pdf"
+      ],
+      "price": "전자책 · 무료 공개",
+      "pages": 39,
+      "links": {
+        "pdf": "/books/phone-controls-my-computer-ai.pdf"
+      },
+      "show": {
+        "home.books": {
+          "order": 3
+        }
+      },
+      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+    },
+    {
+      "id": "ai-app-shift-worker",
+      "name": "퇴근 뒤, AI와 앱을 만드는 교대 근무자",
+      "kind": "book",
+      "status": "review",
+      "statusNote": "출간 준비 중 — 긴 글은 src/data/new-books.mjs",
+      "order": 40,
+      "primary": "page",
+      "oneLine": "개발자가 아닌 교대 근무자가 AI와 앱을 만든 넉 달을 뉴스레터 31편으로 묶었어요.",
+      "platforms": [
+        "ebook"
+      ],
+      "price": "4,900원",
+      "links": {
+        "page": "/books/ai-app-shift-worker/"
+      },
+      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+    },
+    {
+      "id": "five-computers-one-assistant",
+      "name": "컴퓨터 다섯 대를 비서 한 명처럼",
+      "kind": "book",
+      "status": "review",
+      "statusNote": "출간 준비 중 — 긴 글은 src/data/new-books.mjs",
+      "order": 50,
+      "primary": "page",
+      "oneLine": "컴퓨터 다섯 대에 AI 일꾼을 하나씩 앉혀 굴린 여름을 뉴스레터 42편으로 묶었어요.",
+      "platforms": [
+        "ebook"
+      ],
+      "price": "5,900원",
+      "links": {
+        "page": "/books/five-computers-one-assistant/"
+      },
+      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+    },
+    {
+      "id": "sangho",
+      "name": "한장상호",
+      "kind": "service",
+      "status": "retired",
+      "retiredReason": "2026년 11월 새 결제를 닫았어요. 안내 쪽(/sangho/)만 남겨요.",
+      "order": 900,
+      "primary": "page",
+      "oneLine": "가게를 처음 여는 사람을 위한 상호 제안 서비스였어요.",
+      "platforms": [
+        "web"
+      ],
+      "links": {
+        "page": "/sangho/"
+      },
+      "exception": "아이콘 없음 — 종료한 서비스라 목록 그림을 만들지 않아요."
     }
   ]
 }
