@@ -13,6 +13,7 @@ export const nowStats: NowStat[] = [
   { value: "13", label: "스토어 앱" },
   { value: "8", label: "토스 미니앱" },
   { value: "23", label: "접은 제품·시도" },
+  // T-261208-056: 9건 = 토스 미니앱 D1 결제 기록(토정 11행 − 시험 계정 2행 10/27 · 첫이름·글방·한줄일기 0행), 12/08 읽기 실측. 시험 결제는 세지 않는다.
   { value: "9건", label: "토스 미니앱 누적 결제" },
 ];
 
@@ -61,14 +62,20 @@ export const nowActive: NowGroup[] = [
       { name: "입타", line: "Mac·Windows용 한국어 음성 입력이에요. 받아쓰기는 내 컴퓨터에서 해요.", status: "공개", href: "https://github.com/ssamssae/ipta" },
       { name: "텔레그램 브릿지", line: "텔레그램에서 내 컴퓨터의 AI 도구를 불러 써요.", status: "공개", href: "https://github.com/ssamssae/claude-telegram-bridge" },
       { name: "쉬운 글 검사기", line: "어려운 문장을 쉬운 한국어로 고치게 도와주는 크롬 확장이에요.", status: "공개", href: "" },
+      // T-261208-056: 대종님 12/08 「맥손이랑 윈도우손은 왜없냐」 — 문장은 각 저장소 README 첫 단락에 맞췄다.
+      { name: "맥 손", line: "클로드가 맥 앱 창을 보고 누르고 입력하게 해 주는 MCP 도구예요.", status: "공개", href: "https://github.com/ssamssae/mac-hands" },
+      { name: "윈도 손", line: "클로드가 윈도 앱 창을 보고 누르고 입력하게 해 주는 MCP 도구예요.", status: "공개", href: "https://github.com/ssamssae/windows-hands" },
     ],
   },
   {
     title: "콘텐츠",
     items: [
       { name: "라인 스티커 「쉼이」", line: "쉬는 캐릭터 쉼이의 스티커와 이모지예요. 일본어판·한국어판이 있어요.", status: "1탄 판매 중 · 여러 세트 심사 중", href: "https://line.me/S/sticker/38396236" },
-      { name: "쉼표클럽", line: "AI로 만든 노래 첫 EP 「오늘은 쉼표」예요.", status: "무료 공개", href: "" },
+      // T-261208-056: 대종님 12/08 「노래도 링크가없고」 — 곡이 늘어도 주소가 그대로인 채널 영상 목록으로 보낸다.
+      { name: "쉼표클럽", line: "AI로 만든 노래예요. 유튜브에서 들어요.", status: "무료 공개", href: "https://www.youtube.com/@쉼표클럽/videos" },
       { name: "블로그·뉴스레터", line: "만들며 배운 것을 적어요.", status: "운영 중", href: "https://blog.naver.com/ssamssae" },
+      // T-261208-056: 대종님 12/08 「블로그 뉴스레터에 데스크랩은 없네」 — 블로그 주소 = 공개 RSS rss.blog.naver.com/desk-lab.xml 실측.
+      { name: "데스크랩", line: "책상·장비를 직접 사서 써 보고 적는 블로그예요.", status: "운영 중", href: "https://blog.naver.com/desk-lab" },
     ],
   },
 ];
