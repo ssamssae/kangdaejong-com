@@ -4,10 +4,14 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 // 큰 단추 = intoss:// 링크. S24 삼성 인터넷 실측(12/05): 웹 쪽 안 링크로 누르면 토스 앱이 확인 창 없이 바로 열린다.
 //   주소창에 직접 치면 안 열리므로 반드시 링크로 둔다.
 // 공유 링크 = 토스 미니앱 웹 소개 쪽을 거쳐 「토스에서 보기」를 한 번 더 눌러야 열린다(같은 실측). 그래서 단추 아래 대안으로만 둔다.
-// 신호(T-261206-059 경로 꼴): 단추·링크를 누를 때만 v.kangdaejong.com/go-tojeong/<p>/<src>/<to> 로 질의 없는 내용 없는 POST 를 한 번 보낸다
-//   (p = 정확히 ?p=free 면 free, 상품 직행 값(T-261207-061)이면 그 값, 그 밖엔 base · src = 주소의 ?src, 규칙 밖이면 unknown · to = app|share). 옛 ?src=…&to=… 질의 꼴은 보내지 않는다(같이 보내면 두 번 세어진다).
-//   쿠키(credentials omit)·referrer(no-referrer)·본문은 보내지 않는다. 신호가 실패해도 이동은 막지 않는다.
-//   visit-beacon Worker 가 이 경로·Origin(https://kangdaejong.com)을 허용하기 전에는 403/404 로 끝나 숫자가 안 쌓인다.
+// 신호(T-261206-059 경로 꼴 → T-261207-065 5조각): v.kangdaejong.com/go-tojeong/<p>/<src>/<to>/<br> 로 질의 없는 내용 없는 POST 를 보낸다
+//   (p = 정확히 ?p=free 면 free, 상품 직행 값(T-261207-061)이면 그 값, 그 밖엔 base · src = 주소의 ?src, 규칙 밖이면 unknown).
+//   to = land(쪽을 연 뒤 같은 보기에서 한 번) · app · share(같은 보기에서 to 별 첫 누름 한 번). 옛 4조각·?src=…&to=… 질의 꼴은 보내지 않는다(같이 보내면 두 번 세어진다).
+//   br = 브라우저 종류 이름 하나(naver·ios·samsung·chrome·other, navigator.userAgent 로 위에서부터 먼저 맞는 것). UA 원문·그 일부는 보내지도 저장하지도 않는다.
+//   쿠키(credentials omit)·referrer(no-referrer)·본문은 보내지 않는다. 신호가 실패해도 화면·이동은 그대로다.
+//   visit-beacon Worker 가 이 5조각 경로·Origin(https://kangdaejong.com)을 허용하기 전에는 403/404 로 끝나 숫자가 안 쌓인다(옛 Worker 는 누름 신호까지 버린다).
+// T-261207-065: br 가 naver(네이버 앱 안 브라우저)면 토스가 바로 안 열릴 수 있어, 대안 링크를 처음부터 큰 단추 꼴로 보이고
+//   그 위에 안내 한 줄, 그 아래에 공유 주소 글자 링크 한 줄(같은 share 신호)을 보인다. 큰 단추(intoss://)는 그대로다. 다른 브라우저 화면은 그대로(두 줄 숨김).
 // 가격 문구는 넣지 않는다.
 // T-261206-153 (리뷰 r10 결함 5·7): 공용 헤더·푸터를 뺀다(minimal — 큰 단추가 첫 화면 맨 위에. 「본문으로 건너뛰기」는 남는다).
 //   큰 단추·큰 단추 꼴 대안 링크는 높이를 풀어(최소 56px) 좁은 폭·큰 글자에서 두 줄이 되어도 글이 단추 안에 들어간다.
@@ -25,7 +29,9 @@ const share = "https://tossminiapp.com/s/3E7LbGzi";
 <h1>2027 신년 토정비결</h1>
 <p>아래 단추를 누르면 토스 앱에서 미니앱이 열려요.</p>
 <a class="mb-btn mb-btn--primary mb-btn--block go-open" href={app} data-go-to="app">토스 앱 『2027 신년 토정비결』 열기</a>
+<p class="go-naver-note" hidden>네이버 앱에서는 토스가 바로 안 열릴 수 있어요. 아래 단추를 눌러 주세요.</p>
 <p class="go-fallback">토스 앱이 안 열리면 <a href={share} data-go-to="share">미니앱 안내 페이지에서 열기</a></p>
+<p class="go-naver-url" hidden><a href={share} data-go-to="share">{share}</a></p>
 <p class="go-note">안내 페이지에서 「토스에서 보기」를 한 번 더 누르면 토스 앱으로 이어져요.</p>
 <p class="go-qr"><img src="/qr/cheonwon-tojeong.svg" alt="토스 앱에서 2027 신년 토정비결을 여는 QR" width="132" height="132" loading="lazy" decoding="async" /><span>휴대폰 카메라로 찍으면 토스 앱에서 열려요</span></p>
 <script is:inline>
@@ -42,11 +48,25 @@ const share = "https://tossminiapp.com/s/3E7LbGzi";
     const target = p === 'free' ? 'intoss://cheonwon-tojeong/free' : `intoss://cheonwon-tojeong/p/${p}`;
     for (const link of document.querySelectorAll('[data-go] [data-go-to="app"]')) link.setAttribute('href', target);
   }
+  // T-261207-065: 브라우저 종류 이름만 신호에 싣는다(UA 원문은 이 안에서만 읽고 버린다). 위에서부터 먼저 맞는 것.
+  const ua = navigator.userAgent || '';
+  const br = ua.includes('NAVER(') ? 'naver'
+    : /iPhone|iPad|iPod/.test(ua) ? 'ios'
+    : ua.includes('SamsungBrowser/') ? 'samsung'
+    : ua.includes('Chrome/') && !ua.includes('; wv)') ? 'chrome'
+    : 'other';
   const send = (to) => {
     try {
-      fetch(`${BEACON}/${p}/${src}/${to}`, { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true }).catch(() => {});
-    } catch { /* 신호가 실패해도 단추 이동은 그대로 */ }
+      fetch(`${BEACON}/${p}/${src}/${to}/${br}`, { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', keepalive: true }).catch(() => {});
+    } catch { /* 신호가 실패해도 화면·단추 이동은 그대로 */ }
   };
+  // T-261207-065: 네이버 앱 안에서는 대안 링크를 처음부터 큰 단추 꼴로, 안내 한 줄·주소 글자 줄을 보인다.
+  if (br === 'naver') {
+    for (const alt of document.querySelectorAll('[data-go] .go-fallback [data-go-to="share"]')) alt.classList.add('mb-btn', 'mb-btn--primary', 'mb-btn--block', 'go-strong');
+    for (const line of document.querySelectorAll('[data-go] .go-naver-note, [data-go] .go-naver-url')) line.hidden = false;
+  }
+  // T-261207-065: 쪽을 열면 도착(land) 신호를 한 번 보낸다. 이 스크립트는 한 보기에서 한 번만 돈다.
+  send('land');
   // T-261206-136: 신호는 같은 페이지 보기에서 to(app·share)별 첫 누름만 보낸다(연타가 여러 번 세어지지 않게). 이동(기본 href)은 매번 그대로다.
   const sent = new Set();
   // T-261206-136 → T-261207-012: 큰 단추를 누르고 2.5초(WAIT_MS)가 지나도 이 쪽이 계속 보이면(= 토스가 안 열림) 대안 링크를 큰 단추 꼴로 바꾼다.
@@ -63,7 +83,8 @@ const share = "https://tossminiapp.com/s/3E7LbGzi";
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (away || document.visibilityState !== 'visible') return;
-      for (const alt of document.querySelectorAll('[data-go] [data-go-to="share"]')) alt.classList.add('mb-btn', 'mb-btn--primary', 'mb-btn--block', 'go-strong');
+      // T-261207-065: 큰 단추 꼴로 바꾸는 것은 대안 링크뿐이다(주소 글자 줄 링크는 글자 링크로 남는다).
+      for (const alt of document.querySelectorAll('[data-go] .go-fallback [data-go-to="share"]')) alt.classList.add('mb-btn', 'mb-btn--primary', 'mb-btn--block', 'go-strong');
     }, WAIT_MS);
   };
   // T-261207-012: PC 폭(QR 이 보이는 아래 <style> 의 (min-width:900px)와 같은 조건)에서는 큰 단추가 intoss:// 로 넘어가지 않게 막고 QR 을 강조한다.
@@ -87,4 +108,4 @@ const share = "https://tossminiapp.com/s/3E7LbGzi";
 })();
 </script>
 </main></SiteLayout>
-<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261206-136: 토스가 안 열렸을 때 대안 링크를 큰 단추 꼴로. */.go-fallback a.go-strong{display:flex;margin-top:var(--tone-space-1);color:var(--cta-fg);text-decoration:none}/* T-261206-153: 단추 높이를 풀어 두 줄이 되어도 글이 단추 안에(최소 높이는 그대로). */.go-open,.go-fallback a.go-strong{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}/* T-261206-153: QR 은 PC 폭에서만. */.go-qr{display:none}@media (min-width:900px){.go-qr{display:block;margin-top:var(--tone-space-5)}.go-qr img{display:block;margin-bottom:var(--tone-space-1)}/* T-261207-012: PC 폭에서 큰 단추를 누르면 QR 을 테두리·굵은 안내 글자로 강조한다. */.go-qr.go-qr--strong{padding:var(--tone-space-3);border:var(--tone-focus-width) solid var(--accent);border-radius:var(--tone-radius-card)}.go-qr--strong span{font-weight:var(--tone-weight-bold);color:var(--fg)}}</style>
+<style>/* T-261205-015: 살아있음 초대 착지(/stillhere/join/)와 같은 한 줄 흐름 폭·회색 본문. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.go-open{margin:0 0 var(--tone-space-4)}.go-fallback{margin-bottom:var(--tone-space-1)}.go-fallback a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);font-weight:var(--tone-weight-bold);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261207-065: 네이버 앱 안 안내 한 줄·공유 주소 글자 링크 한 줄(평소엔 hidden). */.go-naver-note{font-weight:var(--tone-weight-bold);color:var(--fg)}.go-naver-url a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);color:var(--fg);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}/* T-261206-136: 토스가 안 열렸을 때 대안 링크를 큰 단추 꼴로. */.go-fallback a.go-strong{display:flex;margin-top:var(--tone-space-1);color:var(--cta-fg);text-decoration:none}/* T-261206-153: 단추 높이를 풀어 두 줄이 되어도 글이 단추 안에(최소 높이는 그대로). */.go-open,.go-fallback a.go-strong{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}/* T-261206-153: QR 은 PC 폭에서만. */.go-qr{display:none}@media (min-width:900px){.go-qr{display:block;margin-top:var(--tone-space-5)}.go-qr img{display:block;margin-bottom:var(--tone-space-1)}/* T-261207-012: PC 폭에서 큰 단추를 누르면 QR 을 테두리·굵은 안내 글자로 강조한다. */.go-qr.go-qr--strong{padding:var(--tone-space-3);border:var(--tone-focus-width) solid var(--accent);border-radius:var(--tone-radius-card)}.go-qr--strong span{font-weight:var(--tone-weight-bold);color:var(--fg)}}</style>
