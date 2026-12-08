@@ -30,20 +30,22 @@ export const nowActive: NowGroup[] = [
       { name: "우리 결혼 지원금", line: "동네별 결혼 지원금을 모아 봐요.", status: "운영 중", href: "https://tossminiapp.com/d/woori-gyeolhon-jiwon" },
       { name: "우리 아기 지원금", line: "동네별 출산 지원금을 한눈에 봐요.", status: "운영 중", href: "https://tossminiapp.com/d/woori-agi-jiwon" },
       { name: "글방", line: "필요한 글을 골라 받아요.", status: "운영 중", href: "https://tossminiapp.com/d/geulbang" },
-      { name: "퇴직금 계산기 세전액", line: "세전 월급으로 퇴직금을 미리 계산해요.", status: "심사 중", href: "" },
+      // T-261208-061: 12/03 20:59 출시(20261203-9) — 토스 공개 상세 쪽 og:title 「퇴직금 계산기 세전액」 12/08 curl 200.
+      { name: "퇴직금 계산기 세전액", line: "세전 월급으로 퇴직금을 미리 계산해요.", status: "심사 중", href: "https://tossminiapp.com/d/toejikgeum-miribogi" },
     ],
   },
   {
     title: "스토어 앱",
     items: [
-      { name: "나눠요", line: "모임 비용을 나누고 사다리·룰렛으로 정해요.", status: "운영 중", href: "" },
-      { name: "약먹자", line: "약 먹을 시간을 알려 줘요.", status: "운영 중", href: "" },
-      { name: "심플 가계부", line: "가입 없이 기기 안에서 적는 가계부예요.", status: "운영 중", href: "" },
-      { name: "계산기알람", line: "계산 문제를 풀어야 꺼지는 알람이에요.", status: "운영 중", href: "" },
-      { name: "살아있음", line: "최대 5명과 하루 한 번 안부를 나눠요.", status: "운영 중", href: "" },
-      { name: "우리 사이", line: "사진·일기·기념일로 둘만의 일상을 남겨요.", status: "운영 중", href: "" },
-      { name: "노래찾기", line: "단추 한 번으로 주변 음악 제목을 찾아요.", status: "운영 중 (iPhone)", href: "" },
-      { name: "할일요 · 모여요 · 통역요 · 말해줘", line: "할 일 정리 · 모임 장소 정하기 · 두 줄 자막 통역 · 대신 말해 주기.", status: "운영 중 (Android)", href: "" },
+      // T-261208-061: 링크 하나 — iPhone·Android 둘 다면 회사 홈 안 그 앱 쪽(두 스토어 단추가 있는 쪽), iPhone 만이면 App Store(홈 캠페인 표식), Android 묶음 칸은 홈 「생활에 가까운 앱」 모음. 살아있음은 지원 쪽에 받기 단추가 없어 App Store. 12/08 모두 curl 200.
+      { name: "나눠요", line: "모임 비용을 나누고 사다리·룰렛으로 정해요.", status: "운영 중", href: "https://kangdaejong.com/apps/dutchpay/" },
+      { name: "약먹자", line: "약 먹을 시간을 알려 줘요.", status: "운영 중", href: "https://kangdaejong.com/apps/yakmukja/" },
+      { name: "심플 가계부", line: "가입 없이 기기 안에서 적는 가계부예요.", status: "운영 중", href: "https://kangdaejong.com/support-gagyebu/" },
+      { name: "계산기알람", line: "계산 문제를 풀어야 꺼지는 알람이에요.", status: "운영 중", href: "https://kangdaejong.com/support-calcalarm/" },
+      { name: "살아있음", line: "최대 5명과 하루 한 번 안부를 나눠요.", status: "운영 중", href: "https://apps.apple.com/kr/app/id6812609143?pt=128771490&ct=homepage&mt=8" },
+      { name: "우리 사이", line: "사진·일기·기념일로 둘만의 일상을 남겨요.", status: "운영 중", href: "https://kangdaejong.com/our-sai/" },
+      { name: "노래찾기", line: "단추 한 번으로 주변 음악 제목을 찾아요.", status: "운영 중 (iPhone)", href: "https://apps.apple.com/kr/app/id6820080312?pt=128771490&ct=homepage&mt=8" },
+      { name: "할일요 · 모여요 · 통역요 · 말해줘", line: "할 일 정리 · 모임 장소 정하기 · 두 줄 자막 통역 · 대신 말해 주기.", status: "운영 중 (Android)", href: "https://kangdaejong.com/#products" },
     ],
   },
   {
@@ -53,7 +55,8 @@ export const nowActive: NowGroup[] = [
       { name: "퇴직금 계산기", line: "입사일과 세전 월급으로 퇴직금을 계산해요.", status: "운영 중", href: "https://toejik.kangdaejong.com/" },
       { name: "2027 달력 만들기", line: "공휴일·음력을 넣은 달력을 인쇄해요.", status: "운영 중", href: "https://calendar.kangdaejong.com/" },
       { name: "지방 만들기", line: "제사·차례용 지방을 실제 크기 PDF로 만들어요.", status: "운영 중", href: "https://jibang.kangdaejong.com/" },
-      { name: "신분증 가리개 · 우리 방 결산", line: "주민번호 뒷자리 가리기 · 단톡방 대화 결산.", status: "운영 중", href: "" },
+      // T-261208-061: 두 도구가 한 칸이라 둘 다 있는 홈 「무료 웹 도구」 모음으로 보낸다(12/08 curl 200).
+      { name: "신분증 가리개 · 우리 방 결산", line: "주민번호 뒷자리 가리기 · 단톡방 대화 결산.", status: "운영 중", href: "https://kangdaejong.com/#web-tools" },
     ],
   },
   {
@@ -61,7 +64,8 @@ export const nowActive: NowGroup[] = [
     items: [
       { name: "입타", line: "Mac·Windows용 한국어 음성 입력이에요. 받아쓰기는 내 컴퓨터에서 해요.", status: "공개", href: "https://github.com/ssamssae/ipta" },
       { name: "텔레그램 브릿지", line: "텔레그램에서 내 컴퓨터의 AI 도구를 불러 써요.", status: "공개", href: "https://github.com/ssamssae/claude-telegram-bridge" },
-      { name: "쉬운 글 검사기", line: "어려운 문장을 쉬운 한국어로 고치게 도와주는 크롬 확장이에요.", status: "공개", href: "" },
+      // T-261208-061: 크롬 웹 스토어 주소 = product-facts.json 출처(12/08 curl 301 → 200, 「쉬운 글 검사기 - Chrome Web Store」).
+      { name: "쉬운 글 검사기", line: "어려운 문장을 쉬운 한국어로 고치게 도와주는 크롬 확장이에요.", status: "공개", href: "https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol" },
       // T-261208-056: 대종님 12/08 「맥손이랑 윈도우손은 왜없냐」 — 문장은 각 저장소 README 첫 단락에 맞췄다.
       { name: "맥 손", line: "클로드가 맥 앱 창을 보고 누르고 입력하게 해 주는 MCP 도구예요.", status: "공개", href: "https://github.com/ssamssae/mac-hands" },
       { name: "윈도 손", line: "클로드가 윈도 앱 창을 보고 누르고 입력하게 해 주는 MCP 도구예요.", status: "공개", href: "https://github.com/ssamssae/windows-hands" },
