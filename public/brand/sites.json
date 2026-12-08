@@ -27,17 +27,27 @@
         "/apps/dutchpay/",
         "/apps/memoyo/",
         "/apps/yakmukja/",
-        "/stillhere/join/"
+        "/stillhere/join/",
+        "/products/",
+        "/now/",
+        "/apps/hanjul/",
+        "/apps/moyeoyo/",
+        "/apps/halilyo/",
+        "/apps/tongyeokyo/",
+        "/apps/malhaejwo/"
       ],
       "productPages": [
-        "/"
+        "/",
+        "/products/"
       ],
       "screens": [
         "/",
         "/photo/",
         "/apps/dutchpay/",
         "/apps/memoyo/",
-        "/apps/yakmukja/"
+        "/apps/yakmukja/",
+        "/products/",
+        "/now/"
       ],
       "deployments": [
         "cloudflare-pages:kangdaejong-com",
@@ -365,7 +375,9 @@
       "url": "https://tojeong.kangdaejong.com/",
       "mode": "exception",
       "reason": "Transaction app keeps its registered payment origin, browser order records, login and callbacks. Public introduction is https://kangdaejong.com/tojeong/. No whole-root redirect because application entry can use a fragment.",
-      "deployments": ["cloudflare-worker:tojeong-web"]
+      "deployments": [
+        "cloudflare-worker:tojeong-web"
+      ]
     },
     {
       "id": "visit-beacon",

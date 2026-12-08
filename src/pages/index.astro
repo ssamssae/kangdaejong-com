@@ -1,34 +1,27 @@
 ---
+// T-261208-062 U3: 회사 홈 새 판 — 회사 한 줄 → 갈림길 4칸(제품·지금까지·회사·기록) → 숫자 3개 → 대표 제품 3개.
+// 대종님 12/08 「데이터를 가지고 새로 새판을짜서 … 갈아엎기」 · 사장 결정(18시대): 제품 정본 = catalog.json, 긴 목록은 /products/.
+// 제품 이름·문장·링크·숫자는 모두 정본(public/brand/products/catalog.json)에서 온다 — 여기 손으로 적지 않는다(대표 = featured 순위).
+// 옛 홈 앵커(#miniapps·#web-tools·#open-tools·#products·#everyday·#books·#new-books)는 /products/ 의 같은 자리로 보낸다(아래 스크립트).
+//   #projects = 대표 제품 칸, #contact = 공용 꼬리말, #company·#choso = 옛 별칭(맨 아래).
 import '../styles/home-simple.css';
+import '../styles/company.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import InsightBanner from '../components/InsightBanner.astro';
 import ThroneBanner from '../components/ThroneBanner.astro';
 import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
-import { productIcon } from '../lib/product-icons.mjs';
-import { appStoreUrl } from '../lib/app-store-link.mjs';
-import { currentProjects } from '../data/project-versions';
-import { apps, books, miniApps, tools, webTools } from '../data/home';
-import { appSupport } from '../data/app-support.mjs';
-import { newBooks } from '../data/new-books.mjs';
-const srcsetFor = (entry?: { icon: string; icon2x?: string }) => entry?.icon2x ? `${entry.icon}, ${entry.icon2x} 2x` : undefined;
-const ipta = productIcon('ipta');
-const cheotireum = productIcon('cheotireum');
-const easyWriting = productIcon('easy-writing');
-// T-261130-005: 대종님 11/30 「LED 끄는 거 그 프로그램은 왜 안 보이던데」 + 범위 추가 — 공개 저장소 중 빠진 완성품 4개(LED 스위치·맥 손·윈도 손·실시간 자막)를 입타와 같은 한 줄 카드로 더한다. 아이콘 = 공용 목록의 한 글자 그림(letter_icon.py).
-const toolCard = (id: string, fields: { name: string; mark: string; description: string; note: string; href: string; action: string }) => { const entry = productIcon(id); return { id, ...fields, icon: entry.icon ?? null, icon2x: entry.icon2x ?? null, visual: null }; };
-// 텔레그램 브릿지 카드의 그림 = 한 글자 4칸 카드(클·코·그·커 = Claude·Codex·Grok·Cursor, 색은 옛 그록봇 카드에서 실측), 480/960px WebP (T-261118-012).
-const bridgesVisual = { src: '/product-screens/telegram-bridges-b2bd7494-480.webp', srcset: '/product-screens/telegram-bridges-b2bd7494-480.webp 480w, /product-screens/telegram-bridges-b2bd7494-960.webp 960w', alt: 'Claude, Codex, Grok, Cursor 네 가지 오픈소스 텔레그램 브릿지' };
-const projects = [
-  { name: '텔레그램 브릿지', mark: '↔', description: '휴대폰에서 내 컴퓨터의 AI에게 요청하고 답을 받아요.', note: '공개 소스', href: '#open-tools', action: '설치 안내', icon: null, icon2x: null, visual: bridgesVisual },
-  { id: 'ipta', name: '입타', mark: '입', description: '쓰던 입력칸에서 말하면 글이 돼요. Mac과 Windows에서 써요.', note: '음성 입력', href: '/ipta/', action: '입타 알아보기', icon: ipta?.icon ?? null, icon2x: ipta?.icon2x ?? null, visual: null },
-  // 받기 단추 = GitHub 릴리스 v2.0.0(2026-11-07). 서명 없는 판의 「PC 보호」 경고 안내는 릴리스 글에 있어 카드에는 따로 넣지 않는다(다른 카드도 설치 안내를 싣지 않음).
-  toolCard('led-switch', { name: 'LED 스위치', mark: 'L', description: 'PC 부품의 RGB 불빛을 버튼 하나로 끄고 켜요. 인터넷에 연결하지 않아요.', note: '무료 · 윈도 PC', href: 'https://github.com/ssamssae/led-switch/releases/tag/v2.0.0', action: 'GitHub에서 받기' }),
-  // 맥 손·윈도 손·실시간 자막은 릴리스가 없어(2026-11-30 gh release list 0건) 저장소로 보낸다. 설명 = 각 README 첫 단락.
-  toolCard('mac-hands', { name: '맥 손', mark: '맥', description: '클로드 코드가 허락한 맥 앱 창만 보고 누르게 해 주는 MCP 서버예요. 내 마우스와 맨 앞 앱은 건드리지 않아요.', note: '무료 · 공개 소스 · 맥', href: 'https://github.com/ssamssae/mac-hands', action: 'GitHub에서 보기' }),
-  toolCard('windows-hands', { name: '윈도 손', mark: '윈', description: '클로드 코드가 허락한 윈도 앱 창만 보고 누르게 해 주는 MCP 서버예요. 맥 손과 도구 이름·안전장치가 같아요.', note: '무료 · 공개 소스 · 윈도 PC', href: 'https://github.com/ssamssae/windows-hands', action: 'GitHub에서 보기' }),
-  toolCard('live-subtitle', { name: '실시간 자막', mark: '자', description: '맥에서 나오는 영어 소리를 이 맥 안에서 받아 적고 한국어 자막으로 띄워요. 소리는 밖으로 보내지 않아요.', note: '무료 · 공개 소스 · macOS 27 이상', href: 'https://github.com/ssamssae/live-subtitle', action: 'GitHub에서 보기' }),
+import ProductMark from '../components/ProductMark.astro';
+import { counts, featured, featuredActions, kindLabel } from '../lib/catalog.mjs';
+
+const c = counts();
+const picks = featured();
+// 숫자 기준일 = 이 판을 만든 날(KST). 숫자는 빌드할 때 정본에서 센다.
+const asOf = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+const roads = [
+  { key: 'products', title: '제품', href: '/products/', line: '앱·웹 도구·공개 도구를 한곳에', meta: '운영 중', n: c.live },
+  { key: 'now', title: '지금까지', href: '/now/', line: '해 본 것, 접은 것, 매출', meta: '접은 것', n: c.retired },
+  { key: 'organization', title: '회사', href: '/organization/', line: '조직도와 일하는 방식', meta: '사람 1명 · AI 일꾼' },
+  { key: 'work', title: '기록', href: 'https://kangdaejong.com/work/', line: '작업일지·뉴스레터·인사이트', meta: '날마다 적어요' },
 ];
-// T-261129-019: 자비스 카드는 뺐다(11/03 오프보딩, 저장소 비공개라 「소스 보기」가 404). 혼자 남은 입타는 쉬운 글 검사기와 같은 한 줄 카드(.text-tool-card)로 둔다.
 // 검색엔진용 구조화 데이터. 공개 페이지에 이미 있는 정보만 담는다 (T-261011-068).
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -45,115 +38,73 @@ const jsonLd = {
   ],
 };
 ---
-<SiteLayout title="강대종 — 직접 만드는 작은 도구들" description="강대종의 프로젝트를 한곳에. 텔레그램 브릿지, 입타, 토스 미니앱과 생활 앱, 무료 웹 도구, 만들며 배운 기록을 만나보세요." canonical="https://kangdaejong.com/" minimal bodyClass="simple-home" jsonLd={jsonLd} naverSiteVerification="2555d3aa1975c23a1b299d2114f6abcf2d21eeba">
+<SiteLayout title="강대종 — 직접 만드는 작은 도구들" description={`강대종이 AI와 함께 만들어 직접 써 보는 작은 앱과 도구. 토스 미니앱 ${c.toss}개, 휴대폰 앱 ${c.store}개, 무료 웹 도구와 공개 도구를 만나 보세요.`} canonical="https://kangdaejong.com/" minimal bodyClass="simple-home" jsonLd={jsonLd} naverSiteVerification="2555d3aa1975c23a1b299d2114f6abcf2d21eeba">
   <mb-header active="home" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width" tabindex="-1">
-    <section class="intro" aria-labelledby="intro-title">
-      <p class="intro-label">만들고, 써 보고, 다듬어요.</p>
-      <h1 id="intro-title">안녕하세요.<br/>만드는 사람 <span>강대종</span>이에요.</h1>
-      <p class="intro-description">일할 때 필요한 도구부터 일상의 작은 앱까지.<br class="desktop-break"/> 직접 만들어 쓰는 것들을 이곳에 모았어요.</p>
-      {/* T-261129-039: 대종님 11/29 「배치좀 바꿔봐 맨위에 첫이름 나오는게 맞냐」 — 첫 화면은 스튜디오 소개만 두고, 첫이름 직행 단추(T-261029-025)와 「만든 이야기」 링크는 뺐다. 이야기 링크는 만드는 도구의 첫이름 카드로 옮겼다. */}
-      <div class="intro-links"><a class="mb-btn mb-btn--primary" href="#projects">프로젝트 둘러보기 <span aria-hidden="true">↓</span></a><a class="mb-btn mb-btn--secondary" href="/organization/">스튜디오 소개 <span aria-hidden="true">→</span></a><a class="mb-btn mb-btn--secondary" href="https://github.com/ssamssae" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+    <section class="hero" aria-labelledby="intro-title">
+      <p class="intro-label">마이너스베타스튜디오 · 대표 강대종</p>
+      <h1 id="intro-title">만들고, 써 보고, <span>다듬어요.</span></h1>
+      <p class="intro-description">강대종이 AI와 함께 작은 앱과 도구를 만들어 직접 써 보는 1인 스튜디오예요.</p>
     </section>
-    <section id="projects" class="home-section" aria-labelledby="projects-title">
-      <div class="section-title"><h2 id="projects-title">만드는 도구</h2><span>일하는 방식을 조금 더 편하게</span></div>
-      {/* T-261025-009: 링크가 하나뿐인 카드(브릿지·입타·쉬운 글 검사기)는 카드 전체가 그 링크다(공용 부품 .mb-press-card). 링크가 여러 개인 첫이름은 그대로 둔다. 카드 묶음은 화면에 들어올 때 차례로 나타난다(data-mb-reveal). */}
-      <div class="project-grid" data-mb-reveal>{projects.map(project => project.visual ? <article class="project-card featured mb-press-card">
-        <img class="project-visual" src={project.visual.src} srcset={project.visual.srcset} sizes="(max-width: 650px) 260px, 220px" width="1024" height="1024" alt={project.visual.alt} decoding="async"/>{/* tone:fixed: img sizes 속성의 미디어 조건(CSS 아님) */}
-        <div class="project-body">
-          <div class="project-top"><span class="project-note mb-chip">{project.note}</span></div>
-          <h3>{project.name}</h3><p>{project.description}</p><a class="mb-press-target" href={project.href}>{project.action}<span aria-hidden="true">↗</span></a>
-        </div>
-      </article> : <article class="project-card text-tool-card mb-press-card" data-product-id={project.id}>
-        {project.icon ? <img class="project-icon" src={project.icon} srcset={srcsetFor(project)} width="40" height="40" alt="" decoding="async"/> : <span class="project-mark" aria-hidden="true">{project.mark}</span>}
-        <div class="project-body">
-          <span class="project-note mb-chip">{project.note}</span>
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-        </div>
-        <a class="mb-press-target" href={project.href}>{project.action}<span aria-hidden="true">↗</span></a>
-      </article>)}
-        {/* T-261122-018: 쉬운 글 검사기 크롬 확장 — 대종님 2026-11-27 승인 카드 원문 그대로(이름·한 줄 소개·이용 정보·단추). 아이콘은 T-261129-055(11/29 승인) 부터 앱 이름 첫 글자 「쉬」(스토어 「가✓」 대신). 옛 복붙 정리기 자리와 같은 한 줄 카드. */}
-        <article class="project-card text-tool-card mb-press-card" data-product-id="easy-writing">
-          <img class="project-icon" src={easyWriting.icon} srcset={srcsetFor(easyWriting)} width="40" height="40" alt="" decoding="async"/>
-          <div class="project-body">
-            <span class="project-note mb-chip">무료 · 광고&nbsp;없음 · 크롬&nbsp;확장(PC) · 가입&nbsp;없이&nbsp;사용</span>{/* &nbsp; + 칩 word-break:keep-all: 좁은 화면에서 「·」 자리에서만 줄을 바꾼다(「사용」만 홀로 내려가지 않게). */}
-            <h3>쉬운 글 검사기</h3>
-            <p>긴 문장·어려운 말·겹친 피동·영어 낱말을 찾아 쉬운 한국어로 고치게 도와줘요. 글은 이 컴퓨터 밖으로 보내지 않아요.</p>
-          </div>
-          <a class="mb-press-target" href="https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol">크롬 웹스토어에서 받기<span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project-card text-tool-card web-service-card" data-product-id="cheotireum">
-          <img class="project-icon" src={cheotireum.icon} srcset={srcsetFor(cheotireum)} width="40" height="40" alt="" decoding="async"/>
-          <div class="project-body">
-            <span class="project-note mb-chip">작명서 웹 1,000원 · 앱 1,200원</span>
-            <h3>첫이름</h3>
-            <p>사주와 부족한 오행, 한자 뜻풀이와 발음·획수를 함께 살펴 아기 이름 작명서를 만들어요.</p>
-            <div class="service-sublinks">
-              <a href="https://cheotireum.kangdaejong.com/sample-report?src=kdj-sample">무료 샘플<span aria-hidden="true">↗</span></a>
-              <a href="https://cheotireum.kangdaejong.com/hanja-check?src=kdj-hanja">한자 확인<span aria-hidden="true">↗</span></a>
-              <a href="/cheotireum/">서비스 안내<span aria-hidden="true">→</span></a>
-              <a href="/cheotireum-story/">만든 이야기<span aria-hidden="true">→</span></a>
-              {/* T-261129-019: 첫이름 앱 — App Store 1.0.7(id6791480413)·Google Play(com.daejongkang.cheotireum), 2026-11-29 curl 200. */}
-              <a href={appStoreUrl('6791480413')} aria-label="첫이름 App Store">App Store<span aria-hidden="true">↗</span></a>
-              <a href="https://play.google.com/store/apps/details?id=com.daejongkang.cheotireum" aria-label="첫이름 Google Play">Google Play<span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <a href="https://cheotireum.kangdaejong.com/?src=kdj-card">웹에서 시작하기<span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-      <details id="open-tools" class="bridge-details"><summary>텔레그램 브릿지 설치·시연 <span>Codex · Cursor · Claude · Grok · Grok Bot</span></summary>
-        <div class="bridge-links">{tools.map(tool => <div data-product-id={tool.id}>{tool.icon && <img class="bridge-tile" src={tool.icon} srcset={tool.icon2x ? `${tool.icon}, ${tool.icon2x} 2x` : undefined} width="24" height="24" alt="" loading="lazy" decoding="async"/>}<strong>{tool.name.replace(' Telegram Bridge','')}</strong><a href={tool.guide ?? `/product/${tool.name.toLowerCase().replaceAll(" ","-")}/`}>설치 안내 ↗</a><a href={tool.release}>릴리스 ↗</a></div>)}</div>
-        <video controls playsinline preload="none" width="768" height="500" poster="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.jpg" aria-label="텔레그램 브릿지 실제 시연"><source src="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.mp4" type="video/mp4"/><track kind="captions" src="/bridge-demo.ko.vtt" srclang="ko" label="한국어" default/><a href="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.mp4">시연 영상 보기</a></video><p class="video-note">2026.09.23 시연 · 대기 일부 생략 · 한국어 자막</p>
-      </details>
-      {currentProjects.length > 1 && <div class="service-list">{currentProjects.slice(1).map(project => <a class="service-row" href={project.href}><span><strong>{project.name}</strong><span>{project.category}</span></span><span class="service-note">{project.status}<span aria-hidden="true"> ↗</span></span></a>)}</div>}
+
+    {/* 옛 홈 앵커 자리 — 스크립트가 없으면 여기(갈림길)에 닿고, 있으면 /products/ 같은 칸으로 간다. */}
+    <span id="products" class="anchor-alias"></span><span id="everyday" class="anchor-alias"></span><span id="miniapps" class="anchor-alias"></span><span id="web-tools" class="anchor-alias"></span><span id="open-tools" class="anchor-alias"></span><span id="books" class="anchor-alias"></span><span id="new-books" class="anchor-alias"></span>
+    <nav aria-label="갈림길">
+      <ul class="crossroads">
+        {roads.map((road) => (
+          <li class="mb-card mb-press-card" data-road={road.key}>
+            <a class="mb-press-target" href={road.href}>{road.title}<span aria-hidden="true"> →</span></a>
+            <p>{road.line}</p>
+            <p class="cr-meta"><span>{road.meta}</span>{road.n !== undefined && <b> {road.n}</b>}</p>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <section class="stats-row" aria-labelledby="stats-title">
+      <h2 id="stats-title" class="anchor-alias">숫자 한눈</h2>
+      <dl class="stat-grid">
+        <div><dt>운영 중인 제품</dt><dd>{c.live}</dd></div>
+        <div><dt>토스 미니앱</dt><dd>{c.toss}</dd></div>
+        <div><dt>스토어 앱</dt><dd>{c.store}</dd></div>
+      </dl>
+      <div class="stats-foot"><p><time>{asOf}</time> <span>기준 · 제품 목록에서 자동으로 세요</span></p><a href="/now/">지금까지 보기 →</a></div>
     </section>
-    {/* T-261129-019: 첫 화면 칸 순서 = 소개 → 만드는 도구 → 토스 미니앱 → 무료 웹 도구 → 생활에 가까운 앱 → 새로 쓴 책 → 만들며 배운 것 → 왕관. 카드·줄 모양은 앱 칸(.app-row)·목록 줄(.service-row)을 그대로 쓴다. */}
-    <section id="miniapps" class="home-section" aria-labelledby="miniapps-title">
-      <div class="section-title"><h2 id="miniapps-title">토스 미니앱</h2><span>토스 앱에서 설치 없이 바로 써요</span></div>
-      {/* T-261207-057: 신년 철 토정 띠 한 줄 — 첫 화면 맨 위는 스튜디오 소개만 두므로(T-261129-039) 토정 카드가 있는 이 칸의 제목 아래·카드 목록 앞에 둔다. 철 끝 뒤에는 보는 시점에 숨는다. */}
+
+    <section id="projects" class="home-section home-feat" aria-labelledby="projects-title">
+      <div class="section-title"><h2 id="projects-title">대표 제품</h2><span>지금 힘을 싣는 것</span></div>
       <TojeongSeasonBand />
-      <div class="app-grid" data-mb-reveal>{miniApps.map(app => <article class="app-row" data-product-id={app.id}>{app.icon ? <img src={app.icon} srcset={srcsetFor(app)} alt="" width="48" height="48" loading="lazy" decoding="async"/> : <span class={app.letterColor ? 'app-letter app-letter--icon' : 'app-letter'} style={app.letterColor ? `--app-letter-bg:${app.letterColor}` : undefined} aria-hidden="true">{app.name.slice(0,1)}</span>}<div><h3>{app.name}</h3><p>{app.description}</p><div class="store-links"><a href={app.href} aria-label={`${app.name} 토스에서 열기`}>토스에서 열기 ↗</a></div></div></article>)}</div>
+      <div class="feat-list">
+        {picks.map((p) => {
+          const { cta, links } = featuredActions(p);
+          return (
+            <article class="feat-card mb-card" data-product-id={p.id}>
+              <div class="feat-top"><ProductMark p={p} lazy={false} /><span class="mb-chip">{kindLabel(p)}</span></div>
+              <h3>{p.name}</h3>
+              <p class="p-line">{p.oneLine}</p>
+              {p.price && <p class="p-meta">{p.price}</p>}
+              <a class="mb-btn mb-btn--primary feat-cta" href={cta.href}>{cta.label} <span aria-hidden="true">↗</span></a>
+              {links.length > 0 && <div class="p-actions">{links.map((l) => <a href={l.href} aria-label={l.aria}>{l.label}<span aria-hidden="true">{l.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
+            </article>
+          );
+        })}
+      </div>
+      <a class="mb-btn mb-btn--secondary p-more-btn" href="/products/">제품 전부 보기 <span aria-hidden="true">→</span></a>
     </section>
-    <section id="web-tools" class="home-section" aria-labelledby="web-tools-title">
-      <div class="section-title"><h2 id="web-tools-title">무료 웹 도구</h2><span>설치 없이 브라우저에서 바로 써요</span></div>
-      <div class="service-list" data-mb-reveal>{webTools.map(tool => <div class="service-item"><a class="service-row" href={tool.href} data-tool-id={tool.id}><span><strong>{tool.name}</strong><span>{tool.description}</span></span><span class="service-note">열기<span aria-hidden="true"> ↗</span></span></a>{tool.guides && <div class="service-sublinks service-guides">{tool.guides.map(guide => <a href={guide.href}>{guide.name}<span aria-hidden="true">↗</span></a>)}</div>}</div>)}</div>
-    </section>
-    <section id="products" class="home-section" aria-labelledby="apps-title">
-      <span id="everyday" class="anchor-alias"></span>
-      <div class="section-title"><h2 id="apps-title">생활에 가까운 앱</h2><span>필요할 때 가볍게 꺼내 쓰세요</span></div>
-      <div class="app-grid" data-mb-reveal>{apps.map(app => <article class="app-row" data-product-id={app.id}>{app.icon ? <img src={app.icon} srcset={srcsetFor(app)} alt="" width="48" height="48" loading="lazy" decoding="async"/> : <span class="app-letter" aria-hidden="true">{app.name.slice(0,1)}</span>}<div><h3>{app.name}</h3><p>{app.description}</p><div class="store-links">{app.appId && <a href={appStoreUrl(app.appId)} aria-label={`${app.name} App Store`}>App Store ↗</a>}{app.package && <a href={`https://play.google.com/store/apps/details?id=${app.package}`} aria-label={`${app.name} Google Play`}>Google Play ↗</a>}{(app.support || appSupport[app.id]) && <a href={app.support || `/apps/${appSupport[app.id].slug}/`} aria-label={`${app.name} 앱 안내와 지원`}>앱 안내·지원 ↗</a>}{app.storeNote && <span class="app-status">{app.storeNote}</span>}{app.status && <span class="app-status">{app.status}</span>}</div></div></article>)}</div>
-    </section>
-    <section id="new-books" class="home-section" aria-labelledby="new-books-title">
-      <div class="section-title"><h2 id="new-books-title">새로 쓴 책</h2><span class="section-note">전자책 2권 · 출간 준비 중</span></div>
-      <div class="new-book-list" data-mb-reveal>{newBooks.map(book => <a class="new-book-card mb-card" href={`/books/${book.slug}/`}><img src={book.cover.small} width="320" height={Math.round(book.cover.height / 2)} alt="" loading="lazy" decoding="async"/><span class="new-book-text"><strong>{book.title}</strong><span>{book.shortDescription}</span><span class="new-book-meta">{book.status} · {book.price.toLocaleString('ko-KR')}원</span><span class="new-book-action">소개와 앞부분 읽기 →</span></span></a>)}</div>
-    </section>
-    <section id="books" class="home-section" aria-labelledby="books-title">
-      <div class="section-title"><h2 id="books-title">만들며 배운 것</h2><span class="section-note">전자책 3권 · PDF 무료 공개</span></div>
-      <div class="book-list" data-mb-reveal>{books.map((book,index) => <div class="book-item mb-card"><a class="book-row" href={book.file} target="_blank" rel="noopener" type="application/pdf"><span class="book-number">0{index+1}</span><span><strong>{book.name}</strong><span>{book.description}</span></span><span class="book-action">무료로 읽기 ↗ · PDF {book.pages}쪽</span></a><a class="book-download mb-btn mb-btn--secondary" href={book.file} download={book.file.split('/').pop()} type="application/pdf" aria-label={`${book.name} PDF 다운로드`}>PDF 다운로드<span aria-hidden="true"> ⤓</span></a></div>)}</div>
-      <InsightBanner />
-    </section>
-    {/* T-261120-020: 「이야기를 나눠요」「잠깐 쉬어가기」 칸 삭제(대종님 「그냥 없애자」) — 연락은 공용 꼬리말이 맡는다. 옛 주소 #company·#choso 는 여기로, #contact 는 꼬리말로 닿는다. */}
+    {/* T-261120-020: 옛 주소 #company·#choso 는 여기로, #contact 는 꼬리말로 닿는다. */}
     <span id="company" class="anchor-alias"></span><span id="choso" class="anchor-alias"></span>
-    {/* T-261118-009: 왕좌 뺏기 = 맨 위 배너에서 맨 아래 구석의 글씨 없는 왕관 그림으로 숨김(대종님 「대놓고 표시하지 말고」). */}
+    {/* T-261118-009: 왕좌 뺏기 = 맨 아래 구석의 글씨 없는 왕관 그림(대종님 「대놓고 표시하지 말고」). */}
     <ThroneBanner />
   </main>
   <mb-footer tone="studio" id="contact"></mb-footer>
   <script>
     import '../scripts/lang-toggle.js';
-    function revealAnchor() {
-      let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-      const target = document.getElementById(id);
-      if (!target) return;
-      let parent: HTMLElement | null = target;
-      while (parent) { if (parent instanceof HTMLDetailsElement) parent.open = true; parent = parent.parentElement; }
-      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    // 옛 홈 앵커 → /products/ 같은 칸. 블로그·SNS·작업장에 남은 옛 링크(kangdaejong.com/#web-tools 등)가 새 자리에 닿게 한다.
+    const MOVED: Record<string, string> = { miniapps: 'miniapps', 'web-tools': 'web-tools', 'open-tools': 'open-tools', products: 'apps', everyday: 'apps', books: 'content', 'new-books': 'content' };
+    function follow() {
+      let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (MOVED[id]) location.replace(`/products/#${MOVED[id]}`);
     }
-    revealAnchor(); window.addEventListener('hashchange', revealAnchor);
-    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', () => {
-        if (link.hash === location.hash) revealAnchor();
-      });
-    });
+    follow(); window.addEventListener('hashchange', follow);
   </script>
 </SiteLayout>

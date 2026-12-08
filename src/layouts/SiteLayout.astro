@@ -34,6 +34,9 @@ const googleFonts =
       ? "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@500;600&display=swap"
       : "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap";
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : null;
+// T-261208-062 U4: 미리보기 빌드(npm run deploy:preview → SITE_PREVIEW=redesign)만 공용 머리말을 같은 사이트 경로로 읽는다 —
+//   운영 빌드는 그대로 운영 주소(https://kangdaejong.com/mb-components.js)를 읽어 작업장·대표소개와 같은 머리말을 쓴다.
+const componentsSrc = process.env.SITE_PREVIEW ? "/mb-components.js" : "https://kangdaejong.com/mb-components.js";
 ---
 
 <!doctype html>
@@ -80,7 +83,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : nu
     <link rel="stylesheet" href="/studio-page.css" />
     <title>{documentTitle}</title>
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
-    <script is:inline src="https://kangdaejong.com/mb-components.js" defer></script>
+    <script is:inline src={componentsSrc} defer></script>
   </head>
   <body class={`studio-page ${bodyClass}`}>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>

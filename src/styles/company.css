@@ -1,0 +1,93 @@
+/* T-261208-062 회사 홈 새 판(홈·/products/·/now/·앱 지원 한 틀) 공용 배치.
+   색은 공용 tokens.css 이름, 모양·글자·간격은 공용 톤 값(--tone-*)과 공용 부품(.mb-btn·.mb-card·.mb-chip·.mb-press-card)만 쓴다.
+   레퍼런스(Mobbin, 2026-12-08 공개 갤러리): Notion 「Marketplace」(갈래 칩 줄 + 대표 카드) · Vercel 「Browse Models」(목록 줄 + 오른쪽 단추) ·
+   Stripe 「Your overview」(숫자 칸 + 기준 시각 + 더 보기) · Linear 「Help」(지원 = 줄 단추 목록). 휴대폰(390px) 먼저, 760px 이상 두 칸. */
+
+/* 쪽 머리(제목 위 작은 라벨 → 큰 제목 → 한 줄 설명). */
+.simple-home .page-head{padding:var(--tone-hero-top) 0 0;max-width:var(--tone-prose-max)}
+.simple-home .page-head .intro-label{margin:0 0 var(--tone-space-1);color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font)}
+.simple-home .page-head h1{margin:0 0 var(--tone-space-2)}
+.simple-home .page-head .lead{color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all}
+.simple-home .anchor-alias{display:block;height:0;overflow:hidden}
+
+/* 제품 표식 — 그림(48px 고정 의장) 또는 이름 첫 글자. */
+.simple-home .p-mark{display:block;width:48px;height:48px;flex:0 0 48px;border-radius:var(--tone-radius-control);object-fit:cover;background:var(--bg)} /* tone:fixed: 제품 표식 그림 크기 48px(목록 줄 의장) */
+.simple-home .p-letter{display:grid;place-items:center;background:var(--accent-tint);color:var(--accent-text);font:var(--tone-weight-bold) var(--tone-subtitle-size)/1 var(--tone-font)}
+
+/* 갈래 칩 줄(Notion Marketplace 칩 줄) — 앵커 링크, 손가락 높이 44px. */
+.simple-home .chip-nav{display:flex;flex-wrap:wrap;gap:var(--tone-space-1);margin:var(--tone-space-4) 0 0;padding:0;list-style:none}
+.simple-home .chip-nav a{display:inline-flex;align-items:center;gap:var(--tone-space-1);min-height:var(--tone-tap-height);padding:0 var(--tone-space-3);border-radius:var(--tone-radius-pill);background:var(--bg-elev);color:var(--fg);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
+.simple-home .chip-nav a span{color:var(--fg-dim);font-weight:var(--tone-weight)}
+.simple-home .chip-nav a:hover{background:var(--bg-elev2)}
+
+/* 제품 묶음과 목록 줄(Vercel Browse Models 줄). 줄 하나 = 표식 · 이름 · 한 줄 · 이용 정보 · 단추. */
+.simple-home .p-group{margin-top:var(--tone-section-gap);scroll-margin-top:var(--tone-space-4)}
+.simple-home .p-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--tone-space-2);flex-wrap:wrap}
+.simple-home .p-group-head h2 span{margin-left:var(--tone-space-1);color:var(--fg-dim);font-weight:var(--tone-weight)}
+.simple-home .p-group-lead{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
+.simple-home .p-list{display:grid;grid-template-columns:1fr;gap:var(--tone-space-1);margin-top:var(--tone-space-3)}
+.simple-home .p-row{display:flex;gap:var(--tone-space-3);align-items:flex-start;min-width:0;padding:var(--tone-space-3) var(--tone-space-3) var(--tone-space-1);border-radius:var(--tone-radius-card);background:var(--bg-elev)}
+.simple-home .p-body{flex:1;min-width:0}
+.simple-home .p-row h3{font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
+.simple-home .p-line{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all;overflow-wrap:anywhere}
+.simple-home .p-why{margin-top:var(--tone-space-1)!important;color:var(--fg);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
+.simple-home .p-meta{margin-top:var(--tone-space-1)!important;color:var(--fg-mute);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);word-break:keep-all}
+.simple-home .p-actions,.simple-home .p-guides{display:flex;flex-wrap:wrap;gap:0 var(--tone-space-3);margin-top:0}
+.simple-home .p-actions a,.simple-home .p-guides a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);white-space:nowrap}
+.simple-home .p-guides{margin-top:0}
+.simple-home .p-guides a{color:var(--fg-dim);font-weight:var(--tone-weight);font-size:var(--tone-caption-size)}
+.simple-home .p-more{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);margin-top:var(--tone-space-2);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
+
+/* 접는 상자(접은 것·시연 영상) — 공용 접기(.mb-faq)와 같은 회색 둥근 면. */
+.simple-home .p-fold{margin-top:var(--tone-space-3)}
+.simple-home .p-fold>summary{min-height:var(--tone-control-height)}
+.simple-home .p-fold .p-list{margin-bottom:var(--tone-space-3)}
+.simple-home .p-fold video{display:block;width:100%;height:auto;margin:0 0 var(--tone-space-2);border-radius:var(--tone-radius-control);background:var(--bg-elev2)}
+.simple-home .p-fold .video-note{padding:0 0 var(--tone-space-3)}
+
+/* 홈 첫 화면: 회사 한 줄 → 갈림길 4칸(2×2) → 숫자 3개 → 대표 제품 3개. */
+.simple-home .hero{padding:var(--tone-hero-top) 0 0;max-width:var(--tone-prose-max)}
+.simple-home .hero h1{margin:0 0 var(--tone-space-2)}
+.simple-home .crossroads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2);margin:var(--tone-space-4) 0 0;padding:0;list-style:none}
+.simple-home .crossroads li{display:flex;flex-direction:column;min-width:0;padding:var(--tone-space-3)}
+.simple-home .crossroads a{display:block;color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font);letter-spacing:var(--tone-tracking-title)}
+.simple-home .crossroads a span{color:var(--accent)}
+.simple-home .crossroads p{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
+.simple-home .crossroads .cr-meta{margin-top:auto!important;padding-top:var(--tone-space-2);color:var(--accent-text);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font)}
+.simple-home .stats-row{margin-top:var(--tone-space-5)}
+.simple-home .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--tone-space-2);margin:0}
+.simple-home .stat-grid div{min-width:0;padding:var(--tone-space-3);border-radius:var(--tone-radius-card);background:var(--bg-elev)}
+.simple-home .stat-grid dt{color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);word-break:keep-all}
+.simple-home .stat-grid dd{margin:var(--tone-space-1) 0 0;color:var(--fg);font:var(--tone-weight-bold) var(--tone-title-size)/var(--tone-title-line) var(--tone-font);font-variant-numeric:tabular-nums}
+.simple-home .stats-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--tone-space-3);margin-top:var(--tone-space-1)}
+.simple-home .stats-foot p{color:var(--fg-mute);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line)}
+.simple-home .stats-foot a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
+.simple-home .home-feat .section-title{gap:var(--tone-space-1)}
+.simple-home .feat-list{display:grid;grid-template-columns:1fr;gap:var(--tone-space-2);margin-top:var(--tone-space-3)}
+.simple-home .feat-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--tone-space-1);min-width:0}
+.simple-home .feat-top{display:flex;align-items:center;gap:var(--tone-space-2)}
+.simple-home .feat-card .mb-chip{background:var(--bg)}
+.simple-home .feat-card h3{margin-top:var(--tone-space-1)}
+.simple-home .feat-card .feat-cta{margin-top:var(--tone-space-2)}
+.simple-home .feat-card .p-actions{margin-top:0}
+.simple-home .p-more-btn{margin-top:var(--tone-space-3)}
+
+/* 앱 지원 한 틀(Linear Help 「줄 단추」 목록). */
+.simple-home .support-page{max-width:var(--tone-prose-max);padding-bottom:var(--tone-section-gap)}
+.simple-home .support-head .p-mark{width:64px;height:64px;flex-basis:64px;margin-bottom:var(--tone-space-3)} /* tone:fixed: 지원 쪽 앱 그림 64px(머리 의장) */
+.simple-home .support-head .downloads{display:flex;flex-wrap:wrap;gap:var(--tone-space-1);margin-top:var(--tone-space-4)}
+.simple-home .help-links{margin:var(--tone-space-5) 0 0;padding:0;list-style:none;border-radius:var(--tone-radius-card);background:var(--bg-elev)}
+.simple-home .help-links li+li{border-top:1px solid var(--border)}
+.simple-home .help-links a{display:flex;align-items:center;justify-content:space-between;gap:var(--tone-space-2);min-height:var(--tone-control-height);padding:var(--tone-space-2) var(--tone-card-padding);color:var(--fg);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
+.simple-home .help-links a span{color:var(--fg-dim)}
+.simple-home .support-body h2{margin:var(--tone-section-gap) 0 var(--tone-space-2);font-size:var(--tone-subtitle-size);line-height:var(--tone-subtitle-line)}
+.simple-home .support-body p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
+.simple-home .support-body a{color:var(--accent-hover);font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+.simple-home .all-apps{margin-top:var(--tone-section-gap)}
+
+@media(min-width:760px){
+  .simple-home .p-list,.simple-home .feat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .simple-home .crossroads{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .simple-home .feat-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.simple-home .chip-nav a{transition:none}}

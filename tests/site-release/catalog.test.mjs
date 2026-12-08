@@ -1,12 +1,12 @@
-// T-261208-062 U1: 회사 제품 정본 검사(scripts/verify-catalog.mjs) — 진짜 정본 통과 · 픽스처로 빈 링크·겹친 id·필수 칸 누락 실패 ·
-// 홈·/now/ 자리 수가 2026-12-08 화면 그대로.
+// T-261208-062 U1·U3: 회사 제품 정본 검사(scripts/verify-catalog.mjs) — 진짜 정본 통과 · 픽스처로 빈 링크·겹친 id·필수 칸 누락·걷어낸 show 칸 실패 ·
+// /products/ 묶음·/now/ 목록·홈 대표 3개·숫자가 정본에서 자동으로 나온다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { validateCatalog, counts } from '../../scripts/verify-catalog.mjs';
-import { nowActiveFromCatalog, nowItems, shownOn } from '../../src/lib/catalog.mjs';
+import { featured, groups, nowDropped, nowGroups, nowItems } from '../../src/lib/catalog.mjs';
 
 const SCRIPT = fileURLToPath(new URL('../../scripts/verify-catalog.mjs', import.meta.url));
 const fixture = (name) => fileURLToPath(new URL(`./fixtures/catalog/${name}.json`, import.meta.url));
@@ -18,7 +18,7 @@ test('the real catalog passes and keeps the schema number the workshop accepts',
   assert.equal(real.schema, 1);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Catalog checks passed: 49 products/);
+  assert.match(result.stdout, /Catalog checks passed: 65 products \(live 45 · review 2 · retired 18/);
 });
 
 test('a valid fixture passes', () => {
@@ -28,7 +28,7 @@ test('a valid fixture passes', () => {
 
 for (const [name, message] of [
   ['empty-link', /sample-web: empty link web/],
-  ['empty-now-link', /sample-app: empty link show\.now\.href/],
+  ['show-field', /sample-app: show\.\* is retired/],
   ['duplicate-id', /duplicate id sample-app/],
   ['duplicate-store-id', /duplicate appStoreId 1234567890/],
   ['missing-field', /sample-app: missing or invalid oneLine[\s\S]*sample-web: missing or invalid kind/],
@@ -46,22 +46,33 @@ test('a broken catalog file is an input error', () => {
   assert.equal(run('--catalog', fileURLToPath(new URL('./missing.json', import.meta.url))).status, 2);
 });
 
-test('the /now/ list comes from catalog show.now with the 2026-12-08 rows', () => {
-  // 하는 중 30칸 = 토스 8 · 스토어 8 · 웹 5 · 공개 도구 5 · 콘텐츠 4 (2026-12-08 화면 그대로).
-  assert.deepEqual(nowActiveFromCatalog(real.products).map((g) => g.items.length), [8, 8, 5, 5, 4]);
+test('the /products/ groups, /now/ list and home picks come from the catalog', () => {
+  // 2026-12-08: 토스 미니앱 9 · 휴대폰 앱 14 · 무료 웹 도구 6 · 공개 도구 12 · 책·콘텐츠 9 · 접은 것 18. 한 제품이 토스와 스토어에 다 있으면 두 묶음에 나온다.
+  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 9], ['apps', 14], ['web-tools', 6], ['open-tools', 12], ['content', 9], ['retired', 18]]);
+  assert.deepEqual(nowGroups(real.products).map((g) => g.items.length), [9, 14, 6, 12, 9]);
   const items = nowItems(real.products);
-  assert.equal(items.length, 30);
+  assert.equal(items.length, 46); // 운영 중 44 + 준비 중 책 2, 같은 제품은 한 번.
   for (const item of items) assert.match(item.href, /^https:\/\//);
-  assert.deepEqual(items.find((i) => i.name === '2027 신년 토정비결'), { name: '2027 신년 토정비결', line: '띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 990원이에요.', status: '운영 중 · 누적 결제 9건', href: 'https://tossminiapp.com/d/cheonwon-tojeong' });
+  assert.deepEqual(items.find((i) => i.name === '2027 신년 토정비결'), { id: 'tojeong', name: '2027 신년 토정비결', line: '띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 990원이에요.', status: '운영 중', href: 'https://tossminiapp.com/d/cheonwon-tojeong' });
+  // 공개 저장소 검사(#315)가 「/now/ 에 없음」으로 잡던 브릿지 5·LED 스위치·실시간 자막이 이제 목록에 있다.
+  for (const id of ['bridge-grok', 'bridge-codex', 'bridge-claude', 'bridge-cursor', 'bridge-local', 'bridge-grokbot', 'led-switch', 'live-subtitle']) assert.ok(items.some((i) => i.id === id), id);
+  assert.deepEqual(featured(real.products).map((p) => p.id), ['tojeong', 'cheotireum', 'yeonmal']);
+  const dropped = nowDropped(real.products);
+  assert.equal(dropped.length, 18);
+  assert.deepEqual(dropped[0], { id: 'retired-small-apps', name: '한컵 · 행운번호 생성기 · 포모도로 · 단어요', what: '작은 무료 앱 4개', when: '2026년 10월', why: '10월 3일에 한 번에 정리했어요.' });
 });
 
-test('home surfaces keep their 2026-12-08 counts', () => {
-  assert.deepEqual(['home.miniapps', 'home.apps', 'home.webTools', 'home.bridges', 'home.books'].map((s) => shownOn(s, real.products).length), [8, 13, 6, 5, 3]);
+test('featured ranks and retired dates are checked', () => {
+  const base = { id: 'a', name: '가', kind: 'web', status: 'live', order: 1, primary: 'web', oneLine: '한 줄', links: { web: 'https://a.example.com/' }, exception: '시험' };
+  const two = (extraA, extraB) => validateCatalog({ schema: 1, products: [{ ...base, ...extraA }, { ...base, id: 'b', name: '나', links: { web: 'https://b.example.com/' }, ...extraB }] });
+  assert.match(two({ featured: 1 }, { featured: 1 }).join('\n'), /b: featured rank 1 also used by a/);
+  assert.match(two({ featured: true }, {}).join('\n'), /a: featured must be a rank/);
+  assert.match(two({ status: 'retired', retiredReason: '접음' }, {}).join('\n'), /a: missing or invalid retiredAt/);
+  assert.match(two({ retiredAt: '2026-10' }, {}).join('\n'), /a: retiredAt is only for retired products/);
+  assert.deepEqual(two({ featured: 1 }, { status: 'retired', retiredReason: '접음', retiredAt: '2026-11', primary: undefined }), []);
 });
 
-test('counts for the /now/ numbers follow the catalog', () => {
+test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.equal(c.toss, 9);
-  assert.equal(c.store, 14);
-  assert.ok(c.live >= c.store);
+  assert.deepEqual(c, { live: 44, toss: 9, store: 14, retired: 18 });
 });

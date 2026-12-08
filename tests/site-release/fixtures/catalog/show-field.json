@@ -59,7 +59,8 @@
       "hidden": true,
       "oneLine": "접은 시험 도구예요.",
       "links": {},
-      "exception": "시험 픽스처 — 그림 없음"
+      "exception": "시험 픽스처 — 그림 없음",
+      "retiredAt": "2026-10"
     }
   ]
 }

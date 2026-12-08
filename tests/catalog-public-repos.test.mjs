@@ -49,9 +49,15 @@ test('an ignore entry without a reason or a bad repo URL is an input error', () 
   assert.equal(run({ name: 'x' }).status, 2);
 });
 
-// T-261208-062 U1: /now/ 「하는 중」 목록은 catalog show.now 줄에서 읽는다 — 시험 줄도 catalog 에 넣는다.
+// T-261208-062 U3: /now/ 「하는 중」 목록은 catalog 의 운영 중·준비 중 제품에서 자동으로 나온다 — 시험 줄도 catalog 제품(공개 도구)으로 넣는다.
+//   href 가 GitHub 주소면 repo(대표 링크), 다른 https 주소면 links.web, 빈 글이면 대표 링크 없음. 「심사 중」 = status review.
 function nowRows(items) {
-  return items.map((item, index) => ({ id: `now-row-${index}`, name: item.name, show: { now: { group: 'tools', order: index + 1, line: '설명', status: item.status, href: item.href } } }));
+  return items.map((item, index) => {
+    const repo = /^https:\/\/github\.com\//.test(item.href) ? item.href : undefined;
+    const web = item.href && !repo ? item.href : undefined;
+    return { id: `now-row-${index}`, name: item.name, kind: 'tool', status: item.status === '심사 중' ? 'review' : 'live', order: index + 1, oneLine: '설명',
+      ...(repo ? { repo, primary: 'repo' } : web ? { primary: 'web' } : {}), links: web ? { web } : {} };
+  });
 }
 
 function runJson({ repos, catalog: catalogFile, ignore: ignoreFile, now, args = [] }) {

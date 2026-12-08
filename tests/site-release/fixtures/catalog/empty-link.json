@@ -18,17 +18,6 @@
         "playPackage": "com.example.sample",
         "support": "/support-sample/"
       },
-      "show": {
-        "home.apps": {
-          "order": 1
-        },
-        "now": {
-          "group": "store",
-          "order": 1,
-          "status": "운영 중",
-          "href": "https://example.com/sample/"
-        }
-      },
       "exception": "시험 픽스처 — 그림 없음"
     },
     {
@@ -42,11 +31,6 @@
       "links": {
         "web": ""
       },
-      "show": {
-        "now": {
-          "row": "sample-app"
-        }
-      },
       "exception": "시험 픽스처 — 그림 없음"
     },
     {
@@ -59,7 +43,8 @@
       "hidden": true,
       "oneLine": "접은 시험 도구예요.",
       "links": {},
-      "exception": "시험 픽스처 — 그림 없음"
+      "exception": "시험 픽스처 — 그림 없음",
+      "retiredAt": "2026-10"
     }
   ]
 }

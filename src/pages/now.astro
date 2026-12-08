@@ -1,17 +1,19 @@
 ---
 // T-261203-096: 「지금까지」 한눈 쪽 — 해 본 것·접은 것·하는 중인 것·매출. 모양은 organization.astro 를 따른다(숫자는 공용 톤 값만).
+// T-261208-062 U3: 숫자·「하는 중」·「접은 것」은 정본(catalog.json)에서 자동. 「하는 중」은 이름만 한 줄로 모으고 자세한 줄은 /products/ 가 맡는다.
 import "../styles/home-simple.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLessons } from "../data/now";
+const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }).format(new Date());
 ---
 <SiteLayout title="지금까지" description="강대종 1인 스튜디오가 해 본 것·접은 것·하는 중인 것과 매출을 한 장에 모았어요." canonical="https://kangdaejong.com/now/" minimal bodyClass="simple-home">
-  <mb-header active="organization" tone="studio"></mb-header>
+  <mb-header active="now" tone="studio"></mb-header>
   <main id="main-content" class="home-width">
     <section class="intro" aria-labelledby="now-page-title">
       <p class="eyebrow">{nowHead.eyebrow}</p>
       <h1 id="now-page-title">{nowHead.title}</h1>
       <p class="lead">{nowHead.lead}</p>
-      <p class="as-of">{nowHead.asOf}</p>
+      <p class="as-of">숫자·목록 {built} 기준(제품 목록에서 자동) · 매출·글 {nowHead.asOf}</p>
     </section>
 
     <section class="stats" aria-label="숫자 한눈">
@@ -22,27 +24,22 @@ import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLess
       </ul>
     </section>
 
-    <section class="block" aria-labelledby="active-title">
+    <section id="active" class="block" aria-labelledby="active-title">
       <h2 id="active-title">하는 중</h2>
       {nowActive.map((group) => (
-        <div class="group">
-          <h3>{group.title}</h3>
-          <ul class="item-list">
+        <div class="group" data-now-group={group.key}>
+          <h3>{group.title} <span class="group-count">{group.items.length}</span></h3>
+          <ul class="name-list">
             {group.items.map((item) => (
-              <li class="item">
-                <p class="item-name">
-                  {item.href ? <a class="mb-link" href={item.href} target="_blank" rel="noopener">{item.name} ↗</a> : <span>{item.name}</span>}
-                </p>
-                <p class="item-line">{item.line}</p>
-                <p class="item-status">{item.status}</p>
-              </li>
+              <li>{item.href ? <a href={item.href} target="_blank" rel="noopener">{item.name}</a> : <span>{item.name}</span>}{item.status === "준비 중" && <small> · 준비 중</small>}</li>
             ))}
           </ul>
+          <a class="mb-link group-more" href={`/products/#${group.key}`}>{group.title} 자세히 →</a>
         </div>
       ))}
     </section>
 
-    <section class="block" aria-labelledby="dropped-title">
+    <section id="dropped" class="block" aria-labelledby="dropped-title">
       <h2 id="dropped-title">접은 것</h2>
       <div class="table-wrap">
         <table class="mb-table fold-table" data-now-dropped>
@@ -99,13 +96,14 @@ import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLess
 .block h2{margin:0 0 var(--tone-space-3)}
 .group+.group{margin-top:var(--tone-space-5)}
 .group h3,.state h3{margin:0 0 var(--tone-space-2);color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font)}
-.item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2);margin:0;padding:0;list-style:none}
-.item{margin:0;padding:var(--tone-card-padding);background:var(--bg-elev);border-radius:var(--tone-radius-card);min-width:0}
-.item p{margin:0}
-.item-name{color:var(--fg);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);overflow-wrap:anywhere}
-.item-name .mb-link.mb-link{min-height:0;color:var(--accent-hover)}
-.item-line{margin-top:var(--tone-space-1)!important;color:var(--fg);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all;overflow-wrap:anywhere}
-.item-status{margin-top:var(--tone-space-2)!important;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line)}
+.group-count{color:var(--fg-dim);font-weight:var(--tone-weight)}
+/* 이름 칩 줄 — 누르면 그 제품을 연다. 손가락 높이 44px. */
+.name-list{display:flex;flex-wrap:wrap;gap:var(--tone-space-1);margin:0;padding:0;list-style:none}
+.name-list li{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);padding:0 var(--tone-space-3);background:var(--bg-elev);border-radius:var(--tone-radius-pill);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);word-break:keep-all}
+.name-list a{color:var(--fg)}
+.name-list a:hover{color:var(--accent-hover)}
+.name-list small{color:var(--fg-dim);font-weight:var(--tone-weight)}
+.group-more.mb-link{margin-top:var(--tone-space-1)}
 .table-wrap{max-width:100%;overflow-x:auto}
 .fold-table th,.fold-table td{word-break:keep-all;overflow-wrap:anywhere}
 .mb-table.mb-table.fold-table tbody th{color:var(--fg)}
@@ -115,7 +113,6 @@ import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLess
 @media(max-width:760px){
 .stat-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2)}
 .block{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}
-.item-list{grid-template-columns:1fr}
 /* 760px 아래: 표를 줄마다 카드로 접는다 — 칸 이름은 data-label 로 앞에 붙인다. 가로로 넘치지 않는다. */
 .fold-table,.fold-table tbody,.fold-table tr,.fold-table th,.fold-table td{display:block;width:auto}
 .fold-table thead{display:none}

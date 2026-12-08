@@ -1,4 +1,4 @@
-import catalog from '../../public/brand/products/catalog.json';
+import catalog from '../../public/brand/products/catalog.json' with { type: 'json' };
 export function productIcon(id){
   const item=catalog.products.find(p=>p.id===id);
   if(!item)throw Error(`Unregistered product: ${id}`);
