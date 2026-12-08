@@ -7,7 +7,9 @@ const checks = [
   ["verified business facts remain", ['2026년 5월 4일', '878-21-02478', '2026-서울마포-1177'].every(value => source.includes(value))],
   ["current work is described without a coming-soon placeholder", source.includes('작은 도구를 만들어 운영하고 있어요') && !/새로운 서비스를 준비하고 있(습니다|어요)/.test(source)],
   ["projects remain reachable from the footer", source.includes('<mb-footer tone="studio"') && footer.includes('https://kangdaejong.com/#projects')],
-  ["internal codenames and AI hierarchy stay off the visitor page", !/(아테나|헤르메스|볼칸|LEGAL OWNER|r-owner-map)/.test(source)],
+  // T-261208-058: 대종님이 사장 임명(직책·직급)을 조직도에 그려 공개하라고 해서 노드 이름(볼칸·아테나 등)은 허용한다. 내부 운영 식별자만 막는다.
+  ["appointed titles and the full rank ladder are published", ['대표이사', '사장(운영 총괄) · 전무', '전략기획실장 · 이사', '품질검수실장(반장) · 상무', '팀장 · 차장'].every(value => source.includes(value)) && /const ranks = \["인턴", "사원", "대리", "과장", "차장", "부장", "이사", "상무", "전무", "대표이사"\]/.test(source)],
+  ["internal operation identifiers stay off the visitor page", !/(헤르메스|LEGAL OWNER|r-owner-map)/.test(source)],
 ];
 
 const failures = checks.filter(([, ok]) => !ok);
