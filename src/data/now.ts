@@ -31,7 +31,7 @@ export const nowActive: NowGroup[] = [
       { name: "우리 아기 지원금", line: "동네별 출산 지원금을 한눈에 봐요.", status: "운영 중", href: "https://tossminiapp.com/d/woori-agi-jiwon" },
       { name: "글방", line: "필요한 글을 골라 받아요.", status: "운영 중", href: "https://tossminiapp.com/d/geulbang" },
       // T-261208-061: 12/03 20:59 출시(20261203-9) — 토스 공개 상세 쪽 og:title 「퇴직금 계산기 세전액」 12/08 curl 200.
-      { name: "퇴직금 계산기 세전액", line: "세전 월급으로 퇴직금을 미리 계산해요.", status: "심사 중", href: "https://tossminiapp.com/d/toejikgeum-miribogi" },
+      { name: "퇴직금 계산기 세전액", line: "세전 월급으로 퇴직금을 미리 계산해요.", status: "운영 중", href: "https://tossminiapp.com/d/toejikgeum-miribogi" },
     ],
   },
   {
