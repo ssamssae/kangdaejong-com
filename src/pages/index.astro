@@ -11,6 +11,7 @@ import BtcSupport from '../components/BtcSupport.astro';
 import ThroneBanner from '../components/ThroneBanner.astro';
 import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
 import ProductMark from '../components/ProductMark.astro';
+import NoticePopup from '../components/NoticePopup.astro';
 import { counts, featured, featuredActions, kindLabel } from '../lib/catalog.mjs';
 
 const c = counts();
@@ -101,6 +102,8 @@ const jsonLd = {
     {/* T-261118-009: 왕좌 뺏기 = 맨 아래 구석의 글씨 없는 왕관 그림(대종님 「대놓고 표시하지 말고」). */}
     <ThroneBanner />
   </main>
+  {/* T-261210-032: 첫 화면 공지 팝업 — AI 사장의 반성문(2026-12-10, 2027-01-31 까지). */}
+  <NoticePopup />
   <BtcSupport />
   <mb-footer tone="studio" id="contact"></mb-footer>
   <script>

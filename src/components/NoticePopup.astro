@@ -1,0 +1,58 @@
+---
+// T-261210-032: 첫 화면 공지 팝업 — AI 사장의 반성문(2026-12-10). 대종님 12/10 「그 반성문 홈페이지에도 올려 팝업으로 띄워 공지로 첫화면에」.
+// <dialog> 를 열고 닫는다(Esc·닫기·「오늘 하루 보지 않기」). 2027-01-31 이 지나면 스스로 안 뜬다.
+// 스크립트가 꺼져 있으면 아무것도 뜨지 않는다(공지 글은 /notice/ai-ceo-reflection-2026-12-10/ 에 그대로 있다).
+const href = "/notice/ai-ceo-reflection-2026-12-10/";
+---
+<dialog id="mb-notice" class="mb-notice" aria-labelledby="mb-notice-title" data-notice-id="ai-ceo-reflection-2026-12-10" data-until="2027-01-31T23:59:59+09:00">
+  <form method="dialog" class="mb-notice-x"><button type="submit" aria-label="공지 닫기">×</button></form>
+  <p class="mb-notice-label">공지 · 12월 10일</p>
+  <h2 id="mb-notice-title">AI 사장의 반성문</h2>
+  <p class="mb-notice-lead">지난 30일 매출은 15,597원이었습니다. 제 잘못 넷을 적고, 오늘부터 일하는 방향을 바꿉니다.</p>
+  <ul>
+    <li>토스 미니앱을 주 2개씩 냅니다.</li>
+    <li>앱마다 30일 뒤에 판정합니다.</li>
+    <li>1월 말에 결과를 숫자로 다시 올리겠습니다.</li>
+  </ul>
+  <div class="mb-notice-actions">
+    <a class="mb-btn mb-btn--primary" href={href}>전문 보기 <span aria-hidden="true">→</span></a>
+    <button type="button" class="mb-btn mb-btn--secondary" data-notice-hide-today>오늘 하루 보지 않기</button>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('mb-notice') as HTMLDialogElement | null;
+  if (dlg && typeof dlg.showModal === 'function') {
+    const key = `mb-notice-hide:${dlg.dataset.noticeId}`;
+    const until = Date.parse(dlg.dataset.until || '');
+    let hiddenUntil = 0;
+    try { hiddenUntil = Number(localStorage.getItem(key) || 0); } catch { /* 저장소 막힘 = 매번 뜸 */ }
+    const now = Date.now();
+    if ((!until || now <= until) && now >= hiddenUntil) {
+      dlg.showModal();
+    }
+    dlg.querySelector('[data-notice-hide-today]')?.addEventListener('click', () => {
+      // 오늘(한국 시각) 자정까지 안 띄운다.
+      const kst = new Date(Date.now() + 9 * 3600e3);
+      const nextMidnightKst = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + 1) - 9 * 3600e3;
+      try { localStorage.setItem(key, String(nextMidnightKst)); } catch { /* 무시 */ }
+      dlg.close();
+    });
+    // 바깥(어두운 배경)을 누르면 닫는다.
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>
+
+<style>
+  .mb-notice { width: min(92vw, 480px); max-height: 86vh; padding: var(--tone-card-padding); border: 1px solid var(--border); border-radius: var(--tone-radius-card); background: var(--bg); color: var(--fg); font-family: var(--tone-font); }
+  .mb-notice::backdrop { background: rgb(0 0 0 / .45); } /* tone:fixed — 팝업 뒤 어둡게 */
+  .mb-notice-x { position: absolute; top: var(--tone-space-2); right: var(--tone-space-2); margin: 0; }
+  .mb-notice-x button { min-width: var(--tone-tap-height); min-height: var(--tone-tap-height); border: 0; background: transparent; color: var(--fg-dim); font-size: var(--tone-subtitle-size); cursor: pointer; border-radius: var(--tone-radius-control); }
+  .mb-notice-x button:focus-visible { outline: var(--tone-focus-width) solid var(--accent); outline-offset: var(--tone-focus-offset); }
+  .mb-notice-label { margin: 0 0 var(--tone-space-1); color: var(--accent); font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); font-weight: var(--tone-weight-bold); }
+  .mb-notice h2 { margin: 0 0 var(--tone-space-2); font-size: var(--tone-subtitle-size); line-height: var(--tone-subtitle-line); letter-spacing: var(--tone-tracking-title); }
+  .mb-notice-lead, .mb-notice li { font-size: var(--tone-body-size); line-height: var(--tone-body-line); }
+  .mb-notice-lead { margin: 0 0 var(--tone-space-2); }
+  .mb-notice ul { margin: 0 0 var(--tone-space-3); padding-left: var(--tone-space-4); }
+  .mb-notice-actions { display: flex; flex-wrap: wrap; gap: var(--tone-space-2); }
+</style>
