@@ -16,7 +16,7 @@ const checks = [
  ['chapter navigation is gone', !home.includes('ProjectVersions') && !home.includes('/archive/')],
  ['old archive forwards query and fragment', archive.includes('window.location.replace') && archive.includes('window.location.search') && archive.includes('window.location.hash')],
  ['edge redirects old archive', read('public/_redirects').includes('/archive/ / 301')],
- ['six active apps remain', ['hanjul','memoyo','dutchpay','yakmeokja','gagyebu','calcalarm'].every(id => byId(id)?.status === 'live')],
+ ['stopped store apps match 12/10 offboarding', ['hanjul','memoyo'].every(id => { const p = byId(id); return p?.status === 'live' && JSON.stringify(p.platforms) === '["toss"]' && !p.links?.appStoreId && !p.links?.playPackage && Boolean(p.links?.support); }) && ['dutchpay','yakmeokja','gagyebu','calcalarm','malhaejwo'].every(id => { const p = byId(id); return p?.status === 'retired' && p.featured == null && Boolean(p.links?.support); })],
  ['retired apps are not promoted', !/단어요|한컵|포모도로|한장택일|한장궁합/.test(home) && catalog.products.filter(p => /단어요|한컵|포모도로|한장택일|한장궁합/.test(p.name)).every(p => p.status === 'retired' && !p.featured)],
  ['Cheotireum paid web service is promoted', byId('cheotireum')?.status === 'live' && Number.isInteger(byId('cheotireum')?.featured) && home.includes('data-product-id={p.id}') && lib.includes("withSrc(p.links.web, 'kdj-card')")],
  ['Cheotireum sample, Hanja check and guide remain reachable', ['https://cheotireum.kangdaejong.com/sample-report?src=kdj-sample','https://cheotireum.kangdaejong.com/hanja-check?src=kdj-hanja','/cheotireum-story/'].every(href => (byId('cheotireum').guides || []).some(g => g.href === href)) && byId('cheotireum').links.page === '/cheotireum/'],

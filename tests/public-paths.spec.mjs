@@ -3,10 +3,13 @@ import {appSupport} from '../src/data/app-support.mjs';
 import {paidServices} from '../src/data/paid-services.mjs';
 import {handleProductRequest,GUIDE_NAMES} from '../workshop-router/product-guides.mjs';
 
-// T-261208-062: 앱 줄은 홈에서 /products/#apps 로 옮겼다. 지원 쪽이 새로 생긴 다섯 앱(한줄일기·모여요·할일요·통역요·말해줘)은 옛 웹 버전이 없다.
+// T-261208-062: 앱 줄은 홈에서 /products/ 로 옮겼다. 지원 쪽이 새로 생긴 다섯 앱(한줄일기·모여요·할일요·통역요·말해줘)은 옛 웹 버전이 없다.
+// T-261210-144: 한줄일기·메모요는 #miniapps, 판매를 멈춘 나눠요·약먹자·말해줘는 #retired(접힌 묶음은 #retired 로 연다). 나머지 /apps/ 지원 쪽은 #apps.
+const productsSection=id=>['hanjul','memoyo'].includes(id)?'#miniapps':['dutchpay','yakmeokja','malhaejwo'].includes(id)?'#retired':'#apps';
 for(const [id,support] of Object.entries(appSupport))test(`${id}: products entry, privacy and saved web-app origin survive language changes`,async({page,context})=>{
-  await page.goto('/products/');
-  const row=page.locator(`#apps [data-product-id="${id}"]`);
+  const section=productsSection(id);
+  await page.goto(section==='#retired'?'/products/#retired':'/products/');
+  const row=page.locator(`${section} [data-product-id="${id}"]`);
   await row.getByRole('link',{name:/앱 안내·지원/}).click();
   await expect(page).toHaveURL(new RegExp(`/apps/${support.slug}/$`));
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',`https://kangdaejong.com/apps/${support.slug}/`);
@@ -36,7 +39,8 @@ for(const [id,choice,saved,storageBlocked] of [
   ['yakmeokja','en',null,true],
 ])test(`${id}: first language choice survives a delayed translation module`,async({page})=>{
   const support=appSupport[id];
-  await page.goto('/products/');
+  const section=productsSection(id);
+  await page.goto(section==='#retired'?'/products/#retired':'/products/');
   if(saved)await page.evaluate(value=>localStorage.setItem('mb-lang',value),saved);
   if(storageBlocked)await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage unavailable','SecurityError');}}));
   let release;
@@ -48,7 +52,7 @@ for(const [id,choice,saved,storageBlocked] of [
     await route.continue();
   });
   try{
-    await page.locator(`#apps [data-product-id="${id}"] a[href="/apps/${support.slug}/"]`).click({noWaitAfter:true});
+    await page.locator(`${section} [data-product-id="${id}"] a[href="/apps/${support.slug}/"]`).click({noWaitAfter:true});
     await expect(page).toHaveURL(new RegExp(`/apps/${support.slug}/$`));
     await expect.poll(()=>moduleRequested).toBe(true);
     if(choice==='ko')await page.getByRole('button',{name:'EN',exact:true}).click();

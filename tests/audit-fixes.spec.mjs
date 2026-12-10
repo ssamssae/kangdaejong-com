@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { products } from '../src/lib/catalog.mjs';
 
 test('sitemap advertises current canonical pages only', async () => {
   const xml=await readFile('dist/sitemap.xml','utf8');
@@ -27,10 +28,24 @@ test('download buttons keep readable contrast including hover', async ({page}) =
   }
 });
 test('mobile books show retirement status without false links', async ({page}) => {
-  // T-261208-062: 책·접은 것은 /products/ 로 옮겼다. 접은 줄에는 누르는 링크가 없다.
+  // T-261208-062: 책·접은 것은 /products/ 로 옮겼다.
+  // T-261210-144: 접은 줄의 스토어 링크는 없다. links.support 가 있는 줄만 「앱 안내·지원」 하나다. 지원 링크가 없는 옛 접은 줄은 링크 0개다.
   await page.setViewportSize({width:320,height:850});await page.goto('/products/#retired');
   await expect(page.locator('#retired .p-row').first()).toBeVisible();
-  await expect(page.locator('#retired .p-row a')).toHaveCount(0);
+  const retired = products.filter((p) => p.status === 'retired');
+  const withSupport = retired.filter((p) => p.links?.support);
+  await expect(page.locator('#retired .p-row a')).toHaveCount(withSupport.length);
+  for (const p of retired) {
+    const links = page.locator(`#retired [data-product-id="${p.id}"] a`);
+    if (p.links?.support) {
+      await expect(links).toHaveCount(1);
+      await expect(links).toHaveAttribute('href', p.links.support);
+      await expect(links).toHaveAttribute('aria-label', `${p.name} 앱 안내·지원`);
+    } else {
+      await expect(links).toHaveCount(0);
+    }
+  }
+  await expect(page.locator('#retired a[href*="apps.apple.com"], #retired a[href*="play.google.com"]')).toHaveCount(0);
   for(const why of await page.locator('#retired .p-why').all())await expect(why).not.toBeEmpty();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await expect(page.locator('a[href*="callta.kangdaejong.com"]')).toHaveCount(0);
