@@ -13,15 +13,13 @@
       "platforms": [
         "web",
         "toss",
-        "ios",
-        "android"
+        "ios"
       ],
       "price": "작명서 웹 1,000원 · 앱 1,200원",
       "links": {
         "web": "https://cheotireum.kangdaejong.com/",
         "toss": "https://tossminiapp.com/d/cheotireum",
         "appStoreId": "6791480413",
-        "playPackage": "com.daejongkang.cheotireum",
         "page": "/cheotireum/",
         "privacy": "/privacy-cheotireum-app/"
       },
@@ -73,18 +71,14 @@
       "kind": "app",
       "status": "live",
       "order": 10,
-      "primary": "appStoreId",
+      "primary": "toss",
       "oneLine": "하루 한 줄과 사진·기분을 남겨요.",
       "platforms": [
-        "ios",
-        "android",
         "toss"
       ],
       "price": "무료 다운로드 · 광고 제거 유료",
       "account": "가입 없이 사용",
       "links": {
-        "appStoreId": "6764308678",
-        "playPackage": "com.daejongkang.hanjul",
         "toss": "https://tossminiapp.com/d/hanjul",
         "privacy": "/privacy-hanjul-app/",
         "support": "/apps/hanjul/"
@@ -117,18 +111,14 @@
       "kind": "app",
       "status": "live",
       "order": 20,
-      "primary": "appStoreId",
+      "primary": "toss",
       "oneLine": "생각날 때 바로 적는 메모장이에요.",
       "platforms": [
-        "ios",
-        "android",
         "toss"
       ],
       "price": "무료 다운로드 · 광고 제거 유료",
       "account": "가입 없이 사용",
       "links": {
-        "appStoreId": "6762068073",
-        "playPackage": "com.daejongkang.simple_memo_app",
         "toss": "https://tossminiapp.com/d/memoyo",
         "support": "/apps/memoyo/",
         "privacy": "/work/privacy-memoyo.html",
@@ -162,9 +152,11 @@
       "id": "dutchpay",
       "name": "나눠요",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
+      "retiredAt": "2026-12",
+      "retiredReason": "30일 새 설치·수입이 남길 기준에 못 미쳐 2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요.",
       "order": 30,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "모임 비용을 나누고 사다리·룰렛으로 정해요.",
       "platforms": [
         "ios",
@@ -173,8 +165,6 @@
       "price": "무료 다운로드",
       "account": "가입 없이 사용",
       "links": {
-        "appStoreId": "6762072499",
-        "playPackage": "com.daejongkang.dutchpay",
         "support": "/apps/dutchpay/",
         "privacy": "/work/privacy-dutchpay.html",
         "legacyWeb": "https://founder.kangdaejong.com/dutch_pay_calculator/"
@@ -210,9 +200,11 @@
       "id": "yakmeokja",
       "name": "약먹자",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
+      "retiredAt": "2026-12",
+      "retiredReason": "30일 새 설치·수입이 남길 기준에 못 미쳐 2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요.",
       "order": 40,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "약 먹을 시간을 알려 줘요.",
       "platforms": [
         "ios",
@@ -221,8 +213,6 @@
       "price": "무료 다운로드",
       "account": "가입 없이 사용",
       "links": {
-        "appStoreId": "6762100639",
-        "playPackage": "com.daejongkang.yakmukja",
         "support": "/apps/yakmukja/",
         "privacy": "/work/privacy-yakmukja.html",
         "legacyWeb": "https://founder.kangdaejong.com/yakmukja/"
@@ -254,9 +244,11 @@
       "id": "gagyebu",
       "name": "심플 가계부",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
+      "retiredAt": "2026-12",
+      "retiredReason": "30일 새 설치·수입이 남길 기준에 못 미쳐 2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요.",
       "order": 50,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "수입과 지출을 가볍게 기록해요.",
       "platforms": [
         "ios",
@@ -265,8 +257,6 @@
       "price": "무료 다운로드",
       "account": "가입 없이 사용",
       "links": {
-        "appStoreId": "6769037337",
-        "playPackage": "com.ssamssae.mini_expense",
         "support": "/support-gagyebu/",
         "privacy": "/work/privacy-mini-expense.html"
       },
@@ -296,17 +286,17 @@
       "id": "calcalarm",
       "name": "계산기알람",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
+      "retiredAt": "2026-12",
+      "retiredReason": "30일 새 설치·수입이 남길 기준에 못 미쳐 2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요.",
       "order": 60,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "계산 문제를 풀어야 꺼지는 알람이에요.",
       "platforms": [
         "ios",
         "android"
       ],
       "links": {
-        "appStoreId": "6811111727",
-        "playPackage": "com.daejongkang.ireonayo",
         "support": "/support-calcalarm/"
       },
       "source": "https://github.com/ssamssae/motjayo/blob/6932b7c883f714a5144fc9d896afbd749e31d628/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
@@ -1120,15 +1110,16 @@
       "id": "malhaejwo",
       "name": "말해줘",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
+      "retiredAt": "2026-12",
+      "retiredReason": "30일 새 설치·수입이 남길 기준에 못 미쳐 2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요.",
       "order": 130,
-      "primary": "playPackage",
+      "primary": "support",
       "oneLine": "글자로 쓰거나 작게 말하면, 폰 스피커가 크게 대신 말해 줘요.",
       "platforms": [
         "android"
       ],
       "links": {
-        "playPackage": "com.ssamssae.malhaejwo",
         "privacy": "/privacy-malhaejwo/",
         "support": "/apps/malhaejwo/"
       },

@@ -4,7 +4,10 @@
 import ProductMark from './ProductMark.astro';
 import { actionsFor, platformLabel, monthLabel, statusLabel } from '../lib/catalog.mjs';
 const { p, group } = Astro.props;
-const actions = group === 'retired' ? [] : actionsFor(p, group);
+// T-261210-144: 접은 줄은 판매 단추를 두지 않는다. 이미 받은 사람을 위해 links.support 가 있을 때만 「앱 안내·지원」 하나를 남긴다. 라벨·aria·화살표는 live 줄의 support 와 같다.
+const actions = group === 'retired'
+  ? (p.links?.support ? [{ key: 'support', label: '앱 안내·지원', href: p.links.support, label2: `${p.name} 앱 안내·지원` }] : [])
+  : actionsFor(p, group);
 const main = actions.filter((a) => !a.small);
 const guides = actions.filter((a) => a.small);
 // 이용 정보는 두 줄: 값(가격·준비 중) 한 줄 + 쓰는 곳 한 줄. 묶음 이름과 같은 쓰는 곳(토스 미니앱 칸의 「토스」, 웹 도구 칸의 「웹」)은 되풀이하지 않는다(design-audit 12/08).
