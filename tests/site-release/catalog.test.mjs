@@ -18,7 +18,7 @@ test('the real catalog passes and keeps the schema number the workshop accepts',
   assert.equal(real.schema, 1);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Catalog checks passed: 65 products \(live 45 · review 2 · retired 18/);
+  assert.match(result.stdout, /Catalog checks passed: 65 products \(live 40 · review 2 · retired 23/);
 });
 
 test('a valid fixture passes', () => {
@@ -47,18 +47,18 @@ test('a broken catalog file is an input error', () => {
 });
 
 test('the /products/ groups, /now/ list and home picks come from the catalog', () => {
-  // 2026-12-08: 토스 미니앱 9 · 휴대폰 앱 14 · 무료 웹 도구 6 · 공개 도구 12 · 책·콘텐츠 9 · 접은 것 18. 한 제품이 토스와 스토어에 다 있으면 두 묶음에 나온다.
-  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 9], ['apps', 14], ['web-tools', 6], ['open-tools', 12], ['content', 9], ['retired', 18]]);
-  assert.deepEqual(nowGroups(real.products).map((g) => g.items.length), [9, 14, 6, 12, 9]);
+  // 2026-12-10: 토스 미니앱 9 · 휴대폰 앱 7 · 무료 웹 도구 6 · 공개 도구 12 · 책·콘텐츠 9 · 접은 것 23. 한 제품이 토스와 스토어에 다 있으면 두 묶음에 나온다. (T-261210-035: 스토어 판매를 멈춘 5개는 접은 것, 한줄일기·메모요는 토스만)
+  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 9], ['apps', 7], ['web-tools', 6], ['open-tools', 12], ['content', 9], ['retired', 23]]);
+  assert.deepEqual(nowGroups(real.products).map((g) => g.items.length), [9, 7, 6, 12, 9]);
   const items = nowItems(real.products);
-  assert.equal(items.length, 46); // 운영 중 44 + 준비 중 책 2, 같은 제품은 한 번.
+  assert.equal(items.length, 41); // 운영 중 39 + 준비 중 책 2, 같은 제품은 한 번.
   for (const item of items) assert.match(item.href, /^https:\/\//);
   assert.deepEqual(items.find((i) => i.name === '2027 신년 토정비결'), { id: 'tojeong', name: '2027 신년 토정비결', line: '띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 990원이에요.', status: '운영 중', href: 'https://tossminiapp.com/d/cheonwon-tojeong' });
   // 공개 저장소 검사(#315)가 「/now/ 에 없음」으로 잡던 브릿지 5·LED 스위치·실시간 자막이 이제 목록에 있다.
   for (const id of ['bridge-grok', 'bridge-codex', 'bridge-claude', 'bridge-cursor', 'bridge-local', 'bridge-grokbot', 'led-switch', 'live-subtitle']) assert.ok(items.some((i) => i.id === id), id);
   assert.deepEqual(featured(real.products).map((p) => p.id), ['tojeong', 'cheotireum', 'yeonmal']);
   const dropped = nowDropped(real.products);
-  assert.equal(dropped.length, 18);
+  assert.equal(dropped.length, 23);
   assert.deepEqual(dropped[0], { id: 'retired-small-apps', name: '한컵 · 행운번호 생성기 · 포모도로 · 단어요', what: '작은 무료 앱 4개', when: '2026년 10월', why: '10월 3일에 한 번에 정리했어요.' });
 });
 
@@ -74,5 +74,5 @@ test('featured ranks and retired dates are checked', () => {
 
 test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.deepEqual(c, { live: 44, toss: 9, store: 14, retired: 18 });
+  assert.deepEqual(c, { live: 39, toss: 9, store: 7, retired: 23 });
 });
