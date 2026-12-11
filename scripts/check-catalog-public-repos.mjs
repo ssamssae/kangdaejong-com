@@ -8,12 +8,12 @@
 //   node scripts/check-catalog-public-repos.mjs --json repos.json [--catalog <catalog.json>]
 // 플래그 없음: 종료 0 = 모두 덮임 · 1 = 빠진 저장소 있음(이름을 한 줄씩) · 2 = 입력 오류.
 // --json: catalog 대조에 더해 /now/ 빠짐과 빈 링크를 stdout JSON 한 개로 낸다.
-//   /now/ 「하는 중」 목록 = 같은 catalog 에서 src/lib/catalog.mjs nowItems() 가 고른 줄(T-261208-062 — 전에는 src/data/now.ts 글을 읽었다).
+//   /now/ 「하는 중」 + 「접은 것」 줄 = 같은 catalog 에서 src/lib/catalog.mjs nowItems()·nowDropped() 가 고른 줄(T-261208-062 — 전에는 src/data/now.ts 글을 읽었다).
 //   키 = missingCatalog, missingNow, emptyHref, staleNowEmptyHref, ok.
 //   종료 0 = 네 배열이 모두 빔 · 1 = 하나라도 있음 · 2 = 입력 오류.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { nowItems as catalogNowItems } from '../src/lib/catalog.mjs';
+import { nowDropped as catalogNowDropped, nowItems as catalogNowItems } from '../src/lib/catalog.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DEFAULT_CATALOG = `${ROOT}public/brand/products/catalog.json`;
@@ -76,6 +76,7 @@ function catalogNamesByRepo(catalog) {
     const key = match[1].toLowerCase();
     const list = names.get(key) || [];
     if (typeof product.name === 'string' && product.name) list.push(product.name);
+    if (typeof product.id === 'string' && product.id) list.push(product.id);
     names.set(key, list);
   }
   return names;
@@ -90,12 +91,17 @@ function nowNameParts(name) {
   return name.split(' · ').map(part => part.trim()).filter(Boolean);
 }
 
-export function checkNowRepos({ repos, catalog, ignore, items }) {
+export function checkNowRepos({ repos, catalog, ignore, items, dropped }) {
   if (!Array.isArray(repos) || repos.some(repo => typeof repo?.name !== 'string')) throw Error('repo list must be a JSON array of {"name": ...}');
   const skipped = new Set(reasonEntries(ignore.ignore, 'ignore').map(entry => entry.name.toLowerCase()));
   const waived = new Set(reasonEntries(ignore.nowIgnore, 'nowIgnore').map(entry => entry.name.toLowerCase()));
+  const folded = Array.isArray(dropped) ? dropped : catalogNowDropped(catalog?.products || []);
   const byHref = new Set(items.map(item => repoNameFromHref(item.href)).filter(Boolean));
   const byName = new Set(items.flatMap(item => nowNameParts(item.name)));
+  for (const row of folded) {
+    if (typeof row?.name === 'string') for (const part of nowNameParts(row.name)) byName.add(part);
+    if (typeof row?.id === 'string' && row.id) byName.add(row.id);
+  }
   const catalogNames = catalogNamesByRepo(catalog);
   const missingNow = repos.filter(repo => {
     const key = repo.name.toLowerCase();
@@ -138,7 +144,8 @@ function main(argv) {
     result = checkPublicRepos({ repos, catalog, ignore });
     if (json) {
       const items = nowItems(catalog);
-      const nowRepos = checkNowRepos({ repos, catalog, ignore, items });
+      const dropped = catalogNowDropped(catalog.products || []);
+      const nowRepos = checkNowRepos({ repos, catalog, ignore, items, dropped });
       const empty = checkNowEmptyHref({ items, ignore });
       report = {
         missingCatalog: result.missing,
