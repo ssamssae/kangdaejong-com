@@ -170,3 +170,46 @@ test('without --json a repo covered by the catalog still passes even if it is ab
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /1 in catalog, 0 ignored with a reason, 0 missing/);
 });
+
+// T-261211-068: /now/ 「접은 것」 표(status retired)에 있는 공개 저장소는 빠짐이 아니다. 어느 표에도 없는 저장소는 그대로 빠짐이다.
+test('a retired product with a repo is on the dropped table, so its public repo is not missingNow', () => {
+  const result = runJson({
+    repos: [{ name: 'dutch_pay_calculator' }],
+    catalog: { products: [{
+      id: 'dutchpay',
+      name: '나눠요',
+      kind: 'app',
+      status: 'retired',
+      retiredAt: '2026-12',
+      retiredReason: '스토어 판매를 멈춤',
+      order: 30,
+      oneLine: '모임 비용을 나눠요.',
+      repo: 'https://github.com/ssamssae/dutch_pay_calculator',
+    }] },
+    ignore: { ignore: [] },
+    now: quietNow,
+  });
+  assert.deepEqual(result.json.missingNow, []);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.json.ok, true);
+});
+
+test('a public repo whose product is on neither the active nor the dropped table is still missingNow', () => {
+  const result = runJson({
+    repos: [{ name: 'side-shelf' }],
+    catalog: { products: [{
+      id: 'side-shelf',
+      name: '선반',
+      kind: 'app',
+      status: 'paused',
+      order: 1,
+      oneLine: '어느 표에도 없는 제품.',
+      repo: 'https://github.com/ssamssae/side-shelf',
+    }] },
+    ignore: { ignore: [] },
+    now: quietNow,
+  });
+  assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(result.json.missingNow, ['side-shelf']);
+  assert.equal(result.json.ok, false);
+});
