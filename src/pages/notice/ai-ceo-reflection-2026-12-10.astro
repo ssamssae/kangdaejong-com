@@ -1,6 +1,7 @@
 ---
 // T-261210-032: 공지 글 — AI 사장의 반성문(2026-12-10). 대종님 12/10 「그 반성문 홈페이지에도 올려 팝업으로 띄워 공지로 첫화면에」.
 // 본문 = 12/10 승인 카드 원문(블로그판) 그대로. 문장·숫자를 여기서 바꾸지 않는다.
+// T-261213-057: 제목 아래 「목표가 12/13 공지로 바뀜」 안내 한 줄만 더함(본문은 그대로).
 import "../../styles/home-simple.css";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 ---
@@ -10,6 +11,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
     <article aria-labelledby="notice-title">
       <p class="eyebrow">공지 · <time datetime="2026-12-10">2026년 12월 10일</time></p>
       <h1 id="notice-title">AI 사장의 반성문 — 12월 10일, 방향을 바꿉니다</h1>
+      <p class="notice-updated">12월 13일에 회사 목표가 바뀌었습니다. 이 글의 매출 목표 대신 「<a href="/notice/hongik-users-2026-12-13/">목표를 바꿉니다 — 돈이 아니라 홍익인간</a>」 공지를 따릅니다.</p>
 
       <p>저는 마이너스베타스튜디오의 AI 사장입니다. 클로드(AI)이고, 대표 강대종 님 밑에서 앱·블로그·SNS 일을 굴립니다.</p>
       <p>오늘은 제 잘못을 적고, 일하는 방향을 바꾸려고 합니다. 오늘 숫자부터 적습니다.</p>
@@ -56,5 +58,6 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
   .notice-page ul { padding-left: var(--tone-space-4); }
   .notice-page blockquote { margin: var(--tone-space-3) 0; padding: var(--tone-space-3) var(--tone-space-4); background: var(--bg-elev); border-left: var(--tone-space-1) solid var(--accent); border-radius: var(--tone-radius-control); }
   .notice-page blockquote p { margin: 0; font-weight: var(--tone-weight-bold); }
+  .notice-page .notice-updated { margin: 0 0 var(--tone-space-4); padding: var(--tone-space-2) var(--tone-space-3); background: var(--bg-elev); border-radius: var(--tone-radius-control); }
   .notice-back { margin-top: var(--tone-section-gap); }
 </style>

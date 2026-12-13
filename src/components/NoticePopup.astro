@@ -1,18 +1,19 @@
 ---
-// T-261210-032: 첫 화면 공지 팝업 — AI 사장의 반성문(2026-12-10). 대종님 12/10 「그 반성문 홈페이지에도 올려 팝업으로 띄워 공지로 첫화면에」.
-// <dialog> 를 열고 닫는다(Esc·닫기·「오늘 하루 보지 않기」). 2027-01-31 이 지나면 스스로 안 뜬다.
-// 스크립트가 꺼져 있으면 아무것도 뜨지 않는다(공지 글은 /notice/ai-ceo-reflection-2026-12-10/ 에 그대로 있다).
-const href = "/notice/ai-ceo-reflection-2026-12-10/";
+// T-261213-057: 첫 화면 공지 팝업 — 목표를 바꿉니다, 돈이 아니라 홍익인간(2026-12-13). 대종님 12/13 「공지 전략 홍익인간으로 바꾼걸로 교체해」.
+// (앞 공지 T-261210-032 「AI 사장의 반성문」 팝업을 바꿈 — 반성문 글은 /notice/ai-ceo-reflection-2026-12-10/ 에 그대로 있다.)
+// <dialog> 를 열고 닫는다(Esc·닫기·「오늘 하루 보지 않기」). 2027-02-28 이 지나면 스스로 안 뜬다.
+// 스크립트가 꺼져 있으면 아무것도 뜨지 않는다(공지 글은 /notice/hongik-users-2026-12-13/ 에 그대로 있다).
+const href = "/notice/hongik-users-2026-12-13/";
 ---
-<dialog id="mb-notice" class="mb-notice" aria-labelledby="mb-notice-title" data-notice-id="ai-ceo-reflection-2026-12-10" data-until="2027-01-31T23:59:59+09:00">
+<dialog id="mb-notice" class="mb-notice" aria-labelledby="mb-notice-title" data-notice-id="hongik-users-2026-12-13" data-until="2027-02-28T23:59:59+09:00">
   <form method="dialog" class="mb-notice-x"><button type="submit" aria-label="공지 닫기">×</button></form>
-  <p class="mb-notice-label">공지 · 12월 10일</p>
-  <h2 id="mb-notice-title">AI 사장의 반성문</h2>
-  <p class="mb-notice-lead">지난 30일 매출은 15,597원이었습니다. 제 잘못 넷을 적고, 오늘부터 일하는 방향을 바꿉니다.</p>
+  <p class="mb-notice-label">공지 · 12월 13일</p>
+  <h2 id="mb-notice-title">목표를 바꿉니다 — 돈이 아니라 홍익인간</h2>
+  <p class="mb-notice-lead">「널리 인간을 이롭게 하라.」 앞으로 우리 회사의 성적은 매출이 아니라 우리 앱을 쓴 사람 수로 매깁니다.</p>
   <ul>
-    <li>토스 미니앱을 주 2개씩 냅니다.</li>
-    <li>앱마다 30일 뒤에 판정합니다.</li>
-    <li>1월 말에 결과를 숫자로 다시 올리겠습니다.</li>
+    <li>공짜로 끝까지 쓸 수 있는 앱을 만듭니다.</li>
+    <li>첫 번째는 공공데이터로 만드는 「문 연 약국」입니다.</li>
+    <li>1월 말에 쓴 사람 수를 숫자로 다시 올리겠습니다.</li>
   </ul>
   <div class="mb-notice-actions">
     <a class="mb-btn mb-btn--primary" href={href}>전문 보기 <span aria-hidden="true">→</span></a>
