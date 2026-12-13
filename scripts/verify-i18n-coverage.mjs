@@ -15,6 +15,8 @@ const HANGUL = /[가-힣]/;
 const ATTRS = ['aria-label', 'alt', 'title', 'label', 'data-quote', 'data-scene', 'placeholder']; // lang-toggle-core.js 와 같은 목록
 const SKIP = new Set(['script', 'style', 'noscript', 'template']);
 const KO_DATE = /^(\d{4})년 (\d{1,2})월 (\d{1,2})일$/; // lang-toggle-core.js 날짜 변환과 같은 모양
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
+const EMAIL_SPLIT = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 const norm = (text) => text.replace(/\s+/g, ' ').trim();
 const textOf = (node) => (node.nodeName === '#text' ? node.value : (node.childNodes || []).map(textOf).join(''));
 
@@ -46,9 +48,15 @@ for (const file of files) {
   const dict = pagePath === '/protein/' ? proteinDict : siteDict;
   const has = (text) => Object.prototype.hasOwnProperty.call(dict, text) || KO_DATE.test(text);
   const missing = new Set();
+  const checkOne = (text, where) => {
+    if (text && HANGUL.test(text) && !has(text)) missing.add(`${where}「${text.slice(0, 60)}」`);
+  };
   const check = (raw, where) => {
     const text = norm(raw);
-    if (text && HANGUL.test(text) && !has(text)) missing.add(`${where}「${text.slice(0, 60)}」`);
+    checkOne(text, where);
+    // T-261213-065: 실제 사이트는 Cloudflare 가 글 속 메일 주소를 링크로 바꿔 글을 둘로 쪼갠다(email obfuscation).
+    //   쪼개진 앞뒤 조각도 사전에 있어야 영어로 바뀐다 — 실사이트 확인에서 개인정보 쪽 3곳이 「- 연락처:」로 남았다.
+    if (!where && EMAIL.test(text)) for (const piece of text.split(EMAIL_SPLIT)) checkOne(norm(piece), '메일 주소 앞뒤 조각 ');
   };
   const generated = pagePath.startsWith('/apps/'); // 앱 안내 쪽은 제목·설명을 앱 이름으로 만든다(apps/[app]/index.astro)
   const own = (key) => typeof dict[key] === 'string' && (dict.__title_path == null || dict.__title_path === pagePath);
