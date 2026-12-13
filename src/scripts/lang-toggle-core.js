@@ -21,8 +21,14 @@ export function startLangToggle(dict) {
   let applying = false;
 
   const norm = (text) => text.replace(/\s+/g, ' ').trim();
-  const toEnglish = (text) => (Object.prototype.hasOwnProperty.call(dict, text) ? dict[text] : undefined);
-  const toKorean = (text) => reverse.get(text);
+  // T-261213-061: 날짜(「2026년 12월 13일」)는 빌드·글마다 달라 사전에 못 넣는다 — 모양으로 바꾼다(「December 13, 2026」).
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const KO_DATE = /^(\d{4})년 (\d{1,2})월 (\d{1,2})일$/;
+  const EN_DATE = new RegExp(`^(${MONTHS.join('|')}) (\\d{1,2}), (\\d{4})$`);
+  const dateToEnglish = (text) => { const m = text.match(KO_DATE); return m && Number(m[2]) >= 1 && Number(m[2]) <= 12 ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : undefined; };
+  const dateToKorean = (text) => { const m = text.match(EN_DATE); return m ? `${m[3]}년 ${MONTHS.indexOf(m[1]) + 1}월 ${Number(m[2])}일` : undefined; };
+  const toEnglish = (text) => (Object.prototype.hasOwnProperty.call(dict, text) ? dict[text] : dateToEnglish(text));
+  const toKorean = (text) => reverse.get(text) ?? dateToKorean(text);
 
   function roots() {
     const list = [document.body];

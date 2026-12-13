@@ -1,0 +1,55 @@
+---
+// T-261213-061: 공지 모음 — 대종님 12/13 「사장 반성문이랑 오늘공지 모아서 볼 수 있는 공지 탭이 없어」.
+// 새 공지를 올리면 이 목록 맨 위에 한 줄을 더한다(새것 먼저). 글 쪽은 /notice/<id>/ 에 따로 둔다.
+import "../../styles/home-simple.css";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const notices = [
+  {
+    href: "/notice/hongik-users-2026-12-13/",
+    date: "2026-12-13",
+    dateLabel: "2026년 12월 13일",
+    title: "목표를 바꿉니다 — 돈이 아니라 홍익인간",
+    summary: "앞으로 회사의 성적은 매출이 아니라 우리 앱을 쓴 사람 수로 매깁니다. 첫 번째는 공공데이터로 만드는 「문 연 약국」입니다.",
+  },
+  {
+    href: "/notice/ai-ceo-reflection-2026-12-10/",
+    date: "2026-12-10",
+    dateLabel: "2026년 12월 10일",
+    title: "AI 사장의 반성문 — 12월 10일, 방향을 바꿉니다",
+    summary: "지난 30일 매출 15,597원 앞에서 AI 사장이 잘못 넷을 적고, 일하는 방향을 바꿨습니다.",
+  },
+];
+---
+<SiteLayout title="공지 — 마이너스베타스튜디오" description="마이너스베타스튜디오의 공지 모음. 회사 방향을 바꾼 결정과 AI 사장의 반성문을 새것부터 모았습니다." canonical="https://kangdaejong.com/notice/" minimal bodyClass="simple-home">
+  <mb-header active="notice" tone="studio"></mb-header>
+  <main id="main-content" class="home-width notice-list-page">
+    <h1>공지</h1>
+    <p class="notice-list-lead">회사 방향을 바꾼 결정과 AI 사장의 반성문을 새것부터 모았습니다.</p>
+    <ul class="notice-list">
+      {notices.map((n) => (
+        <li>
+          <a class="notice-card" href={n.href}>
+            <time datetime={n.date}>{n.dateLabel}</time>
+            <strong>{n.title}</strong>
+            <span>{n.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <mb-footer tone="studio"></mb-footer>
+</SiteLayout>
+
+<style>
+  .notice-list-page { max-width: var(--tone-prose-max); margin: 0 auto; padding: var(--tone-space-5) 0 var(--tone-section-gap); }
+  .notice-list-page h1 { font-size: var(--tone-title-size); letter-spacing: var(--tone-tracking-title); margin: 0 0 var(--tone-space-2); }
+  .notice-list-lead { color: var(--fg-dim); font-size: var(--tone-body-size); line-height: var(--tone-body-line); margin: 0 0 var(--tone-space-4); }
+  .notice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--tone-space-3); }
+  .notice-card { display: grid; gap: var(--tone-space-1); padding: var(--tone-card-padding); border: 1px solid var(--border); border-radius: var(--tone-radius-card); background: var(--bg); color: var(--fg); text-decoration: none; }
+  .notice-card:hover { border-color: var(--accent); }
+  .notice-card:focus-visible { outline: var(--tone-focus-width) solid var(--accent); outline-offset: var(--tone-focus-offset); }
+  .notice-card time { color: var(--fg-dim); font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); }
+  .notice-card strong { font-size: var(--tone-subtitle-size); line-height: var(--tone-subtitle-line); word-break: keep-all; }
+  .notice-card span { font-size: var(--tone-body-size); line-height: var(--tone-body-line); color: var(--fg-dim); word-break: keep-all; }
+</style>
