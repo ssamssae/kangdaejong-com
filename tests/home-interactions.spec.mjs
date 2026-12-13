@@ -13,6 +13,11 @@ const EMAIL = 'minusbetastudio@gmail.com';
 const CF_PROTECTED_EMAIL = '/cdn-cgi/l/email-protection#016c686f74726364756072757465686e41666c60686d2f626e6c';
 
 test.beforeEach(async ({ page }) => {
+  // T-261213-065: 첫 화면 공지 팝업(NoticePopup)이 화면을 덮어 카드·단추 시험을 가린다(main 에서도 실패하던 원인) — 시험에서는 뜨자마자 닫는다.
+  await page.addInitScript(() => {
+    new MutationObserver(() => { const d = document.getElementById('mb-notice'); if (d && d.open) d.close(); })
+      .observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+  });
   await page.route('https://kangdaejong.com/mb-components.js', (route) => route.fulfill({ path: components, contentType: 'text/javascript' }));
 });
 
@@ -96,7 +101,7 @@ test.describe('copy the email address', () => {
 
   test('copies the address and shows a toast for about three seconds', async ({ page }) => {
     await openHomeWithCopyButton(page);
-    await page.getByRole('button', { name: '주소 복사' }).click();
+    await page.getByRole('button', { name: '주소 복사', exact: true }).click();
     const toast = page.locator('.mb-toast');
     await expect(toast).toBeVisible();
     await expect(toast).toHaveText('메일 주소를 복사했어요');
@@ -110,7 +115,7 @@ test.describe('copy the email address', () => {
   test('reads the address back from a Cloudflare-protected link', async ({ page }) => {
     await openHomeWithCopyButton(page);
     await page.locator('.contact-email').evaluate((a, href) => a.setAttribute('href', href), CF_PROTECTED_EMAIL);
-    await page.getByRole('button', { name: '주소 복사' }).click();
+    await page.getByRole('button', { name: '주소 복사', exact: true }).click();
     await expect(page.locator('.mb-toast')).toHaveText('메일 주소를 복사했어요');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(EMAIL);
   });
@@ -121,7 +126,7 @@ test.describe('copy the email address', () => {
       document.execCommand = () => false;
     });
     await openHomeWithCopyButton(page);
-    await page.getByRole('button', { name: '주소 복사' }).click();
+    await page.getByRole('button', { name: '주소 복사', exact: true }).click();
     await expect(page.locator('.mb-toast')).toHaveText('복사하지 못했어요. 이메일 보내기를 눌러 주세요');
   });
 

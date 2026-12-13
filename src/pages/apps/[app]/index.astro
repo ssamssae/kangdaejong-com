@@ -13,10 +13,12 @@ const slug = appSupport[p.id].slug;
 ---
 <AppSupport p={p} title={`${p.name} — 앱 안내와 지원`} heading={p.name} description={`${p.oneLine} 다운로드, 웹 버전, 개인정보처리방침과 문의 방법을 확인하세요.`} canonical={`https://kangdaejong.com/apps/${slug}/`} langToggle>
   <script>
-    import dict from '../../../data/i18n-en.json';
-    import { startLangToggle } from '../../../scripts/lang-toggle-core.js';
-    const name = document.querySelector('[data-app-name]')?.getAttribute('data-app-name') || '';
-    const englishName = dict[name as keyof typeof dict] || name;
-    startLangToggle({ ...dict, __title: `${englishName} — App guide and support — Minus Beta Studio`, __description: `Downloads, web version, privacy policies and support for ${englishName}.` });
+    // T-261213-065: 사전은 EN 을 고를 때만 받는다(lang-toggle-site.js). 이 쪽 제목·설명만 앱 이름으로 만든다.
+    import { bootSiteLang } from '../../../scripts/lang-toggle-site.js';
+    bootSiteLang((dict: Record<string, string>) => {
+      const name = document.querySelector('[data-app-name]')?.getAttribute('data-app-name') || '';
+      const englishName = dict[name] || name;
+      return { ...dict, __title_path: null, __title: `${englishName} — App guide and support — Minus Beta Studio`, __description: `Downloads, web version, privacy policies and support for ${englishName}.` };
+    });
   </script>
 </AppSupport>
