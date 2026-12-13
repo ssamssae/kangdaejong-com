@@ -8,7 +8,7 @@ import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLess
 const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }).format(new Date());
 ---
 <SiteLayout title="지금까지" description="강대종 1인 스튜디오가 해 본 것·접은 것·하는 중인 것과 매출을 한 장에 모았어요." canonical="https://kangdaejong.com/now/" minimal bodyClass="simple-home">
-  <mb-header active="now" tone="studio"></mb-header>
+  <mb-header active="now" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width">
     <section class="intro" aria-labelledby="now-page-title">
       <p class="eyebrow">{nowHead.eyebrow}</p>

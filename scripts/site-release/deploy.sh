@@ -16,6 +16,7 @@ fi
 npm run build
 npm run build:protein
 npm run verify:shared-header
+npm run verify:i18n-coverage # T-261213-065: 영어로 볼 때 한글이 남으면 배포하지 않는다
 npm run verify:shared-footer
 npm run verify:dark-cards
 npm run verify:palette-copies

@@ -21,6 +21,11 @@ const expectMiniAppsIntact = async page => {
 };
 
 test.beforeEach(async ({ page }) => {
+  // T-261213-065: 첫 화면 공지 팝업(NoticePopup)이 화면을 덮어 카드·단추 시험을 가린다(main 에서도 실패하던 원인) — 시험에서는 뜨자마자 닫는다.
+  await page.addInitScript(() => {
+    new MutationObserver(() => { const d = document.getElementById('mb-notice'); if (d && d.open) d.close(); })
+      .observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+  });
   // 공용 머리글(언어 단추)은 라이브가 아니라 이 저장소의 사본으로 띄운다.
   await page.route('https://kangdaejong.com/mb-components.js', route => route.fulfill({
     path: fileURLToPath(new URL('../public/mb-components.js', import.meta.url)),

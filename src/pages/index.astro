@@ -107,7 +107,7 @@ const jsonLd = {
   <BtcSupport />
   <mb-footer tone="studio" id="contact"></mb-footer>
   <script>
-    import '../scripts/lang-toggle.js';
+    // T-261213-065: KO·EN 전환은 SiteLayout 이 모든 쪽에 같이 붙인다(lang-toggle.js).
     // 옛 홈 앵커 → /products/ 같은 칸. 블로그·SNS·작업장에 남은 옛 링크(kangdaejong.com/#web-tools 등)가 새 자리에 닿게 한다.
     const MOVED: Record<string, string> = { miniapps: 'miniapps', 'web-tools': 'web-tools', 'open-tools': 'open-tools', products: 'apps', everyday: 'apps', books: 'content', 'new-books': 'content' };
     function follow() {

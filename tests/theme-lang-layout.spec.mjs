@@ -6,6 +6,11 @@ import {fileURLToPath} from 'node:url';
 import catalog from '../public/brand/products/catalog.json' with {type:'json'};
 const components=fileURLToPath(new URL('../public/mb-components.js',import.meta.url));
 test.beforeEach(async({page})=>{
+  // T-261213-065: 첫 화면 공지 팝업(NoticePopup)이 화면을 덮어 카드·단추 시험을 가린다(main 에서도 실패하던 원인) — 시험에서는 뜨자마자 닫는다.
+  await page.addInitScript(() => {
+    new MutationObserver(() => { const d = document.getElementById('mb-notice'); if (d && d.open) d.close(); })
+      .observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+  });
  await page.route('https://kangdaejong.com/mb-components.js',route=>route.fulfill({path:components,contentType:'application/javascript'}));
  await page.route('https://kangdaejong.com/brand/products/*.webp',route=>route.fulfill({path:fileURLToPath(new URL('../public'+new URL(route.request().url()).pathname,import.meta.url))}));
 });
@@ -70,7 +75,7 @@ test('the header toggle switches the whole page to English and back without relo
  await expect(page.locator('#projects-title')).toHaveText('Featured');
  await expect(page.locator('[data-product-id="cheotireum"] h3')).toHaveText('Cheotireum (First Name)');
  await expect(page.locator('[data-road="products"] a')).toContainText('Products');
- expect(await header(page).evaluate(e=>[...e.shadowRoot.querySelectorAll('.links a .link-title')].map(a=>a.textContent.trim()))).toEqual(['Products','So far','Company','Notes']);
+ expect(await header(page).evaluate(e=>[...e.shadowRoot.querySelectorAll('.links a .link-title')].map(a=>a.textContent.trim()))).toEqual(['Products','So far','Company','Notes','Notices']); // T-261213-061 「공지」 탭
  const footerCopy=await page.locator('mb-footer').evaluate(el=>({blurb:el.shadowRoot.querySelector('.blurb').textContent,titles:[...el.shadowRoot.querySelectorAll('.sitemap h2')].map(node=>node.textContent),github:el.shadowRoot.querySelector('.sns a').getAttribute('aria-label'),columns:getComputedStyle(el.shadowRoot.querySelector('.sitemap')).gridTemplateColumns.split(' ').filter(Boolean).length}));
  expect(footerCopy).toEqual({blurb:"Here's what I build and use myself, all in one place.",titles:['Products','Company','Notes','Systems and experiments'],github:'GitHub (opens in a new tab)',columns:4});
  await expect(page).toHaveTitle(/Daejong Kang/);

@@ -121,8 +121,17 @@ export function startLangToggle(dict) {
     const meta = document.querySelector('meta[name="description"]');
     if (!originalHtml.has(document)) originalHtml.set(document, { title: document.title, description: meta ? meta.content : '' });
     const saved = originalHtml.get(document);
-    document.title = current === 'ko' ? saved.title : (dict.__title || saved.title);
-    if (meta) meta.content = current === 'ko' ? saved.description : (dict.__description || saved.description);
+    // T-261213-065: 한 사전을 모든 쪽이 같이 쓴다. __title·__description 은 __title_path 쪽(없으면 모든 쪽) 전용이고,
+    //   나머지 쪽은 제목을 「 — 」 마디별로 사전에서 찾는다(「스튜디오 소개 — 마이너스베타스튜디오」).
+    const own = dict.__title_path == null || dict.__title_path === location.pathname;
+    const titleEn = () => {
+      const whole = toEnglish(norm(saved.title));
+      if (whole !== undefined) return whole;
+      const parts = norm(saved.title).split(' — ').map((part) => toEnglish(part));
+      return parts.every((part) => part !== undefined) ? parts.join(' — ') : saved.title;
+    };
+    document.title = current === 'ko' ? saved.title : ((own && dict.__title) || titleEn());
+    if (meta) meta.content = current === 'ko' ? saved.description : ((own && dict.__description) || toEnglish(norm(saved.description)) || saved.description);
   }
 
   function setLang(lang, { persist = true } = {}) {

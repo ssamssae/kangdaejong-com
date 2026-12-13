@@ -322,3 +322,14 @@ body.studio-page a.skip-link:focus {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* T-261213-065: 영어로 볼 때만 보이는 줄(약관·개인정보 쪽 「참고 번역」 안내). */
+html:not([lang="en"]) [data-en-only] { display: none; }
+.lang-legal-note {
+  max-width: var(--tone-prose-max);
+  margin: var(--tone-space-3) auto 0;
+  padding: var(--tone-space-2) var(--tone-gutter);
+  color: var(--fg-dim);
+  font-size: var(--tone-caption-size);
+  line-height: var(--tone-caption-line);
+}
