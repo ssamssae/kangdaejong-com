@@ -1153,7 +1153,20 @@
       "links": {
         "toss": "https://tossminiapp.com/d/toejikgeum-miribogi"
       },
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/toejik-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/toejik-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/toejik-toss-7d505d92-1024.png",
+      "sourceSha256": "7d505d92e2e0879989a8c7d17e35144b40e91e91d1be6c9c88d266deb38e378a",
+      "files": {
+        "icon": {
+          "source": "/product-icons/toejik-toss-7d505d92-96.webp",
+          "sha256": "fa334fc25a7956845eefcb93f3bcc014d5780142b6f93e13674e611fbb648a6a"
+        },
+        "icon2x": {
+          "source": "/product-icons/toejik-toss-7d505d92-192.webp",
+          "sha256": "c086dcf8d60b57161591593bc706c3a93307764a8806fb578cf0c5b9bdf722ae"
+        }
+      }
     },
     {
       "id": "yeonmal",
@@ -1184,8 +1197,21 @@
           "href": "https://yeonmal.kangdaejong.com/guide/dual-income/"
         }
       ],
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2).",
-      "featured": 3
+      "featured": 3,
+      "icon": "https://kangdaejong.com/brand/products/yeonmal.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/yeonmal@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/yeonmal-4ab022ff-1024.png",
+      "sourceSha256": "4ab022ff70870583b999a81f80383455e7dcb14cd802b7c56f4ad01c968a023a",
+      "files": {
+        "icon": {
+          "source": "/product-icons/yeonmal-4ab022ff-96.webp",
+          "sha256": "990e13b3e4ea33ef48fd220ebdca905ec52934393a9437349ccd916b02ac043d"
+        },
+        "icon2x": {
+          "source": "/product-icons/yeonmal-4ab022ff-192.webp",
+          "sha256": "e12c8837597da572e8470daaa302d1f492816bfd5f72e5bed58739f52f655051"
+        }
+      }
     },
     {
       "id": "toejik",
@@ -1216,7 +1242,20 @@
           "href": "https://toejik.kangdaejong.com/guide/tax/"
         }
       ],
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/toejik.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/toejik@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/toejik-7d505d92-1024.png",
+      "sourceSha256": "7d505d92e2e0879989a8c7d17e35144b40e91e91d1be6c9c88d266deb38e378a",
+      "files": {
+        "icon": {
+          "source": "/product-icons/toejik-7d505d92-96.webp",
+          "sha256": "fa334fc25a7956845eefcb93f3bcc014d5780142b6f93e13674e611fbb648a6a"
+        },
+        "icon2x": {
+          "source": "/product-icons/toejik-7d505d92-192.webp",
+          "sha256": "c086dcf8d60b57161591593bc706c3a93307764a8806fb578cf0c5b9bdf722ae"
+        }
+      }
     },
     {
       "id": "calendar",
@@ -1247,7 +1286,20 @@
           "href": "https://calendar.kangdaejong.com/eumnyeok/"
         }
       ],
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/calendar.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/calendar@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/calendar-ba5481f8-1024.png",
+      "sourceSha256": "ba5481f8334aae522be093a94bc78c58eddd5307a8c4f73ccb58ea7c2dfc91c4",
+      "files": {
+        "icon": {
+          "source": "/product-icons/calendar-ba5481f8-96.webp",
+          "sha256": "efe0b91fbe60efc52ba125816a2c82a195cf1e00f9ecb0892f2f3e24ed22b672"
+        },
+        "icon2x": {
+          "source": "/product-icons/calendar-ba5481f8-192.webp",
+          "sha256": "092717a0f21b77bf10b18c9074474930079a2c08c53dde5d163908143ba810c0"
+        }
+      }
     },
     {
       "id": "jibang",
@@ -1278,7 +1330,20 @@
           "href": "https://jibang.kangdaejong.com/sebae/"
         }
       ],
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/jibang.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/jibang@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/jibang-5625bdc6-1024.png",
+      "sourceSha256": "5625bdc6e43514a8fba89c8e65b01f9fa1473ebe1785ead1df6ca8a94db818b9",
+      "files": {
+        "icon": {
+          "source": "/product-icons/jibang-5625bdc6-96.webp",
+          "sha256": "332688a9de60301dc6228bdae4701333ee9bdad4833816d9e67e3066a3526391"
+        },
+        "icon2x": {
+          "source": "/product-icons/jibang-5625bdc6-192.webp",
+          "sha256": "c1a9294bb4ef5a23b6e88a1839e94dbd0e686f81389c83b097639248a293fa1c"
+        }
+      }
     },
     {
       "id": "docbox",
@@ -1295,7 +1360,20 @@
       "links": {
         "web": "https://docbox.kangdaejong.com/"
       },
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/docbox.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/docbox@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/docbox-a454b74c-1024.png",
+      "sourceSha256": "a454b74ce31934850c7bc7bf9637f5b0b5305d793a479eafd5962ca4a7d4a05d",
+      "files": {
+        "icon": {
+          "source": "/product-icons/docbox-a454b74c-96.webp",
+          "sha256": "18933cd6bf633c954ee63ac65ef40716aa349000808959007f8e90ed45a11164"
+        },
+        "icon2x": {
+          "source": "/product-icons/docbox-a454b74c-192.webp",
+          "sha256": "8967e94fcc50434139763ffabb921abe12aff263b7756e209606a52b98dfe4fb"
+        }
+      }
     },
     {
       "id": "talkyear",
@@ -1318,7 +1396,20 @@
           "href": "https://talkyear.kangdaejong.com/export/"
         }
       ],
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/talkyear.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/talkyear@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/talkyear-f3b20c9e-1024.png",
+      "sourceSha256": "f3b20c9e0b994a6a9303f2fbdaaa5d44d5e9a56ab82f7669219bcaa49c1c594e",
+      "files": {
+        "icon": {
+          "source": "/product-icons/talkyear-f3b20c9e-96.webp",
+          "sha256": "54926b8df8a787d60c112b1abdfc8a7911669a188184dc484801548d37cb91a0"
+        },
+        "icon2x": {
+          "source": "/product-icons/talkyear-f3b20c9e-192.webp",
+          "sha256": "e387d01e989b074c01d0d0a77939292f2c42d688894e2362c30f056c66a9bed4"
+        }
+      }
     },
     {
       "id": "alba",
@@ -1354,7 +1445,20 @@
       "links": {
         "store": "https://line.me/S/sticker/38396236"
       },
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/shimi-sticker.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/shimi-sticker@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/shimi-sticker-e91f4b45-1024.png",
+      "sourceSha256": "e91f4b45448d2e0aede8d356780c6b4f716db44c378d7c934226b4625389578b",
+      "files": {
+        "icon": {
+          "source": "/product-icons/shimi-sticker-e91f4b45-96.webp",
+          "sha256": "97f7d78796758f000bd981bfed115b6e5f4344c14eb3647cda105cf6a8772b8c"
+        },
+        "icon2x": {
+          "source": "/product-icons/shimi-sticker-e91f4b45-192.webp",
+          "sha256": "dd0a37f3b7a248c0dd446a52282f00a575d69eb816948cfc295ca7271cc9a41d"
+        }
+      }
     },
     {
       "id": "shimpyo",
@@ -1371,7 +1475,20 @@
       "links": {
         "web": "https://www.youtube.com/@쉼표클럽/videos"
       },
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/shimpyo.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/shimpyo@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/shimpyo-508a74ee-1024.png",
+      "sourceSha256": "508a74eeafaa684ea5824fcf0615b7b23dcf1410ad1533363d7ed452b5aad0af",
+      "files": {
+        "icon": {
+          "source": "/product-icons/shimpyo-508a74ee-96.webp",
+          "sha256": "03f5e864655aa99f4cdeda45eaa854458a0541d9ed9d34dd52bbd15ca9403966"
+        },
+        "icon2x": {
+          "source": "/product-icons/shimpyo-508a74ee-192.webp",
+          "sha256": "27bda5d41e24a836d203ecf6fd7082ac14764510507467becb65cbd424e1c807"
+        }
+      }
     },
     {
       "id": "blog",
@@ -1387,7 +1504,20 @@
       "links": {
         "web": "https://blog.naver.com/ssamssae"
       },
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/blog.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/blog@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/blog-de4e1613-1024.png",
+      "sourceSha256": "de4e161303422803911036b28e801792afccafb8eadf866228fcc7497b5d98f3",
+      "files": {
+        "icon": {
+          "source": "/product-icons/blog-de4e1613-96.webp",
+          "sha256": "320342d4825945052a3d45e9532575d40907bb3f15227fa2abe8bcbcc54d088f"
+        },
+        "icon2x": {
+          "source": "/product-icons/blog-de4e1613-192.webp",
+          "sha256": "b41c461e868db6ef6bbbce4b7c276c028cae113c00e7037ce0154f623377a371"
+        }
+      }
     },
     {
       "id": "desklab",
@@ -1403,7 +1533,20 @@
       "links": {
         "web": "https://blog.naver.com/desk-lab"
       },
-      "exception": "아이콘 그림 없음 — 홈·/products/ 는 이름 첫 글자 표식(CSS)으로 보여요(T-261208-062 U2)."
+      "icon": "https://kangdaejong.com/brand/products/desklab.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/desklab@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/desklab-6d91ce5b-1024.png",
+      "sourceSha256": "6d91ce5b6090658290d18dcc5a7b5bb49d71ca46d6fa9777c67c352c66eda962",
+      "files": {
+        "icon": {
+          "source": "/product-icons/desklab-6d91ce5b-96.webp",
+          "sha256": "e91b6a148d4cdb18767d03303e9ff1e886f52f69bc2bc7bf8c3b7885cd8b5857"
+        },
+        "icon2x": {
+          "source": "/product-icons/desklab-6d91ce5b-192.webp",
+          "sha256": "f8f3ca41df750b62bb658b33ef20778b25b14f5ace2cf4a6bb0c162784550f71"
+        }
+      }
     },
     {
       "id": "book-solo-company",
@@ -1421,7 +1564,20 @@
       "links": {
         "pdf": "/books/solo-company-ai-automation.pdf"
       },
-      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+      "icon": "https://kangdaejong.com/brand/products/book-solo-company.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/book-solo-company@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/book-solo-company-ccb53c2d-1024.png",
+      "sourceSha256": "ccb53c2dc0dbc82296b310c6ff2eb6dfa4412465d79b6efc7a6d184f83da3acf",
+      "files": {
+        "icon": {
+          "source": "/product-icons/book-solo-company-ccb53c2d-96.webp",
+          "sha256": "9537d3e14841b16542ba7e57403e96f5f197fe6833034cf8ce5960cb2685ccfe"
+        },
+        "icon2x": {
+          "source": "/product-icons/book-solo-company-ccb53c2d-192.webp",
+          "sha256": "aaad491dfc73c68cd912a659709bbfbe5f02bc5c10c5468dc0cbe5ba52563036"
+        }
+      }
     },
     {
       "id": "book-solo-ai-team",
@@ -1439,7 +1595,20 @@
       "links": {
         "pdf": "/books/solo-ai-team.pdf"
       },
-      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+      "icon": "https://kangdaejong.com/brand/products/book-solo-ai-team.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/book-solo-ai-team@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/book-solo-ai-team-5f464247-1024.png",
+      "sourceSha256": "5f464247d282b187258c428bef7e7c04b0db91f68f94bbd4bc015277509cc079",
+      "files": {
+        "icon": {
+          "source": "/product-icons/book-solo-ai-team-5f464247-96.webp",
+          "sha256": "0119e865ec08e1a22b1c909e3d5de44bf5d81d29c909262b20c4c02ae94e54a4"
+        },
+        "icon2x": {
+          "source": "/product-icons/book-solo-ai-team-5f464247-192.webp",
+          "sha256": "8d7a621bd168b750c5c4b33d82a94b9415102511849cbf32eecc32eb6e17b284"
+        }
+      }
     },
     {
       "id": "book-phone-ai",
@@ -1457,7 +1626,20 @@
       "links": {
         "pdf": "/books/phone-controls-my-computer-ai.pdf"
       },
-      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+      "icon": "https://kangdaejong.com/brand/products/book-phone-ai.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/book-phone-ai@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/book-phone-ai-a55a3902-1024.png",
+      "sourceSha256": "a55a3902cf210e3d84d50e03b507d750b5a4c75e3b7a097cc36b2d2923e9d908",
+      "files": {
+        "icon": {
+          "source": "/product-icons/book-phone-ai-a55a3902-96.webp",
+          "sha256": "9ee302ce5a8aae16c9625ad849586d14f20b36e0f959a7442af65bff3bdaf67d"
+        },
+        "icon2x": {
+          "source": "/product-icons/book-phone-ai-a55a3902-192.webp",
+          "sha256": "a0748b706b0cfe985daf7701847ff983d1d4aed5bb5f0eafd150c7b39f4d32f5"
+        }
+      }
     },
     {
       "id": "ai-app-shift-worker",
@@ -1475,7 +1657,20 @@
       "links": {
         "page": "/books/ai-app-shift-worker/"
       },
-      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+      "icon": "https://kangdaejong.com/brand/products/ai-app-shift-worker.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/ai-app-shift-worker@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/ai-app-shift-worker-2f306a59-1024.png",
+      "sourceSha256": "2f306a59e5e5aa50b6133a90b43e5f768d2a71754094f66fd86a571081108265",
+      "files": {
+        "icon": {
+          "source": "/product-icons/ai-app-shift-worker-2f306a59-96.webp",
+          "sha256": "7a84d695662fc8f62976a70d5b7530b480ae0a270eac90c3cac2dc3f1c0b60c3"
+        },
+        "icon2x": {
+          "source": "/product-icons/ai-app-shift-worker-2f306a59-192.webp",
+          "sha256": "8f051cd1b0878bec684f3f780618a83aa373caef716ea956fcefa2c1cb187a21"
+        }
+      }
     },
     {
       "id": "five-computers-one-assistant",
@@ -1493,7 +1688,20 @@
       "links": {
         "page": "/books/five-computers-one-assistant/"
       },
-      "exception": "아이콘 없음 — 책은 표지나 번호로 보여요(홈 「만들며 배운 것」·「새로 쓴 책」)."
+      "icon": "https://kangdaejong.com/brand/products/five-computers-one-assistant.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/five-computers-one-assistant@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/five-computers-one-assistant-6fb456be-1024.png",
+      "sourceSha256": "6fb456bea67a933f9da6dc17dc5ad2920cf1ab67ed49b1674aa55c19136a97c5",
+      "files": {
+        "icon": {
+          "source": "/product-icons/five-computers-one-assistant-6fb456be-96.webp",
+          "sha256": "4a1cfb29635989475c6d8ebd11de2ad22f4768a22ebf4c621c5b1858343aa221"
+        },
+        "icon2x": {
+          "source": "/product-icons/five-computers-one-assistant-6fb456be-192.webp",
+          "sha256": "6f9c4688a3613926270ea0718ed75ddbb29d7614dddad1e17d6e6de699b0826a"
+        }
+      }
     },
     {
       "id": "sangho",
@@ -1510,8 +1718,21 @@
       "links": {
         "page": "/sangho/"
       },
-      "exception": "아이콘 없음 — 종료한 서비스라 목록 그림을 만들지 않아요.",
-      "retiredAt": "2026-11"
+      "retiredAt": "2026-11",
+      "icon": "https://kangdaejong.com/brand/products/sangho.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/sangho@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/sangho-c89c13d6-1024.png",
+      "sourceSha256": "c89c13d60a9cc6342f17e07b916f4bf69ef9560c256c775b63fd19f53eed5880",
+      "files": {
+        "icon": {
+          "source": "/product-icons/sangho-c89c13d6-96.webp",
+          "sha256": "a79f037c037ebe52aaa74ef62b19cf710a85e020538cf5f3de2f2dc168b86ee9"
+        },
+        "icon2x": {
+          "source": "/product-icons/sangho-c89c13d6-192.webp",
+          "sha256": "d225cf1a564570d689ac9a6f82dac6713a374689ea84bf0502aa5219de50dadf"
+        }
+      }
     },
     {
       "id": "retired-small-apps",
@@ -1523,8 +1744,21 @@
       "order": 1000,
       "oneLine": "작은 무료 앱 4개",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-small-apps.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-small-apps@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-small-apps-c89c13d6-1024.png",
+      "sourceSha256": "c89c13d60a9cc6342f17e07b916f4bf69ef9560c256c775b63fd19f53eed5880",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-small-apps-c89c13d6-96.webp",
+          "sha256": "a79f037c037ebe52aaa74ef62b19cf710a85e020538cf5f3de2f2dc168b86ee9"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-small-apps-c89c13d6-192.webp",
+          "sha256": "d225cf1a564570d689ac9a6f82dac6713a374689ea84bf0502aa5219de50dadf"
+        }
+      }
     },
     {
       "id": "retired-hanjang",
@@ -1536,8 +1770,21 @@
       "order": 1010,
       "oneLine": "19,900원 웹 리포트",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-hanjang.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-hanjang@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-hanjang-c89c13d6-1024.png",
+      "sourceSha256": "c89c13d60a9cc6342f17e07b916f4bf69ef9560c256c775b63fd19f53eed5880",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-hanjang-c89c13d6-96.webp",
+          "sha256": "a79f037c037ebe52aaa74ef62b19cf710a85e020538cf5f3de2f2dc168b86ee9"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-hanjang-c89c13d6-192.webp",
+          "sha256": "d225cf1a564570d689ac9a6f82dac6713a374689ea84bf0502aa5219de50dadf"
+        }
+      }
     },
     {
       "id": "retired-callta",
@@ -1549,8 +1796,21 @@
       "order": 1020,
       "oneLine": "공개 서비스",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-callta.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-callta@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-callta-d2f17e35-1024.png",
+      "sourceSha256": "d2f17e35b67351579b22a28b7893db0e2d56ddce8d9bd46991edf90a9ba7ddac",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-callta-d2f17e35-96.webp",
+          "sha256": "b27342b34f7b1e73bb48b98b2caef4a382711692df1bfdab91bf6ad137ec548a"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-callta-d2f17e35-192.webp",
+          "sha256": "3e97c56a33df1c237884d7a6dfce00c74b6b46521bcb4aea7e9181a7c27fb46a"
+        }
+      }
     },
     {
       "id": "retired-ebook-sales",
@@ -1562,8 +1822,21 @@
       "order": 1030,
       "oneLine": "AI 자동화 전자책",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-ebook-sales.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-ebook-sales@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-ebook-sales-897bb493-1024.png",
+      "sourceSha256": "897bb49381d17e520bbbc2c51248d09e21d1f11ea9aaf7a69416c624f800a7d1",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-ebook-sales-897bb493-96.webp",
+          "sha256": "f837724e6db9d035ee12465b23777e641580e5fc4b3e308bc385773d3279900b"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-ebook-sales-897bb493-192.webp",
+          "sha256": "cef177fd4ddcf1610611a03d9142df25879b07da5bc1e36fd28db808b2ab8043"
+        }
+      }
     },
     {
       "id": "retired-cheotireum-v1",
@@ -1575,8 +1848,21 @@
       "order": 1040,
       "oneLine": "사주 작명 앱·웹",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-cheotireum-v1.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-cheotireum-v1@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-cheotireum-v1-7e76402c-1024.png",
+      "sourceSha256": "7e76402c3b959afcde3f3b5e9a41870a553d77502a6003ce626ac399023df0f3",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-cheotireum-v1-7e76402c-96.webp",
+          "sha256": "ee6a71cb74c2763b657fa76b0a4cc61e174b011c05ce95da27f9e5ed3c841806"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-cheotireum-v1-7e76402c-192.webp",
+          "sha256": "7edcf0d35af22cd447861e053ffe0746ed2be825c35f77512e9c14a3851e9426"
+        }
+      }
     },
     {
       "id": "retired-cheotunse-ios",
@@ -1588,8 +1874,21 @@
       "order": 1050,
       "oneLine": "운세 앱",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-cheotunse-ios.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-cheotunse-ios@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-cheotunse-ios-7e76402c-1024.png",
+      "sourceSha256": "7e76402c3b959afcde3f3b5e9a41870a553d77502a6003ce626ac399023df0f3",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-cheotunse-ios-7e76402c-96.webp",
+          "sha256": "ee6a71cb74c2763b657fa76b0a4cc61e174b011c05ce95da27f9e5ed3c841806"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-cheotunse-ios-7e76402c-192.webp",
+          "sha256": "7edcf0d35af22cd447861e053ffe0746ed2be825c35f77512e9c14a3851e9426"
+        }
+      }
     },
     {
       "id": "retired-sadariyo-ios",
@@ -1601,8 +1900,21 @@
       "order": 1060,
       "oneLine": "사다리타기 앱",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-sadariyo-ios.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-sadariyo-ios@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-sadariyo-ios-0d70871c-1024.png",
+      "sourceSha256": "0d70871cae78a0837cd19098cecef5dee2e652c44aeefaa338a2168e1e5c77f0",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-sadariyo-ios-0d70871c-96.webp",
+          "sha256": "53ed7025134216e0c50cb6a5934a78a31bddddb346553ca4291293626c047ae0"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-sadariyo-ios-0d70871c-192.webp",
+          "sha256": "1a870ea4be9622680d0ffed9b48013b4574aacf863e2a60c8d81bad259b14f6d"
+        }
+      }
     },
     {
       "id": "retired-malhaejwo-ios",
@@ -1614,8 +1926,21 @@
       "order": 1070,
       "oneLine": "대신 말해 주는 앱",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-malhaejwo-ios.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-malhaejwo-ios@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-malhaejwo-ios-17ab4045-1024.png",
+      "sourceSha256": "17ab404539b0629a8c97857a1a04eaba817fd193aa80b068684ecf21566c41df",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-malhaejwo-ios-17ab4045-96.webp",
+          "sha256": "46353accde50a82506ecba63e00ef4dc4a8181522a9fa88db26561ecfecbdd21"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-malhaejwo-ios-17ab4045-192.webp",
+          "sha256": "e6c4b149c2ecd1e748ae3b8f746bfeceed43a0100c694502f0448cccfb085866"
+        }
+      }
     },
     {
       "id": "retired-tongyeokyo-ios",
@@ -1627,8 +1952,21 @@
       "order": 1080,
       "oneLine": "두 줄 자막 통역 앱",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-tongyeokyo-ios.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-tongyeokyo-ios@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-tongyeokyo-ios-de038a7a-1024.png",
+      "sourceSha256": "de038a7a88141a7d0a6e2237c8c50beed007aef5f3f4cef815ec441898b58b19",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-tongyeokyo-ios-de038a7a-96.webp",
+          "sha256": "3c9982cdbad81645c292960dbf226001724459587cd2cabb9c60b355f207512d"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-tongyeokyo-ios-de038a7a-192.webp",
+          "sha256": "a33e61ef6c2b316892572805aa8cb47d1455db2add8e89b97e2aa5bd6cb51420"
+        }
+      }
     },
     {
       "id": "retired-text-tools",
@@ -1640,8 +1978,21 @@
       "order": 1100,
       "oneLine": "웹 글 정리 도구",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-text-tools.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-text-tools@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-text-tools-fe6ee098-1024.png",
+      "sourceSha256": "fe6ee098bb51812ac3bd2fdbb960b955282655057ea77a62a0dfbe37b904f1e9",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-text-tools-fe6ee098-96.webp",
+          "sha256": "e6991179c55355e5642f74e90550c6dd7811765e445936d65c67d0cf52f6cf3e"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-text-tools-fe6ee098-192.webp",
+          "sha256": "f5205e379508f3a3f9695072e2b1002202db7262feb5c0679438d3b264a132d6"
+        }
+      }
     },
     {
       "id": "retired-babmeokja",
@@ -1653,8 +2004,21 @@
       "order": 1120,
       "oneLine": "밥 약속 잡는 토스 미니앱",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-babmeokja.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-babmeokja@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-babmeokja-3fdd444a-1024.png",
+      "sourceSha256": "3fdd444a84bff10a7aaef4e21e0e051e23ae64ede481aa972702ad658de95862",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-babmeokja-3fdd444a-96.webp",
+          "sha256": "91c99f90c6aa096cf3323d2401fddc3c6efa41e23d312189679e28db00b2a01a"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-babmeokja-3fdd444a-192.webp",
+          "sha256": "3d1b2d9e4f93fe418f19b958966baa5bca67afde4ebaacdde7863c4aa3ce4a73"
+        }
+      }
     },
     {
       "id": "retired-smart-glasses",
@@ -1666,8 +2030,21 @@
       "order": 1130,
       "oneLine": "스마트안경용 앱",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-smart-glasses.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-smart-glasses@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-smart-glasses-26462674-1024.png",
+      "sourceSha256": "26462674e85efaa9d79c60647840070870054bec66a7e1fdfb183b25908eb9d3",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-smart-glasses-26462674-96.webp",
+          "sha256": "c9ee687a607b78b530639638abae528ec029b465b37ae2859b8d2cd27dcbea72"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-smart-glasses-26462674-192.webp",
+          "sha256": "47b66e42628809b9cac441792142c9adbbbc3d658db04076d968eb8026f2ecc8"
+        }
+      }
     },
     {
       "id": "retired-personal-color",
@@ -1679,8 +2056,21 @@
       "order": 1140,
       "oneLine": "퍼스널컬러 진단",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-personal-color.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-personal-color@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-personal-color-0a7e97f5-1024.png",
+      "sourceSha256": "0a7e97f5bef8d6b944c81d7787c66ef71d5c84a0b9dcdd4c95ae5af002548e68",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-personal-color-0a7e97f5-96.webp",
+          "sha256": "6853dbe224bd86f0ef229a1dca7fc8483787fe6e4a611816edf6d08aeab349ac"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-personal-color-0a7e97f5-192.webp",
+          "sha256": "97d4c047f3e5c23ca71826a7ffc67934b38b357b6841fbca608dc800b43f60bc"
+        }
+      }
     },
     {
       "id": "retired-lotto",
@@ -1692,8 +2082,21 @@
       "order": 1150,
       "oneLine": "당첨 확인 토스 미니앱",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-lotto.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-lotto@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-lotto-303c9389-1024.png",
+      "sourceSha256": "303c9389104095ce8885ebc286b08945d3e20fe69da2ffe710923bab2efa0d78",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-lotto-303c9389-96.webp",
+          "sha256": "3d84de1fa556bf653251c44f69d5dd784222d75c45a7f3a04bb1ce3a5121d552"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-lotto-303c9389-192.webp",
+          "sha256": "39906ad6b82717a83cffdc366ba8ce1d894b0742935ceee17a461a3c2bbf8f02"
+        }
+      }
     },
     {
       "id": "retired-mock-stock",
@@ -1705,8 +2108,21 @@
       "order": 1160,
       "oneLine": "가짜 돈 주식 게임",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-mock-stock.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-mock-stock@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-mock-stock-0c6d9b81-1024.png",
+      "sourceSha256": "0c6d9b81a107340d855826f1dd25df2c0822a96738724a0a24669eb6d96b3bb5",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-mock-stock-0c6d9b81-96.webp",
+          "sha256": "c97d8f9ea635f11e6d267e0afdce5693b5bee5cc7227d5c9eba3f583ec543625"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-mock-stock-0c6d9b81-192.webp",
+          "sha256": "7f2529e06ae2d84fe3c2d694382946f4c9666128b115ed8117a6f223ad0ef8d5"
+        }
+      }
     },
     {
       "id": "retired-strategy-game",
@@ -1718,8 +2134,21 @@
       "order": 1170,
       "oneLine": "작은 전략 게임",
       "links": {},
-      "exception": "아이콘 없음 — 접은 것이라 목록 그림을 만들지 않아요.",
-      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3."
+      "sourceNote": "옛 /now/ 「접은 것」 표(src/data/now.ts, T-261203-096 대종님 글 그대로)를 정본으로 옮김 — T-261208-062 U3.",
+      "icon": "https://kangdaejong.com/brand/products/retired-strategy-game.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/retired-strategy-game@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/retired-strategy-game-0fadee25-1024.png",
+      "sourceSha256": "0fadee25061ce0c2b749f875044742236d07cec87dbeac4d5969122bf47297f0",
+      "files": {
+        "icon": {
+          "source": "/product-icons/retired-strategy-game-0fadee25-96.webp",
+          "sha256": "b0e7ad1ee73b399211ad3247a464a9cb0230705aa8bd1351fa90a9530e5cad99"
+        },
+        "icon2x": {
+          "source": "/product-icons/retired-strategy-game-0fadee25-192.webp",
+          "sha256": "50fd42bffbd88ae8d3b8a362f81594a2581ef6c20a36617a47ac787bba423623"
+        }
+      }
     }
   ]
 }
