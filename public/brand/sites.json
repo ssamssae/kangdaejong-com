@@ -371,6 +371,15 @@
       ]
     },
     {
+      "id": "berry-line-webhook",
+      "url": "https://berry-line.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "LINE Messaging API webhook for the Berry LINE auto-reply bot (claude-skills berry-call berry_line_bot.py behind a Cloudflare tunnel on the athena node, T-261212-036). Machine endpoint with no human-facing page (root answers 404), so the corporate shared theme and page checks do not apply.",
+      "deployments": [
+        "cloudflare-tunnel:berry-line"
+      ]
+    },
+    {
       "id": "cheotireum-transactions",
       "url": "https://cheotireum.kangdaejong.com/",
       "mode": "exception",
