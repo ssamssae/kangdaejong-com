@@ -763,6 +763,49 @@
       "sourceSha256": "aebbd77543b88c66c100fc6bfa46c9ad24748113546b21df1a2f6a2eae1f9dbe"
     },
     {
+      "id": "bridge-slack",
+      "name": "Claude Slack Bridge",
+      "kind": "tool",
+      "status": "live",
+      "order": 105,
+      "primary": "repo",
+      "oneLine": "슬랙 1:1로 내 컴퓨터의 Claude Code와 대화하는 공개 브릿지.",
+      "platforms": [
+        "mac",
+        "linux",
+        "windows"
+      ],
+      "price": "브릿지 무료 · 연결 서비스 비용 별도",
+      "account": "Slack · Claude 계정",
+      "links": {
+        "release": "https://github.com/ssamssae/claude-slack-bridge/releases",
+        "guide": "https://founder.kangdaejong.com/claude-slack-bridge/"
+      },
+      "facts": {
+        "price": "브릿지 무료 · 연결 서비스 비용 별도",
+        "platform": "macOS · Linux · Windows(WSL)",
+        "account": "Slack · Claude 계정",
+        "source": "https://github.com/ssamssae/claude-slack-bridge#readme",
+        "checkedAt": "2026-12-14"
+      },
+      "repo": "https://github.com/ssamssae/claude-slack-bridge",
+      "icon": "https://kangdaejong.com/brand/products/bridge-slack.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/bridge-slack@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/bridge-slack-22b2e53c-1024.png",
+      "sourceSha256": "22b2e53c936dc3b69fe30415a4ccda005334ce104e8b5f2a1b0b068431e3e421",
+      "sourceNote": "T-261214-129 슬랙 브릿지 공개 — letter_icon.py make(슬, #4A154B) → check 59.0%(표준 ±2.5%p 안).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/bridge-slack-22b2e53c-96.webp",
+          "sha256": "e091724c29215d2355aa2d4ffb48ca234deede0aa84e0a2a9b08f563d63e5a34"
+        },
+        "icon2x": {
+          "source": "/product-icons/bridge-slack-22b2e53c-192.webp",
+          "sha256": "1f4d3a75213e816820fdbbbc988a4119f84739e08cb42405172f245d14dd2e5c"
+        }
+      }
+    },
+    {
       "id": "bridge-cursor",
       "name": "Cursor Telegram Bridge",
       "kind": "tool",

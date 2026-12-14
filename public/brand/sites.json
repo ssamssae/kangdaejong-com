@@ -115,6 +115,21 @@
       ]
     },
     {
+      "id": "claude-slack-bridge",
+      "url": "https://founder.kangdaejong.com/claude-slack-bridge/",
+      "mode": "shared",
+      "checks": [
+        "tokens",
+        "social"
+      ],
+      "deployments": [
+        "github-pages:claude-slack-bridge"
+      ],
+      "screens": [
+        "/claude-slack-bridge/"
+      ]
+    },
+    {
       "id": "codex-telegram-bridge",
       "url": "https://kangdaejong.com/product/codex-telegram-bridge/",
       "mode": "shared",
