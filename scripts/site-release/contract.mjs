@@ -14,6 +14,8 @@ export function auditInventory(inventory,discovery) {
     if(site.mode==='exception'&&!site.reason?.trim())errors.push(`${site.id}: exception needs reason`);
     if(!['shared','exception'].includes(site.mode||'shared'))errors.push(`${site.id}: unknown mode`);
     for(const [url,reason] of Object.entries(site.identityIconExceptions||{}))if(!reason?.trim())errors.push(`${site.id}: icon exception needs reason (${url})`);
+    // T-261215-214: 자기 그림을 공유 카드로 쓰는 쪽은 그림 주소와 이유를 등록해야 한다.
+    for(const [route,entry] of Object.entries(site.socialExceptions||{}))if(!entry?.reason?.trim()||!entry.image?.startsWith(ORIGIN+route))errors.push(`${site.id}: social exception needs reason and own image (${route})`);
   }
   for(const target of discovery.targets){
     const site=registered(target.url,inventory.sites);
@@ -53,7 +55,7 @@ export function auditProductHtml(html,catalog){
   if(!/data-product-id\s*=/.test(html))errors.push('no product ids found on product page');
   return errors;
 }
-export function auditHtml(html,site,{socialHash},catalog){
+export function auditHtml(html,site,{socialHash,route},catalog){
   const errors=[], checks=site.checks||[];
   const links=[...html.matchAll(/<link\b[^>]*>/gi)].map(([t])=>attributes(t));
   const metas=[...html.matchAll(/<meta\b[^>]*>/gi)].map(([t])=>attributes(t));
@@ -66,7 +68,7 @@ export function auditHtml(html,site,{socialHash},catalog){
   }
   if(checks.includes('social')){
     const value=metas.filter(m=>m.property==='og:image').map(m=>m.content);
-    if(value.length!==1||![SOCIAL,`${SOCIAL}?v=${socialHash.slice(0,16)}`].includes(value[0]))errors.push('missing or stale shared social image');
+    if(value.length!==1||!(site.socialExceptions?.[route]?[site.socialExceptions[route].image]:[SOCIAL,`${SOCIAL}?v=${socialHash.slice(0,16)}`]).includes(value[0]))errors.push('missing or stale shared social image');
   }
   if(checks.includes('products'))errors.push(...auditProductHtml(html,catalog));
   return errors;

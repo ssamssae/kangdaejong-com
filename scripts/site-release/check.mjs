@@ -29,7 +29,7 @@ function visit(dir){
       checks.splice(checks.indexOf('header'),1);
       if(site.productPages.includes(route))checks.push('products');
       const html=fs.readFileSync(file,'utf8');
-      for(const error of auditHtml(html,{...site,checks}, {socialHash:release.files['brand/current/social.png']},catalog)){
+      for(const error of auditHtml(html,{...site,checks}, {socialHash:release.files['brand/current/social.png'],route},catalog)){
         if(!/http-equiv="refresh"/i.test(html))errors.push(`${route}: ${error}`);
       }
     }
@@ -39,6 +39,7 @@ if(dist){
   visit(dist);
   const required=inventory.sites.find(s=>s.id==='home').pages;
   for(const route of required)if(!routes.includes(route))errors.push(`registered route missing from build: ${route}`);
+  for(const [route,entry] of Object.entries(inventory.sites.find(s=>s.id==='home').socialExceptions||{}))if(!fs.existsSync(path.join(dist,new URL(entry.image).pathname)))errors.push(`social exception image missing from build: ${route}`);
   fs.writeFileSync(path.join(dist,'brand/routes.json'),JSON.stringify({schema:1,routes:routes.sort()},null,2)+'\n');
 }
 if(errors.length)throw Error(errors.join('\n'));

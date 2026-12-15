@@ -15,6 +15,8 @@ const manifest = JSON.parse(fs.readFileSync('public/brand/manifest.json', 'utf8'
 const SHARED_FIXED = 'https://kangdaejong.com/brand/current/social.png';
 const SHARED = `${SHARED_FIXED}?v=${manifest.files['social.png'].sha256.slice(0, 16)}`;
 const ALLOWED = new Set([SHARED, SHARED_FIXED]);
+// T-261215-214: sites.json 에 이유와 함께 등록한 쪽만 자기 그림을 공유 카드로 쓴다(등록 검사는 site-release contract).
+const OWN = JSON.parse(fs.readFileSync('public/brand/sites.json', 'utf8')).sites.find((s) => s.id === 'home').socialExceptions || {};
 const roots = ['dist', 'dist-protein'].filter((d) => fs.existsSync(d));
 if (!roots.includes('dist')) {
   console.error('dark/card verification failed: run npm run build first');
@@ -41,9 +43,11 @@ for (const root of roots) {
   for (const file of htmlFiles(root)) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.join(root, path.relative(root, file));
+    const own = OWN['/' + path.relative(root, file).split(path.sep).join('/').replace(/index\.html$/, '')];
+    const allowed = own ? new Set([own.image]) : ALLOWED; // 단백질 빌드(dist-protein)도 같은 public 을 복사한다
     const cards = ['og:image', 'twitter:image'].map((key) => [key, metaAny(html, key)]);
     for (const [key, values] of cards) {
-      if (values.length !== 1 || !ALLOWED.has(values[0])) errors.push(`${rel}: ${key}=${values.join(',') || '(없음)'}`);
+      if (values.length !== 1 || !allowed.has(values[0])) errors.push(`${rel}: ${key}=${values.join(',') || '(없음)'}`);
     }
     if (cards[0][1][0] !== cards[1][1][0]) errors.push(`${rel}: og:image ≠ twitter:image`);
     const tokensLinked = [...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => tag)

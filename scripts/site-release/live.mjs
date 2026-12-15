@@ -168,7 +168,7 @@ await pool([...pageSet],async([url,site])=>{
         if(actual!==product.files.icon.sha256)legacyErrors.push(`stale icon bytes ${name}`);
       }
     }
-    const errors=[...auditHtml(text,{...site,checks:productChecks}, {socialHash:release.files['brand/current/social.png']},pageCatalog),...legacyErrors];
+    const errors=[...auditHtml(text,{...site,checks:productChecks}, {socialHash:release.files['brand/current/social.png'],route},pageCatalog),...legacyErrors];
     results.push({url,status:errors.length?'failed':'passed',checks,errors});
   }catch(e){results.push({url,status:'unverified',errors:[e.message]});}
 });
