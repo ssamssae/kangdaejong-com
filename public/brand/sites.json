@@ -34,7 +34,8 @@
         "/apps/moyeoyo/",
         "/apps/halilyo/",
         "/apps/tongyeokyo/",
-        "/apps/malhaejwo/"
+        "/apps/malhaejwo/",
+        "/building/"
       ],
       "productPages": [
         "/",
@@ -47,7 +48,8 @@
         "/apps/memoyo/",
         "/apps/yakmukja/",
         "/products/",
-        "/now/"
+        "/now/",
+        "/building/"
       ],
       "deployments": [
         "cloudflare-pages:kangdaejong-com",
@@ -58,7 +60,14 @@
         "/logo/": "Retired service notice has a compact company link.",
         "/logo/privacy/": "Retired service policy notice uses the same compact company link.",
         "/logo/terms/": "Retired service policy notice uses the same compact company link.",
-        "/photo/": "Retired service notice has a compact company link."
+        "/photo/": "Retired service notice has a compact company link.",
+        "/building/": "T-261215-214 회사 건물 그림 쪽은 그림 안에 자기 메뉴가 있다. 회사 홈 링크는 꼬리말에 있다."
+      },
+      "socialExceptions": {
+        "/building/": {
+          "image": "https://kangdaejong.com/building/og.png",
+          "reason": "T-261215-214 SNS 에 올리는 건물 그림 쪽이라 링크 미리보기에도 건물 그림이 나온다."
+        }
       },
       "identityIconExceptions": {
         "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%233182f6'/%3E%3Cpath d='M7 6h10v2H7zm0 4h10v2H7zm0 4h6v2H7z' fill='white'/%3E%3C/svg%3E": "/alba/ 알바 급여 계산기(T-261124-032)는 원본 안드로이드 앱을 옮긴 무료 웹앱이라 회사 로고 대신 앱 자체 아이콘을 쓴다."

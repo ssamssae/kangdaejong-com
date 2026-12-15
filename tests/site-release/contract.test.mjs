@@ -41,6 +41,15 @@ test('old shared card query and missing shared stylesheet fail', () => {
   assert.match(auditHtml(html.replace('social.png','social.png?v=old'),site,{socialHash:'abcdef'},catalog).join(''),/social/);
   assert.match(auditHtml(html.replace('tokens.css','local.css'),site,{socialHash:'abcdef'},catalog).join(''),/tokens/);
 });
+test('a page may use its own share image only when registered with a reason', () => {
+  const image='https://kangdaejong.com/building/og.png', own=html.replace('https://kangdaejong.com/brand/current/social.png',image);
+  const listed={...site,socialExceptions:{'/building/':{image,reason:'building picture'}}};
+  assert.deepEqual(auditHtml(own,listed,{socialHash:'abcdef',route:'/building/'},catalog),[]);
+  assert.match(auditHtml(own,listed,{socialHash:'abcdef',route:'/other/'},catalog).join(''),/social/);
+  assert.match(auditHtml(own,site,{socialHash:'abcdef',route:'/building/'},catalog).join(''),/social/);
+  assert.match(auditHtml(html,listed,{socialHash:'abcdef',route:'/building/'},catalog).join(''),/social/);
+  for(const entry of [{image},{image:'https://kangdaejong.com/og.png',reason:'x'}])assert.match(auditInventory({sites:[{...site,socialExceptions:{'/building/':entry}}]},{targets:[]}).join(''),/social exception/);
+});
 test('unverified or failed pages never produce a complete report; Telegram is separate', () => {
   const report=summarize([{url:site.url,status:'passed'},{url:'https://missing.test',status:'unverified',errors:['HTTP 503']}]);
   assert.equal(report.complete,false); assert.equal(report.verified,1); assert.equal(report.targets,2);
