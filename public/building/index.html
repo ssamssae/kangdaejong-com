@@ -21,32 +21,31 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#231a16;--dim:#5d514b;--line:#e4dcd3;--tile:#f7f4ee;--sky1:#6fc3cd;--sky2:#d3eddc;--skyink:#12282c;--brick:#a94830;--brick2:#8a3723;--sun:#ffce3a;--far:#8fcfcb;--near:#5aa9a5;--link:#8f3a25} /* tokens:fixed */
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-h1,h2,.sign,.n{font-family:"Do Hyeon",Pretendard,sans-serif;font-weight:400;line-height:1.08;margin:0}
-h2{font-size:clamp(30px,4.6vw,46px)}p{margin:0}a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+h1,h2,.sign,.n{font-family:"Do Hyeon",Pretendard,sans-serif;font-weight:400;line-height:1.08;margin:0} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+h2{font-size:clamp(30px,4.6vw,46px)}p{margin:0}a{color:inherit} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-.band{padding-block:clamp(44px,6vw,80px)}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.band{padding-block:clamp(44px,6vw,80px)} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 #top{background:linear-gradient(var(--sky1),var(--sky2));color:var(--skyink);position:relative;overflow:hidden}
 #hills{position:absolute;inset:auto 0 0;width:100%;height:46%}
-nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:14px;position:relative}
-nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px}
-nav a:hover{text-decoration:underline}nav .logo{margin-right:auto}nav svg{width:36px;height:36px;border-radius:9px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative;padding-top:8px}
-.k{white-space:nowrap}.hero h1{font-size:clamp(36px,6vw,52px)}.lead{font-size:17px;margin-top:12px;max-width:34em}
-#who{background:var(--bg);color:var(--ink);border-radius:16px;padding:18px 20px;margin-top:18px;min-height:150px}
-#who b{font:400 25px/1.2 "Do Hyeon",Pretendard,sans-serif;display:block}#who i{font-style:normal;color:var(--dim);font-size:14px}#who p{margin-top:8px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:14px;position:relative} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+nav a:hover{text-decoration:underline}nav .logo{margin-right:auto}nav svg{width:36px;height:36px;border-radius:9px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative;padding-top:8px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.k{white-space:nowrap}.hero h1{font-size:clamp(36px,6vw,52px)}.lead{font-size:17px;margin-top:12px;max-width:34em} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#who{background:var(--bg);color:var(--ink);border-radius:16px;padding:18px 20px;margin-top:18px;min-height:150px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#who b{font:400 25px/1.2 "Do Hyeon",Pretendard,sans-serif;display:block}#who i{font-style:normal;color:var(--dim);font-size:14px}#who p{margin-top:8px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 .bld{align-self:end}
 .roof{display:flex;justify-content:center;align-items:end;height:74px;position:relative}
-.sign{background:var(--sun);color:#3a1c10;font-size:clamp(20px,3.4vw,30px);padding:10px 20px 8px;border-radius:8px 8px 0 0;box-shadow:inset 0 -5px #e0a91a}
+.sign{background:var(--sun);color:#3a1c10;font-size:clamp(20px,3.4vw,30px);padding:10px 20px 8px;border-radius:8px 8px 0 0;box-shadow:inset 0 -5px #e0a91a} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 .roof:before,.roof:after{content:"";position:absolute;bottom:0;background:var(--brick2)}
-.roof:before{left:7%;width:9%;height:44px;border-radius:4px 4px 0 0}.roof:after{right:9%;width:5%;height:58px;border-radius:4px 4px 0 0}
-.wall{background:var(--brick);background-image:repeating-linear-gradient(0deg,#0000 0 12px,#8a372366 12px 14px),repeating-linear-gradient(90deg,#0000 0 30px,#8a372344 30px 32px);padding:14px 14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:10px solid var(--brick2)}
-.wall button{font:inherit;color:#231a16;border:0;padding:0;border-radius:4px 4px 0 0;background:var(--w);display:flex;flex-direction:column;cursor:pointer;overflow:hidden;text-align:left;box-shadow:inset 0 7px 0 #0002}
-.wall button span{padding:13px 10px 0;font-weight:700;font-size:14px;line-height:1.3}
+.roof:before{left:7%;width:9%;height:44px;border-radius:4px 4px 0 0}.roof:after{right:9%;width:5%;height:58px;border-radius:4px 4px 0 0} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.wall{background:var(--brick);background-image:repeating-linear-gradient(0deg,#0000 0 12px,#8a372366 12px 14px),repeating-linear-gradient(90deg,#0000 0 30px,#8a372344 30px 32px);padding:14px 14px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:10px solid var(--brick2)} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.wall button{font:inherit;color:#231a16;border:0;padding:0;border-radius:4px 4px 0 0;background:var(--w);display:flex;flex-direction:column;cursor:pointer;overflow:hidden;text-align:left;box-shadow:inset 0 7px 0 #0002} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.wall button span{padding:13px 10px 0;font-weight:700;font-size:14px;line-height:1.3} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 .wall button svg{width:100%;height:auto;display:block;margin-top:auto}
 .wall button[aria-pressed=true]{outline:4px solid var(--sun);outline-offset:-1px}
 .wide{grid-column:span 2}
@@ -54,24 +53,24 @@ nav a:hover{text-decoration:underline}nav .logo{margin-right:auto}nav svg{width:
 .bob{animation:b 3.2s ease-in-out infinite;transform-box:fill-box}.bob:nth-of-type(2n){animation-delay:-1.4s}
 @keyframes b{50%{transform:translateY(2.5px)}}@media(prefers-reduced-motion:reduce){.bob{animation:none}html{scroll-behavior:auto}}
 @media(min-width:760px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.dev{grid-column:span 3}.half{grid-column:span 2}}
-@media(min-width:1040px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:44px}.txt{padding:26px 0 50px;align-self:center}}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
-.tools input{font:inherit;color:inherit;background:var(--tile);border:2px solid var(--line);border-radius:12px;height:46px;padding:0 14px;flex:1 1 220px;max-width:340px}
-.tools button{font:inherit;font-weight:600;color:inherit;background:none;border:2px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px;cursor:pointer}
+@media(min-width:1040px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:44px}.txt{padding:26px 0 50px;align-self:center}} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.tools input{font:inherit;color:inherit;background:var(--tile);border:2px solid var(--line);border-radius:12px;height:46px;padding:0 14px;flex:1 1 220px;max-width:340px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.tools button{font:inherit;font-weight:600;color:inherit;background:none;border:2px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px;cursor:pointer} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 .tools button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:#fff} /* tokens:fixed */
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
-#list a{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;background:var(--tile);border-radius:16px;padding:16px;text-decoration:none}
-#list a:hover strong{text-decoration:underline}#list img{width:60px;height:60px;border-radius:14px;display:block}
-#list strong{display:block;font-size:17px;line-height:1.3}#list span{display:block;font-size:15px;line-height:1.5;color:var(--dim);margin-top:4px}#list em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--link);margin-top:6px}
-#none{padding:26px 0;color:var(--dim)}
-#shut{background:var(--brick);color:#fff}#shut p.s{margin-top:12px;max-width:40em} /* tokens:fixed */
-.mon{display:grid;gap:30px;margin-top:30px}.mon h3{margin:0;display:flex;align-items:baseline;gap:10px;font-size:18px;border-bottom:3px solid var(--sun);padding-bottom:8px}.mon .n{font-size:58px;color:var(--sun)}
-.mon ul{list-style:none;margin:0;padding:0}.mon li{padding:10px 0;border-bottom:1px solid #ffffff3d;font-size:15px;line-height:1.5}.mon li b{display:block;font-size:16px} /* tokens:fixed */
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#list a{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;background:var(--tile);border-radius:16px;padding:16px;text-decoration:none} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#list a:hover strong{text-decoration:underline}#list img{width:60px;height:60px;border-radius:14px;display:block} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#list strong{display:block;font-size:17px;line-height:1.3}#list span{display:block;font-size:15px;line-height:1.5;color:var(--dim);margin-top:4px}#list em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--link);margin-top:6px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#none{padding:26px 0;color:var(--dim)} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#shut{background:var(--brick);color:#fff}#shut p.s{margin-top:12px;max-width:40em} /* tone:fixed: 건물 그림 쪽 자체 모양 · tokens:fixed: 그림 고유 색 */
+.mon{display:grid;gap:30px;margin-top:30px}.mon h3{margin:0;display:flex;align-items:baseline;gap:10px;font-size:18px;border-bottom:3px solid var(--sun);padding-bottom:8px}.mon .n{font-size:58px;color:var(--sun)} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.mon ul{list-style:none;margin:0;padding:0}.mon li{padding:10px 0;border-bottom:1px solid #ffffff3d;font-size:15px;line-height:1.5}.mon li b{display:block;font-size:16px} /* tone:fixed: 건물 그림 쪽 자체 모양 · tokens:fixed: 그림 고유 색 */
 @media(min-width:860px){.mon{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#goal{background:var(--sun);color:#3a1c10}#goal .in{display:grid;gap:26px}#goal p{font-size:18px;max-width:34em;margin-top:14px}
-#goal ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}#goal li{background:#fff6d6;border-radius:14px;padding:16px 18px;font-weight:600}
+#goal{background:var(--sun);color:#3a1c10}#goal .in{display:grid;gap:26px}#goal p{font-size:18px;max-width:34em;margin-top:14px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+#goal ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}#goal li{background:#fff6d6;border-radius:14px;padding:16px 18px;font-weight:600} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 @media(min-width:860px){#goal .in{grid-template-columns:1fr 1fr;align-items:center}}
-footer{padding-block:30px;font-size:15px;color:var(--dim)}footer .in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}footer a{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}footer p{flex:1 1 280px}
+footer{padding-block:30px;font-size:15px;color:var(--dim)}footer .in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}footer a{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}footer p{flex:1 1 280px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 </style></head><body>
 <header id="top">
 <svg id="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 150C160 60 300 70 430 140S720 30 900 90s220 40 300 10v200H0Z"/><path fill="var(--near)" d="M0 220c200-70 380-30 560-10s420-70 640-10v100H0Z"/></svg>
