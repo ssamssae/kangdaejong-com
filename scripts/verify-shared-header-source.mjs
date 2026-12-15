@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 
 const source = readFileSync(new URL("../public/mb-components.js", import.meta.url), "utf8");
 const checks = [
+  // T-261215-219: 머리말 로고 모서리는 회사 건물 아티팩트 로고처럼 둥글다(대종님 「끝에를 약간 동그랗게」).
+  ["brand logo keeps rounded corners", /\.brand img \{[^}]*border-radius:25%;/.test(source)],
   ["brand keeps the company-home destination", /const BRAND_HREF = 'https:\/\/kangdaejong\.com\/';/.test(source)],
   // T-261208-062 U4: 머리 메뉴 = 제품(/products/) · 지금까지(/now/) · 회사(/organization/) · 기록(/work/) 순서. T-261213-061: 끝에 공지(/notice/). 제품 갈래는 /products/ 앵커로 간다.
   ["primary navigation is products, so far, company, notes and notices", (() => { const head = source.slice(source.indexOf("const NAV_PRIMARY"), source.indexOf("const NAV_GROUPS")); const order = ["key: 'products', label: '제품', href: 'https://kangdaejong.com/products/'", "key: 'now', label: '지금까지', href: 'https://kangdaejong.com/now/'", "key: 'organization', label: '회사', href: 'https://kangdaejong.com/organization/'", "key: 'workshop', label: '기록', href: 'https://kangdaejong.com/work/'", "key: 'notice', label: '공지', href: 'https://kangdaejong.com/notice/'"].map((item) => head.indexOf(item)); return order.every((at) => at >= 0) && order.every((at, i) => i === 0 || at > order[i - 1]); })() && ["miniapps", "apps", "web-tools", "open-tools"].every((anchor) => source.includes(`https://kangdaejong.com/products/#${anchor}'`))],
