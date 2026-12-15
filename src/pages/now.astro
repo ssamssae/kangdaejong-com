@@ -14,7 +14,7 @@ const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "
       <p class="eyebrow">{nowHead.eyebrow}</p>
       <h1 id="now-page-title">{nowHead.title}</h1>
       <p class="lead">{nowHead.lead}</p>
-      <p class="as-of">숫자·목록 {built} 기준(제품 목록에서 자동) · 매출·글 {nowHead.asOf}</p>
+      <p class="as-of"><span>숫자·목록</span> <time>{built}</time> <span>기준(제품 목록에서 자동) · 매출·글 {nowHead.asOf}</span></p>
     </section>
 
     <section class="stats" aria-label="숫자 한눈">
