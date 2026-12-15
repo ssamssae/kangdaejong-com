@@ -421,6 +421,15 @@
       "deployments": []
     },
     {
+      "id": "meetings-private",
+      "url": "https://meetings.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Owner-only page behind Cloudflare Access (login required), not a public corporate website (T-261215-079).",
+      "deployments": [
+        "cloudflare-worker:agent-meetings-private"
+      ]
+    },
+    {
       "id": "jarvis",
       "url": "https://jarvis.kangdaejong.com/",
       "mode": "exception",
