@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#231a16;--dim:#5d514b;--line:#e4dcd3;--tile:#f7f4ee;--sky1:#6fc3cd;--sky2:#d3eddc;--skyink:#12282c;--brick:#a94830;--brick2:#8a3723;--sun:#ffce3a;--far:#8fcfcb;--near:#5aa9a5;--link:#8f3a25}
+:root{color-scheme:light;--bg:#fff;--ink:#231a16;--dim:#5d514b;--line:#e4dcd3;--tile:#f7f4ee;--sky1:#6fc3cd;--sky2:#d3eddc;--skyink:#12282c;--brick:#a94830;--brick2:#8a3723;--sun:#ffce3a;--far:#8fcfcb;--near:#5aa9a5;--link:#8f3a25} /* tokens:fixed */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
@@ -58,15 +58,15 @@ nav a:hover{text-decoration:underline}nav .logo{margin-right:auto}nav svg{width:
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
 .tools input{font:inherit;color:inherit;background:var(--tile);border:2px solid var(--line);border-radius:12px;height:46px;padding:0 14px;flex:1 1 220px;max-width:340px}
 .tools button{font:inherit;font-weight:600;color:inherit;background:none;border:2px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px;cursor:pointer}
-.tools button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:#fff}
+.tools button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:#fff} /* tokens:fixed */
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
 #list a{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;background:var(--tile);border-radius:16px;padding:16px;text-decoration:none}
 #list a:hover strong{text-decoration:underline}#list img{width:60px;height:60px;border-radius:14px;display:block}
 #list strong{display:block;font-size:17px;line-height:1.3}#list span{display:block;font-size:15px;line-height:1.5;color:var(--dim);margin-top:4px}#list em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--link);margin-top:6px}
 #none{padding:26px 0;color:var(--dim)}
-#shut{background:var(--brick);color:#fff}#shut p.s{margin-top:12px;max-width:40em}
+#shut{background:var(--brick);color:#fff}#shut p.s{margin-top:12px;max-width:40em} /* tokens:fixed */
 .mon{display:grid;gap:30px;margin-top:30px}.mon h3{margin:0;display:flex;align-items:baseline;gap:10px;font-size:18px;border-bottom:3px solid var(--sun);padding-bottom:8px}.mon .n{font-size:58px;color:var(--sun)}
-.mon ul{list-style:none;margin:0;padding:0}.mon li{padding:10px 0;border-bottom:1px solid #ffffff3d;font-size:15px;line-height:1.5}.mon li b{display:block;font-size:16px}
+.mon ul{list-style:none;margin:0;padding:0}.mon li{padding:10px 0;border-bottom:1px solid #ffffff3d;font-size:15px;line-height:1.5}.mon li b{display:block;font-size:16px} /* tokens:fixed */
 @media(min-width:860px){.mon{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #goal{background:var(--sun);color:#3a1c10}#goal .in{display:grid;gap:26px}#goal p{font-size:18px;max-width:34em;margin-top:14px}
 #goal ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}#goal li{background:#fff6d6;border-radius:14px;padding:16px 18px;font-weight:600}
@@ -90,19 +90,19 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 const eyes=(y=0,c='#231a16')=>`<circle cx="-6" cy="${y}" r="2.2" fill="${c}"/><circle cx="6" cy="${y}" r="2.2" fill="${c}"/>`;
 const H={
 man:`<circle r="16" fill="#f2c29b"/><path d="M-17-1C-18-22 18-22 17-1 12-9 4-10-4-9-10-8-14-6-17-1Z" fill="#2b211d"/>${eyes(2)}<path d="M-4 8q4 3 8 0" stroke="#8a4a32" stroke-width="2" fill="none" stroke-linecap="round"/>`,
-volcano:`<path d="M-21 16-9-14H9L21 16Z" fill="#6d4a3e"/><path d="M-9-14H9l4 10-5 5-4-5-5 8-5-7-5 2Z" fill="#ff6b35"/><circle cx="-3" cy="-21" r="4" fill="#f3e9dc"/><circle cx="5" cy="-26" r="5" fill="#f3e9dc"/>${eyes(8,'#fff')}`,
+volcano:`<path d="M-21 16-9-14H9L21 16Z" fill="#6d4a3e"/><path d="M-9-14H9l4 10-5 5-4-5-5 8-5-7-5 2Z" fill="#ff6b35"/><circle cx="-3" cy="-21" r="4" fill="#f3e9dc"/><circle cx="5" cy="-26" r="5" fill="#f3e9dc"/>${eyes(8,'#fff')}`, /* tokens:fixed */
 mochi:`<path d="M-19 14C-24-10-10-17 0-17S24-10 19 14Z" fill="#fffaf2"/><circle cx="-11" cy="6" r="3.5" fill="#ffb3b3"/><circle cx="11" cy="6" r="3.5" fill="#ffb3b3"/>${eyes(0)}`,
-book:`<path d="M0-12C-8-18-18-17-22-14V13c6-3 15-3 22 2 7-5 16-5 22-2v-27c-4-3-14-4-22 2Z" fill="#fff"/><path d="M0-12v27" stroke="#3c6ea8" stroke-width="3"/><circle cx="-10" cy="-1" r="2.2"/><circle cx="10" cy="-1" r="2.2"/>`,
-owl:`<path d="M-18-18-8-13H8l10-5v20c0 10-8 15-18 15S-18 12-18 2Z" fill="#8c6a4a"/><circle cx="-7" cy="-2" r="7" fill="#fff"/><circle cx="7" cy="-2" r="7" fill="#fff"/><circle cx="-6" cy="-2" r="3"/><circle cx="6" cy="-2" r="3"/><path d="M-3 4h6L0 10Z" fill="#f2a21b"/>`,
-cloud:`<path d="M-17 14a10 10 0 0 1-2-19 12 12 0 0 1 20-8A11 11 0 0 1 19-3a9 9 0 0 1-2 17Z" fill="#fff"/><path d="M3-30-5-17h6l-3 10L9-21H3Z" fill="#f2b705"/>${eyes(2)}`,
+book:`<path d="M0-12C-8-18-18-17-22-14V13c6-3 15-3 22 2 7-5 16-5 22-2v-27c-4-3-14-4-22 2Z" fill="#fff"/><path d="M0-12v27" stroke="#3c6ea8" stroke-width="3"/><circle cx="-10" cy="-1" r="2.2"/><circle cx="10" cy="-1" r="2.2"/>`, /* tokens:fixed */
+owl:`<path d="M-18-18-8-13H8l10-5v20c0 10-8 15-18 15S-18 12-18 2Z" fill="#8c6a4a"/><circle cx="-7" cy="-2" r="7" fill="#fff"/><circle cx="7" cy="-2" r="7" fill="#fff"/><circle cx="-6" cy="-2" r="3"/><circle cx="6" cy="-2" r="3"/><path d="M-3 4h6L0 10Z" fill="#f2a21b"/>`, /* tokens:fixed */
+cloud:`<path d="M-17 14a10 10 0 0 1-2-19 12 12 0 0 1 20-8A11 11 0 0 1 19-3a9 9 0 0 1-2 17Z" fill="#fff"/><path d="M3-30-5-17h6l-3 10L9-21H3Z" fill="#f2b705"/>${eyes(2)}`, /* tokens:fixed */
 sun:`<g stroke="#f08a1d" stroke-width="4" stroke-linecap="round"><path d="M0-24v4M0 20v4M-24 0h4M20 0h4M-17-17l3 3M14 14l3 3M17-17l-3 3M-14 14l-3 3"/></g><circle r="15" fill="#ffc531"/>${eyes(-1)}<path d="M-4 6q4 4 8 0" stroke="#8a4a12" stroke-width="2" fill="none"/>`,
-arrow:`<path d="M-13-20 17-1 3 3-4 17Z" fill="#231a16" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="-4" cy="-4" r="2" fill="#fff"/><circle cx="3" cy="-2" r="2" fill="#fff"/>`,
+arrow:`<path d="M-13-20 17-1 3 3-4 17Z" fill="#231a16" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="-4" cy="-4" r="2" fill="#fff"/><circle cx="3" cy="-2" r="2" fill="#fff"/>`, /* tokens:fixed */
 pencil:`<path d="M-11 16V-8L0-25 11-8v24Z" fill="#f7b733"/><path d="M-11-8 0-25 11-8Z" fill="#f6dfc0"/><path d="M-4-19 0-25l4 6Z" fill="#231a16"/>${eyes(2)}`,
-berry:`<path d="M0 18C-14 12-20-2-15-10S15-18 15-10 14 12 0 18Z" fill="#e2394b"/><path d="M-12-11 0-7l12-4L5-15 0-21l-5 6Z" fill="#3f8f4f"/>${eyes(0,'#fff')}<path d="M-18 0a18 18 0 0 1 36 0" fill="none" stroke="#231a16" stroke-width="3"/><rect x="-21" y="-2" width="6" height="10" rx="3"/><rect x="15" y="-2" width="6" height="10" rx="3"/>`,
+berry:`<path d="M0 18C-14 12-20-2-15-10S15-18 15-10 14 12 0 18Z" fill="#e2394b"/><path d="M-12-11 0-7l12-4L5-15 0-21l-5 6Z" fill="#3f8f4f"/>${eyes(0,'#fff')}<path d="M-18 0a18 18 0 0 1 36 0" fill="none" stroke="#231a16" stroke-width="3"/><rect x="-21" y="-2" width="6" height="10" rx="3"/><rect x="15" y="-2" width="6" height="10" rx="3"/>`, /* tokens:fixed */
 bot:`<path d="M0-14v-9" stroke="#4d6a63" stroke-width="3"/><path d="M0-22c2-6 9-6 11-5-1 5-6 8-11 5Z" fill="#5cb46b"/><rect x="-16" y="-14" width="32" height="27" rx="6" fill="#b9d3cb"/><rect x="-11" y="-7" width="22" height="12" rx="4" fill="#2d4a44"/><circle cx="-5" cy="-1" r="2.2" fill="#9ff2c0"/><circle cx="5" cy="-1" r="2.2" fill="#9ff2c0"/>`};
 const desk=(h,x,c)=>`<g transform="translate(${x} 0)"><g class="bob"><path d="M-20 96c0-20 8-27 20-27s20 7 20 27Z" fill="${c}"/><g transform="translate(0 50)">${H[h]}</g></g><rect x="-38" y="88" width="76" height="7" rx="2" fill="#7b4a2c"/><path d="M-33 95v25M33 95v25" stroke="#5c351e" stroke-width="5"/><path d="M12 88 17 68h22l-5 20Z" fill="#39434a"/></g>`;
-const frame=(x,y,w,h,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#5c351e" stroke-width="3"/>${s}`;
-const win=(x)=>`<rect x="${x}" y="14" width="46" height="36" rx="3" fill="#9adbe0" stroke="#fff" stroke-width="4"/><path d="M${x+23} 14v36" stroke="#fff" stroke-width="3"/>`;
+const frame=(x,y,w,h,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#5c351e" stroke-width="3"/>${s}`; /* tokens:fixed */
+const win=(x)=>`<rect x="${x}" y="14" width="46" height="36" rx="3" fill="#9adbe0" stroke="#fff" stroke-width="4"/><path d="M${x+23} 14v36" stroke="#fff" stroke-width="3"/>`; /* tokens:fixed */
 const plant=x=>`<path d="M${x} 104c-14-12-12-26-6-32 4 8 6 14 6 22 2-12 8-18 14-20 2 12-4 24-14 30Z" fill="#3f8f5a"/><path d="M${x-9} 102h18l-3 18h-12Z" fill="#d9774f"/>`;
 const shelf=x=>`<path d="M${x} 24h52M${x} 50h52" stroke="#7b4a2c" stroke-width="5"/><path d="M${x+6} 22V8M${x+14} 22V5M${x+22} 22V10M${x+34} 48V32M${x+43} 48V35" stroke="#a94830" stroke-width="6"/><path d="M${x+30} 22V7M${x+10} 48V33M${x+18} 48V30" stroke="#2f7f86" stroke-width="6"/>`;
 const ROOM=[
