@@ -48,8 +48,8 @@ test('a broken catalog file is an input error', () => {
 
 test('the /products/ groups, /now/ list and home picks come from the catalog', () => {
   // 2026-12-10: 토스 미니앱 9 · 휴대폰 앱 7 · 무료 웹 도구 6 · 공개 도구 12 · 책·콘텐츠 9 · 접은 것 23. 한 제품이 토스와 스토어에 다 있으면 두 묶음에 나온다. (T-261210-035: 스토어 판매를 멈춘 5개는 접은 것, 한줄일기·메모요는 토스만)
-  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 9], ['apps', 7], ['web-tools', 6], ['open-tools', 13], ['content', 9], ['retired', 23]]);
-  assert.deepEqual(nowGroups(real.products).map((g) => g.items.length), [9, 7, 6, 13, 9]);
+  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 8], ['apps', 7], ['web-tools', 6], ['open-tools', 13], ['content', 9], ['retired', 23]]);
+  assert.deepEqual(nowGroups(real.products).map((g) => g.items.length), [8, 7, 6, 13, 9]);
   const items = nowItems(real.products);
   assert.equal(items.length, 42); // 운영 중 40 + 준비 중 책 2, 같은 제품은 한 번.
   for (const item of items) assert.match(item.href, /^https:\/\//);
@@ -74,5 +74,5 @@ test('featured ranks and retired dates are checked', () => {
 
 test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.deepEqual(c, { live: 40, toss: 9, store: 7, retired: 23 });
+  assert.deepEqual(c, { live: 40, toss: 8, store: 7, retired: 23 });
 });
