@@ -457,6 +457,47 @@
       ]
     },
     {
+      "id": "voice-mask",
+      "name": "목소리 변조",
+      "kind": "tool",
+      "status": "live",
+      "order": 12,
+      "primary": "release",
+      "oneLine": "말하는 동안 목소리를 낮게·높게 바꿔요. 게임 음성 채팅이나 통화에서 써요.",
+      "platforms": [
+        "mac",
+        "windows"
+      ],
+      "price": "무료",
+      "account": "불필요",
+      "links": {
+        "release": "https://github.com/ssamssae/voice-mask/releases/latest"
+      },
+      "facts": {
+        "price": "무료",
+        "platform": "macOS 13+ · Windows 10/11 x64",
+        "account": "불필요",
+        "source": "https://github.com/ssamssae/voice-mask#readme",
+        "checkedAt": "2026-12-17"
+      },
+      "repo": "https://github.com/ssamssae/voice-mask",
+      "source": "https://kangdaejong.com/product-icons/voice-mask-4ea6b4ed-1024.png",
+      "sourceSha256": "4ea6b4ed7767b645d8f7f12165b41c7e3f676841babf683a9ad29103f86b75cf",
+      "sourceNote": "대종님 2026-12-16 23:3x KST 텔레그램 「목소리변조 맥판도 같이 올리기 가능? … 윈도우 맥용 둘다 만들어서 둘다 올리고싶어 짝 맞게」(T-261216-140). 글자·바탕 = 앱 실제 아이콘과 같음(voice-mask mac/scripts/make-icon.swift: 흰 굵은 「목」·파랑 #3182F6). 한 글자 아이콘 표준 도구(claude-skills app-icon letter_icon.py make)로 그림, 글자 크기 = 한 변의 58.9%(검사 통과). 1024 PNG = 이 저장소 public/product-icons(생성 = 아테나 ~/icon-forge/T-261216-140/voice-mask). WebP = 같은 도구의 96·192 출력.",
+      "files": {
+        "icon": {
+          "source": "/product-icons/voice-mask-4ea6b4ed-96.webp",
+          "sha256": "c0b5f42f4eb7012c9127e60769b7fe402f599dc41acafa3fa7a7e7d8fac9f128"
+        },
+        "icon2x": {
+          "source": "/product-icons/voice-mask-4ea6b4ed-192.webp",
+          "sha256": "4853e3eac8cae31e7110e643a49afd5837589cf2202f9d06e3903cb2d8c18f1f"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/voice-mask.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/voice-mask@2x.webp"
+    },
+    {
       "id": "jarvis",
       "name": "자비스",
       "kind": "tool",
