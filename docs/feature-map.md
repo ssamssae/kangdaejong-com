@@ -422,3 +422,13 @@
 - 자리: `/products/` 「공개 도구」 입타 다음 줄, `/now/`. 정본 = `catalog.json` `voice-mask`(아이콘 「목」 #3182F6 = 앱 아이콘과 같은 글자·색).
 - 「받기」 = https://github.com/ssamssae/voice-mask/releases/latest (윈도 exe · 맥 dmg).
 - 확인: `/products/` 에서 「목소리 변조」 줄에 `Mac · Windows` 가 보이고 「받기」가 릴리스로 간다.
+
+## 토스 계산기 10개와 바닥글 해 — T-261217-015
+
+- 사전 조건: 로그인 없음. 로컬은 `npm run build` 뒤 빌드 결과를 연다.
+- 진입점: `/products/#miniapps`. 정본 = `public/brand/products/catalog.json` 의 `dallyeok-toss` · `nalja-toss` · `manai-toss` · `geuljasu-toss` · `peosenteu-toss` · `jeokgeum-toss` · `daechuliza-toss` · `pyeongsu-toss` · `hakjeom-toss` · `sireop-toss`.
+- 조작: 제품 쪽에서 이름과 그림을 보고 「토스에서 열기」를 누른다. 바닥글은 모든 공용 쪽 맨 아래다.
+- 기대 결과: 열 줄이 이름·그림과 함께 보이고, 단추는 `https://tossminiapp.com/d/` 해당 주소로 간다. 바닥글 저작권은 `© 마이너스베타스튜디오. All rights reserved.` 라서 해가 없다. 통신판매업 신고번호의 2026 은 그대로다.
+- 검증: `npm run build`, `node scripts/verify-catalog.mjs`, `npm run verify:i18n-coverage`, `node --test tests/check-catalog-toss-live.test.mjs`, `node --test tests/site-release/catalog.test.mjs`. 화면 사진은 `~/reports/T-261217-015/shots/`.
+- 재발 방지: `scripts/check-catalog-toss-live.mjs` 는 네트워크를 부르지 않는다. 200 이고 우리 이름인데 목록에 없으면 한 줄씩 적고 종료 1. `npm run build` 에는 넣지 않는다.
+- 공개 배포: 머지 뒤 아테나. 이 PR 은 no-auto-merge.

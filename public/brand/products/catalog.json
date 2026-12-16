@@ -1253,6 +1253,316 @@
       }
     },
     {
+      "id": "dallyeok-toss",
+      "name": "2027 달력",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 71,
+      "primary": "toss",
+      "oneLine": "연차를 붙이면 며칠을 쉬는지 봐요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/dallyeok"
+      },
+      "icon": "https://kangdaejong.com/brand/products/dallyeok-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/dallyeok-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/dallyeok-toss-a1b81e3b-1024.png",
+      "sourceSha256": "a1b81e3b9b69fcc943db1b399321bcea7a43dc187ecb2ae62c5468f8f3c8f6b1",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「달」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/dallyeok-toss-a1b81e3b-96.webp",
+          "sha256": "f6e04e73ad557c2901206bb4807cd8bf4b4e4d7a3afb1584d55774633c3da63c"
+        },
+        "icon2x": {
+          "source": "/product-icons/dallyeok-toss-a1b81e3b-192.webp",
+          "sha256": "11bea187617352cdec29ecb68fbb238abe92f785a57ed9622991ebf47288ff34"
+        }
+      }
+    },
+    {
+      "id": "nalja-toss",
+      "name": "날짜 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 72,
+      "primary": "toss",
+      "oneLine": "디데이와 기간, 며칠 뒤를 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/nalja"
+      },
+      "icon": "https://kangdaejong.com/brand/products/nalja-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/nalja-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/nalja-toss-fd0f82fb-1024.png",
+      "sourceSha256": "fd0f82fbb1b427c6a53a2c818c7023cb0fb6457b730ce135f132ef611d2568e8",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「날」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/nalja-toss-fd0f82fb-96.webp",
+          "sha256": "8213525152bcb0b995641e74c63021db28ad57f760e9602d8789f56dcafa5624"
+        },
+        "icon2x": {
+          "source": "/product-icons/nalja-toss-fd0f82fb-192.webp",
+          "sha256": "628737aa387e3db4edccc589c6af3fd26ce9fd42aa5eba195bfb926a64874627"
+        }
+      }
+    },
+    {
+      "id": "manai-toss",
+      "name": "만 나이 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 73,
+      "primary": "toss",
+      "oneLine": "생년월일을 넣으면 오늘 기준 만 나이를 바로 알려 드려요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/manai"
+      },
+      "icon": "https://kangdaejong.com/brand/products/manai-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/manai-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/manai-toss-07165c19-1024.png",
+      "sourceSha256": "07165c1960ab647c623b84c23e6e4f521b33fcc9c987692ad482c9744145ac4b",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「만」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/manai-toss-07165c19-96.webp",
+          "sha256": "15103ee298903f92bfd027510cdf2ae4e9e7281d91d333a18b6fd742a64a6243"
+        },
+        "icon2x": {
+          "source": "/product-icons/manai-toss-07165c19-192.webp",
+          "sha256": "b493a72854da10478bdf14bd2600590008e5805b2449e5847904e6daaec5f7b4"
+        }
+      }
+    },
+    {
+      "id": "geuljasu-toss",
+      "name": "글자 수 세기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 74,
+      "primary": "toss",
+      "oneLine": "공백 포함과 제외로 글자 수를 세요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/geuljasu-count"
+      },
+      "icon": "https://kangdaejong.com/brand/products/geuljasu-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/geuljasu-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/geuljasu-toss-6fb02c8e-1024.png",
+      "sourceSha256": "6fb02c8e9412fef51db4f82dea0e1d54b0c87db2514fa5df2d2225edd9b15260",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「글」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/geuljasu-toss-6fb02c8e-96.webp",
+          "sha256": "dbb56bd078d8581ac0228ab3a0c8858cf9a6e9b622f392656faf7747d25bced2"
+        },
+        "icon2x": {
+          "source": "/product-icons/geuljasu-toss-6fb02c8e-192.webp",
+          "sha256": "ecf7f5fb0dfad266c9dc4b344aa49de399fc249d598331246f30217b5c10f533"
+        }
+      }
+    },
+    {
+      "id": "peosenteu-toss",
+      "name": "퍼센트 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 75,
+      "primary": "toss",
+      "oneLine": "숫자를 넣으면 바로 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/peosenteu"
+      },
+      "icon": "https://kangdaejong.com/brand/products/peosenteu-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/peosenteu-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/peosenteu-toss-3dbfd9ba-1024.png",
+      "sourceSha256": "3dbfd9ba8437ae2340ae90363f92d2d5c2cf162f871b25d2627638cf4446e0df",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「퍼」를 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/peosenteu-toss-3dbfd9ba-96.webp",
+          "sha256": "6dd23d8f7b952efea41447aae5d62a725bba9c840df46eaea34834e88c0a54b2"
+        },
+        "icon2x": {
+          "source": "/product-icons/peosenteu-toss-3dbfd9ba-192.webp",
+          "sha256": "92b0b1824d82adbc10e84d55b4b7ee5e4254b2f95bcad91362602f6bc35b39ef"
+        }
+      }
+    },
+    {
+      "id": "jeokgeum-toss",
+      "name": "적금 이자 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 76,
+      "primary": "toss",
+      "oneLine": "적금과 정기예금의 세후 받는 돈을 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/jeokgeum"
+      },
+      "icon": "https://kangdaejong.com/brand/products/jeokgeum-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/jeokgeum-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/jeokgeum-toss-1238584f-1024.png",
+      "sourceSha256": "1238584f12b3eaa5c440fe8421eea20da27b9ff4b6d1644a9493d7f8283b940e",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「적」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/jeokgeum-toss-1238584f-96.webp",
+          "sha256": "8faceded03e65103db9c25ef7d1df1531432601b285c9f6ad3155e27a9ccbb24"
+        },
+        "icon2x": {
+          "source": "/product-icons/jeokgeum-toss-1238584f-192.webp",
+          "sha256": "3261b5c5e9b8835a220a44a26cf6265b71a058e7d2be05e2789a01929846c002"
+        }
+      }
+    },
+    {
+      "id": "daechuliza-toss",
+      "name": "대출 상환 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 77,
+      "primary": "toss",
+      "oneLine": "총 상환액과 총 이자를 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/daechuliza"
+      },
+      "icon": "https://kangdaejong.com/brand/products/daechuliza-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/daechuliza-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/daechuliza-toss-b7378021-1024.png",
+      "sourceSha256": "b7378021a3ec7d6a8ab2df1821a6e9ccb524104fa694b8e77cf5db04f81126ad",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「대」를 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/daechuliza-toss-b7378021-96.webp",
+          "sha256": "ca37e96f5245bba65e5d62ba15c12c84fae6e013a58ffec92ed1517dd63838e1"
+        },
+        "icon2x": {
+          "source": "/product-icons/daechuliza-toss-b7378021-192.webp",
+          "sha256": "b1c89c17cf7bc6c635dd5589d5fb09e056f80fab4a89ee9b16ec9daf6149b92f"
+        }
+      }
+    },
+    {
+      "id": "pyeongsu-toss",
+      "name": "평수 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 78,
+      "primary": "toss",
+      "oneLine": "평과 ㎡를 바꿔 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/pyeongsu-calc"
+      },
+      "icon": "https://kangdaejong.com/brand/products/pyeongsu-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/pyeongsu-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/pyeongsu-toss-46a9c28a-1024.png",
+      "sourceSha256": "46a9c28acb5a1d08e1abb42c7f859da3c63dbc418451fab5ff060c5dc962a593",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「평」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/pyeongsu-toss-46a9c28a-96.webp",
+          "sha256": "9a68e2a79f8d1635c494fbb83749dcd471b98e57c1d5c262651d7a1f3e1a0f59"
+        },
+        "icon2x": {
+          "source": "/product-icons/pyeongsu-toss-46a9c28a-192.webp",
+          "sha256": "d9db9a8a6d5fab51441cb116069e9e8d404e39803f5fdd3c85c91bc3c4cd5774"
+        }
+      }
+    },
+    {
+      "id": "hakjeom-toss",
+      "name": "학점 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 79,
+      "primary": "toss",
+      "oneLine": "이번 학기 평점과 누적 평점을 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/hakjeom-calc"
+      },
+      "icon": "https://kangdaejong.com/brand/products/hakjeom-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/hakjeom-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/hakjeom-toss-6d3b0460-1024.png",
+      "sourceSha256": "6d3b046035486b1cce2f805a5cd7d580ba4a4a00c521187139c2383117bcea4a",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「학」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/hakjeom-toss-6d3b0460-96.webp",
+          "sha256": "eaa283d7e3f052a896116f3d49955c83514cde0ec10ba002d4d28da3179db4df"
+        },
+        "icon2x": {
+          "source": "/product-icons/hakjeom-toss-6d3b0460-192.webp",
+          "sha256": "f5cb7453e2bcfb202379820cc76491ae0edafd5861d413fe635944e8b9e5e677"
+        }
+      }
+    },
+    {
+      "id": "sireop-toss",
+      "name": "실업급여 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "order": 80,
+      "primary": "toss",
+      "oneLine": "하루 받는 돈과 받는 날수를 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/sireop"
+      },
+      "icon": "https://kangdaejong.com/brand/products/sireop-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/sireop-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/sireop-toss-48041039-1024.png",
+      "sourceSha256": "48041039e9f5d30d4822994632e0b0c6cd978b972f401b981d327df5dc6f6b17",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「실」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/sireop-toss-48041039-96.webp",
+          "sha256": "ffe3485903a00883c5284ad9dd330ad98091305a7619bfdda1a808ad75c00d77"
+        },
+        "icon2x": {
+          "source": "/product-icons/sireop-toss-48041039-192.webp",
+          "sha256": "2f8c6f338a7238afd0e8cbd8464ff56f58f5e3859da5f74d95d47dcc28ba51c2"
+        }
+      }
+    },
+    {
       "id": "yeonmal",
       "name": "연말정산 미리 계산기 2026",
       "kind": "web",
