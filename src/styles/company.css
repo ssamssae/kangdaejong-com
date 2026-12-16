@@ -77,24 +77,23 @@
 .simple-home .feat-card .p-actions{margin-bottom:var(--tone-space-2)}
 .simple-home .feat-card .p-actions{margin-top:0}
 .simple-home .p-more-btn{margin-top:var(--tone-space-3)}
-/* 회사 노래(T-261216-125). 대종님 12/16 「반응형 화면으로 채우면 안되냐 · 작아졋다가 커졌다가」:
-   무대(.song-stage)는 본문 폭을 넘어 화면 폭을 꽉 채운다. 영상은 한 화면에 다 보이는 크기까지만 커지고(머리말 높이를 뺀 나머지 × 16:9), 낮고 넓은 화면에서 남는 양옆은 극장처럼 어두운 바탕이다.
-   스크롤하면 작게 들어와 꽉 찬 크기로 커지고, 지나가면 다시 작아진다. 이 움직임을 모르는 브라우저와 「동작 줄이기」 설정에서는 처음부터 꽉 찬 크기다. */
-body.simple-home{overflow-x:clip} /* 100vw 에는 스크롤 막대 폭이 들어가서, 그만큼 옆으로 밀리지 않게 자른다. */
+/* 회사 노래(T-261216-125·T-261216-134). 본문 폭 안에 둔다 — 화면 폭을 꽉 채운 첫 판은 큰 모니터에서 화면을 다 덮었다(대종님 12/16 「너무크다 … 상식적으로 바꿔줘」).
+   휴대폰은 글 아래 영상, 760px 이상은 글 왼쪽·영상 오른쪽. 크게 보고 싶으면 재생기의 전체 화면 단추를 쓴다.
+   스크롤하면 조금 작게 들어와 제 크기로 커지고, 지나가면 다시 작아진다(「작아졋다가 커졌다가」). 이 움직임을 모르는 브라우저와 「동작 줄이기」 설정에서는 늘 제 크기다. */
+.simple-home .song{display:grid;gap:var(--tone-space-4)}
 .simple-home .song .section-title{gap:var(--tone-space-1)}
 .simple-home .song-copy>p{margin-top:var(--tone-space-1);color:var(--fg-dim);word-break:keep-all}
-.simple-home .song-stage{display:grid;justify-items:center;width:100vw;margin:var(--tone-space-4) calc(50% - 50vw) 0;overflow:hidden;background:var(--fg)}
-.simple-home .song-player{display:block;width:min(100%,calc((100svh - var(--mb-header-block,var(--tone-header-height))) * 16 / 9));aspect-ratio:16/9;border:0}
+.simple-home .song-player{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--tone-radius-card);background:var(--bg-elev2)}
 @supports (animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
-    .simple-home .song-stage{animation:song-grow linear both;animation-timeline:view(block 0px)} /* 0px: 안 적으면 scroll-padding(머리말 높이)만큼 어긋나 끝까지 안 커진다. */
+    .simple-home .song-player{animation:song-grow linear both;animation-timeline:view(block 0px)} /* 0px: 안 적으면 scroll-padding(머리말 높이)만큼 어긋난다. */
   }
 }
 @keyframes song-grow{
-  entry 0%{transform:scale(.6);border-radius:var(--tone-radius-sheet)}
-  entry 80%{transform:scale(1);border-radius:0}
-  exit 20%{transform:scale(1);border-radius:0}
-  exit 100%{transform:scale(.6);border-radius:var(--tone-radius-sheet)}
+  entry 0%{transform:scale(.85)}
+  entry 100%{transform:scale(1)}
+  exit 0%{transform:scale(1)}
+  exit 100%{transform:scale(.85)}
 }
 
 /* 앱 지원 한 틀(Linear Help 「줄 단추」 목록). */
@@ -121,5 +120,6 @@ body.simple-home{overflow-x:clip} /* 100vw 에는 스크롤 막대 폭이 들어
   .simple-home .p-list,.simple-home .feat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .simple-home .crossroads{grid-template-columns:repeat(4,minmax(0,1fr))}
   .simple-home .feat-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .simple-home .song{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
 }
 @media(prefers-reduced-motion:reduce){.simple-home .chip-nav a{transition:none}}
