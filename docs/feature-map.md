@@ -432,3 +432,10 @@
 - 검증: `npm run build`, `node scripts/verify-catalog.mjs`, `npm run verify:i18n-coverage`, `node --test tests/check-catalog-toss-live.test.mjs`, `node --test tests/site-release/catalog.test.mjs`. 화면 사진은 `~/reports/T-261217-015/shots/`.
 - 재발 방지: `scripts/check-catalog-toss-live.mjs` 는 네트워크를 부르지 않는다. 200 이고 우리 이름인데 목록에 없으면 한 줄씩 적고 종료 1. `npm run build` 에는 넣지 않는다.
 - 공개 배포: 머지 뒤 아테나. 이 PR 은 no-auto-merge.
+
+## 컴퓨터 프로그램 윈도·맥 짝 맞추기 — T-261216-141
+
+- 근거: 대종님 2026-12-16 23:3x KST 텔레그램 「…홈페이지에 윈도우 전용프로그램 맥 전용프로그램도 윈도우 맥용 둘다 만들어서 둘다 올리고싶어 짝 맞게」.
+- 자리: `/products/` 「공개 도구」, `/now/`. 정본 = `catalog.json` `led-switch`(맥판 2.1.0)·`live-subtitle`(윈도판 1.0.0)·`bridge-local`(윈도 지원 0.3.0). 세 릴리스가 공개된 뒤에 표기를 바꿨다.
+- 기대 결과: LED 스위치·실시간 자막 줄에 `Mac · Windows`, Local Telegram Bridge 줄에 `Mac · Linux · Windows` 가 보인다. LED 스위치 「받기」는 최신 릴리스로 간다.
+- 검증: `node --test tests/site-release/catalog.test.mjs`, `npm run build`, `npm run verify:i18n-coverage`.
