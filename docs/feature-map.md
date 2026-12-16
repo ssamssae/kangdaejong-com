@@ -415,3 +415,10 @@
 - 기대 결과: 모으는 정보 없음 · 인터넷·위치 권한 없음 · 고른 지역만 폰에 저장 · 자료 출처 · 정부 앱 아님 · 문의 메일.
 - 검증: `node --test tests/privacy-yakguk.test.mjs`, `tests/audit-fixes.spec.mjs` 사이트맵 목록.
 - 공개 배포: 머지 뒤 `npm run deploy:site`.
+
+## 공개 도구에 목소리 변조(윈도·맥) 더하기 — T-261216-140
+
+- 근거: 대종님 2026-12-16 23:3x KST 텔레그램 「목소리변조 맥판도 같이 올리기 가능? 지금 그리고 홈페이지에 윈도우 전용프로그램 맥 전용프로그램도 윈도우 맥용 둘다 만들어서 둘다 올리고싶어 짝 맞게」.
+- 자리: `/products/` 「공개 도구」 입타 다음 줄, `/now/`. 정본 = `catalog.json` `voice-mask`(아이콘 「목」 #3182F6 = 앱 아이콘과 같은 글자·색).
+- 「받기」 = https://github.com/ssamssae/voice-mask/releases/latest (윈도 exe · 맥 dmg).
+- 확인: `/products/` 에서 「목소리 변조」 줄에 `Mac · Windows` 가 보이고 「받기」가 릴리스로 간다.
