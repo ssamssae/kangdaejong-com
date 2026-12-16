@@ -76,3 +76,11 @@ test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
   assert.deepEqual(c, { live: 51, toss: 18, store: 7, retired: 23 });
 });
+
+test('paired desktop programs say every system they were released for', () => {
+  // T-261216-141: 짝 판을 실제로 공개한 것만. 커서·그록봇 브릿지는 윈도판이 없다.
+  const on = (id) => real.products.find((p) => p.id === id).platforms;
+  for (const id of ['ipta', 'voice-mask', 'led-switch', 'live-subtitle']) assert.deepEqual(on(id), ['mac', 'windows'], id);
+  assert.deepEqual(on('bridge-local'), ['mac', 'linux', 'windows']);
+  for (const id of ['bridge-cursor', 'bridge-grokbot']) assert.deepEqual(on(id), ['mac'], id);
+});
