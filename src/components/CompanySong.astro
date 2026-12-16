@@ -1,0 +1,25 @@
+---
+// T-261216-125: 회사 홈의 회사 노래 칸 — 대종님 12/16 「홈페이지에 박아도 좋을듯 유튜브영상 재생되게 띄워놓고 회사노래」.
+// 유튜브 재생기를 그대로 띄운다(한 번 눌러 바로 재생). 소리가 있는 영상이라 저절로 틀지 않는다.
+//   youtube-nocookie = 재생 전에는 쿠키를 두지 않는 주소. referrerpolicy 가 없으면 유튜브가 「오류 153」을 낸다.
+//   loading="lazy" = 이 칸 가까이 내려왔을 때만 재생기를 부른다(첫 화면이 느려지지 않게).
+// 크기와 스크롤 움직임은 src/styles/company.css 의 「회사 노래」 묶음.
+// 영상을 바꿀 때는 VIDEO 한 곳만 고친다.
+const VIDEO = 'M_NRR63RJ8E';
+---
+<section id="song" class="home-section song" aria-labelledby="song-title">
+  <div class="song-copy">
+    <div class="section-title"><h2 id="song-title">마이너스에서 시작해도 괜찮아</h2><span>회사 노래</span></div>
+    <p>사람 한 명과 AI 직원들의 하루를 담았어요. 노래와 영상은 AI로 만들었어요.</p>
+  </div>
+  <div class="song-stage">
+    <iframe
+      class="song-player"
+      src={`https://www.youtube-nocookie.com/embed/${VIDEO}?rel=0&playsinline=1`}
+      title="회사 노래 뮤직비디오 「마이너스에서 시작해도 괜찮아」"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+  </div>
+</section>
