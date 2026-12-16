@@ -9,11 +9,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 // 크기가 바뀌는 중에는 getBoundingClientRect 가 줄어든 값을 준다 — 자리는 배치 값(offsetTop·offsetHeight)으로 잰다.
-const layout = (stage) => stage.evaluate((el) => { let top = 0; for (let n = el; n; n = n.offsetParent) top += n.offsetTop; return { top, height: el.offsetHeight, header: document.querySelector('mb-header').offsetHeight }; });
-const widthAt = async (page, stage, y) => { await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(150); return (await stage.boundingBox()).width; };
+const layout = (player) => player.evaluate((el) => { let top = 0; for (let n = el; n; n = n.offsetParent) top += n.offsetTop; return { top, height: el.offsetHeight, header: document.querySelector('mb-header').offsetHeight }; });
+const widthAt = async (page, player, y) => { await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(150); return (await player.boundingBox()).width; };
 
-for (const width of [360, 820, 1440]) test(`company song player sits between the numbers and the picks at ${width}px`, async ({ page }) => {
-  await page.setViewportSize({ width, height: 900 });
+for (const [width, height] of [[360, 740], [820, 1100], [1440, 800], [2560, 1300]]) test(`company song player sits between the numbers and the picks at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height });
   await page.goto('/');
   await expect(page.locator('.stats-row + #song')).toHaveCount(1);
   await expect(page.locator('#song + #projects')).toHaveCount(1);
@@ -29,13 +29,14 @@ for (const width of [360, 820, 1440]) test(`company song player sits between the
   await expect(player).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
   await expect(player).toHaveAttribute('allow', /fullscreen/);
   await expect(player).toHaveAttribute('title', /회사 노래/);
-  // 무대를 화면 가운데에 두면 꽉 찬 크기다 — 화면 폭을 다 채우고, 영상은 머리말 아래에 통째로 들어온다.
-  const stage = page.locator('#song .song-stage');
-  const at = await layout(stage);
-  const full = await widthAt(page, stage, at.top - Math.max(at.header, (900 - at.height) / 2));
-  expect(Math.abs(full - width)).toBeLessThan(1);
+  // T-261216-134: 큰 모니터에서도 화면을 덮지 않는다 — 다른 칸과 같은 본문 폭 안, 높이는 화면의 절반 이하(대종님 「너무크다」).
+  const at = await layout(player);
+  await widthAt(page, player, at.top - (height - at.height) / 2);
   const box = await player.boundingBox();
-  expect(box.height).toBeLessThanOrEqual(900 - at.header + 1);
+  const column = await page.locator('#projects').boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(column.x - 1);
+  expect(box.x + box.width).toBeLessThanOrEqual(column.x + column.width + 1);
+  expect(box.height).toBeLessThanOrEqual(height / 2);
   expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.02);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
@@ -51,24 +52,25 @@ test('company song title follows the KO·EN switch', async ({ page }) => {
   await expect(page.locator('#song p')).not.toContainText(/[가-힣]/);
 });
 
-test('company song grows to full width on scroll and shrinks again', async ({ page }) => {
+test('company song grows a little on scroll and shrinks again', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const stage = page.locator('#song .song-stage');
-  const { top, height, header } = await layout(stage);
-  const entering = await widthAt(page, stage, top - 900 + height * 0.3);
-  const full = await widthAt(page, stage, top - header);
-  const leaving = await widthAt(page, stage, top + height * 0.7);
-  expect(full).toBeGreaterThan(1430);
-  expect(entering).toBeLessThan(full * 0.85);
-  expect(leaving).toBeLessThan(full * 0.85);
+  const player = page.locator('#song .song-player');
+  const { top, height } = await layout(player);
+  const entering = await widthAt(page, player, top - 900 + height * 0.2);
+  const full = await widthAt(page, player, top - (900 - height) / 2);
+  const leaving = await widthAt(page, player, top + height * 0.8);
+  expect(Math.abs(full - await player.evaluate((el) => el.offsetWidth))).toBeLessThan(1);
+  expect(entering).toBeLessThan(full * 0.95);
+  expect(leaving).toBeLessThan(full * 0.95);
 });
 
-test('company song stays full width when the visitor asks for less motion', async ({ browser }) => {
+test('company song keeps its size when the visitor asks for less motion', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.route('https://www.youtube-nocookie.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>player</title>' }));
   await page.goto('/');
-  expect((await page.locator('#song .song-stage').boundingBox()).width).toBeGreaterThan(1430);
+  const player = page.locator('#song .song-player');
+  expect(Math.abs((await player.boundingBox()).width - await player.evaluate((el) => el.offsetWidth))).toBeLessThan(1);
   await context.close();
 });
