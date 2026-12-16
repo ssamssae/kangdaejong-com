@@ -688,6 +688,15 @@
       ]
     },
     {
+      "id": "agent-invites",
+      "url": "https://invite.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Standalone AI agent invite sharing web (초대장 나눔, T-261216-067) on a Cloudflare Worker with its own product identity and no login; corporate shared theme does not replace the product design.",
+      "deployments": [
+        "cloudflare-worker:agent-invites"
+      ]
+    },
+    {
       "id": "agent-desk",
       "url": "https://agent.kangdaejong.com/",
       "mode": "exception",
