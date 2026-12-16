@@ -12,6 +12,7 @@ import ThroneBanner from '../components/ThroneBanner.astro';
 import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
 import ProductMark from '../components/ProductMark.astro';
 import NoticePopup from '../components/NoticePopup.astro';
+import CompanySong from '../components/CompanySong.astro';
 import { counts, featured, featuredActions, kindLabel } from '../lib/catalog.mjs';
 
 const c = counts();
@@ -76,6 +77,9 @@ const jsonLd = {
       </dl>
       <div class="stats-foot"><p><time>{asOf}</time> <span>기준 · 제품 목록에서 자동으로 세요</span></p></div>
     </section>
+
+    {/* T-261216-125: 회사 노래 뮤직비디오 — 숫자 줄과 대표 제품 사이. */}
+    <CompanySong />
 
     <section id="projects" class="home-section home-feat" aria-labelledby="projects-title">
       <div class="section-title"><h2 id="projects-title">대표 제품</h2><span>지금 힘을 싣는 것</span></div>

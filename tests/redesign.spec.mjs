@@ -41,8 +41,8 @@ for (const width of [390, 1440]) {
     // 빈 링크 0.
     for (const href of await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) expect(href && href !== '#').toBeTruthy();
     await noSideScroll(page);
-    // 휴대폰 홈은 4화면 안.
-    if (width === 390) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 4);
+    // 휴대폰 홈은 5화면 안(T-261216-125: 회사 노래 영상 칸이 들어와 4화면 → 5화면).
+    if (width === 390) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 5);
     expect(errors).toEqual([]);
     await context.close();
   });
