@@ -290,7 +290,7 @@
             <span>서울특별시 마포구 만리재로10길 4 (공덕동)</span>
             <span>정보통신업 / 응용 소프트웨어 개발 및 공급업</span>
           </div>
-          <div class="copy">© 2026 마이너스베타스튜디오. All rights reserved.</div>
+          <div class="copy">© 마이너스베타스튜디오. All rights reserved.</div>
         </footer>`;
     }
   }

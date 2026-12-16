@@ -18,7 +18,7 @@ test('the real catalog passes and keeps the schema number the workshop accepts',
   assert.equal(real.schema, 1);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Catalog checks passed: 67 products \(live 42 · review 2 · retired 23/);
+  assert.match(result.stdout, /Catalog checks passed: 77 products \(live 52 · review 2 · retired 23/);
 });
 
 test('a valid fixture passes', () => {
@@ -47,11 +47,11 @@ test('a broken catalog file is an input error', () => {
 });
 
 test('the /products/ groups, /now/ list and home picks come from the catalog', () => {
-  // 2026-12-10: 토스 미니앱 9 · 휴대폰 앱 7 · 무료 웹 도구 6 · 공개 도구 12 · 책·콘텐츠 9 · 접은 것 23. 한 제품이 토스와 스토어에 다 있으면 두 묶음에 나온다. (T-261210-035: 스토어 판매를 멈춘 5개는 접은 것, 한줄일기·메모요는 토스만)
-  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 8], ['apps', 7], ['web-tools', 6], ['open-tools', 14], ['content', 9], ['retired', 23]]);
-  assert.deepEqual(nowGroups(real.products).map((g) => g.items.length), [8, 7, 6, 14, 9]);
+  // T-261217-015: 토스 미니앱 18 · 휴대폰 앱 7 · 무료 웹 도구 6 · 공개 도구 14 · 책·콘텐츠 9 · 접은 것 23. 한 제품이 토스와 스토어에 다 있으면 두 묶음에 나온다.
+  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 18], ['apps', 7], ['web-tools', 6], ['open-tools', 14], ['content', 9], ['retired', 23]]);
+  assert.deepEqual(nowGroups(real.products).map((g) => g.items.length), [18, 7, 6, 14, 9]);
   const items = nowItems(real.products);
-  assert.equal(items.length, 43); // 운영 중 41 + 준비 중 책 2, 같은 제품은 한 번.
+  assert.equal(items.length, 53); // 운영 중 51 + 준비 중 책 2, 같은 제품은 한 번.
   for (const item of items) assert.match(item.href, /^https:\/\//);
   assert.deepEqual(items.find((i) => i.name === '2027 신년 토정비결'), { id: 'tojeong', name: '2027 신년 토정비결', line: '띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 990원이에요.', status: '운영 중', href: 'https://tossminiapp.com/d/cheonwon-tojeong' });
   // 공개 저장소 검사(#315)가 「/now/ 에 없음」으로 잡던 브릿지 5·LED 스위치·실시간 자막이 이제 목록에 있다.
@@ -74,5 +74,5 @@ test('featured ranks and retired dates are checked', () => {
 
 test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.deepEqual(c, { live: 41, toss: 8, store: 7, retired: 23 });
+  assert.deepEqual(c, { live: 51, toss: 18, store: 7, retired: 23 });
 });
