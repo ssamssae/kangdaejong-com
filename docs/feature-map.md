@@ -407,3 +407,11 @@
 - 기대 결과: 홈 이미지 아이콘 28개(토스 8·모바일 13·만드는 도구 7), `#projects .project-card` 8개. 390/1440px 에서 칸이 넘치지 않는다. EN 전환 뒤 「LED 스위치 · LED Switch」「Download on GitHub」 등으로 바뀌고 한국어로 돌아온다.
 - 검증: `tests/home-sections.spec.mjs`(새 카드 4개·「봇」 타일), `tests/theme-lang-layout.spec.mjs`(아이콘 28개·별칭·2x), `tests/one-page.spec.mjs`(카드 8개), `tests/home-tone.spec.mjs`(EN 화면 한글 허용 이름), `node --test tests/catalog-public-repos.test.mjs`, `npm run build` 의 출처 해시 검사.
 - 공개 배포: 머지 뒤 아테나가 `npm run deploy:site`. 배포 뒤 운영 주소 그림 6개(`/brand/products/<id>.webp` 와 2배 그림) 200 을 확인한다. 작업장은 빌드할 때 운영 목록을 읽으므로 daejong-page 를 다시 빌드해야 Local 브릿지 「로」·Grok Bot 「봇」이 작업장에도 보인다.
+
+## 문 연 약국 개인정보 처리방침 쪽 — T-261216-128
+
+- 근거: 대종님 2026-12-16 텔레그램 「진행해 그리고 약국은 구글에 올려보자 먼저」. 구글플레이는 모든 앱에 방침 주소를 요구한다.
+- 진입점: `/privacy-yakguk/` (Google Play `com.daejongkang.yakguk` 방침 주소, 앱 아래쪽 「개인정보 처리방침」 단추). 홈 목록에는 아직 넣지 않는다.
+- 기대 결과: 모으는 정보 없음 · 인터넷·위치 권한 없음 · 고른 지역만 폰에 저장 · 자료 출처 · 정부 앱 아님 · 문의 메일.
+- 검증: `node --test tests/privacy-yakguk.test.mjs`, `tests/audit-fixes.spec.mjs` 사이트맵 목록.
+- 공개 배포: 머지 뒤 `npm run deploy:site`.
