@@ -16,7 +16,7 @@ for(const [id,support] of Object.entries(appSupport))test(`${id}: products entry
   if(support.web)await expect(page.locator('[data-app-web]')).toHaveAttribute('href',support.web);
   else await expect(page.locator('[data-app-web]')).toHaveCount(0);
   if(support.privacy)await expect(page.locator('[data-app-privacy]')).toHaveAttribute('href',support.privacy);
-  if(support.iosPrivacy)await expect(page.getByRole('link',{name:'iOS 개인정보처리방침 ↗'})).toHaveAttribute('href',support.iosPrivacy);
+  if(support.iosPrivacy)await expect(page.getByRole('link',{name:'아이폰 앱 개인정보처리방침 ↗'})).toHaveAttribute('href',support.iosPrivacy);
   const koreanTitle=await page.title();
   await page.getByRole('button',{name:'EN',exact:true}).click();
   await expect(page).toHaveTitle(/App guide and support/);
