@@ -13,13 +13,15 @@
       "platforms": [
         "web",
         "toss",
-        "ios"
+        "ios",
+        "android"
       ],
       "price": "작명서 웹 1,000원 · 앱 1,200원",
       "links": {
         "web": "https://cheotireum.kangdaejong.com/",
         "toss": "https://tossminiapp.com/d/cheotireum",
         "appStoreId": "6791480413",
+        "playPackage": "com.daejongkang.cheotireum",
         "page": "/cheotireum/",
         "privacy": "/privacy-cheotireum-app/"
       },

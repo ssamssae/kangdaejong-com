@@ -10,7 +10,7 @@ import { appStoreHref, playHref, platformLabel } from '../lib/catalog.mjs';
 
 const { p, title, heading = title, description, canonical, langToggle = false, extraLinks = [], showWeb = true, contact = true } = Astro.props;
 const links = p.links;
-const privacyLabel = links.iosPrivacy ? 'Android 개인정보처리방침 ↗' : '개인정보처리방침 보기 ↗';
+const privacyLabel = '개인정보처리방침 보기 ↗';
 const meta = [p.price, platformLabel(p)].filter(Boolean).join(' · ');
 ---
 <SiteLayout title={title} description={description} canonical={canonical} active="products" bodyClass="simple-home" langToggle={langToggle}>
@@ -30,7 +30,7 @@ const meta = [p.price, platformLabel(p)].filter(Boolean).join(' · ');
     <ul class="help-links" aria-label="지원 링크">
       <li><a href={`mailto:minusbetastudio@gmail.com?subject=${encodeURIComponent(p.name + ' 사용 문의')}`}>이메일로 문의하기 ↗</a></li>
       {links.privacy && <li><a href={links.privacy} data-app-privacy>{privacyLabel}</a></li>}
-      {links.iosPrivacy && <li><a href={links.iosPrivacy}>iOS 개인정보처리방침 ↗</a></li>}
+      {links.iosPrivacy && <li><a href={links.iosPrivacy}>아이폰 앱 개인정보처리방침 ↗</a></li>}
       {extraLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       {showWeb && links.legacyWeb && <li><a href={links.legacyWeb} data-app-web>웹 버전 열기 ↗</a></li>}
     </ul>
