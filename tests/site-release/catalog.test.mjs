@@ -79,8 +79,10 @@ test('counts for the home and /now/ numbers follow the catalog', () => {
 
 test('paired desktop programs say every system they were released for', () => {
   // T-261216-141: 짝 판을 실제로 공개한 것만. 커서·그록봇 브릿지는 윈도판이 없다.
+  // T-261217-093: 실시간 자막 v1.0.0 릴리스 파일은 Windows zip 하나다. 맥 받을 파일은 없다.
   const on = (id) => real.products.find((p) => p.id === id).platforms;
-  for (const id of ['ipta', 'voice-mask', 'led-switch', 'live-subtitle']) assert.deepEqual(on(id), ['mac', 'windows'], id);
+  for (const id of ['ipta', 'voice-mask', 'led-switch']) assert.deepEqual(on(id), ['mac', 'windows'], id);
+  assert.deepEqual(on('live-subtitle'), ['windows']);
   assert.deepEqual(on('bridge-local'), ['mac', 'linux', 'windows']);
   for (const id of ['bridge-cursor', 'bridge-grokbot']) assert.deepEqual(on(id), ['mac'], id);
 });

@@ -531,7 +531,7 @@
  "맥 손 GitHub에서 보기": "View mac-hands on GitHub",
  "클로드가 윈도 앱 창을 보고 누르고 입력하게 해 주는 MCP 도구예요.": "An MCP tool that lets Claude see Windows app windows, click, and type in them.",
  "윈도 손 GitHub에서 보기": "View windows-hands on GitHub",
- "컴퓨터에서 나오는 영어 소리를 그 컴퓨터 안에서 받아 적고 한국어 자막으로 띄워요.": "Transcribes English audio playing on your computer and shows Korean subtitles, all on that computer.",
+ "컴퓨터에서 나오는 영어 소리를 그 컴퓨터 안에서 받아 적고 한국어 자막으로 띄워요. 맥은 설명서대로 소스에서 만들어 써요.": "Transcribes English audio playing on your computer and shows Korean subtitles, all on that computer. On Mac, build it from source by following the guide.",
  "실시간 자막 GitHub에서 보기": "View Live Subtitle on GitHub",
  "Claude Code 세션을 텔레그램에 연결하는 공개 브릿지.": "An open-source bridge that connects your Claude Code session to Telegram.",
  "브릿지 무료 · 연결 서비스 비용 별도": "Bridge is free · Connected service costs extra",
