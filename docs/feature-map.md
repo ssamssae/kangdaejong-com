@@ -447,5 +447,5 @@
 - 조작: 제품 쪽에서 이름과 그림을 보고 「토스에서 열기」를 누른다.
 - 기대 결과: 세 줄이 이름·그림과 함께 보이고, 단추는 `https://tossminiapp.com/d/juhyu` · `https://tossminiapp.com/d/sadae` · `https://tossminiapp.com/d/mun-yeon-yakguk` 로 간다. 첫 화면 대표 제품은 그대로다.
 - 순서: 주휴수당 계산기 `order` 81, 4대보험 계산기 82. 실업급여 계산기 80 다음이다. 문 연 약국은 51. 무료 생활 앱은 우리 결혼 지원금 40·우리 아기 지원금 50이고, 바로 다음 빈 번호가 51이라 83을 쓰지 않았다.
-- 검증: `npm run build`, `node scripts/verify-catalog.mjs`, `npm run verify:i18n-coverage`. 화면 사진은 `~/reports/T-261218-036/shots/`.
+- 검증: `npm run build`, `node scripts/verify-catalog.mjs`, `npm run verify:i18n-coverage`, `node --test tests/site-release/catalog.test.mjs`. 화면 사진은 `~/reports/T-261218-036/shots/`.
 - 공개 배포: 머지 뒤 아테나. 이 PR 은 no-auto-merge.
