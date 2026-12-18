@@ -439,3 +439,13 @@
 - 자리: `/products/` 「공개 도구」, `/now/`. 정본 = `catalog.json` `led-switch`(맥판 2.1.0)·`live-subtitle`(윈도판 1.0.0)·`bridge-local`(윈도 지원 0.3.0). 세 릴리스가 공개된 뒤에 표기를 바꿨다.
 - 기대 결과: LED 스위치·실시간 자막 줄에 `Mac · Windows`, Local Telegram Bridge 줄에 `Mac · Linux · Windows` 가 보인다. LED 스위치 「받기」는 최신 릴리스로 간다.
 - 검증: `node --test tests/site-release/catalog.test.mjs`, `npm run build`, `npm run verify:i18n-coverage`.
+
+## 이번 주 토스 앱 3개 — T-261218-036
+
+- 사전 조건: 로그인 없음. 로컬은 `npm run build` 뒤 빌드 결과를 연다.
+- 진입점: `/products/#miniapps`. 정본 = `public/brand/products/catalog.json` 의 `juhyu-toss` · `sadae-toss` · `yakguk`.
+- 조작: 제품 쪽에서 이름과 그림을 보고 「토스에서 열기」를 누른다.
+- 기대 결과: 세 줄이 이름·그림과 함께 보이고, 단추는 `https://tossminiapp.com/d/juhyu` · `https://tossminiapp.com/d/sadae` · `https://tossminiapp.com/d/mun-yeon-yakguk` 로 간다. 첫 화면 대표 제품은 그대로다.
+- 순서: 주휴수당 계산기 `order` 81, 4대보험 계산기 82. 실업급여 계산기 80 다음이다. 문 연 약국은 51. 무료 생활 앱은 우리 결혼 지원금 40·우리 아기 지원금 50이고, 바로 다음 빈 번호가 51이라 83을 쓰지 않았다.
+- 검증: `npm run build`, `node scripts/verify-catalog.mjs`, `npm run verify:i18n-coverage`. 화면 사진은 `~/reports/T-261218-036/shots/`.
+- 공개 배포: 머지 뒤 아테나. 이 PR 은 no-auto-merge.

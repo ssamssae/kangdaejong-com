@@ -1567,6 +1567,99 @@
       }
     },
     {
+      "id": "juhyu-toss",
+      "name": "주휴수당 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
+      "order": 81,
+      "primary": "toss",
+      "oneLine": "시급과 1주 근로시간을 넣으면 주휴수당을 바로 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/juhyu"
+      },
+      "icon": "https://kangdaejong.com/brand/products/juhyu-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/juhyu-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/juhyu-toss-49f1f73b-1024.png",
+      "sourceSha256": "49f1f73bcbde6a227565249f69e471664ae3c288d2e2730888bdda17575b6e48",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「주」를 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/juhyu-toss-49f1f73b-96.webp",
+          "sha256": "712a6c6bfbc291c7277c061ebe5db4b11e786a2f187e70cb61e80bdd00654df8"
+        },
+        "icon2x": {
+          "source": "/product-icons/juhyu-toss-49f1f73b-192.webp",
+          "sha256": "d9b94858d0a1796632f5b78a4602f2be46836b9178f2971fbd4c1c4a8aedbd82"
+        }
+      }
+    },
+    {
+      "id": "sadae-toss",
+      "name": "4대보험 계산기",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
+      "order": 82,
+      "primary": "toss",
+      "oneLine": "세전 월급과 비과세액을 넣으면 4대보험을 계산해요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/sadae"
+      },
+      "icon": "https://kangdaejong.com/brand/products/sadae-toss.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/sadae-toss@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/sadae-toss-3dc60687-1024.png",
+      "sourceSha256": "3dc6068711e80c4f93439d47215df016d413c699552dc8288ed1a57809383ab5",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「4」를 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/sadae-toss-3dc60687-96.webp",
+          "sha256": "55c919e04e914f6926187a476293ca450558a0d9ef03d494449f71b6db0fa3ff"
+        },
+        "icon2x": {
+          "source": "/product-icons/sadae-toss-3dc60687-192.webp",
+          "sha256": "7a605857ec1718acf7e8cd40456f9007eef33e8b0bbb4ecabb1163bd7a654c4c"
+        }
+      }
+    },
+    {
+      "id": "yakguk",
+      "name": "문 연 약국",
+      "kind": "toss",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
+      "order": 51,
+      "primary": "toss",
+      "oneLine": "사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요.",
+      "platforms": [
+        "toss"
+      ],
+      "links": {
+        "toss": "https://tossminiapp.com/d/mun-yeon-yakguk"
+      },
+      "icon": "https://kangdaejong.com/brand/products/yakguk.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/yakguk@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/yakguk-61c2f392-1024.png",
+      "sourceSha256": "61c2f392334107a882db0af59c3430c2b152f2e01b75416dd65ed258a0c2e2bc",
+      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「문」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "files": {
+        "icon": {
+          "source": "/product-icons/yakguk-61c2f392-96.webp",
+          "sha256": "875a7a7f40b9a5fd8130c0d7190d9900f1e930d2807feefa6251dcb62967b29d"
+        },
+        "icon2x": {
+          "source": "/product-icons/yakguk-61c2f392-192.webp",
+          "sha256": "c4eac3d57b22156e17d82fd0dbab16218c196b4df1bb857df5c724b11c8b0650"
+        }
+      }
+    },
+    {
       "id": "yeonmal",
       "name": "연말정산 미리 계산기 2026",
       "kind": "web",
