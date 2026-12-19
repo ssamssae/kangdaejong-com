@@ -19,6 +19,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - run: npm run build
       - run: npm run build:protein
+      # 배포(deploy.sh)와 같은 영어 문구 검사 — 머지 전에 막는다 (T-261220-035)
+      - run: npm run verify:i18n-coverage
       - run: npm run verify:shared-header && npm run verify:shared-footer && npm run verify:dark-cards && npm run verify:palette-copies && npm run verify:tone-pairs
       - run: npx playwright install --with-deps chromium
       - name: Homepage icon consumer regression
