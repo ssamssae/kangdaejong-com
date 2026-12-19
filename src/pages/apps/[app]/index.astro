@@ -12,6 +12,7 @@ const p = product(Astro.props.id);
 const slug = appSupport[p.id].slug;
 ---
 <AppSupport p={p} title={`${p.name} — 앱 안내와 지원`} heading={p.name} description={p.status === 'retired' ? `${p.name} 서비스 종료 안내. 개인정보처리방침과 문의 방법을 확인하세요.` : `${p.oneLine} 다운로드, 웹 버전, 개인정보처리방침과 문의 방법을 확인하세요.`} canonical={`https://kangdaejong.com/apps/${slug}/`} langToggle>
+  {p.id === 'moyeoyo' && <p>2026년 12월 20일 서비스를 마쳤어요.</p>}
   <script>
     // T-261213-065: 사전은 EN 을 고를 때만 받는다(lang-toggle-site.js). 이 쪽 제목·설명만 앱 이름으로 만든다.
     import { bootSiteLang } from '../../../scripts/lang-toggle-site.js';

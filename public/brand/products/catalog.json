@@ -1095,15 +1095,14 @@
       "id": "moyeoyo",
       "name": "모여요",
       "kind": "service",
-      "status": "live",
+      "status": "retired",
       "order": 110,
-      "primary": "web",
+      "primary": "support",
       "oneLine": "모일 장소와 시간을 지도에서 함께 정해요.",
       "platforms": [
         "web"
       ],
       "links": {
-        "web": "https://moyeoyo.kangdaejong.com/",
         "support": "/apps/moyeoyo/"
       },
       "source": "https://github.com/ssamssae/ssot-seongji-ait/blob/f8559270682769276ba6ad64873904482a31bd6c/app/public/icon.png",
@@ -1119,7 +1118,9 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/moyeoyo.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/moyeoyo@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/moyeoyo@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 20일 웹 서비스를 마쳤어요. 손님이 적은 서비스를 정리하기로 했어요."
     },
     {
       "id": "halilyo",
