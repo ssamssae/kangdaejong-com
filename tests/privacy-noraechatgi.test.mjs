@@ -30,7 +30,6 @@ test('제목 복사와 외부 링크 단추를 앱 이름 그대로 밝힌다', 
 });
 
 test('그대로 맞는 문장과 연락처·적용일 줄은 남아 있다', () => {
-  assert.match(page, /광고를 표시하지 않습니다/);
   assert.ok(
     page.includes('<p>노래 인식에는 Apple의 ShazamKit을 사용합니다. 들은 소리는 ShazamKit이 처리하며, 노래를 찾기 위해 Apple의 Shazam 서비스와 통신합니다. 이 처리에는 Apple의 개인정보처리방침이 적용됩니다. 운영자는 들은 소리, 인식 결과, 기기 정보를 받거나 보관하는 서버를 운영하지 않습니다.</p>'),
     'ShazamKit 문단은 바꾸지 않는다',
@@ -74,4 +73,27 @@ test('‘앱이 저장하는 정보’ 문단은 기록 파일이 iCloud 백업�
 test('백업 문장과 같은 문단에서 운영자는 그 백업을 받지 않는다고 밝힌다', () => {
   assert.ok(backupParagraph, '백업 문장이 든 문단이 있다');
   assert.match(backupParagraph, /운영자는[^<.]*받지 않습니다/);
+});
+
+// T-261219-095: 1.0.3 판부터 결과 화면 맨 아래 AdMob 배너(ssamssae/noraechatgi main 8a0f140 lib/main.dart·lib/ads/).
+const adSection = page.split('<h2>광고(Google AdMob)</h2>')[1]?.split('<h2>')[0] ?? '';
+
+test('광고가 없다는 옛 문장이 없다', () => {
+  assert.doesNotMatch(page, /광고를 표시하지 않습니다/, '1.0.3 판부터 결과 화면 배너가 있다');
+  assert.doesNotMatch(page, /광고 식별자를 사용하지 않습니다/, '광고 SDK 가 기기 식별자를 처리한다 — 「IDFA 를 쓰지 않는다」로만 좁혀 적는다');
+});
+
+test('광고 절은 자리·Google SDK·처리 정보·비맞춤·ATT·동의·운영자 미수신을 밝힌다', () => {
+  assert.ok(adSection, '‘광고(Google AdMob)’ 절이 있다');
+  assert.match(adSection, /결과 화면 맨 아래에 배너 한 개만/, "if (_phase == _Phase.done) resultBanner");
+  assert.match(adSection, /처음 화면과 음악을 듣는 동안에는 광고가 없습니다/);
+  assert.match(adSection, /3일 동안은 광고를 요청하지 않습니다/, 'InstallGrace 72시간');
+  assert.match(adSection, /Google Mobile Ads SDK/);
+  assert.match(adSection, /기기 식별자[^<]*대략적인 위치[^<]*광고·사용 기록[^<]*성능·진단 정보/);
+  assert.match(adSection, /맞춤 광고를 요청하지 않습니다/, 'AdRequest(nonPersonalizedAds: true)');
+  assert.match(adSection, /광고 식별자\(IDFA\)를 쓰지 않습니다/, 'ATT 창 없음');
+  assert.match(adSection, /유럽 경제 지역, 영국, 스위스[^<]*동의 화면/, 'UMP');
+  assert.match(adSection, /운영자는[^<.]*받거나 보관하는 서버를 운영하지 않습니다/);
+  assert.match(adSection, /href="https:\/\/policies\.google\.com\/privacy"/);
+  assert.match(adSection, /href="https:\/\/policies\.google\.com\/technologies\/partner-sites"/);
 });
