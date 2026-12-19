@@ -14,6 +14,7 @@ const shown = (p) => p.status !== 'retired' && !p.hidden;
 export const GROUPS = [
   { key: 'miniapps', title: '토스 미니앱', lead: '토스 앱에서 설치 없이 바로 써요.', match: (p) => shown(p) && Boolean(p.links?.toss) },
   { key: 'apps', title: '휴대폰 앱', lead: 'App Store·Google Play에서 받아요.', match: (p) => shown(p) && isStore(p) },
+  { key: 'services', title: '웹 서비스', lead: '브라우저에서 바로 써요.', match: (p) => shown(p) && p.kind === 'service' },
   { key: 'web-tools', title: '무료 웹 도구', lead: '설치 없이 브라우저에서 바로 써요.', match: (p) => shown(p) && p.kind === 'web' },
   { key: 'open-tools', title: '공개 도구', lead: '내 컴퓨터에 받아 쓰는 도구예요. 대부분 소스를 공개했어요.', match: (p) => shown(p) && p.kind === 'tool' },
   { key: 'content', title: '책·콘텐츠', lead: '만들며 배운 것을 책·글·노래로 남겨요.', match: (p) => shown(p) && (p.kind === 'book' || p.kind === 'content') },
