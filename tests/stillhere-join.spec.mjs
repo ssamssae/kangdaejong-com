@@ -3,21 +3,21 @@ import { test, expect } from '@playwright/test';
 // T-261102-002: 살아있음 초대 링크 착지 페이지(/stillhere/join/#STILLHERE2:…).
 // 기본 기기(Pixel 7)는 Android 라서 intent 링크, iPhone 은 stillhere:// 링크를 확인한다.
 // 초대는 주소의 # 뒤에만 있어야 한다 — 어떤 요청(주소·본문·헤더)이나 콘솔에도 나오면 안 된다.
+// T-261220-025: 스토어 판매를 멈춤. 받기 단추는 없고 「새 설치는 받지 않아요」만 남긴다. 이미 받은 분의 연결 단추는 그대로.
 const MARKER = 'T261102JoinMarker';
 const invite = `STILLHERE2:${(MARKER + '_-eyJ2IjoyLCJrIjoiYWJjIn0').repeat(12)}`;
 const code = encodeURIComponent(invite);
-const appStore = 'https://apps.apple.com/kr/app/id6812609143?pt=128771490&ct=homepage&mt=8';
-const googlePlay = 'https://play.google.com/store/apps/details?id=com.daejongkang.stillhere';
-const intent = `intent://join?code=${code}#Intent;scheme=stillhere;package=com.daejongkang.stillhere;S.browser_fallback_url=${encodeURIComponent(googlePlay)};end`;
+const intent = `intent://join?code=${code}#Intent;scheme=stillhere;package=com.daejongkang.stillhere;end`;
 const iPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const INVALID = '초대 링크가 올바르지 않아요. 받은 링크를 다시 눌러 주세요.';
-const RETURN = '설치한 뒤 이 페이지로 돌아와 「살아있음 앱에서 연결하기」를 눌러 주세요.';
+const NO_NEW_INSTALL = '새 설치는 받지 않아요';
 
 const openButton = page => page.getByRole('link', { name: '살아있음 앱에서 연결하기' });
-async function expectInstallLinks(page) {
+async function expectNoStoreInstall(page) {
   await expect(page.getByRole('heading', { name: '앱이 없나요?' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'App Store' })).toHaveAttribute('href', appStore);
-  await expect(page.getByRole('link', { name: 'Google Play' })).toHaveAttribute('href', googlePlay);
+  await expect(page.getByRole('link', { name: 'App Store' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Google Play' })).toHaveCount(0);
+  await expect(page.getByText(NO_NEW_INSTALL)).toBeVisible();
 }
 
 test('valid invite on Android: intent button, install links, copy fallback, invite never leaves the page', async ({ page, context }) => {
@@ -33,13 +33,12 @@ test('valid invite on Android: intent button, install links, copy fallback, invi
   const response = await page.goto(`/stillhere/join/#${invite}`);
   expect(response.status()).toBe(200);
   await expect(page.locator('h1')).toHaveText('살아있음 연결 초대');
-  await expect(page.locator('main')).toContainText('살아있음은 하루 한 번 버튼을 눌러 서로 잘 지내는지 알리는 앱이에요.');
+  await expect(page.locator('main')).toContainText('서비스 종료');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kangdaejong.com/stillhere/join/');
   await expect(openButton(page)).toHaveAttribute('href', intent);
   await expect(page.getByText(INVALID)).toBeHidden();
-  await expectInstallLinks(page);
-  await expect(page.getByText(RETURN)).toBeVisible();
+  await expectNoStoreInstall(page);
   await expect(page.getByRole('heading', { name: '버튼이 안 되면' })).toBeVisible();
   await expect(page.locator('main')).toContainText('살아있음 앱 「서로 연결」 탭에서 「클립보드에서 붙여넣기」를 누른 뒤 「코드로 연결」을 눌러 주세요.');
   await page.getByRole('button', { name: '초대 링크 복사' }).click();
@@ -73,8 +72,7 @@ test('missing or invalid invite shows the error with install links only', async 
     await expect(page.getByText(INVALID), hash).toBeVisible();
     await expect(openButton(page), hash).toHaveCount(0);
     await expect(page.getByRole('button', { name: '초대 링크 복사' }), hash).toBeHidden();
-    await expect(page.getByText(RETURN), hash).toBeHidden();
-    await expectInstallLinks(page);
+    await expectNoStoreInstall(page);
   }
   // 같은 화면에서 # 뒤만 바뀌어도 다시 판단한다.
   await page.evaluate(value => { location.hash = value; }, invite);
