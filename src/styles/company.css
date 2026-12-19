@@ -50,6 +50,7 @@
 /* 홈 첫 화면: 회사 한 줄 → 갈림길 4칸(2×2) → 숫자 3개 → 대표 제품 3개. */
 .simple-home .hero{padding:var(--tone-hero-top) 0 0;max-width:var(--tone-prose-max)}
 .simple-home .hero h1{margin:0 0 var(--tone-space-2)}
+.simple-home .invite-slot{margin-top:var(--tone-space-4)}
 .simple-home .crossroads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2);margin:var(--tone-space-4) 0 0;padding:0;list-style:none}
 .simple-home .crossroads li{display:flex;flex-direction:column;min-width:0;padding:var(--tone-space-3)}
 .simple-home .crossroads a{display:block;color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font);letter-spacing:var(--tone-tracking-title)}

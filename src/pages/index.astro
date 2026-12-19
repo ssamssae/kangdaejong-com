@@ -10,6 +10,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import BtcSupport from '../components/BtcSupport.astro';
 import ThroneBanner from '../components/ThroneBanner.astro';
 import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
+import InviteBand from '../components/InviteBand.astro';
 import ProductMark from '../components/ProductMark.astro';
 import CompanySong from '../components/CompanySong.astro';
 import { counts, featured, featuredActions, kindLabel } from '../lib/catalog.mjs';
@@ -49,6 +50,9 @@ const jsonLd = {
       <h1 id="intro-title">만들고, 써 보고, <span>다듬어요.</span></h1>
       <p class="intro-description">강대종이 AI와 함께 작은 앱과 도구를 만들어 직접 써 보는 1인 스튜디오예요.</p>
     </section>
+
+    {/* T-261219-076: 초대장 나눔 띠 — 대종님 「잘보이는데다」. 소개 칸 밖, 갈림길 바로 위. */}
+    <div class="invite-slot"><InviteBand /></div>
 
     {/* 옛 홈 앵커 자리 — 스크립트가 없으면 여기(갈림길)에 닿고, 있으면 /products/ 같은 칸으로 간다. */}
     <span id="products" class="anchor-alias"></span><span id="everyday" class="anchor-alias"></span><span id="miniapps" class="anchor-alias"></span><span id="web-tools" class="anchor-alias"></span><span id="open-tools" class="anchor-alias"></span><span id="books" class="anchor-alias"></span><span id="new-books" class="anchor-alias"></span>

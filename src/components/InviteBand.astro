@@ -1,0 +1,24 @@
+---
+// T-261219-076: 회사 홈 첫 화면에 「AI 에이전트 초대장 나눔」 띠 한 줄. 누르면 초대장 사이트(invite.kangdaejong.com)로 간다.
+//   대종님 12/19 「메인페이지에 invite 초대장페이지 박아줘 잘보이는데다」 → 소개 칸 바로 아래, 갈림길 4칸 위.
+//   소개 칸(.hero) 안에는 두지 않는다(T-261129-039: 첫 화면 맨 위 소개 칸은 스튜디오 소개만).
+// 글은 초대장 사이트 첫 화면 설명(네이버 버드·피클·메타 뮤즈·부이, 가입 없이 무료)과 같은 사실만 쓴다.
+// 영어 화면 글은 공용 사전(src/data/i18n-en.json)에 있다.
+// 색·모양·글자·간격은 공용 톤 값만 쓴다(토정 띠와 같은 연한 파란 면).
+const HREF = 'https://invite.kangdaejong.com/';
+---
+<a class="invite-band" href={HREF} data-invite-band>
+  <span class="invite-band-copy">
+    <strong class="invite-band-title">AI 에이전트 초대장 나눔</strong>
+    <span class="invite-band-sub">버드·피클·뮤즈·부이 초대장을 가입 없이 무료로 받아요</span>
+  </span>
+  <span class="invite-band-arrow" aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .invite-band { display: flex; align-items: center; justify-content: space-between; gap: var(--tone-space-2); padding: var(--tone-space-2) var(--tone-space-3); background: var(--accent-tint); color: var(--accent-text); border-radius: var(--tone-radius-control); }
+  .invite-band-copy { display: flex; flex-direction: column; min-width: 0; }
+  .invite-band-title { font: var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font); word-break: keep-all; }
+  .invite-band-sub { color: var(--accent-text-3); font: var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font); word-break: keep-all; }
+  .invite-band-arrow { flex-shrink: 0; font-weight: var(--tone-weight-bold); }
+</style>
