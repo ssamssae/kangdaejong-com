@@ -381,14 +381,15 @@
       "id": "noraechatgi",
       "name": "노래찾기",
       "kind": "app",
-      "status": "retired",
+      "status": "live",
       "order": 90,
-      "primary": "support",
+      "primary": "appStoreId",
       "oneLine": "단추 한 번으로 주변 음악 제목을 찾아요.",
       "platforms": [
         "ios"
       ],
       "links": {
+        "appStoreId": "6820080312",
         "support": "/support-noraechatgi/",
         "privacy": "/privacy-noraechatgi/"
       },
@@ -405,9 +406,7 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/noraechatgi.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/noraechatgi@2x.webp",
-      "retiredAt": "2026-12",
-      "retiredReason": "2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요."
+      "icon2x": "https://kangdaejong.com/brand/products/noraechatgi@2x.webp"
     },
     {
       "id": "ipta",
@@ -1599,13 +1598,17 @@
       "id": "yakguk",
       "name": "문 연 약국",
       "kind": "toss",
-      "status": "retired",
+      "status": "live",
+      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
       "order": 51,
+      "primary": "toss",
       "oneLine": "사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요.",
       "platforms": [
         "toss"
       ],
-      "links": {},
+      "links": {
+        "toss": "https://tossminiapp.com/d/mun-yeon-yakguk"
+      },
       "icon": "https://kangdaejong.com/brand/products/yakguk.webp",
       "icon2x": "https://kangdaejong.com/brand/products/yakguk@2x.webp",
       "source": "https://kangdaejong.com/product-icons/yakguk-61c2f392-1024.png",
@@ -1620,9 +1623,7 @@
           "source": "/product-icons/yakguk-61c2f392-192.webp",
           "sha256": "c4eac3d57b22156e17d82fd0dbab16218c196b4df1bb857df5c724b11c8b0650"
         }
-      },
-      "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      }
     },
     {
       "id": "yeonmal",
