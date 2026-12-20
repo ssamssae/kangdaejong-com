@@ -11,7 +11,9 @@ import { groups, counts } from '../lib/catalog.mjs';
 
 const all = groups();
 const c = counts();
-const live = all.filter((g) => g.key !== 'retired');
+// T-261220-142: 빈 묶음(12/20 스토어 앱 전부 내림 → 휴대폰 앱 0)은 칸을 그리지 않는다. 그 앵커(#apps)는 「접은 것」에 닿게 둔다.
+const live = all.filter((g) => g.key !== 'retired' && g.items.length > 0);
+const emptyLive = all.filter((g) => g.key !== 'retired' && g.items.length === 0);
 const retired = all.find((g) => g.key === 'retired');
 ---
 <SiteLayout title="제품" description={`마이너스베타스튜디오가 만든 것을 한곳에 모았어요. 토스 미니앱 ${c.toss}개, 휴대폰 앱 ${c.store}개, 무료 웹 도구, 공개 도구, 책과 접은 것까지.`} canonical="https://kangdaejong.com/products/" active="products" bodyClass="simple-home">
@@ -22,7 +24,7 @@ const retired = all.find((g) => g.key === 'retired');
       <p class="lead">지금 운영하는 {c.live}개와 접은 {c.retired}개를 한곳에 모았어요. 눌러서 바로 써 보세요.</p>
       <nav aria-label="제품 갈래">
         <ul class="chip-nav">
-          {all.map((g) => <li><a href={`#${g.key}`}>{g.title} <span>{g.items.length}</span></a></li>)}
+          {[...live, retired].map((g) => <li><a href={`#${g.key}`}>{g.title} <span>{g.items.length}</span></a></li>)}
         </ul>
       </nav>
     </section>
@@ -45,6 +47,7 @@ const retired = all.find((g) => g.key === 'retired');
 
     <section id="retired" class="p-group" aria-labelledby="retired-title">
       <span id="retired-products" class="anchor-alias"></span>
+      {emptyLive.map((g) => <span id={g.key} class="anchor-alias" data-retired-alias></span>)}
       <div class="p-group-head"><h2 id="retired-title">{retired.title} <span>{retired.items.length}</span></h2></div>
       <p class="p-group-lead">{retired.lead} 왜 접었는지도 적어 둬요.</p>
       <details class="mb-faq p-fold" data-retired-fold>
@@ -58,7 +61,7 @@ const retired = all.find((g) => g.key === 'retired');
     // 앵커(#retired 등)로 들어오면 그 칸의 접는 상자를 연다 — 옛 주소 리디렉트가 #retired 로 닿는다.
     function openFold() {
       let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-      if (id === 'retired' || id === 'retired-products') {
+      if (id === 'retired' || id === 'retired-products' || document.getElementById(id)?.hasAttribute('data-retired-alias')) {
         const fold = document.querySelector<HTMLDetailsElement>('[data-retired-fold]');
         if (fold) fold.open = true;
       }

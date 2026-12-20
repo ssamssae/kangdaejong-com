@@ -1,11 +1,13 @@
 import {test,expect} from '@playwright/test';
 import {appSupport} from '../src/data/app-support.mjs';
+import {products} from '../src/lib/catalog.mjs';
 import {paidServices} from '../src/data/paid-services.mjs';
 import {handleProductRequest,GUIDE_NAMES} from '../workshop-router/product-guides.mjs';
 
 // T-261208-062: 앱 줄은 홈에서 /products/ 로 옮겼다. 지원 쪽이 새로 생긴 다섯 앱(한줄일기·모여요·할일요·통역요·말해줘)은 옛 웹 버전이 없다.
 // T-261210-144: 한줄일기·메모요는 #miniapps, 판매를 멈춘 나눠요·약먹자·말해줘는 #retired(접힌 묶음은 #retired 로 연다). 나머지 /apps/ 지원 쪽은 #apps.
-const productsSection=id=>['hanjul','memoyo'].includes(id)?'#miniapps':['dutchpay','yakmeokja','malhaejwo'].includes(id)?'#retired':'#apps';
+// T-261220-142: 12/20 스토어 앱을 전부 내렸다(휴대폰 앱 칸 0). 손으로 적은 목록 대신 정본(catalog.json)에서 칸을 정한다 — 접은 것 #retired · 토스 링크 #miniapps · 나머지 #apps.
+const productsSection=id=>{const p=products.find(x=>x.id===id);return p?.status==='retired'?'#retired':p?.links?.toss?'#miniapps':'#apps';};
 for(const [id,support] of Object.entries(appSupport))test(`${id}: products entry, privacy and saved web-app origin survive language changes`,async({page,context})=>{
   const section=productsSection(id);
   await page.goto(section==='#retired'?'/products/#retired':'/products/');
