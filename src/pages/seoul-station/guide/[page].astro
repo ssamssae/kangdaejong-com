@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 ---
 <StationShell title={page.title} description={page.summary} canonical={`https://kangdaejong.com/seoul-station/guide/${page.id}/`} current="guide">
-  <p class="ss-meta">역 안내 {page.id} / {GUIDE_PAGES.length}</p>
+  <p class="ss-meta"><span>역 안내</span> {page.id} / {GUIDE_PAGES.length}</p>
   <h1>{page.title}</h1>
   <p class="ss-answer">{page.summary}</p>
   <h2>길 안내</h2>

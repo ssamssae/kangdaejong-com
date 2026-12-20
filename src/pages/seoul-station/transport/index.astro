@@ -42,8 +42,8 @@ import { BUS_STOPS, LINE_TIMES, PLACES, TRANSPORT_NOTE } from "../../../data/seo
     <ul class="ss-list">
       {BUS_STOPS.stops.map((stop) => (
         <li>
-          <p class="ss-food-name">{stop.name} <span class="ss-meta">정류소 번호 {stop.arsId}</span></p>
-          <p class="ss-food-type">{stop.routes.join(", ")}</p>
+          <p class="ss-food-name"><span data-i18n-skip>{stop.name}</span> <span class="ss-meta"><span>정류소 번호</span> {stop.arsId}</span></p>
+          <p class="ss-food-type" data-i18n-skip>{stop.routes.join(", ")}</p>
         </li>
       ))}
     </ul>

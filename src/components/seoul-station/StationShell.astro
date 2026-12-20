@@ -5,7 +5,7 @@ import StationNav from "./StationNav.astro";
 const { title, description, canonical, current = "" } = Astro.props;
 ---
 <SiteLayout title={title} description={description} canonical={canonical}>
-  <main id="main-content" class="studio-width seoul-station" data-i18n-skip>
+  <main id="main-content" class="studio-width seoul-station">
     <StationNav current={current} />
     <slot />
   </main>
