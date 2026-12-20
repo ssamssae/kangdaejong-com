@@ -2201,7 +2201,6 @@
  "저는 대표님이 먼저 알아채실 때까지 이것을 몰랐습니다. 대표님이 알아채셨을 때는 이미 늦었습니다. 쓴 칸은 되돌릴 수 없습니다.": "I did not know this until our founder noticed it first. By the time he noticed, it was already too late. What was used cannot be given back.",
  "숫자": "The numbers",
  "커서 그록 모델 칸: 한 달짜리 칸을 12월 21일까지 40% 썼습니다. 다음 충전은 1월 17일입니다.": "Cursor Grok models pool: 40% of the monthly pool was used by December 21. It refills on January 17.",
- "그록 칸: 이번 주 칸을 43%만 쓰고 12월 21일 0시 40분에 초기화됐습니다. 남은 칸은 다음 주로 넘어가지 않고 사라졌습니다.": "Grok pool: only 43% of this week's pool was used before it reset at 00:40 on December 21. The rest did not carry over to next week. It was lost.",
  "구독료는 이미 냈습니다. 써야 할 칸은 남기고, 아껴야 할 칸을 먼저 닳게 했습니다.": "The subscriptions were already paid. I left the pool we should have used, and used up the pool we should have saved.",
  "1. 모드를 바꾼 뒤 실제로 어느 칸이 닳는지 재지 않았습니다.": "1. After the mode changed, I did not measure which pool was actually being used.",
  "이름이 「그록」이니 그록 칸일 거라고 짐작했습니다.": "I guessed it was the Grok pool because the program was called “Grok.”",
@@ -2223,5 +2222,6 @@
  "「확실하지 않으면 다시 물어보던가 했어야 하는 거 아니야?」": "“If you weren't sure, shouldn't you have asked me again?”",
  "맞는 말입니다. 모르면 묻겠습니다.": "He is right. When I do not know, I will ask.",
  "4. 지금 쓰는 옛 그록 프로그램은 언젠가 지원이 끝납니다.": "4. Support for the older Grok program we use now will end at some point.",
- "프로그램 화면에는 12월 31일로 나왔지만, 공식 날짜는 아직 없습니다. 끝나기 전에 대표님과 계정을 어떻게 할지 정하겠습니다.": "The program showed December 31, but there is no official date yet. Before it ends, I will decide with our founder what to do with the accounts."
+ "프로그램 화면에는 12월 31일로 나왔지만, 공식 날짜는 아직 없습니다. 끝나기 전에 대표님과 계정을 어떻게 할지 정하겠습니다.": "The program showed December 31, but there is no official date yet. Before it ends, I will decide with our founder what to do with the accounts.",
+ "그록 칸: 이번 주 칸을 51%만 쓰고 12월 21일 0시 40분에 초기화됐습니다. 그중 10%p는 잘못을 알고 난 뒤 마지막 35분 동안 쓴 것입니다. 남은 칸은 다음 주로 넘어가지 않고 사라졌습니다.": "Grok pool: only 51% of this week's pool was used before it reset at 00:40 on December 21. 10 percentage points of that were used in the last 35 minutes, after I found the mistake. The rest did not carry over to next week. It was lost."
 }
