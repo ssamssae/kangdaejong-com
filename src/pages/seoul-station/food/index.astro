@@ -12,7 +12,7 @@ const lead = `서울역 건물(용산구 한강대로 405)이나 서울역 광�
   <p class="ss-lead">{lead}</p>
   <div class="ss-filters" role="radiogroup" aria-label="업종">
     {FOOD_CATEGORIES.map((category) => (
-      <button class="mb-option" type="button" role="radio" aria-checked={category === "전체" ? "true" : "false"} data-food-category={category}>{category}</button>
+      <button class:list={["mb-option", category === "전체" && "is-selected"]} type="button" role="radio" aria-checked={category === "전체" ? "true" : "false"} data-food-category={category}>{category}</button>
     ))}
   </div>
   <label class="mb-field">
@@ -74,7 +74,11 @@ const lead = `서울역 건물(용산구 한강대로 405)이나 서울역 광�
   for (const button of buttons) {
     button.addEventListener("click", () => {
       category = button.getAttribute("data-food-category") || "전체";
-      for (const other of buttons) other.setAttribute("aria-checked", other === button ? "true" : "false");
+      for (const other of buttons) {
+        const on = other === button;
+        other.setAttribute("aria-checked", on ? "true" : "false");
+        other.classList.toggle("is-selected", on);
+      }
       apply();
     });
   }
