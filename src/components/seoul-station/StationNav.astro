@@ -1,0 +1,15 @@
+---
+const { current = "" } = Astro.props;
+const items = [
+  { key: "home", href: "/seoul-station/", label: "첫 화면" },
+  { key: "guide", href: "/seoul-station/guide/", label: "역 안내" },
+  { key: "food", href: "/seoul-station/food/", label: "먹을 곳" },
+  { key: "transport", href: "/seoul-station/transport/", label: "교통" },
+  { key: "train", href: "/seoul-station/train/", label: "열차 시간표" },
+];
+---
+<nav class="ss-nav" aria-label="서울역 안내 바로가기">
+  {items.map((item) => (
+    <a class:list={["mb-btn", current === item.key ? "mb-btn--primary" : "mb-btn--secondary"]} href={item.href} aria-current={current === item.key ? "page" : undefined}>{item.label}</a>
+  ))}
+</nav>

@@ -1,0 +1,50 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import StationNav from "./StationNav.astro";
+
+const { title, description, canonical, current = "" } = Astro.props;
+---
+<SiteLayout title={title} description={description} canonical={canonical}>
+  <main id="main-content" class="studio-width seoul-station" data-i18n-skip>
+    <StationNav current={current} />
+    <slot />
+  </main>
+</SiteLayout>
+
+<style is:global>
+  .seoul-station { padding: var(--tone-space-5) 0 var(--tone-section-gap); }
+  .seoul-station .ss-nav { display: flex; flex-wrap: wrap; gap: var(--tone-space-1); margin: 0 0 var(--tone-space-4); }
+  .seoul-station h1 { margin: 0 0 var(--tone-space-3); }
+  .seoul-station h2 { margin: var(--tone-space-5) 0 var(--tone-space-2); }
+  .seoul-station .ss-lead, .seoul-station .ss-note, .seoul-station .ss-meta { color: var(--fg-dim); font-size: var(--tone-body-size); line-height: var(--tone-body-line); word-break: keep-all; }
+  .seoul-station .ss-lead { margin: 0 0 var(--tone-space-4); }
+  .seoul-station .ss-note, .seoul-station .ss-meta { margin: var(--tone-space-2) 0 0; font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); }
+  .seoul-station .ss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tone-space-3); margin: 0; padding: 0; list-style: none; }
+  .seoul-station .ss-card { display: flex; flex-direction: column; gap: var(--tone-space-1); padding: var(--tone-card-padding); border-radius: var(--tone-radius-card); background: var(--bg-elev); color: var(--fg); text-decoration: none; }
+  .seoul-station .ss-card strong { font-size: var(--tone-subtitle-size); line-height: var(--tone-subtitle-line); }
+  .seoul-station .ss-card span { color: var(--fg-dim); font-size: var(--tone-body-size); line-height: var(--tone-body-line); word-break: keep-all; }
+  .seoul-station .ss-list, .seoul-station .ss-steps, .seoul-station .ss-tips { margin: 0; padding-left: var(--tone-space-4); }
+  .seoul-station .ss-list { list-style: none; padding-left: 0; display: grid; gap: var(--tone-space-2); }
+  .seoul-station .ss-steps li + li, .seoul-station .ss-tips li + li { margin-top: var(--tone-space-2); }
+  .seoul-station .ss-guide-link { display: flex; align-items: center; gap: var(--tone-space-2); min-height: var(--tone-tap-height); color: var(--fg); text-decoration: none; }
+  .seoul-station .ss-guide-link:hover { color: var(--accent); }
+  .seoul-station .ss-num { color: var(--fg-dim); font-weight: var(--tone-weight-bold); }
+  .seoul-station .ss-answer { margin: 0 0 var(--tone-space-4); font-weight: var(--tone-weight-bold); word-break: keep-all; }
+  .seoul-station .ss-sources { margin-top: var(--tone-space-5); }
+  .seoul-station .ss-sources-title { margin: 0 0 var(--tone-space-2); font-size: var(--tone-subtitle-size); }
+  .seoul-station .ss-sources ul { margin: 0; padding-left: var(--tone-space-4); }
+  .seoul-station .ss-filters { display: flex; flex-wrap: wrap; gap: var(--tone-space-1); margin: 0 0 var(--tone-space-3); }
+  .seoul-station .ss-count { margin: 0 0 var(--tone-space-3); color: var(--fg-dim); }
+  .seoul-station .ss-food { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--tone-space-2); }
+  .seoul-station .ss-food li { padding: var(--tone-card-padding); border-radius: var(--tone-radius-card); background: var(--bg-elev); }
+  .seoul-station .ss-food-name { margin: 0; font-weight: var(--tone-weight-bold); }
+  .seoul-station .ss-food-type, .seoul-station .ss-food-addr { margin: var(--tone-space-1) 0 0; color: var(--fg-dim); word-break: keep-all; }
+  .seoul-station .ss-table-wrap { overflow-x: auto; }
+  .seoul-station .ss-line { margin: 0 0 var(--tone-space-4); padding: var(--tone-card-padding); border-radius: var(--tone-radius-card); background: var(--bg-elev); }
+  .seoul-station .ss-line h3 { margin: 0 0 var(--tone-space-2); }
+  .seoul-station .ss-back { margin-top: var(--tone-space-4); }
+  .seoul-station .ss-train { display: grid; gap: var(--tone-space-3); justify-items: start; }
+  @media (max-width: 650px) {
+    .seoul-station .ss-grid { grid-template-columns: 1fr; }
+  }
+</style>

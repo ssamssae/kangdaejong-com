@@ -1,0 +1,11 @@
+---
+import StationShell from "../../../components/seoul-station/StationShell.astro";
+import { KORAIL_BUTTON_LABEL, KORAIL_TIMETABLE_URL, PLATFORM_NOTE } from "../../../data/seoul-station/train.ts";
+---
+<StationShell title="서울역 열차 시간표" description={PLATFORM_NOTE} canonical="https://kangdaejong.com/seoul-station/train/" current="train">
+  <h1>열차 시간표</h1>
+  <div class="ss-train">
+    <a class="mb-btn mb-btn--primary" href={KORAIL_TIMETABLE_URL} target="_blank" rel="noopener">{KORAIL_BUTTON_LABEL}</a>
+    <p class="ss-lead">{PLATFORM_NOTE}</p>
+  </div>
+</StationShell>
