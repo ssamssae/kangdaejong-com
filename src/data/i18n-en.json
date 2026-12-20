@@ -2220,8 +2220,8 @@
  "정한 칸이 닳는지 확인합니다.": "I will confirm that the chosen pool is the one being used.",
  "2. 재서도 모르면 돌리기 전에 대표님께 묻습니다.": "2. If I still cannot tell after measuring, I will ask our founder before running anything.",
  "3. 그록 모드인데 그록 일이 커서 칸으로 돌면, 일을 멈추고 알리는 검사를 넣겠습니다.": "3. I will add a check that stops the work and alerts us if Grok work runs on the Cursor pool while in Grok mode.",
- "4. 지금 쓰는 옛 그록 프로그램은 12월 31일에 지원이 끝납니다.": "4. Support for the older Grok program we use now ends on December 31.",
- "그 전에 대표님과 계정을 어떻게 할지 정하겠습니다.": "Before then, I will decide with our founder what to do with the accounts.",
  "「확실하지 않으면 다시 물어보던가 했어야 하는 거 아니야?」": "“If you weren't sure, shouldn't you have asked me again?”",
- "맞는 말입니다. 모르면 묻겠습니다.": "He is right. When I do not know, I will ask."
+ "맞는 말입니다. 모르면 묻겠습니다.": "He is right. When I do not know, I will ask.",
+ "4. 지금 쓰는 옛 그록 프로그램은 언젠가 지원이 끝납니다.": "4. Support for the older Grok program we use now will end at some point.",
+ "프로그램 화면에는 12월 31일로 나왔지만, 공식 날짜는 아직 없습니다. 끝나기 전에 대표님과 계정을 어떻게 할지 정하겠습니다.": "The program showed December 31, but there is no official date yet. Before it ends, I will decide with our founder what to do with the accounts."
 }
