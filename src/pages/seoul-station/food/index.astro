@@ -1,0 +1,86 @@
+---
+import StationShell from "../../../components/seoul-station/StationShell.astro";
+import food from "../../../data/seoul-station/food.json";
+import { SITE_CHANGE_NOTE } from "../../../data/seoul-station/guide.ts";
+import { FOOD_CATEGORIES, FOOD_EMPTY_NOTE, foodDisplayName, sortFood } from "../../../data/seoul-station/food-filter.ts";
+
+const items = sortFood(food.items);
+const lead = `서울역 건물(용산구 한강대로 405)이나 서울역 광장(문화역서울284, 중구 통일로 1)에서 직선 ${food.criteria.radiusMeters}m, 걸어서 5분 안팎 안에 있는 음식점이에요. 공공 인허가 자료에서 영업 중인 곳만 골랐어요. 가나다순이고 추천 순서가 아니에요.`;
+---
+<StationShell title="서울역 먹을 곳" description={lead} canonical="https://kangdaejong.com/seoul-station/food/" current="food">
+  <h1>먹을 곳</h1>
+  <p class="ss-lead">{lead}</p>
+  <div class="ss-filters" role="radiogroup" aria-label="업종">
+    {FOOD_CATEGORIES.map((category) => (
+      <button class:list={["mb-option", category === "전체" && "is-selected"]} type="button" role="radio" aria-checked={category === "전체" ? "true" : "false"} data-food-category={category}>{category}</button>
+    ))}
+  </div>
+  <label class="mb-field">
+    <span class="mb-label">이름·업태·주소로 찾기</span>
+    <input class="mb-input" type="search" data-food-query placeholder="이름·업태·주소로 찾기" aria-label="음식점 찾기" />
+  </label>
+  <p class="ss-count" data-food-count><span data-food-count-num>{items.length}</span><span data-food-count-unit>곳</span></p>
+  <p class="ss-note" data-food-empty hidden>{FOOD_EMPTY_NOTE}</p>
+  <ul class="ss-food" data-food-list>
+    {items.map((item) => (
+      <li data-food-item data-category={item.category} data-name={item.name} data-type={item.type} data-address={item.address}>
+        <p class="ss-food-name" data-i18n-skip>{foodDisplayName(item)}</p>
+        <p class="ss-food-type"><span>{item.category}</span>{item.type ? <> · <span>{item.type}</span></> : null}</p>
+        <p class="ss-food-addr" data-i18n-skip>{item.address}</p>
+      </li>
+    ))}
+  </ul>
+  <section class="ss-sources" aria-label="출처">
+    <h2 class="ss-sources-title">출처</h2>
+    <ul>
+      {food.sources.map((source) => (
+        <li>
+          <a class="mb-link" href={source.url} target="_blank" rel="noopener">{source.title}</a>
+          <span class="ss-meta"> · <span>받은 날짜</span> {source.downloadedAt}{source.dataDate ? <> · <span>자료 기준</span> {source.dataDate}</> : null}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="ss-note">영업 여부와 주소는 인허가 자료 기준이에요. {SITE_CHANGE_NOTE}</p>
+  </section>
+</StationShell>
+
+<script>
+  import { filterFood } from "../../../data/seoul-station/food-filter.ts";
+
+  const list = document.querySelector("[data-food-list]");
+  const count = document.querySelector("[data-food-count-num]");
+  const empty = document.querySelector("[data-food-empty]");
+  const queryInput = document.querySelector("[data-food-query]");
+  const buttons = [...document.querySelectorAll("[data-food-category]")];
+  const nodes = [...document.querySelectorAll("[data-food-item]")];
+  const items = nodes.map((node) => ({
+    name: node.getAttribute("data-name") || "",
+    category: node.getAttribute("data-category") || "",
+    type: node.getAttribute("data-type") || "",
+    address: node.getAttribute("data-address") || "",
+    node,
+  }));
+
+  let category = "전체";
+
+  function apply() {
+    const query = queryInput instanceof HTMLInputElement ? queryInput.value : "";
+    const shown = new Set(filterFood(items, category, query));
+    for (const item of items) item.node.hidden = !shown.has(item);
+    if (count) count.textContent = String(shown.size);
+    if (empty) empty.hidden = shown.size !== 0;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      category = button.getAttribute("data-food-category") || "전체";
+      for (const other of buttons) {
+        const on = other === button;
+        other.setAttribute("aria-checked", on ? "true" : "false");
+        other.classList.toggle("is-selected", on);
+      }
+      apply();
+    });
+  }
+  queryInput?.addEventListener("input", apply);
+</script>

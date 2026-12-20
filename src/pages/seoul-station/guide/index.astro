@@ -1,0 +1,18 @@
+---
+import StationShell from "../../../components/seoul-station/StationShell.astro";
+import { GUIDE_INTRO, GUIDE_PAGES } from "../../../data/seoul-station/guide.ts";
+---
+<StationShell title="서울역 역 안내" description={GUIDE_INTRO} canonical="https://kangdaejong.com/seoul-station/guide/" current="guide">
+  <h1>역 안내</h1>
+  <p class="ss-lead">{GUIDE_INTRO}</p>
+  <ol class="ss-list">
+    {GUIDE_PAGES.map((page) => (
+      <li>
+        <a class="ss-guide-link" href={`/seoul-station/guide/${page.id}/`}>
+          <span class="ss-num">{page.id}</span>
+          <span>{page.title}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</StationShell>

@@ -1,0 +1,29 @@
+---
+import StationShell from "../../components/seoul-station/StationShell.astro";
+import food from "../../data/seoul-station/food.json";
+import { GUIDE_INTRO } from "../../data/seoul-station/guide.ts";
+import { TRANSPORT_NOTE } from "../../data/seoul-station/transport.ts";
+import { PLATFORM_NOTE } from "../../data/seoul-station/train.ts";
+
+const foodLead = `서울역 건물(용산구 한강대로 405)이나 서울역 광장(문화역서울284, 중구 통일로 1)에서 직선 ${food.criteria.radiusMeters}m, 걸어서 5분 안팎 안에 있는 음식점이에요. 공공 인허가 자료에서 영업 중인 곳만 골랐어요. 가나다순이고 추천 순서가 아니에요.`;
+const cards = [
+  { href: "/seoul-station/guide/", title: "역 안내", text: GUIDE_INTRO },
+  { href: "/seoul-station/food/", title: "먹을 곳", text: foodLead },
+  { href: "/seoul-station/transport/", title: "교통", text: TRANSPORT_NOTE },
+  { href: "/seoul-station/train/", title: "열차 시간표", text: PLATFORM_NOTE },
+];
+---
+<StationShell title="서울역 안내" description={GUIDE_INTRO} canonical="https://kangdaejong.com/seoul-station/" current="home">
+  <h1>서울역 안내</h1>
+  <p class="ss-lead">{GUIDE_INTRO}</p>
+  <ul class="ss-grid">
+    {cards.map((card) => (
+      <li>
+        <a class="ss-card" href={card.href}>
+          <strong>{card.title}</strong>
+          <span>{card.text}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</StationShell>

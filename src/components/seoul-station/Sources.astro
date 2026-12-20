@@ -1,0 +1,13 @@
+---
+import { SITE_CHANGE_NOTE } from "../../data/seoul-station/guide.ts";
+const { sources, checkedAt } = Astro.props;
+---
+<section class="ss-sources" aria-label="출처">
+  <h2 class="ss-sources-title"><span>출처</span> (<span>확인 날짜</span> {checkedAt})</h2>
+  <ul>
+    {sources.map((source) => (
+      <li><a class="mb-link" href={source.url} target="_blank" rel="noopener">{source.label}</a></li>
+    ))}
+  </ul>
+  <p class="ss-note">{SITE_CHANGE_NOTE}</p>
+</section>

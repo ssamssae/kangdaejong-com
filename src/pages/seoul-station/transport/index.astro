@@ -1,0 +1,52 @@
+---
+import StationShell from "../../../components/seoul-station/StationShell.astro";
+import Sources from "../../../components/seoul-station/Sources.astro";
+import { BUS_STOPS, LINE_TIMES, PLACES, TRANSPORT_NOTE } from "../../../data/seoul-station/transport.ts";
+---
+<StationShell title="서울역 교통" description={TRANSPORT_NOTE} canonical="https://kangdaejong.com/seoul-station/transport/" current="transport">
+  <h1>교통</h1>
+  <p class="ss-lead">{TRANSPORT_NOTE}</p>
+  <h2>지하철 첫차·막차</h2>
+  {LINE_TIMES.map((line) => (
+    <section class="ss-line" aria-label={line.line}>
+      <h3>{line.line} <span class="ss-meta">{line.operator}</span></h3>
+      <div class="ss-table-wrap">
+        <table class="mb-table">
+          <thead><tr><th scope="col">방향·요일</th><th scope="col">첫차</th><th scope="col">막차</th></tr></thead>
+          <tbody>
+            {line.rows.map((row) => (
+              <tr>
+                <td>{row.direction}<br /><span class="ss-meta">{row.day}</span></td>
+                <td>{row.first}{row.firstTo && <><br /><span class="ss-meta">{row.firstTo}</span></>}</td>
+                <td>{row.last}{row.lastTo && <><br /><span class="ss-meta">{row.lastTo}</span></>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ss-note">{line.note}</p>
+      <Sources sources={[line.source]} checkedAt={line.checkedAt} />
+    </section>
+  ))}
+  <h2>택시·버스 타는 곳</h2>
+  {PLACES.map((place) => (
+    <section class="ss-line" aria-label={place.title}>
+      <h3>{place.title}</h3>
+      <p>{place.text}</p>
+      <Sources sources={[place.source]} checkedAt={place.checkedAt} />
+    </section>
+  ))}
+  <section class="ss-line" aria-label="서울역버스환승센터 정류소">
+    <h3>서울역버스환승센터 정류소와 서는 버스</h3>
+    <p class="ss-note">서울시 버스노선별 정류소 정보({BUS_STOPS.fileDate} 파일)에서 정류소 이름이 서울역버스환승센터인 곳이에요. 서울시 등록 노선만 있어요.</p>
+    <ul class="ss-list">
+      {BUS_STOPS.stops.map((stop) => (
+        <li>
+          <p class="ss-food-name"><span data-i18n-skip>{stop.name}</span> <span class="ss-meta"><span>정류소 번호</span> {stop.arsId}</span></p>
+          <p class="ss-food-type" data-i18n-skip>{stop.routes.join(", ")}</p>
+        </li>
+      ))}
+    </ul>
+    <Sources sources={[BUS_STOPS.source]} checkedAt={BUS_STOPS.checkedAt} />
+  </section>
+</StationShell>

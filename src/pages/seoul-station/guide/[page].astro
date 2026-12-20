@@ -1,0 +1,30 @@
+---
+import StationShell from "../../../components/seoul-station/StationShell.astro";
+import Sources from "../../../components/seoul-station/Sources.astro";
+import { GUIDE_CHECKED_AT, GUIDE_LIST_LABEL, GUIDE_PAGES } from "../../../data/seoul-station/guide.ts";
+
+export function getStaticPaths() {
+  return GUIDE_PAGES.map((page) => ({ params: { page: String(page.id) }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+<StationShell title={page.title} description={page.summary} canonical={`https://kangdaejong.com/seoul-station/guide/${page.id}/`} current="guide">
+  <p class="ss-meta"><span>역 안내</span> {page.id} / {GUIDE_PAGES.length}</p>
+  <h1>{page.title}</h1>
+  <p class="ss-answer">{page.summary}</p>
+  <h2>길 안내</h2>
+  <ol class="ss-steps">
+    {page.steps.map((step) => <li>{step}</li>)}
+  </ol>
+  {page.tips.length > 0 && (
+    <>
+      <h2>알아 두면 좋은 것</h2>
+      <ul class="ss-tips">
+        {page.tips.map((tip) => <li>{tip}</li>)}
+      </ul>
+    </>
+  )}
+  <Sources sources={page.sources} checkedAt={GUIDE_CHECKED_AT} />
+  <p class="ss-back"><a class="mb-btn mb-btn--secondary" href="/seoul-station/guide/">{GUIDE_LIST_LABEL}</a></p>
+</StationShell>
