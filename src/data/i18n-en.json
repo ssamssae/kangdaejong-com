@@ -1909,5 +1909,15 @@
  "2026년 12월 20일 웹 서비스를 마쳤어요. 손님이 적은 서비스를 정리하기로 했어요. 이미 받은 분은 아래 안내와 개인정보 쪽을 볼 수 있어요.": "I ended the web service on December 20, 2026. I decided to tidy up a service with few visitors. If you already have it, you can see the guide below and the privacy page.",
  "서비스 종료 · 웹": "Service ended · Web",
  "지금 운영하는 32개와 접은 45개를 한곳에 모았어요. 눌러서 바로 써 보세요.": "The 32 I run now and the 45 I've dropped, all in one place. Tap one to try it right away.",
- "접은 것 45개 보기": "See the 45 dropped products"
+ "접은 것 45개 보기": "See the 45 dropped products",
+ "적용일: 2026년 12월 20일 · 대상: 토스 미니앱·안드로이드 앱": "Effective: December 20, 2026 · Applies to: the Toss mini app and the Android app",
+ "문 연 약국은 시·도와 시·군·구를 고르면 그 지역에서 지금·일요일·밤에 여는 약국을 보여 주는 앱이에요. 회원가입과 광고가 없고, 약국 찾기는 모두 무료예요.": "Open Pharmacies shows which pharmacies in the area you choose are open now, on Sundays or at night. There is no sign-up and no advertising, and finding pharmacies is completely free.",
+ "앱은 개인정보를 모으지 않아요. 운영자에게 보내는 정보도 없어요. 이용 기록 분석 도구와 광고 식별자도 쓰지 않아요. 안드로이드 앱에는 인터넷을 쓰는 권한과 위치를 읽는 권한이 없어요.": "The app does not collect personal information, and nothing is sent to the operator. It uses no usage analytics tools and no advertising identifiers. The Android app has no permission to use the internet or read your location.",
+ "위치(토스 미니앱)": "Location (Toss mini app)",
+ "토스 미니앱에서 ‘내 위치로 찾기’를 누를 때만 토스 앱을 거쳐 이 기기의 위치를 한 번 읽어요. 누르지 않으면 위치를 묻지 않아요.": "In the Toss mini app, the device location is read once through the Toss app only when you tap ‘내 위치로 찾기’ (Find by my location). If you do not tap it, the app never asks for your location.",
+ "위치는 가까운 약국을 고르는 데 이 기기 안에서만 쓰고, 저장하거나 운영자에게 보내지 않아요. 가장 가까운 약국이 있는 지역의 이름만 다음에 열 때 쓰려고 이 기기에 남겨요.": "The location is used only on this device to pick nearby pharmacies. It is not stored and not sent to the operator. Only the name of the area with the nearest pharmacy is kept on this device for the next time you open the app.",
+ "개발자 응원하기(토스 미니앱)": "Support the developer (Toss mini app)",
+ "토스 미니앱 맨 아래 ‘개발자 응원하기 ☕’는 원하는 사람만 누르는 990원 인앱 결제예요. 응원 외에 주는 것은 없고, 누르지 않아도 모든 기능을 쓸 수 있어요.": "‘개발자 응원하기 ☕’ (Support the developer) at the bottom of the Toss mini app is an optional in-app payment of 990 won. It gives nothing beyond support, and every feature works without it.",
+ "결제는 토스가 처리해요. 운영자는 이름, 연락처, 카드·계좌 번호를 받지 않아요. 토스 콘솔에서 거래 번호, 영수증 번호, 상품, 금액, 결제 수단 종류, 결제 시각, 토스가 만든 익명 식별 키(누구인지 알 수 없는 값)만 볼 수 있어요. 이 기록은 판매와 환불 문의를 처리하는 데만 써요.": "Toss processes the payment. The operator does not receive your name, contact details, or card or account numbers. In the Toss console the operator sees only the transaction number, receipt number, product, amount, type of payment method, payment time and an anonymous key created by Toss that does not identify you. These records are used only to handle sales and refund inquiries.",
+ "‘지도에서 보기’를 누르면 그 약국 자리로 구글 지도가 열려요. 보내는 값은 약국의 좌표뿐이고, 내 위치는 보내지 않아요.": "Tapping ‘지도에서 보기’ (View on map) opens Google Maps at that pharmacy. Only the pharmacy's coordinates are sent, never your location."
 }
