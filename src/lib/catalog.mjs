@@ -138,8 +138,9 @@ export const kindLabel = (p) => KIND_LABEL[p.kind];
 const BRIDGE_GUIDES = new Set(['bridge-claude', 'bridge-codex', 'bridge-cursor', 'bridge-grok']);
 
 // /now/ 「하는 중」 묶음 = /products/ 묶음에서 접은 것을 뺀 것. 줄 = {id, name, line, status, href}.
+// T-261220-142: 빈 묶음(12/20 스토어 앱 전부 내림 → 휴대폰 앱 0)은 빼서 빈 칸을 그리지 않는다.
 export function nowGroups(list = products) {
-  return groups(list).filter((g) => g.key !== 'retired').map((g) => ({
+  return groups(list).filter((g) => g.key !== 'retired' && g.items.length > 0).map((g) => ({
     key: g.key,
     title: g.title,
     items: g.items.map((p) => ({ id: p.id, name: p.name, line: p.oneLine, status: statusLabel(p), href: publicHref(p) })),

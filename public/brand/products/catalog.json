@@ -106,28 +106,18 @@
       "id": "memoyo",
       "name": "메모요",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
       "order": 20,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "생각날 때 바로 적는 메모장이에요.",
       "platforms": [
         "ios"
       ],
-      "price": "무료 다운로드 · 광고 제거 유료",
-      "account": "가입 없이 사용",
       "links": {
-        "appStoreId": "6762068073",
         "support": "/apps/memoyo/",
         "privacy": "/work/privacy-memoyo.html",
         "iosPrivacy": "https://github.com/ssamssae/simple-memo-app/blob/main/docs/legal/privacy-policy.md",
         "legacyWeb": "https://founder.kangdaejong.com/simple-memo-app/"
-      },
-      "facts": {
-        "price": "무료 다운로드 · 광고 제거 유료",
-        "platform": "iOS",
-        "account": "가입 없이 사용",
-        "source": "https://apps.apple.com/kr/app/id6762068073",
-        "checkedAt": "2026-09-22"
       },
       "repo": "https://github.com/ssamssae/simple-memo-app",
       "source": "https://github.com/ssamssae/simple-memo-app/blob/6f89148598d2f7b42b256b66433daa560dbcb4e5/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
@@ -143,7 +133,9 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/memoyo.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/memoyo@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/memoyo@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요."
     },
     {
       "id": "dutchpay",
@@ -381,15 +373,14 @@
       "id": "noraechatgi",
       "name": "노래찾기",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
       "order": 90,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "단추 한 번으로 주변 음악 제목을 찾아요.",
       "platforms": [
         "ios"
       ],
       "links": {
-        "appStoreId": "6820080312",
         "support": "/support-noraechatgi/",
         "privacy": "/privacy-noraechatgi/"
       },
@@ -406,7 +397,9 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/noraechatgi.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/noraechatgi@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/noraechatgi@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요."
     },
     {
       "id": "ipta",
