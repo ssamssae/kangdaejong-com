@@ -8,7 +8,6 @@ import '../styles/home-simple.css';
 import '../styles/company.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BtcSupport from '../components/BtcSupport.astro';
-import ThroneBanner from '../components/ThroneBanner.astro';
 import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
 import InviteBand from '../components/InviteBand.astro';
 import ProductMark from '../components/ProductMark.astro';
@@ -106,8 +105,6 @@ const jsonLd = {
     </section>
     {/* T-261120-020: 옛 주소 #company·#choso 는 여기로, #contact 는 꼬리말로 닿는다. */}
     <span id="company" class="anchor-alias"></span><span id="choso" class="anchor-alias"></span>
-    {/* T-261118-009: 왕좌 뺏기 = 맨 아래 구석의 글씨 없는 왕관 그림(대종님 「대놓고 표시하지 말고」). */}
-    <ThroneBanner />
   </main>
   <BtcSupport />
   <mb-footer tone="studio" id="contact"></mb-footer>
