@@ -11,23 +11,17 @@
       "primary": "web",
       "oneLine": "사주와 한자로 아기 이름을 고르고 풀이를 봐요.",
       "platforms": [
-        "web",
-        "toss",
-        "ios",
-        "android"
+        "web"
       ],
-      "price": "작명서 웹 1,000원 · 앱 1,200원",
+      "price": "작명서 웹 1,000원",
       "links": {
         "web": "https://cheotireum.kangdaejong.com/",
-        "toss": "https://tossminiapp.com/d/cheotireum",
-        "appStoreId": "6791480413",
-        "playPackage": "com.daejongkang.cheotireum",
         "page": "/cheotireum/",
         "privacy": "/privacy-cheotireum-app/"
       },
       "facts": {
         "price": "이름 풀이 무료 · 작명서 1,000원",
-        "platform": "웹 · iOS · Android",
+        "platform": "웹",
         "account": "주문 시 이메일 입력",
         "source": "https://cheotireum.kangdaejong.com/",
         "checkedAt": "2026-10-24"
@@ -71,9 +65,9 @@
       "id": "hanjul",
       "name": "한줄일기",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
       "order": 10,
-      "primary": "toss",
+      "primary": "support",
       "oneLine": "하루 한 줄과 사진·기분을 남겨요.",
       "platforms": [
         "toss"
@@ -81,7 +75,6 @@
       "price": "무료 다운로드 · 광고 제거 유료",
       "account": "가입 없이 사용",
       "links": {
-        "toss": "https://tossminiapp.com/d/hanjul",
         "privacy": "/privacy-hanjul-app/",
         "support": "/apps/hanjul/"
       },
@@ -105,7 +98,9 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/hanjul.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/hanjul@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/hanjul@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "memoyo",
@@ -113,15 +108,15 @@
       "kind": "app",
       "status": "live",
       "order": 20,
-      "primary": "toss",
+      "primary": "appStoreId",
       "oneLine": "생각날 때 바로 적는 메모장이에요.",
       "platforms": [
-        "toss"
+        "ios"
       ],
       "price": "무료 다운로드 · 광고 제거 유료",
       "account": "가입 없이 사용",
       "links": {
-        "toss": "https://tossminiapp.com/d/memoyo",
+        "appStoreId": "6762068073",
         "support": "/apps/memoyo/",
         "privacy": "/work/privacy-memoyo.html",
         "iosPrivacy": "https://github.com/ssamssae/simple-memo-app/blob/main/docs/legal/privacy-policy.md",
@@ -129,7 +124,7 @@
       },
       "facts": {
         "price": "무료 다운로드 · 광고 제거 유료",
-        "platform": "iOS · Android",
+        "platform": "iOS",
         "account": "가입 없이 사용",
         "source": "https://apps.apple.com/kr/app/id6762068073",
         "checkedAt": "2026-09-22"
@@ -320,17 +315,15 @@
       "id": "stillhere",
       "name": "살아있음",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
       "order": 70,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "최대 5명과 하루 한 번 안부를 나눠요.",
       "platforms": [
         "ios",
         "android"
       ],
       "links": {
-        "appStoreId": "6812609143",
-        "playPackage": "com.daejongkang.stillhere",
         "support": "/support-stillhere/",
         "privacy": "/privacy-stillhere/"
       },
@@ -347,23 +340,23 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/stillhere.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/stillhere@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/stillhere@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요."
     },
     {
       "id": "oursai",
       "name": "우리 사이",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
       "order": 80,
-      "primary": "appStoreId",
+      "primary": "support",
       "oneLine": "사진·일기·기념일로 둘만의 일상을 남겨요.",
       "platforms": [
         "ios",
         "android"
       ],
       "links": {
-        "appStoreId": "6816725770",
-        "playPackage": "com.woorisai.our_sai",
         "support": "/our-sai/",
         "privacy": "/our-sai/privacy/"
       },
@@ -380,7 +373,9 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/oursai.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/oursai@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/oursai@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요."
     },
     {
       "id": "noraechatgi",
@@ -971,18 +966,18 @@
     {
       "id": "tojeong",
       "name": "2027 신년 토정비결",
-      "kind": "toss",
+      "kind": "service",
       "status": "live",
-      "statusNote": "누적 결제 9건 — 토스 미니앱 결제 기록(시험 계정 2건 뺌), 2026-12-08 실측",
+      "statusNote": "웹(나이스페이) 하나로 통일 — 토스 미니앱은 2027-01-18 운영 종료, 2026-12-19 결정",
       "order": 10,
-      "primary": "toss",
-      "oneLine": "띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 990원이에요.",
+      "primary": "web",
+      "oneLine": "띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 1,000원이에요.",
       "platforms": [
-        "toss"
+        "web"
       ],
-      "price": "띠별 한 줄 무료 · 1년 풀이 990원",
+      "price": "띠별 한 줄 무료 · 1년 풀이 1,000원",
       "links": {
-        "toss": "https://tossminiapp.com/d/cheonwon-tojeong",
+        "web": "https://tojeong.kangdaejong.com/",
         "page": "/tojeong/",
         "privacy": "/privacy-tojeong-app/"
       },
@@ -1010,16 +1005,13 @@
       "id": "marriage-benefit",
       "name": "우리 결혼 지원금",
       "kind": "toss",
-      "status": "live",
+      "status": "retired",
       "order": 40,
-      "primary": "toss",
       "oneLine": "동네별 결혼 지원금을 모아 봐요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/woori-gyeolhon-jiwon"
-      },
+      "links": {},
       "source": "https://kangdaejong.com/product-icons/marriage-benefit-f3b20c9e-1024.png",
       "sourceSha256": "f3b20c9e0b994a6a9303f2fbdaaa5d44d5e9a56ab82f7669219bcaa49c1c594e",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「우」·바탕 #C2255C. 바탕 = 앱 --accent. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/marriage-benefit-f3b20c9e-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -1034,22 +1026,21 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/marriage-benefit.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/marriage-benefit@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/marriage-benefit@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "baby-benefit",
       "name": "우리 아기 지원금",
       "kind": "toss",
-      "status": "live",
+      "status": "retired",
       "order": 50,
-      "primary": "toss",
       "oneLine": "동네별 출산 지원금을 한눈에 봐요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/woori-agi-jiwon"
-      },
+      "links": {},
       "source": "https://kangdaejong.com/product-icons/baby-benefit-5484241b-1024.png",
       "sourceSha256": "5484241bddc23ff549a7103e4650bbea9ea5dadb806cf160481ecefea703d310",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「우」·바탕 #D9480F. 바탕 = 앱 --accent. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/baby-benefit-5484241b-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -1064,22 +1055,21 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/baby-benefit.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/baby-benefit@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/baby-benefit@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "geulbang",
       "name": "글 써주는 AI",
       "kind": "toss",
-      "status": "live",
+      "status": "retired",
       "order": 60,
-      "primary": "toss",
       "oneLine": "건배사·새해 인사말·자소서 첨삭을 골라 받아요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/geulbang"
-      },
+      "links": {},
       "source": "https://kangdaejong.com/product-icons/geulbang-bfe6f1ee-1024.png",
       "sourceSha256": "bfe6f1ee5ba1d3698860d67d423f21b151cd102ebef41682087b235e45dbd1a7",
       "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「글」·바탕 #0FB583. 바탕 = 토스 콘솔 「글」 아이콘 바탕. 옛 홈은 그림 없이 CSS 글자 표식(글자 43%). 1024 PNG = 이 저장소 public/product-icons/geulbang-bfe6f1ee-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
@@ -1097,23 +1087,22 @@
       "icon2x": "https://kangdaejong.com/brand/products/geulbang@2x.webp",
       "aliases": [
         "글방"
-      ]
+      ],
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "moyeoyo",
       "name": "모여요",
       "kind": "service",
-      "status": "live",
+      "status": "retired",
       "order": 110,
-      "primary": "web",
+      "primary": "support",
       "oneLine": "모일 장소와 시간을 지도에서 함께 정해요.",
       "platforms": [
-        "web",
-        "android"
+        "web"
       ],
       "links": {
-        "web": "https://moyeoyo.kangdaejong.com/",
-        "playPackage": "com.daejongkang.moyeoyo",
         "support": "/apps/moyeoyo/"
       },
       "source": "https://github.com/ssamssae/ssot-seongji-ait/blob/f8559270682769276ba6ad64873904482a31bd6c/app/public/icon.png",
@@ -1129,21 +1118,22 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/moyeoyo.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/moyeoyo@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/moyeoyo@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 20일 웹 서비스를 마쳤어요. 손님이 적은 서비스를 정리하기로 했어요."
     },
     {
       "id": "halilyo",
       "name": "할일요",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
       "order": 100,
-      "primary": "playPackage",
+      "primary": "support",
       "oneLine": "오늘과 예정, 프로젝트로 할 일을 정리해요.",
       "platforms": [
         "android"
       ],
       "links": {
-        "playPackage": "com.daejongkang.halilyo",
         "privacy": "/privacy-halilyo/",
         "support": "/apps/halilyo/"
       },
@@ -1160,21 +1150,22 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/halilyo.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/halilyo@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/halilyo@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요."
     },
     {
       "id": "tongyeokyo",
       "name": "통역요",
       "kind": "app",
-      "status": "live",
+      "status": "retired",
       "order": 120,
-      "primary": "playPackage",
+      "primary": "support",
       "oneLine": "한국어와 영어·중국어·일본어·스페인어·러시아어 대화를 폰 안에서 두 줄 자막으로 보여 줘요.",
       "platforms": [
         "android"
       ],
       "links": {
-        "playPackage": "com.daejongkang.tongyeokyo",
         "privacy": "/privacy-tongyeokyo/",
         "support": "/apps/tongyeokyo/"
       },
@@ -1192,7 +1183,9 @@
         }
       },
       "icon": "https://kangdaejong.com/brand/products/tongyeokyo.webp",
-      "icon2x": "https://kangdaejong.com/brand/products/tongyeokyo@2x.webp"
+      "icon2x": "https://kangdaejong.com/brand/products/tongyeokyo@2x.webp",
+      "retiredAt": "2026-12",
+      "retiredReason": "2026년 12월 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요."
     },
     {
       "id": "malhaejwo",
@@ -1230,17 +1223,13 @@
       "id": "toejik-toss",
       "name": "퇴직금 계산기 세전액",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "2026-12-03 20:59 출시(20261203-9) · 토스 공개 상세 쪽 og:title 2026-12-08 curl 200",
+      "status": "retired",
       "order": 70,
-      "primary": "toss",
       "oneLine": "세전 월급으로 퇴직금을 미리 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/toejikgeum-miribogi"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/toejik-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/toejik-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/toejik-toss-7d505d92-1024.png",
@@ -1254,23 +1243,21 @@
           "source": "/product-icons/toejik-toss-7d505d92-192.webp",
           "sha256": "c086dcf8d60b57161591593bc706c3a93307764a8806fb578cf0c5b9bdf722ae"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "dallyeok-toss",
       "name": "2027 달력",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 71,
-      "primary": "toss",
       "oneLine": "연차를 붙이면 며칠을 쉬는지 봐요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/dallyeok"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/dallyeok-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/dallyeok-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/dallyeok-toss-a1b81e3b-1024.png",
@@ -1285,23 +1272,21 @@
           "source": "/product-icons/dallyeok-toss-a1b81e3b-192.webp",
           "sha256": "11bea187617352cdec29ecb68fbb238abe92f785a57ed9622991ebf47288ff34"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "nalja-toss",
       "name": "날짜 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 72,
-      "primary": "toss",
       "oneLine": "디데이와 기간, 며칠 뒤를 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/nalja"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/nalja-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/nalja-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/nalja-toss-fd0f82fb-1024.png",
@@ -1316,23 +1301,21 @@
           "source": "/product-icons/nalja-toss-fd0f82fb-192.webp",
           "sha256": "628737aa387e3db4edccc589c6af3fd26ce9fd42aa5eba195bfb926a64874627"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "manai-toss",
       "name": "만 나이 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 73,
-      "primary": "toss",
       "oneLine": "생년월일을 넣으면 오늘 기준 만 나이를 바로 알려 드려요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/manai"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/manai-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/manai-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/manai-toss-07165c19-1024.png",
@@ -1347,23 +1330,21 @@
           "source": "/product-icons/manai-toss-07165c19-192.webp",
           "sha256": "b493a72854da10478bdf14bd2600590008e5805b2449e5847904e6daaec5f7b4"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "geuljasu-toss",
       "name": "글자 수 세기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 74,
-      "primary": "toss",
       "oneLine": "공백 포함과 제외로 글자 수를 세요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/geuljasu-count"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/geuljasu-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/geuljasu-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/geuljasu-toss-6fb02c8e-1024.png",
@@ -1378,23 +1359,21 @@
           "source": "/product-icons/geuljasu-toss-6fb02c8e-192.webp",
           "sha256": "ecf7f5fb0dfad266c9dc4b344aa49de399fc249d598331246f30217b5c10f533"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "peosenteu-toss",
       "name": "퍼센트 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 75,
-      "primary": "toss",
       "oneLine": "숫자를 넣으면 바로 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/peosenteu"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/peosenteu-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/peosenteu-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/peosenteu-toss-3dbfd9ba-1024.png",
@@ -1409,23 +1388,21 @@
           "source": "/product-icons/peosenteu-toss-3dbfd9ba-192.webp",
           "sha256": "92b0b1824d82adbc10e84d55b4b7ee5e4254b2f95bcad91362602f6bc35b39ef"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "jeokgeum-toss",
       "name": "적금 이자 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 76,
-      "primary": "toss",
       "oneLine": "적금과 정기예금의 세후 받는 돈을 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/jeokgeum"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/jeokgeum-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/jeokgeum-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/jeokgeum-toss-1238584f-1024.png",
@@ -1440,23 +1417,21 @@
           "source": "/product-icons/jeokgeum-toss-1238584f-192.webp",
           "sha256": "3261b5c5e9b8835a220a44a26cf6265b71a058e7d2be05e2789a01929846c002"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "daechuliza-toss",
       "name": "대출 상환 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 77,
-      "primary": "toss",
       "oneLine": "총 상환액과 총 이자를 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/daechuliza"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/daechuliza-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/daechuliza-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/daechuliza-toss-b7378021-1024.png",
@@ -1471,23 +1446,21 @@
           "source": "/product-icons/daechuliza-toss-b7378021-192.webp",
           "sha256": "b1c89c17cf7bc6c635dd5589d5fb09e056f80fab4a89ee9b16ec9daf6149b92f"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "pyeongsu-toss",
       "name": "평수 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 78,
-      "primary": "toss",
       "oneLine": "평과 ㎡를 바꿔 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/pyeongsu-calc"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/pyeongsu-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/pyeongsu-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/pyeongsu-toss-46a9c28a-1024.png",
@@ -1502,23 +1475,21 @@
           "source": "/product-icons/pyeongsu-toss-46a9c28a-192.webp",
           "sha256": "d9db9a8a6d5fab51441cb116069e9e8d404e39803f5fdd3c85c91bc3c4cd5774"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "hakjeom-toss",
       "name": "학점 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 79,
-      "primary": "toss",
       "oneLine": "이번 학기 평점과 누적 평점을 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/hakjeom-calc"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/hakjeom-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/hakjeom-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/hakjeom-toss-6d3b0460-1024.png",
@@ -1533,23 +1504,21 @@
           "source": "/product-icons/hakjeom-toss-6d3b0460-192.webp",
           "sha256": "f5cb7453e2bcfb202379820cc76491ae0edafd5861d413fe635944e8b9e5e677"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "sireop-toss",
       "name": "실업급여 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-17 curl 200",
+      "status": "retired",
       "order": 80,
-      "primary": "toss",
       "oneLine": "하루 받는 돈과 받는 날수를 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/sireop"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/sireop-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/sireop-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/sireop-toss-48041039-1024.png",
@@ -1564,23 +1533,21 @@
           "source": "/product-icons/sireop-toss-48041039-192.webp",
           "sha256": "2f8c6f338a7238afd0e8cbd8464ff56f58f5e3859da5f74d95d47dcc28ba51c2"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "juhyu-toss",
       "name": "주휴수당 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
+      "status": "retired",
       "order": 81,
-      "primary": "toss",
       "oneLine": "시급과 1주 근로시간을 넣으면 주휴수당을 바로 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/juhyu"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/juhyu-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/juhyu-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/juhyu-toss-49f1f73b-1024.png",
@@ -1595,23 +1562,21 @@
           "source": "/product-icons/juhyu-toss-49f1f73b-192.webp",
           "sha256": "d9b94858d0a1796632f5b78a4602f2be46836b9178f2971fbd4c1c4a8aedbd82"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "sadae-toss",
       "name": "4대보험 계산기",
       "kind": "toss",
-      "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
+      "status": "retired",
       "order": 82,
-      "primary": "toss",
       "oneLine": "세전 월급과 비과세액을 넣으면 4대보험을 계산해요.",
       "platforms": [
         "toss"
       ],
-      "links": {
-        "toss": "https://tossminiapp.com/d/sadae"
-      },
+      "links": {},
       "icon": "https://kangdaejong.com/brand/products/sadae-toss.webp",
       "icon2x": "https://kangdaejong.com/brand/products/sadae-toss@2x.webp",
       "source": "https://kangdaejong.com/product-icons/sadae-toss-3dc60687-1024.png",
@@ -1626,7 +1591,9 @@
           "source": "/product-icons/sadae-toss-3dc60687-192.webp",
           "sha256": "7a605857ec1718acf7e8cd40456f9007eef33e8b0bbb4ecabb1163bd7a654c4c"
         }
-      }
+      },
+      "retiredAt": "2026-12",
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "yakguk",

@@ -1,6 +1,7 @@
 // T-261207-057: 회사 홈 신년 토정 띠 한 줄.
-//   ① 토스 미니앱 칸 제목 바로 아래(카드 목록 앞)에 보이고 누르면 /go/tojeong/?src=home 으로 간다.
-//      T-261208-062 새 판: 홈에 토스 미니앱 칸이 없어져 갈림길 4칸 바로 아래(숫자 줄 앞)로 옮겼다 — 대표 카드의 토정과 붙어 「대표 4개」로 읽히지 않게. 출처 표식 src=home 은 그대로.
+//   ① 갈림길 4칸 바로 아래(숫자 줄 앞)에 보이고 누르면 /tojeong/ 웹 안내로 간다.
+//      T-261208-062 새 판: 홈에 토스 미니앱 칸이 없어져 갈림길 4칸 바로 아래(숫자 줄 앞)로 옮겼다 — 대표 카드의 토정과 붙어 「대표 4개」로 읽히지 않게.
+//      T-261220-025: 남는 판은 웹이라 띠 글은 「웹에서 1,000원」, 주소는 /tojeong/. /go/tojeong/ 다리는 기존 링크용으로 남긴다.
 //      첫 화면 맨 위 소개 칸에는 띠를 두지 않는다(T-261129-039: 첫 화면 맨 위는 스튜디오 소개만).
 //   ② 철 끝(2027-02-08T00:00:00+09:00)은 빌드 시점이 아니라 보는 시점 기준 — page.clock 으로 브라우저 시각을 바꿔 확인한다.
 //   ③ 자바스크립트가 꺼져 있어도 띠가 보인다.
@@ -10,8 +11,8 @@ import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 
 const END = '2027-02-08T00:00:00+09:00';
-const HREF = '/go/tojeong/?src=home';
-const KO_TITLE = '2027 토정비결 · 토스에서 990원';
+const HREF = '/tojeong/';
+const KO_TITLE = '2027 토정비결 · 웹에서 1,000원';
 const IN_SEASON = new Date('2026-12-07T10:00:00+09:00');
 const band = page => page.locator('.season-slot [data-tojeong-band]');
 // 띠가 들어가도 대표 제품 칸 제목과 대표 카드 3개는 그대로 남는다.
@@ -33,7 +34,7 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
-test('band sits right under the four roads and opens the tojeong bridge with src=home', async ({ page }) => {
+test('band sits right under the four roads and opens the tojeong web page', async ({ page }) => {
   await page.clock.setFixedTime(IN_SEASON);
   await page.goto('/');
   await expect(page.locator('#main-content > *').first()).toHaveClass(/hero/);
@@ -51,7 +52,7 @@ test('band sits right under the four roads and opens the tojeong bridge with src
   await expect(link).toHaveAttribute('href', HREF);
   await expect(link).not.toContainText(/무료|무조건|대박/);
   await link.click();
-  await expect(page).toHaveURL(/\/go\/tojeong\/\?src=home$/);
+  await expect(page).toHaveURL(/\/tojeong\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('2027 신년 토정비결');
 });
 
@@ -75,7 +76,7 @@ for (const [label, time, shown] of [
     await expect(band(page)).toBeVisible();
   } else {
     await expect(band(page)).toHaveCount(0);
-    await expect(page.locator(`a[href="${HREF}"]`)).toHaveCount(0);
+    await expect(page.locator(`[data-tojeong-band][href="${HREF}"]`)).toHaveCount(0);
     await expect(page.locator('#main-content > *').first()).toHaveClass(/hero/);
   }
 });
@@ -125,7 +126,7 @@ test('English view swaps the band copy and Korean view restores it', async ({ pa
   await page.goto('/');
   await page.locator('mb-header .lang-button[data-lang="en"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(band(page)).toContainText('2027 Tojeong Fortune · 990 won in Toss');
+  await expect(band(page)).toContainText('2027 Tojeong Fortune · 1,000 won on the web');
   await expect(band(page)).not.toContainText(/[가-힣]/);
   await expect(band(page)).toHaveAttribute('href', HREF);
   await page.locator('mb-header .lang-button[data-lang="ko"]').click();
