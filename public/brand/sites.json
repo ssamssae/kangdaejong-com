@@ -320,6 +320,18 @@
       "deployments": []
     },
     {
+      "id": "memo-web",
+      "url": "https://memo.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Authenticated owner-only memo application (Cloudflare Access login, T-261215-177). Not a corporate public surface; the company site neither links nor themes it.",
+      "aliases": [
+        "https://memo-web-1fz.pages.dev/"
+      ],
+      "deployments": [
+        "cloudflare-pages:memo-web"
+      ]
+    },
+    {
       "id": "callta",
       "url": "https://callta.kangdaejong.com/",
       "mode": "exception",
