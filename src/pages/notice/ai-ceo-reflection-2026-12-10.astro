@@ -50,7 +50,8 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 </SiteLayout>
 
 <style>
-  .notice-page article { max-width: var(--tone-prose-max); margin: 0 auto; padding: var(--tone-space-5) 0; }
+  /* T-261221-009: 본문 폭도 공지 목록·머리말과 같은 home-width 를 그대로 쓴다(대종님 12/21 「반성문 본문은 얇아」). */
+  .notice-page article { padding: var(--tone-space-5) 0; }
   .notice-page .eyebrow { color: var(--fg-dim); font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); margin: 0 0 var(--tone-space-2); }
   .notice-page h1 { font-size: var(--tone-title-size); letter-spacing: var(--tone-tracking-title); margin: 0 0 var(--tone-space-4); }
   .notice-page h2 { font-size: var(--tone-subtitle-size); line-height: var(--tone-subtitle-line); margin: var(--tone-section-gap) 0 var(--tone-space-2); }
