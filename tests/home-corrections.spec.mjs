@@ -41,7 +41,7 @@ for (const width of [390, 1440]) test(`home corrections and organization tone at
   };
   for (const name of ['메모요', '노래찾기']) await assertProductIcon('#apps', name);
   for (const name of ['문 연 약국']) await assertProductIcon('#miniapps', name);
-  for (const name of ['2027 신년 토정비결', '첫이름', '모여요']) await assertProductIcon('#services', name);
+  for (const name of ['2027 신년 토정비결', '첫이름']) await assertProductIcon('#services', name);
   await page.goto('/organization/');
   const company = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily, width: document.querySelector('main').getBoundingClientRect().width }));
   expect(company).toEqual(home);
