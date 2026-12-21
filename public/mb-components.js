@@ -13,6 +13,8 @@
     { key: 'workshop', label: '기록', href: 'https://kangdaejong.com/work/' },
     // T-261213-061: 대종님 12/13 「사장 반성문이랑 오늘공지 모아서 볼 수 있는 공지 탭이 없어」 → 머리 메뉴 끝에 「공지」.
     { key: 'notice', label: '공지', href: 'https://kangdaejong.com/notice/' },
+    // T-261221-107: 대종님 12/21 「헤더에 매출버튼 하나 만들어줘」 → 머리 메뉴 끝에 「매출」(/revenue/).
+    { key: 'revenue', label: '매출', href: 'https://kangdaejong.com/revenue/' },
   ];
   const NAV_GROUPS = [
     { label: '제품', items: [
@@ -87,7 +89,7 @@
       }
       const localHome = location.pathname === '/' && location.hostname !== 'work.kangdaejong.com' && (location.hostname === 'kangdaejong.com' || location.hostname === '127.0.0.1' || location.hostname === 'localhost');
       const makeLink = (item) => `<a href="${localHome && item.href.startsWith(BRAND_HREF + '#') ? item.href.slice(BRAND_HREF.length) : localHref(item.href)}"${item.newWindow ? ' target="_blank" rel="noopener noreferrer"' : ''}${item.key === active ? ' class="active" aria-current="page"' : ''}><span class="link-title">${item.label}${item.newWindow ? '<span class="external-arrow" aria-hidden="true">↗</span>' : ''}${item.key === active ? '<span class="current">현재 위치</span>' : ''}</span>${item.description ? `<small>${item.description}</small>` : ''}</a>`;
-      // 머리 메뉴에 있는 자리(제품·지금까지·회사·기록·공지)는 머리 메뉴만 칠한다 — 둘러보기 단추까지 같이 칠하지 않는다.
+      // 머리 메뉴에 있는 자리(제품·지금까지·회사·기록·공지·매출)는 머리 메뉴만 칠한다 — 둘러보기 단추까지 같이 칠하지 않는다.
       const moreActive = !NAV_PRIMARY.some(item => item.key === active) && NAV_GROUPS.some(group => group.items.some(item => item.key === active));
       // T-261024-062: 실제 헤더 높이를 문서 변수 --mb-header-block 으로 알린다 — 고정 헤더 아래로 앵커·초점이 숨지 않게 호스트 문서(studio-page.css 등)가 scroll-padding 에 쓴다.
       //   휴대전화 두 줄 헤더·언어 버튼처럼 폭에 따라 높이가 달라져도 CSS 식 대신 실측값이 들어간다(ResizeObserver 가 첫 관측부터 알린다).
