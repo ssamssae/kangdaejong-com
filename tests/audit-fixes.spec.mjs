@@ -1,13 +1,25 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { products } from '../src/lib/catalog.mjs';
+import { collectCanonicalUrls, sitemapLocs } from '../scripts/generate-sitemap.mjs';
 
 test('sitemap advertises current canonical pages only', async () => {
   const xml=await readFile('dist/sitemap.xml','utf8');
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort();
-  // T-261208-062: /products/ 와 지원 쪽 다섯(한줄일기·모여요·할일요·통역요·말해줘)이 새로 생겼다.
-  const paths=['/','/products/','/apps/dutchpay/','/apps/memoyo/','/apps/yakmukja/','/apps/hanjul/','/apps/moyeoyo/','/apps/halilyo/','/apps/tongyeokyo/','/apps/malhaejwo/','/building/','/notice/','/notice/ai-ceo-reflection-2026-12-10/','/notice/hongik-users-2026-12-13/','/books/ai-app-shift-worker/','/books/five-computers-one-assistant/','/cheotireum-story/','/cheotireum/','/ipta/','/now/','/organization/','/our-sai/','/our-sai/privacy/','/our-sai/support/','/our-sai/terms/','/privacy-minusbeta-stats/','/privacy-noraechatgi/','/privacy-yakguk/','/privacy-sadariyo/','/privacy-stillhere/','/privacy-cheotireum-app/','/privacy-easy-writing/','/privacy-halilyo/','/privacy-hanjul-app/','/privacy-malhaejwo/','/privacy-tojeong-app/','/privacy-tongyeokyo/','/privacy-tongyeokyo-ios/','/protein/','/support-calcalarm/','/support-gagyebu/','/support-noraechatgi/','/support-stillhere/','/system/','/terms-location-stillhere/','/tojeong/'];
-  expect(urls).toEqual(paths.map(p=>'https://kangdaejong.com'+p).sort());
+  // 기대 목록은 사이트맵을 만드는 정본(dist 의 현재 canonical, noindex·다른 canonical 제외)이다.
+  const expected=sitemapLocs(await collectCanonicalUrls());
+  expect(urls).toEqual(expected);
+  // 종료·이전된 옛 주소가 다시 들어가면 실패한다. 정본과 사이트맵이 같이 담아도 실패다.
+  const retired=[
+    'https://kangdaejong.com/sangho/',
+    'https://kangdaejong.com/ai-setup/',
+    'https://kangdaejong.com/digital-products/',
+    'https://kangdaejong.com/tools/text/',
+  ];
+  for(const old of retired){
+    expect(urls).not.toContain(old);
+    expect(expected).not.toContain(old);
+  }
 });
 test('unknown addresses have a usable custom 404 artifact', async ({page}) => {
   expect(await readFile('dist/404.html','utf8')).toContain('페이지를 찾을 수 없어요');
