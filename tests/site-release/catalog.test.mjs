@@ -57,7 +57,7 @@ test('the /products/ groups, /now/ list and home picks come from the catalog', (
   assert.deepEqual(items.find((i) => i.name === '2027 신년 토정비결'), { id: 'tojeong', name: '2027 신년 토정비결', line: '띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 1,000원이에요.', status: '운영 중', href: 'https://tojeong.kangdaejong.com/' });
   // 공개 저장소 검사(#315)가 「/now/ 에 없음」으로 잡던 브릿지 5·LED 스위치·실시간 자막이 이제 목록에 있다.
   for (const id of ['bridge-grok', 'bridge-codex', 'bridge-claude', 'bridge-cursor', 'bridge-local', 'bridge-grokbot', 'led-switch', 'live-subtitle', 'voice-mask']) assert.ok(items.some((i) => i.id === id), id);
-  assert.deepEqual(featured(real.products).map((p) => p.id), ['tojeong', 'cheotireum']);
+  assert.deepEqual(featured(real.products).map((p) => p.id), ['terran', 'tojeong', 'cheotireum']); // T-261221-110: 테란이 대표 1번
   const dropped = nowDropped(real.products);
   assert.equal(dropped.length, 47);
   assert.deepEqual(dropped[0], { id: 'retired-small-apps', name: '한컵 · 행운번호 생성기 · 포모도로 · 단어요', what: '작은 무료 앱 4개', when: '2026년 10월', why: '10월 3일에 한 번에 정리했어요.' });

@@ -95,8 +95,10 @@ const jsonLd = {
               <p class="p-line">{p.oneLine}</p>
               {p.price && <p class="p-meta">{p.price}</p>}
               {links.length > 0 && <div class="p-actions">{links.map((l) => <a href={l.href} aria-label={l.aria}>{l.label}<span aria-hidden="true">{l.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
-              {/* 큰 단추는 카드 맨 아래 — 세 카드의 단추 높이가 맞는다. */}
-              <a class="mb-btn mb-btn--primary feat-cta" href={cta.href} aria-label={cta.aria}>{cta.label} <span aria-hidden="true">↗</span></a>
+              {/* 큰 단추는 카드 맨 아래 — 세 카드의 단추 높이가 맞는다. 열 주소가 없는 준비 중 카드는 단추 대신 글자만. */}
+              {cta
+                ? <a class="mb-btn mb-btn--primary feat-cta" href={cta.href} aria-label={cta.aria}>{cta.label} <span aria-hidden="true">↗</span></a>
+                : <p class="p-meta">출시 준비 중</p>}
             </article>
           );
         })}

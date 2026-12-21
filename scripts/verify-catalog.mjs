@@ -61,7 +61,8 @@ export function validateCatalog(catalog) {
       if (!Number.isInteger(p.featured) || p.featured < 1) errors.push(`${id}: featured must be a rank 1, 2, 3 …`);
       else if (featuredRanks.has(p.featured)) errors.push(`${id}: featured rank ${p.featured} also used by ${featuredRanks.get(p.featured)}`);
       else featuredRanks.set(p.featured, id);
-      if (p.status !== 'live') errors.push(`${id}: only a live product can be featured`);
+      // T-261221-110: 준비 중(review)도 홈 대표가 될 수 있다. 접은 것(retired)은 그대로 막는다.
+      if (p.status !== 'live' && p.status !== 'review') errors.push(`${id}: only a live or review product can be featured`);
     }
     if (p.status === 'retired') {
       need('retiredReason (retired)', text(p.retiredReason));

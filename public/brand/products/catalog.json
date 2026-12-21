@@ -38,7 +38,8 @@
           "source": "/product-icons/terran-83077957-192.webp",
           "sha256": "a873e2293d9953f9bdc924869e85bddc692a4e34d2826d0aa9318d3f30471d65"
         }
-      }
+      },
+      "featured": 1
     },
     {
       "id": "cheotireum",
@@ -83,7 +84,7 @@
         }
       },
       "sourceSha256": "55c591c56eb66c568a5e976ad54ce1774d1f835d4bee55524cb3a33838eccd2f",
-      "featured": 2,
+      "featured": 3,
       "guides": [
         {
           "name": "무료 샘플",
@@ -1030,7 +1031,7 @@
       "aliases": [
         "천원 토정비결"
       ],
-      "featured": 1
+      "featured": 2
     },
     {
       "id": "marriage-benefit",

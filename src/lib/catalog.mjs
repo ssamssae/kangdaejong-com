@@ -115,20 +115,23 @@ export function actionsFor(p, groupKey, { src = 'kdj-products' } = {}) {
   return out;
 }
 // 홈 대표 카드의 단추: 큰 단추 하나(cta) + 작은 링크들. 유입 꼬리표 = 토스 없음 · 웹 서비스 kdj-card · 웹 도구 kdj-tools · 안내 글 kdj-guides(이미 붙은 꼬리표는 그대로).
+// T-261221-110: 준비 중(review)인데 열 주소(web·toss·스토어)가 없으면 cta 를 만들지 않는다. web 이 없는 제품에 withSrc 를 쓰면 주소가 깨진다.
 export function featuredActions(p) {
   const guideHref = (href) => (href.startsWith('https://') && !new URL(href).searchParams.has('src') ? withSrc(href, 'kdj-guides') : href);
-  const cta = p.links.toss && p.kind === 'toss' ? { label: '토스에서 열기', href: p.links.toss }
+  const hasLaunch = Boolean(p.links?.web || p.links?.toss || p.links?.appStoreId || p.links?.playPackage);
+  const cta = p.status === 'review' && !hasLaunch ? null
+    : p.links.toss && p.kind === 'toss' ? { label: '토스에서 열기', href: p.links.toss }
     : p.kind === 'service' ? { label: '웹에서 시작하기', href: withSrc(p.links.web, 'kdj-card') }
       : { label: '바로 써 보기', href: withSrc(p.links.web, 'kdj-tools') };
   const links = [
     ...(p.guides || []).map((g) => ({ label: g.name, href: guideHref(g.href) })),
     ...(p.links.page ? [{ label: p.kind === 'service' ? '서비스 안내' : '안내', href: p.links.page }] : []),
-    ...(p.links.toss && cta.href !== p.links.toss ? [{ label: '토스에서 열기', href: p.links.toss }] : []),
+    ...(p.links.toss && cta?.href !== p.links.toss ? [{ label: '토스에서 열기', href: p.links.toss }] : []),
     ...(p.links.appStoreId ? [{ label: 'App Store', href: appStoreHref(p.links.appStoreId) }] : []),
     ...(p.links.playPackage ? [{ label: 'Google Play', href: playHref(p.links.playPackage) }] : []),
   ].map((l) => ({ ...l, aria: `${p.name} ${l.label}` }));
   // 홈 카드는 짧게: 작은 링크는 앞에서 3개까지(나머지 스토어·안내 링크는 /products/ 한 줄에 다 있다).
-  return { cta: { ...cta, aria: `${p.name} ${cta.label}` }, links: links.slice(0, 3) };
+  return { cta: cta ? { ...cta, aria: `${p.name} ${cta.label}` } : null, links: links.slice(0, 3) };
 }
 
 const KIND_LABEL = { toss: '토스 미니앱', service: '웹 서비스', app: '휴대폰 앱', web: '무료 웹 도구', tool: '공개 도구', book: '책', content: '콘텐츠' };
