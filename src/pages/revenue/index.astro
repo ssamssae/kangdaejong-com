@@ -17,7 +17,7 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
   <mb-header active="revenue" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width revenue-page">
     <h1>매출 공개</h1>
-    <p class="lead">어디에서 얼마를 벌었는지 기간별로 적었어요. 원화로 확인하지 못한 칸은 집계 중이에요.</p>
+    <p class="lead">어디에서 얼마를 벌었는지 기간별로 적었어요. 정확한 금액을 확인하지 못한 칸은 집계 중이에요.</p>
     <div class="periods">
       {periods.map(({ asOf, period, total, channels }, index) => (
         <section class="period-card" data-revenue-period={asOf} aria-labelledby={`period-${index}`}>
@@ -37,11 +37,13 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
               <tr><th scope="col">판매처</th><th scope="col">매출</th><th scope="col">근거</th></tr>
             </thead>
             <tbody>
-              {channels.map(({ channel, detail, amountKrw, source }) => (
+              {channels.map(({ channel, detail, amountKrw, amountText, source }) => (
                 <tr data-revenue-entry={channel}>
                   <th scope="row">{channel}{detail && <small class="channel-detail">{detail}</small>}</th>
-                  <td class={amountKrw === null ? "pending" : "amount"}>
-                    {amountKrw === null ? "집계 중" : <data value={amountKrw}>{krw.format(amountKrw)}</data>}
+                  <td class={amountKrw === null && !amountText ? "pending" : "amount"}>
+                    {amountKrw !== null ? <data value={amountKrw}>{krw.format(amountKrw)}</data>
+                      : amountText ? <><span>{amountText}</span><small class="amount-note">원화로 환산하지 않았어요.</small></>
+                      : "집계 중"}
                   </td>
                   <td>{source ? (source.startsWith("https://") ? <a href={source}>공개 기록</a> : <small>{source}</small>) : "—"}</td>
                 </tr>
@@ -51,7 +53,7 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
         </section>
       ))}
     </div>
-    <p class="notes">합계는 공개 기록을 따르며 표의 금액만 더한 값과 다를 수 있어요. 기간이 겹칠 수 있어 기간별 금액을 서로 더하지 않아요.</p>
+    <p class="notes">합계는 공개 기록을 따라요. 외화는 원화 합계에 넣지 않아요. 기간이 겹칠 수 있어 기간별 금액을 서로 더하지 않아요.</p>
   </main>
   <mb-footer tone="studio"></mb-footer>
 </SiteLayout>
@@ -59,7 +61,7 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
 <style>
   .revenue-page { padding: var(--tone-space-5) 0 var(--tone-section-gap); }
   .revenue-page h1 { font-size: var(--tone-title-size); margin-bottom: var(--tone-space-2); }
-  .lead, .notes, .as-of, .pending, .total-label, .channel-detail { color: var(--fg-dim); }
+  .lead, .notes, .as-of, .pending, .total-label, .channel-detail, .amount-note { color: var(--fg-dim); }
   .periods { display: grid; gap: var(--tone-space-3); margin-block: var(--tone-space-4); }
   .period-card { min-width: 0; padding: var(--tone-card-padding); border: 1px solid var(--border); border-radius: var(--tone-radius-card); }
   .as-of, .notes { font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); }
@@ -74,6 +76,7 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
   .revenue-table.mb-table :is(th, td):nth-child(2) { text-align: end; }
   .amount, .total-amount { font-variant-numeric: tabular-nums; }
   .amount { white-space: nowrap; }
-  .channel-detail { display: block; font-size: var(--tone-caption-size); font-weight: var(--tone-weight); }
+  .channel-detail, .amount-note { display: block; font-size: var(--tone-caption-size); font-weight: var(--tone-weight); }
+  .amount-note { white-space: normal; }
   .revenue-page a { color: var(--accent-hover); text-decoration: underline; text-underline-offset: var(--tone-underline-offset); }
 </style>

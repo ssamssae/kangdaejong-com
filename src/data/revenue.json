@@ -14,14 +14,23 @@
         "amountKrw": 8910,
         "source": "https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/"
       },
-      { "channel": "앱스토어", "amountKrw": null, "source": null },
-      { "channel": "구글 플레이", "amountKrw": null, "source": null },
+      {
+        "channel": "쿠팡 파트너스",
+        "amountKrw": 4244,
+        "source": "https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/"
+      },
+      {
+        "channel": "나머지 합산",
+        "detail": "앱스토어·구글 플레이·웹 결제 등을 따로 나누지 않았어요.",
+        "amountKrw": 2443,
+        "source": "https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/"
+      },
       {
         "channel": "광고",
         "amountKrw": null,
+        "amountText": "0.21달러",
         "source": "https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/"
-      },
-      { "channel": "웹 결제", "amountKrw": null, "source": null }
+      }
     ]
   },
   {
@@ -29,7 +38,17 @@
     "period": "2026년 12월 1~3일",
     "total": { "channel": "기간 합계", "amountKrw": null, "source": null },
     "channels": [
-      { "channel": "토스 미니앱", "amountKrw": 0, "source": "https://kangdaejong.com/now/" }
+      { "channel": "토스 미니앱", "amountKrw": 0, "source": "https://kangdaejong.com/now/" },
+      { "channel": "쿠팡 파트너스", "amountKrw": 0, "source": "https://kangdaejong.com/now/" }
+    ]
+  },
+  {
+    "asOf": "2026-11-30",
+    "period": "2026년 11월",
+    "total": { "channel": "기간 합계", "amountKrw": null, "source": "https://kangdaejong.com/now/" },
+    "channels": [
+      { "channel": "쿠팡 파트너스", "amountKrw": 10304, "source": "https://kangdaejong.com/now/" },
+      { "channel": "토스 미니앱", "amountKrw": null, "source": "https://kangdaejong.com/now/" }
     ]
   }
 ]

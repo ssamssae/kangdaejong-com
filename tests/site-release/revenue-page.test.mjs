@@ -17,7 +17,7 @@ const findAll = (node, predicate) => [
   ...(node.childNodes ?? []).flatMap((child) => findAll(child, predicate)),
 ];
 
-test('every published won amount has a source; unconfirmed amounts are null', async () => {
+test('every published amount has a source; unconfirmed amounts are null', async () => {
   const periods = await loadRevenue();
   assert.ok(periods.length > 0);
   for (const { asOf, period, total, channels } of periods) {
@@ -26,33 +26,70 @@ test('every published won amount has a source; unconfirmed amounts are null', as
     assert.ok(channels.length > 0);
     for (const item of [total, ...channels]) {
       assert.ok(item.channel.trim());
-      if (item.amountKrw === null) continue;
-      assert.ok(Number.isSafeInteger(item.amountKrw), `${period} / ${item.channel}: integer won amount`);
+      if (item.amountText !== undefined) {
+        assert.match(item.amountText, /\S/);
+        assert.equal(item.amountKrw, null, `${period} / ${item.channel}: foreign amount is not converted`);
+      } else {
+        if (item.amountKrw === null) continue;
+        assert.ok(Number.isSafeInteger(item.amountKrw), `${period} / ${item.channel}: integer won amount`);
+      }
       assert.ok(item.source?.trim(), `${period} / ${item.channel}: missing source`);
     }
   }
 });
 
-test('initial amounts match the real Dec 10 notice and Dec 1–3 public record', async () => {
+test('published amounts and pending cells match the Dec 10 notice and November/December public records', async () => {
   const periods = await loadRevenue();
   const notice = await read('src/pages/notice/ai-ceo-reflection-2026-12-10.astro');
   const now = await read('src/data/now.ts');
   const recent = periods.find(({ asOf }) => asOf === '2026-12-10');
   const earlier = periods.find(({ asOf }) => asOf === '2026-12-03');
+  const november = periods.find(({ period }) => period === '2026년 11월');
   const won = (value) => Number(value.replaceAll(',', ''));
   const [, reported] = notice.match(/지난 30일 매출: ([\d,]+)원/);
   const [, unit, count] = notice.match(/토스 미니앱 「2027 신년 토정비결」 ([\d,]+)원 결제 (\d+)건/);
-  const [, zeroCount] = now.match(/period: "2026년 12월 1~3일"[^}]*토스 결제 (\d+)건/);
-  const toss = (period) => period.channels.find(({ channel }) => channel === '토스 미니앱');
+  const [, affiliate, remainder, ads] = notice.match(/쿠팡 파트너스 수수료 ([\d,]+)원\. 나머지는 다 합쳐 ([\d,]+)원과 광고 (\d+\.\d+달러)/);
+  const [, novemberAffiliate] = now.match(/period: "2026년 11월", amount: "약 [^"]+", note: "쿠팡 파트너스 ([\d,]+)원 \+ 토스 미니앱 결제 \d+건\(약 [^"]+\)/);
+  const [, zeroCount, decemberAffiliate] = now.match(/period: "2026년 12월 1~3일"[^}]*토스 결제 (\d+)건, 쿠팡·라인 ([\d,]+)원/);
+  const byChannel = (period, name) => {
+    const entry = period.channels.find(({ channel }) => channel === name);
+    assert.ok(entry, `${period.period}: missing ${name}`);
+    return entry;
+  };
+  const noticeSource = 'https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/';
+  const nowSource = 'https://kangdaejong.com/now/';
+  const assertWon = (entry, amount, source) => {
+    assert.equal(entry.amountKrw, amount);
+    assert.equal(entry.source, source);
+  };
+  const assertPending = (entry) => {
+    assert.equal(entry.amountKrw, null);
+    assert.equal(entry.amountText, undefined);
+  };
 
-  assert.equal(recent.total.amountKrw, won(reported));
-  assert.ok(recent.total.source.endsWith('/notice/ai-ceo-reflection-2026-12-10/'));
-  assert.equal(toss(recent).amountKrw, won(unit) * Number(count));
-  assert.equal(toss(recent).source, recent.total.source);
+  const toss = byChannel(recent, '토스 미니앱');
+  const coupang = byChannel(recent, '쿠팡 파트너스');
+  const other = byChannel(recent, '나머지 합산');
+  const advertising = byChannel(recent, '광고');
+  assertWon(recent.total, won(reported), noticeSource);
+  assertWon(toss, won(unit) * Number(count), noticeSource);
+  assertWon(coupang, won(affiliate), noticeSource);
+  assertWon(other, won(remainder), noticeSource);
+  assertWon(advertising, null, noticeSource);
+  assert.equal(advertising.amountText, ads);
+  assert.equal(toss.amountKrw + coupang.amountKrw + other.amountKrw, recent.total.amountKrw);
+  assert.deepEqual(recent.channels.map(({ channel }) => channel).sort(), ['토스 미니앱', '쿠팡 파트너스', '나머지 합산', '광고'].sort());
+
+  assert.ok(november, 'missing November period');
+  assertWon(byChannel(november, '쿠팡 파트너스'), won(novemberAffiliate), nowSource);
+  assertPending(byChannel(november, '토스 미니앱'));
+  assertPending(november.total);
   assert.equal(Number(zeroCount), 0);
-  assert.equal(toss(earlier).amountKrw, Number(zeroCount));
-  assert.ok(toss(earlier).source.endsWith('/now/'));
-  console.log(`공개 자료 대조: 12/10 공지 ₩${reported}, 토스 ${unit}원 × ${count}건; /now/ 12/1~3 토스 ${zeroCount}건`);
+  assertWon(byChannel(earlier, '토스 미니앱'), Number(zeroCount), nowSource);
+  assertWon(byChannel(earlier, '쿠팡 파트너스'), won(decemberAffiliate), nowSource);
+  assertPending(earlier.total);
+  console.log(`실제 공지 12/10: ${unit}원 × ${count}건 + 쿠팡 ${affiliate}원 + 나머지 ${remainder}원 = ${reported}원; 광고 ${ads}(별도)`);
+  console.log(`실제 /now/ 기록: 11월 쿠팡 ${novemberAffiliate}원, 토스·합계 집계 중; 12/1~3 토스 ${zeroCount}건, 쿠팡 ${decemberAffiliate}원, 합계 집계 중`);
 });
 
 test('Astro builds /revenue/ with the JSON amounts, real sources and pending cells', { timeout: 120_000 }, async (t) => {
@@ -85,18 +122,23 @@ test('Astro builds /revenue/ with the JSON amounts, real sources and pending cel
     const entries = findAll(section, (node) => attr(node, 'data-revenue-entry') !== undefined);
     assert.deepEqual(entries.map((node) => attr(node, 'data-revenue-entry')), [total, ...channels].map(({ channel }) => channel));
     for (const [i, entry] of entries.entries()) {
-      const { amountKrw, source } = [total, ...channels][i];
+      const { amountKrw, amountText, source } = [total, ...channels][i];
       const amounts = findAll(entry, (node) => node.tagName === 'data');
-      if (amountKrw === null) {
+      if (amountText !== undefined) {
+        assert.equal(amounts.length, 0);
+        assert.ok(findAll(entry, (node) => node.tagName === 'span' && text(node) === amountText).length);
+        assert.match(text(entry), /원화로 환산하지 않았어요\./);
+        assert.doesNotMatch(text(entry), /집계 중/);
+      } else if (amountKrw === null) {
         assert.equal(amounts.length, 0);
         assert.match(text(entry), /집계 중/);
       } else {
         assert.deepEqual(amounts.map((node) => [attr(node, 'value'), text(node)]), [[String(amountKrw), krw.format(amountKrw)]]);
-        if (source.startsWith('https://')) {
-          assert.ok(findAll(entry, (node) => node.tagName === 'a' && attr(node, 'href') === source).length);
-        } else {
-          assert.ok(text(entry).includes(source));
-        }
+      }
+      if (source?.startsWith('https://')) {
+        assert.ok(findAll(entry, (node) => node.tagName === 'a' && attr(node, 'href') === source).length);
+      } else if (source) {
+        assert.ok(text(entry).includes(source));
       }
     }
   }
