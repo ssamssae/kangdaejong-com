@@ -18,7 +18,7 @@ test('the real catalog passes and keeps the schema number the workshop accepts',
   assert.equal(real.schema, 1);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Catalog checks passed: 80 products \(live 31 · review 2 · retired 47/);
+  assert.match(result.stdout, /Catalog checks passed: 81 products \(live 31 · review 3 · retired 47/);
 });
 
 test('a valid fixture passes', () => {
