@@ -21,3 +21,7 @@
 
 # 회사 AI 에이전트 창구 A2A 카드 2026-12-02 (T-261202-083): 회사 홈에서 찾을 수 있게 창구 쪽 카드로 넘긴다.
 /.well-known/agent-card.json https://agent.kangdaejong.com/.well-known/agent-card.json 302
+
+# 홍익인간 공지 내림 2026-12-21 (T-261221-090, 대종님 「홍익인간 공지는 내리자 오글거린다 비공개로 돌려줘」); 원본은 저장소 밖에 보관.
+/notice/hongik-users-2026-12-13 /notice/ 301
+/notice/hongik-users-2026-12-13/ /notice/ 301
