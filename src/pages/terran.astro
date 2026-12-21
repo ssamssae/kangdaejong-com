@@ -1,0 +1,61 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+// T-261221-033: 테란 안내 쪽. 블로그·SNS 글의 앱 링크를 이 주소 하나로 모은다.
+// 테란은 우리 앱 여러 개를 한 앱에서 쓰는 앱이다. 아이폰·안드로이드·토스 미니앱으로 낼 예정이고 아직 출시 전이다.
+// 출시 전이라 스토어·토스 주소는 null. 주소가 생기면 아래 상수만 바꾸면 그 단추가 링크가 된다.
+// null 이면 단추는 눌리지 않는 「곧 나와요」다(링크 없음, aria-disabled="true").
+// 검색에는 안 나온다(noindex). scripts/generate-sitemap.mjs 가 noindex 페이지를 사이트맵에서 뺀다. 제외 목록 파일은 없다.
+// 방문 신호(비콘)는 넣지 않는다.
+const IOS_URL = null;
+const ANDROID_URL = null;
+const TOSS_URL = null;
+const stores = [
+  { id: "ios", label: "아이폰(App Store)", url: IOS_URL },
+  { id: "android", label: "안드로이드(Google Play)", url: ANDROID_URL },
+  { id: "toss", label: "토스에서 열기", url: TOSS_URL },
+];
+---
+<SiteLayout title="테란" description="우리 앱 여러 개를 한 앱에서 쓰는 앱이에요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal>
+<main id="main-content" data-terran>
+<h1>테란</h1>
+<p>우리 앱 여러 개를 한 앱에서 쓰는 앱이에요.</p>
+<div class="terran-stores" data-terran-stores>
+{stores.map((store) => store.url
+  ? <a class="mb-btn mb-btn--primary mb-btn--block terran-store" href={store.url} data-store={store.id}>{store.label}</a>
+  : <button type="button" class="mb-btn mb-btn--primary mb-btn--block terran-store" data-store={store.id} disabled aria-disabled="true">{store.label} · 곧 나와요</button>
+)}
+</div>
+<p class="terran-web" data-terran-web hidden><a data-terran-web-link>지금은 웹에서 쓰기</a></p>
+<p class="terran-privacy"><a href="/privacy-app-in-minusbeta/">개인정보 처리방침</a></p>
+<script is:inline>
+(() => {
+  // T-261221-033: 토스 앱 안이면 토스 단추를, 아이폰·아이패드면 아이폰 단추를, 안드로이드면 안드로이드 단추를 맨 위로.
+  // 그 밖은 HTML 순서(아이폰·안드로이드·토스) 그대로다. 스크립트가 꺼져도 세 단추는 다 보인다.
+  const ua = navigator.userAgent || '';
+  const root = document.querySelector('[data-terran-stores]');
+  const first = /Toss/i.test(ua) ? 'toss'
+    : /iPhone|iPad|iPod/.test(ua) ? 'ios'
+    : /Android/.test(ua) ? 'android'
+    : null;
+  if (root && first) {
+    const node = root.querySelector(`[data-store="${first}"]`);
+    if (node) root.prepend(node);
+  }
+  // ?app=<id> 가 이 표에 있으면 「지금은 웹에서 쓰기」만 보여 준다. 표에 없으면 숨긴 채로 둔다.
+  const WEB = {
+    tojeong: 'https://tojeong.kangdaejong.com/',
+    cheotireum: 'https://cheotireum.kangdaejong.com/',
+    calendar: 'https://calendar.kangdaejong.com/',
+  };
+  const app = new URLSearchParams(location.search).get('app');
+  const href = app && Object.hasOwn(WEB, app) ? WEB[app] : '';
+  const web = document.querySelector('[data-terran-web]');
+  const link = document.querySelector('[data-terran-web-link]');
+  if (web && link && href) {
+    link.setAttribute('href', href);
+    web.hidden = false;
+  }
+})();
+</script>
+</main></SiteLayout>
+<style>/* T-261221-033: /go/tojeong/ 와 같은 한 줄 흐름. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.terran-stores{display:grid;gap:var(--tone-space-2);margin:0 0 var(--tone-space-4)}.terran-store{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}.terran-privacy{margin-top:var(--tone-space-4)}.terran-privacy a{font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}</style>
