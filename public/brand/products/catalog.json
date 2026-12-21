@@ -3,6 +3,44 @@
   "note": "회사 제품 정본(T-261208-062). schema 는 1 그대로 둔다 — 작업장(daejong-page)이 schema 1 만 받는다. 칸 규칙과 검사 = scripts/verify-catalog.mjs(빌드 첫 단계). 홈·/products/·/now/·앱 지원 쪽이 kind·status·links·featured 를 읽는다(U3 에서 옛 show.* 칸은 걷어냈다). 접은 것은 status retired + retiredAt(YYYY-MM) + retiredReason.",
   "products": [
     {
+      "id": "terran",
+      "name": "테란",
+      "kind": "app",
+      "status": "review",
+      "statusNote": "출시 준비 중 — 아이폰·안드로이드",
+      "order": 0,
+      "primary": "page",
+      "oneLine": "자주 쓰는 작은 앱들을 한 앱에 모았어요.",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "price": "무료",
+      "category": "saas",
+      "surfaces": [
+        "home",
+        "workshop"
+      ],
+      "links": {
+        "page": "/terran/",
+        "privacy": "/privacy-app-in-minusbeta/"
+      },
+      "icon": "https://kangdaejong.com/brand/products/terran.webp",
+      "icon2x": "https://kangdaejong.com/brand/products/terran@2x.webp",
+      "source": "https://kangdaejong.com/product-icons/terran-83077957-1024.png",
+      "sourceSha256": "83077957e9c464ddbd8459c598ffbdd35466afacda3459e67b98fe9cceb0da7c",
+      "files": {
+        "icon": {
+          "source": "/product-icons/terran-83077957-96.webp",
+          "sha256": "e3f201bdde3dfcd43ad9423c003a16bb7046f4cb544f87615ca13d15e5869ce8"
+        },
+        "icon2x": {
+          "source": "/product-icons/terran-83077957-192.webp",
+          "sha256": "a873e2293d9953f9bdc924869e85bddc692a4e34d2826d0aa9318d3f30471d65"
+        }
+      }
+    },
+    {
       "id": "cheotireum",
       "name": "첫이름",
       "kind": "service",
