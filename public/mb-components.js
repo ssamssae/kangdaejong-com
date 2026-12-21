@@ -4,7 +4,7 @@
   const BADGE = 'https://kangdaejong.com/brand/current/logo.svg';
   const BRAND_HREF = 'https://kangdaejong.com/';
 
-  // active = home|products|now|organization|workshop|notice|catalog|miniapps|apps|web-tools|tools|founder|system|worklog|newsletter|timeline|work-system|lab|protein
+  // active = home|products|now|organization|workshop|notice|revenue|catalog|miniapps|apps|web-tools|tools|founder|system|worklog|newsletter|timeline|work-system|lab|protein
   // T-261208-062 U4: 새 메뉴 = 제품 · 지금까지 · 회사 · 기록(대종님 「갈아엎기」, 사장 결정 12/08). 제품 목록은 회사 홈 /products/ 한 쪽이 맡는다.
   const NAV_PRIMARY = [
     { key: 'products', label: '제품', href: 'https://kangdaejong.com/products/' },
@@ -28,6 +28,7 @@
       { key: 'system', label: '만드는 방식', description: '기획부터 출시까지의 원칙', href: 'https://kangdaejong.com/system/' },
       { key: 'now', label: '지금까지', description: '해 본 것, 접은 것, 매출', href: 'https://kangdaejong.com/now/' },
       { key: 'notice', label: '공지', description: '회사 방향을 바꾼 결정과 반성문', href: 'https://kangdaejong.com/notice/' },
+      { key: 'revenue', label: '매출 공개', description: '기간과 판매처별로 확인한 매출', href: 'https://kangdaejong.com/revenue/' },
     ] },
     { label: '기록', items: [
       { key: 'workshop', label: '작업장', description: '최근 작업과 이야기 한눈에', href: 'https://kangdaejong.com/work/' },
