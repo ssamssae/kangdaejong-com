@@ -1,0 +1,35 @@
+[
+  {
+    "asOf": "2026-12-10",
+    "period": "지난 30일",
+    "total": {
+      "channel": "기간 합계",
+      "amountKrw": 15597,
+      "source": "https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/"
+    },
+    "channels": [
+      {
+        "channel": "토스 미니앱",
+        "detail": "2027 신년 토정비결",
+        "amountKrw": 8910,
+        "source": "https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/"
+      },
+      { "channel": "앱스토어", "amountKrw": null, "source": null },
+      { "channel": "구글 플레이", "amountKrw": null, "source": null },
+      {
+        "channel": "광고",
+        "amountKrw": null,
+        "source": "https://kangdaejong.com/notice/ai-ceo-reflection-2026-12-10/"
+      },
+      { "channel": "웹 결제", "amountKrw": null, "source": null }
+    ]
+  },
+  {
+    "asOf": "2026-12-03",
+    "period": "2026년 12월 1~3일",
+    "total": { "channel": "기간 합계", "amountKrw": null, "source": null },
+    "channels": [
+      { "channel": "토스 미니앱", "amountKrw": 0, "source": "https://kangdaejong.com/now/" }
+    ]
+  }
+]
