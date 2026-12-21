@@ -1,8 +1,8 @@
 // T-261221-109: 테란은 제품 정본에 출시 준비 중(status review)으로 있다.
 // 아이콘 바이트는 app-in-minusbeta main 의 host/assets/icon/icon_1024.png 를 줄인 파일이다.
-// 홈 HTML(src/pages/index.astro)은 featured 제품만 그린다. review 는 featured 가 될 수 없다.
-// 휴대폰 앱 칸(src/lib/catalog.mjs)은 스토어 id 가 있는 항목만 고른다. 그 파일은 이 작업 허용 경로 밖이다.
-// 그래서 이 시험은 정본·아이콘·「준비 중」 글자 규칙을 실제 파일로 본다. 빌드된 dist/index.html 에 카드가 있는지는 별도 grep 이다.
+// 휴대폰 앱 칸(src/lib/catalog.mjs)은 스토어 id 가 있는 항목만 고른다.
+// 이 시험은 정본·아이콘·「준비 중」 글자 규칙을 실제 파일로 본다.
+// 홈 첫 카드(테란·아이콘·「출시 준비 중」)는 tests/terran-featured-home.test.mjs 가 빌드 HTML 로 본다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
