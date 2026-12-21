@@ -7,8 +7,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 const dir = new URL('../../src/pages/notice/', import.meta.url);
 const posts = readdirSync(dir).filter((name) => name.endsWith('.astro') && name !== 'index.astro');
 
+// T-261221-090: 홍익인간 공지(12/13)를 대종님 지시로 내려 글이 반성문 2개만 남는다.
 test('notice posts exist', () => {
-  assert.ok(posts.length >= 3, `notice posts found: ${posts.join(', ')}`);
+  assert.ok(posts.length >= 2, `notice posts found: ${posts.join(', ')}`);
 });
 
 for (const name of posts) {
