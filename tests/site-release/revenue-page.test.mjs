@@ -49,7 +49,7 @@ test('published amounts and pending cells match the Dec 10 notice and November/D
   const [, reported] = notice.match(/지난 30일 매출: ([\d,]+)원/);
   const [, unit, count] = notice.match(/토스 미니앱 「2027 신년 토정비결」 ([\d,]+)원 결제 (\d+)건/);
   const [, affiliate, remainder, ads] = notice.match(/쿠팡 파트너스 수수료 ([\d,]+)원\. 나머지는 다 합쳐 ([\d,]+)원과 광고 (\d+\.\d+달러)/);
-  const [, novemberAffiliate] = now.match(/period: "2026년 11월", amount: "약 [^"]+", note: "쿠팡 파트너스 ([\d,]+)원 \+ 토스 미니앱 결제 \d+건\(약 [^"]+\)/);
+  const [, novemberAffiliate, novemberTossCount] = now.match(/period: "2026년 11월", amount: "약 [^"]+", note: "쿠팡 파트너스 ([\d,]+)원 \+ 토스 미니앱 결제 (\d+)건\(약 [^"]+\)/);
   const [, zeroCount, decemberAffiliate] = now.match(/period: "2026년 12월 1~3일"[^}]*토스 결제 (\d+)건, 쿠팡·라인 ([\d,]+)원/);
   const byChannel = (period, name) => {
     const entry = period.channels.find(({ channel }) => channel === name);
@@ -82,14 +82,26 @@ test('published amounts and pending cells match the Dec 10 notice and November/D
 
   assert.ok(november, 'missing November period');
   assertWon(byChannel(november, '쿠팡 파트너스'), won(novemberAffiliate), nowSource);
-  assertPending(byChannel(november, '토스 미니앱'));
+  // T-261221-105: 11월 토스 미니앱은 결제 기록(D1 tojeong-ait grants) 실측 7건 × 990원 — /now/ 의 「결제 7건」과 건수가 같아야 한다.
+  const recordSource = '결제 기록 실측(2026-12-21)';
+  assertWon(byChannel(november, '토스 미니앱'), won(unit) * Number(novemberTossCount), recordSource);
+  assertWon(byChannel(november, '앱 인앱 결제'), 1200, recordSource);
+  assertWon(byChannel(november, '웹 결제'), 1000, recordSource);
+  const december = periods.find(({ asOf }) => asOf === '2026-12-21');
+  assert.ok(december, 'missing December 1~21 period');
+  assertWon(byChannel(december, '토스 미니앱'), won(unit) * 2, recordSource);
+  assertWon(byChannel(december, '웹 결제'), 1200, recordSource);
+  assertWon(byChannel(december, '천원 토정비결 웹'), 0, recordSource);
+  assertPending(byChannel(december, '쿠팡 파트너스'));
+  assertPending(byChannel(december, '앱스토어·구글 플레이·광고'));
+  assertPending(december.total);
   assertPending(november.total);
   assert.equal(Number(zeroCount), 0);
   assertWon(byChannel(earlier, '토스 미니앱'), Number(zeroCount), nowSource);
   assertWon(byChannel(earlier, '쿠팡 파트너스'), won(decemberAffiliate), nowSource);
   assertPending(earlier.total);
   console.log(`실제 공지 12/10: ${unit}원 × ${count}건 + 쿠팡 ${affiliate}원 + 나머지 ${remainder}원 = ${reported}원; 광고 ${ads}(별도)`);
-  console.log(`실제 /now/ 기록: 11월 쿠팡 ${novemberAffiliate}원, 토스·합계 집계 중; 12/1~3 토스 ${zeroCount}건, 쿠팡 ${decemberAffiliate}원, 합계 집계 중`);
+  console.log(`실제 /now/ 기록: 11월 쿠팡 ${novemberAffiliate}원, 토스 ${novemberTossCount}건(결제 기록 실측), 합계 집계 중; 12/1~3 토스 ${zeroCount}건, 쿠팡 ${decemberAffiliate}원, 합계 집계 중`);
 });
 
 test('Astro builds /revenue/ with the JSON amounts, real sources and pending cells', { timeout: 120_000 }, async (t) => {
