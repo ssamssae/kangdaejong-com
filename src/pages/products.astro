@@ -16,7 +16,7 @@ const live = all.filter((g) => g.key !== 'retired' && g.items.length > 0);
 const emptyLive = all.filter((g) => g.key !== 'retired' && g.items.length === 0);
 const retired = all.find((g) => g.key === 'retired');
 ---
-<SiteLayout title="제품" description={`마이너스베타스튜디오가 만든 것을 한곳에 모았어요. 토스 미니앱 ${c.toss}개, 휴대폰 앱 ${c.store}개, 무료 웹 도구, 공개 도구, 책과 접은 것까지.`} canonical="https://kangdaejong.com/products/" active="products" bodyClass="simple-home">
+<SiteLayout title="제품" description={`마이너스베타스튜디오가 만든 것을 한곳에 모았어요. 토스 미니앱 ${c.toss}개, 휴대폰 앱 ${c.store}개, 공개 도구, 책과 접은 것까지.`} canonical="https://kangdaejong.com/products/" active="products" bodyClass="simple-home">
   <main id="main-content" class="home-width" tabindex="-1">
     <section class="page-head" aria-labelledby="products-title">
       <p class="intro-label">제품</p>
