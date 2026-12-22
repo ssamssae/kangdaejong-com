@@ -9,5 +9,16 @@
         "EB:DD:31:6E:86:12:B3:4F:95:85:0B:7E:7F:48:40:C7:12:F2:73:0D:07:6C:1C:CB:EE:DF:73:08:C0:51:18:32"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.daejongkang.appinminusbeta",
+      "sha256_cert_fingerprints": [
+        "9C:73:52:59:CB:01:EE:5C:60:E8:29:23:49:FE:A5:23:75:FC:04:62:FF:0A:5C:31:1C:28:2C:84:B9:C1:15:3C",
+        "B7:88:E1:01:5F:8C:64:08:3B:25:88:F2:C6:64:79:DA:D6:4D:63:2A:D2:CA:69:28:BA:B8:94:3A:68:DB:28:40"
+      ]
+    }
   }
 ]
