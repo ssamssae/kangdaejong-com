@@ -60,7 +60,7 @@ def glossy(name, stops, axis="diag", rough=0.12, coat=1.0, emit=0.25):
 
 
 BLUE = [(0.24, "#C98BFF"), (0.44, "#8A4DFF"), (0.60, "#4A55F5"), (0.80, "#0A93FF")]
-WHITE = [(0.1, "#FFFFFF"), (0.9, "#E9E6FF")]
+WHITE = [(0.1, "#FFFFFF"), (0.9, "#E9E6FF")]  # tokens:fixed 3D 재질의 흰색(화면 테마와 무관)
 
 
 def shade(o, bevel=0.0, seg=6, sub=0):
