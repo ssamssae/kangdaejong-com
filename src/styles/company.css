@@ -36,10 +36,6 @@
 .simple-home .p-row h3{color:var(--fg);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
 .simple-home .p-row .p-line{margin-top:var(--tone-space-2)!important}
 .simple-home .p-row .p-actions{margin-bottom:calc(var(--tone-space-2) * -1)}
-/* 3D 폰은 칸 아래에서 위로 올라온다. 폰 아래쪽은 칸 밖으로 잘린다. */
-.simple-home .p-row--phone{overflow:hidden;padding-bottom:0}
-.simple-home .p-phone{margin-top:auto;padding-top:var(--tone-space-4)}
-.simple-home .p-phone img{display:block;width:min(72%,200px);height:auto;margin:0 auto -62%;filter:drop-shadow(0 12px 20px rgb(20 40 90 / .16))} /* tone:fixed: 3D 폰 폭과 그림자 */ /* tokens:fixed */
 .simple-home .p-fold .p-launch .p-mark{width:40px;height:40px;flex-basis:40px} /* tone:fixed: 접은 것 로고 40px */
 .simple-home .p-fold .p-row{background:var(--bg)}
 .simple-home .p-line{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all;overflow-wrap:anywhere}
@@ -159,7 +155,6 @@
 
 @media(min-width:760px){
   .simple-home .p-list,.simple-home .feat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .simple-home #services .p-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .simple-home .crossroads{grid-template-columns:repeat(4,minmax(0,1fr))}
   .simple-home .shelf-count{text-align:right}
   .simple-home .shelf-list{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--tone-space-4) var(--tone-space-2)}

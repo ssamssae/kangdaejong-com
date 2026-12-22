@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-// T-261208-062: 책 세 권은 홈에서 /products/#content 로 옮겼다(접은 판매 기록은 #retired 에 남는다).
+// T-261222-102: 책 세 권은 /products/#misc(잡탕 모음)에 있다(접은 판매 기록은 /now/#dropped 에 남는다).
 test('products offers the three ebooks as free PDFs and no purchase links',async({page})=>{
  await page.goto('/products/');
  await expect(page.locator('a[href="/ai-setup/"]')).toHaveCount(0);
  await expect(page.locator('main')).not.toContainText('99,000');
- await expect(page.locator('#content a[href^="/books/"][href$=".pdf"]:not([download])')).toHaveCount(3);
- await expect(page.locator('#content')).not.toContainText('판매 종료');
+ await expect(page.locator('#misc a[href^="/books/"][href$=".pdf"]')).toHaveCount(3);
+ await expect(page.locator('#misc')).not.toContainText('판매 종료');
  await expect(page.locator('a[href*="kmong.com/gig"]')).toHaveCount(0);
  await expect(page.locator('main')).not.toContainText('10,000');
  for(const href of ['/books/solo-company-ai-automation.pdf','/books/solo-ai-team.pdf','/books/phone-controls-my-computer-ai.pdf']){
@@ -36,15 +36,23 @@ for(const width of [390,1440])test(`digital and closed pages render at ${width}`
  }
 });
 
-test('products keeps books and optional bridge video reachable on mobile',async({page})=>{
+test('products keeps books and the optional bridge video reachable on mobile',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/products/');
  await expect(page.locator('main h1')).toBeVisible();
- await expect(page.locator('#content .p-row[data-product-id^="book-"]')).toHaveCount(3);
+ await expect(page.locator('#misc a[data-product-id^="book-"]')).toHaveCount(3);
  // T-261208-062: 꼬리말 「전체 제품」은 회사 홈 /products/ 를 가리킨다.
  await expect(page.locator('mb-footer a[href$="/products/"]').first()).toBeAttached();
- await expect(page.locator('#open-tools video')).toBeHidden();
- await page.locator('#open-tools .p-fold > summary').click();
- await expect(page.locator('#open-tools video')).toBeVisible();
- await expect(page.locator('#open-tools video source')).toHaveAttribute('src',/bridge-iphone-20260923.mp4/);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ // T-261222-102: 시연 영상은 브릿지 쪽에 있다. 누르기 전에는 영상을 내려받지 않는다(preload none).
+ await page.locator('.mp-card[data-main="bridge"] a').click();
+ await expect(page).toHaveURL(/\/bridge\/$/);
+ const video=page.locator('main video');
+ await video.scrollIntoViewIfNeeded();
+ await expect(video).toBeVisible();
+ await expect(video).toHaveAttribute('preload','none');
+ await expect(video).not.toHaveAttribute('autoplay',/.*/);
+ await expect(video.locator('source')).toHaveAttribute('src',/bridge-iphone-20260923.mp4/);
+ const captions=await video.locator('track').getAttribute('src');
+ expect((await page.request.get(captions)).status()).toBe(200);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

@@ -51,7 +51,7 @@ const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" 
       <div class="groups">
         {nowActive.map((group) => (
           <div class="group" data-now-group={group.key}>
-            <h3><a href={`/products/#${group.key}`}>{group.title} <span class="group-count">{group.items.length}</span><span aria-hidden="true"> →</span></a></h3>
+            <h3><a href={group.key === "bridges" ? "/bridge/" : `/products/#${group.key}`}>{group.title} <span class="group-count">{group.items.length}</span><span aria-hidden="true"> →</span></a></h3>
             <ul class="logo-list name-list">
               {group.items.map((item) => {
                 const p = product(item.id);
@@ -74,7 +74,7 @@ const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" 
               {month.reasons.map((reason) => (
                 <div class:list={["soft-card", "reason", { "reason--one": reason.items.length === 1 }]}>
                   <ul class="logo-list">
-                    {reason.items.map((row) => <li data-dropped-id={row.id}><div class="logo-item"><ProductMark p={product(row.id)} size={40} /><span>{row.name}<small>{row.what}</small></span></div></li>)}
+                    {reason.items.map((row) => <li data-dropped-id={row.id}><div class="logo-item"><ProductMark p={product(row.id)} size={40} /><span>{row.name}<small>{row.what}</small>{product(row.id).links?.support && <a class="app-help" href={product(row.id).links.support} aria-label={`${row.name} 앱 안내·지원`}>앱 안내·지원 →</a>}</span></div></li>)}
                   </ul>
                   <p class="why">{reason.why}</p>
                 </div>
@@ -123,6 +123,7 @@ const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" 
 .group h3,.month h3,.state-title{margin:0 0 var(--tone-space-2);color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font)}
 .group h3 a{display:inline-flex;align-items:center;gap:var(--tone-space-1);min-height:var(--tone-tap-height);color:var(--fg)}
 .group-count{color:var(--fg-dim);font-weight:var(--tone-weight)}
+.app-help{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);color:var(--accent-hover);font-size:var(--tone-caption-size)}
 .reasons{display:grid;gap:var(--tone-space-2)}
 .why{margin:var(--tone-space-2) 0 0;color:var(--fg);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
 .reason:not(.reason--one) .why{padding-top:var(--tone-space-2);border-top:1px solid var(--border)}

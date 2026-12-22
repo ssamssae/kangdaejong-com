@@ -12,8 +12,8 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
   await page.goto('/system/');
   await more(page).click();
   // T-261129-019: 「제품과 도구」에 「무료 웹 도구」를 더해 14개.
-  // T-261222-098: 제품 4(0개인 묶음과 /products/ 로 되돌아가던 「제품 사용 안내」를 뺌) · 회사 6 · 기록 4 · 시스템과 실험 3 = 17개. 「전체 제품」은 머리 메뉴 「제품」이 맡는다.
-  await expect(menu(page).getByRole('link')).toHaveCount(17);
+  // T-261222-102: 제품 6(큰 것 다섯 + 잡탕 모음) · 회사 6 · 기록 4 · 시스템과 실험 3 = 19개. 「전체 제품」은 머리 메뉴 「제품」이 맡는다.
+  await expect(menu(page).getByRole('link')).toHaveCount(19);
   // T-261013-003: 오프보딩한 전자책 메뉴는 없다.
   await expect(menu(page).getByRole('link', { name: /^책·템플릿/ })).toHaveCount(0);
   // T-261019-026: 10/18 닫은 초소의 「초소」·「운영 정의」 메뉴는 없다.
@@ -23,9 +23,12 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
     ['스튜디오 소개', '/organization/'],
     ['지금까지', '/now/'],
     ['작업장', 'https://kangdaejong.com/work/'],
-    ['토스 미니앱', '/products/#miniapps'],
-    ['웹 서비스', '/products/#services'],
-    ['책·콘텐츠', '/products/#content'],
+    ['테란', '/terran/'],
+    ['브릿지', '/bridge/'],
+    ['입타', '/ipta/'],
+    ['토정비결', '/tojeong/'],
+    ['첫이름', '/cheotireum/'],
+    ['잡탕 모음', '/products/#misc'],
     ['개발·운영 시스템', 'https://kangdaejong.com/work/system/'],
     ['실험실', 'https://kangdaejong.com/work/lab/'],
     ['타임라인', 'https://kangdaejong.com/work/timeline/'],
@@ -53,7 +56,7 @@ test('keyboard opens at the first destination and Escape restores the trigger', 
   await page.goto('/system/');
   await more(page).focus();
   await page.keyboard.press('ArrowDown');
-  await expect(menu(page).getByRole('link', { name: /^웹 서비스/ })).toBeFocused();
+  await expect(menu(page).getByRole('link', { name: /^테란/ })).toBeFocused();
   // The deep-document destination is on work.kangdaejong.com, not this local summary.
   await expect(menu(page).getByRole('link', { name: /^개발·운영 시스템/ })).not.toHaveAttribute('aria-current', 'page');
   await page.keyboard.press('Escape');

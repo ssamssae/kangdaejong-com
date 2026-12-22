@@ -119,7 +119,7 @@ const ROOM=[
 const show=i=>{const r=ROOM[i];$('#who').innerHTML=`<i>${r[0]} · ${r[6]}</i><b>${r[5]}</b><p>${r[7]}</p>`;document.querySelectorAll('#wall button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
 $('#wall').innerHTML=ROOM.map((r,i)=>`<button type="button" class="${r[1]}" style="--w:${r[2]}" data-i="${i}" aria-pressed="false"><span>${r[0]}</span><svg viewBox="0 0 ${r[3]} 120" aria-hidden="true">${r[4]}</svg></button>`).join('');
 $('#wall').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(1);
-const G=[['all','전체'],['services','웹 서비스'],['miniapps','토스 미니앱'],['apps','휴대폰 앱'],['open-tools','공개 도구'],['content','책·콘텐츠']];let g='all';
+const G=[['all','전체'],['main','대표 제품'],['bridges','브릿지'],['misc','잡탕 모음']];let g='all';
 const draw=()=>{const q=$('#q').value.trim().toLowerCase().replace(/\s/g,''),L=P.filter(p=>(g==='all'||p.g.includes(g))&&(p.n+p.d).toLowerCase().replace(/\s/g,'').includes(q));
 $('#list').innerHTML=L.map(p=>`<a href="${esc(p.u)}" target="_blank" rel="noopener"><img src="${esc(p.i)}" width="60" height="60" alt="" loading="lazy"><div><strong>${esc(p.n)}</strong><span>${esc(p.d)}</span>${p.p?`<em>${esc(p.p)}</em>`:''}</div></a>`).join('');$('#none').hidden=L.length>0};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};

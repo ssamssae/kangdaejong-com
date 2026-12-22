@@ -17,7 +17,7 @@ test.beforeEach(async({page})=>{
 const header=page=>page.locator('mb-header');
 
 // T-261024-050: 회사 홈은 다크를 풀었다(대종님 「다크도 풀자」) — 기기 설정이 다크여도 첫이름과 같은 라이트 값 하나. 다크 블록은 작업장·대표소개·단백질 몫이다.
-// T-261208-062: 새 판 — 카드 = 갈림길 칸(.crossroads li)·대표 카드(.feat-card), 대표 카드의 단추 = 로고(.feat-launch).
+// T-261222-102: 카드 = 갈림길 칸(.crossroads li)·큰 제품 카드(.tb·.mp-card), 카드의 단추 = 로고(.feat-launch).
 test('company home stays light even when the device prefers dark',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.emulateMedia({colorScheme:'light'}); await page.goto('/');
@@ -29,11 +29,11 @@ test('company home stays light even when the device prefers dark',async({page})=
  await expect(page.locator('body')).toHaveCSS('color',rgb('light','--fg'));
  await expect(page.locator('h1 span')).toHaveCSS('color',rgb('light','--accent'));
  await expect(page.locator('.crossroads li').first()).toHaveCSS('background-color',rgb('light','--bg-elev'));
- await expect(page.locator('.feat-card').first()).toHaveCSS('background-color',rgb('light','--bg-elev'));
+ for(const card of ['.tb','.mp-card']) await expect(page.locator(card).first()).toHaveCSS('background-color',rgb('light','--bg-elev'));
  expect(await header(page).evaluate(e=>getComputedStyle(e.shadowRoot.querySelector('.header')).backgroundColor)).toBe(rgb('light','--bg'));
  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme)).toBe('light');
  expect(await page.locator('meta[name="color-scheme"]').getAttribute('content')).toBe('light');
- for(const path of ['/products/','/now/','/organization/','/system/','/ipta/','/404-missing/']) { await page.goto(path); await expect(page.locator('html')).toHaveAttribute('data-theme','light'); await expect(page.locator('body')).toHaveCSS('background-color',rgb('light','--bg')); }
+ for(const path of ['/products/','/bridge/','/now/','/organization/','/system/','/ipta/','/404-missing/']) { await page.goto(path); await expect(page.locator('html')).toHaveAttribute('data-theme','light'); await expect(page.locator('body')).toHaveCSS('background-color',rgb('light','--bg')); }
  await page.goto('/'); await page.screenshot({path:test.info().outputPath('home-device-dark-stays-light.png'),fullPage:true});
 });
 
@@ -41,29 +41,31 @@ test('company home stays light even when the device prefers dark',async({page})=
 test('home parts share the 첫이름 tone values from the shared tone file',async({page})=>{
  await page.setViewportSize({width:1440,height:900}); await page.goto('/'); await page.evaluate(()=>document.fonts.ready);
  const read=(selector,props)=>page.locator(selector).first().evaluate((e,props)=>Object.fromEntries(props.map(p=>[p,getComputedStyle(e)[p]])),props);
- // T-261222-098: 대표 카드의 큰 단추는 로고다. 공용 단추 값은 「제품 전부 보기」로 본다.
+ // T-261222-098: 큰 제품 카드의 단추는 로고다.
  expect(await read('.feat-launch .p-mark',['width','height','borderTopLeftRadius'])).toEqual({width:'88px',height:'88px',borderTopLeftRadius:brand.light['--tone-radius-card']});
- expect(await read('.p-more-btn',['height','borderTopLeftRadius','fontSize','lineHeight','fontWeight','paddingLeft'])).toEqual({height:brand.light['--tone-control-height'],borderTopLeftRadius:brand.light['--tone-radius-control'],fontSize:brand.light['--tone-body-size'],lineHeight:brand.light['--tone-body-line'],fontWeight:brand.light['--tone-weight-bold'],paddingLeft:brand.light['--tone-control-padding']});
- expect(await read('.feat-card',['borderTopLeftRadius','paddingTop','borderTopWidth','backgroundColor'])).toEqual({borderTopLeftRadius:brand.light['--tone-radius-card'],paddingTop:'24px',borderTopWidth:'0px',backgroundColor:rgb('light','--bg-elev')});
- expect(await read('.feat-card .p-actions a',['fontSize','fontWeight','minHeight'])).toEqual({fontSize:brand.light['--tone-label-size'],fontWeight:brand.light['--tone-weight-bold'],minHeight:brand.light['--tone-tap-height']});
+ for(const card of ['.tb','.mp-card']) expect(await read(card,['borderTopLeftRadius','paddingTop','borderTopWidth','backgroundColor'])).toEqual({borderTopLeftRadius:brand.light['--tone-radius-card'],paddingTop:'24px',borderTopWidth:'0px',backgroundColor:rgb('light','--bg-elev')});
  expect(await read('h1',['fontSize','lineHeight','fontWeight'])).toEqual({fontSize:'44px',lineHeight:'56px',fontWeight:brand.light['--tone-weight-bold']});
  expect(await read('body',['fontSize','lineHeight'])).toEqual({fontSize:brand.light['--tone-body-size'],lineHeight:brand.light['--tone-body-line']});
- expect(await read('.mb-chip',['minHeight','fontSize','borderTopLeftRadius'])).toEqual({minHeight:brand.light['--tone-chip-height'],fontSize:brand.light['--tone-caption-size'],borderTopLeftRadius:brand.light['--tone-radius-pill']});
  expect(await header(page).evaluate(e=>{const s=getComputedStyle(e.shadowRoot.querySelector('.links a'));return {fontSize:s.fontSize,fontWeight:s.fontWeight,minHeight:s.minHeight};})).toEqual({fontSize:brand.light['--tone-label-size'],fontWeight:brand.light['--tone-weight-bold'],minHeight:brand.light['--tone-tap-height']});
+ // T-261222-102: 홈에는 큰 단추·글 링크 줄이 없다. 공용 단추는 서비스 안내 쪽, 글 링크 줄은 브릿지 쪽에서 본다.
+ await page.goto('/cheotireum/');
+ expect(await read('.mb-btn',['height','borderTopLeftRadius','fontSize','lineHeight','fontWeight','paddingLeft'])).toEqual({height:brand.light['--tone-control-height'],borderTopLeftRadius:brand.light['--tone-radius-control'],fontSize:brand.light['--tone-body-size'],lineHeight:brand.light['--tone-body-line'],fontWeight:brand.light['--tone-weight-bold'],paddingLeft:brand.light['--tone-control-padding']});
+ await page.goto('/bridge/');
+ expect(await read('.p-row .p-actions a',['fontSize','fontWeight','minHeight'])).toEqual({fontSize:brand.light['--tone-label-size'],fontWeight:brand.light['--tone-weight-bold'],minHeight:brand.light['--tone-tap-height']});
  await page.setViewportSize({width:390,height:844}); await page.goto('/');
  expect(await read('h1',['fontSize','lineHeight'])).toEqual({fontSize:brand.light['--tone-display-size'],lineHeight:brand.light['--tone-display-line']});
- expect(await read('.feat-card',['paddingTop'])).toEqual({paddingTop:brand.light['--tone-card-padding']});
+ for(const card of ['.tb','.mp-card']) expect(await read(card,['paddingTop'])).toEqual({paddingTop:brand.light['--tone-card-padding']});
 });
 
 // T-261024-050: PC 폭은 첫이름과 같은 공용 톤 값(--tone-page-max 1080px). 공용 원본의 --page-max(1440px)는 작업장 몫으로 남는다.
 test('desktop uses the 첫이름 page width and mobile keeps its gutters',async({page})=>{
  await page.setViewportSize({width:1600,height:900}); await page.goto('/');
- const widths=await page.evaluate(()=>({main:document.querySelector('main').getBoundingClientRect().width,header:document.querySelector('mb-header').shadowRoot.querySelector('.inner').getBoundingClientRect().width,footer:document.querySelector('mb-footer').shadowRoot.querySelector('footer').getBoundingClientRect().width,picks:getComputedStyle(document.querySelector('.feat-list')).gridTemplateColumns.split(' ').length,roads:getComputedStyle(document.querySelector('.crossroads')).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth<=innerWidth}));
+ const widths=await page.evaluate(()=>({main:document.querySelector('main').getBoundingClientRect().width,header:document.querySelector('mb-header').shadowRoot.querySelector('.inner').getBoundingClientRect().width,footer:document.querySelector('mb-footer').shadowRoot.querySelector('footer').getBoundingClientRect().width,terran:getComputedStyle(document.querySelector('.tb')).gridTemplateColumns.split(' ').length,cards:getComputedStyle(document.querySelector('.mp-cards')).gridTemplateColumns.split(' ').length,roads:getComputedStyle(document.querySelector('.crossroads')).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth<=innerWidth}));
  const pageMax=parseInt(brand.light['--tone-page-max']);
- expect(widths).toEqual({main:pageMax,header:pageMax,footer:pageMax,picks:3,roads:4,overflow:true});
+ expect(widths).toEqual({main:pageMax,header:pageMax,footer:pageMax,terran:3,cards:4,roads:4,overflow:true});
  await expect(page.locator('.section-title > span').first()).toHaveCSS('letter-spacing','normal');
  await page.setViewportSize({width:390,height:844}); await page.goto('/');
- expect(await page.evaluate(()=>({main:document.querySelector('main').getBoundingClientRect().width,roads:getComputedStyle(document.querySelector('.crossroads')).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth<=innerWidth}))).toEqual({main:350,roads:2,overflow:true});
+ expect(await page.evaluate(()=>({main:document.querySelector('main').getBoundingClientRect().width,cards:getComputedStyle(document.querySelector('.mp-cards')).gridTemplateColumns.split(' ').length,roads:getComputedStyle(document.querySelector('.crossroads')).gridTemplateColumns.split(' ').length,overflow:document.documentElement.scrollWidth<=innerWidth}))).toEqual({main:350,cards:1,roads:2,overflow:true});
 });
 
 test('the header toggle switches the whole page to English and back without reloading',async({page})=>{
@@ -76,8 +78,13 @@ test('the header toggle switches the whole page to English and back without relo
  await expect(page.locator('h1')).toHaveText('Build it, use it, polish it.');
  await expect(page.locator('#projects-title')).toHaveText('Featured');
  await expect(page.locator('[data-product-id="cheotireum"] h3')).toHaveText('Cheotireum (First Name)');
+ await expect(page.locator('[data-main="bridge"] h3')).toHaveText('Bridge');
+ await expect(page.locator('.tb [data-store="apple"] small')).toHaveText('Coming soon');
+ await expect(page.locator('.tb a.tb-web')).toHaveAttribute('aria-label',/^[^가-힣]+$/);
+ await expect(page.locator('.tb [data-store="toss"] a')).toHaveAttribute('aria-label','Open Terran in Toss');
+ await expect(page.locator('#projects')).not.toContainText(/[가-힣]/);
  await expect(page.locator('[data-road="organization"] a')).toContainText('Company');
- await expect(page.locator('#shelf-title')).toHaveText('I made these too');
+ await expect(page.locator('#shelf-title')).toHaveText('Odds and ends');
  expect(await header(page).evaluate(e=>[...e.shadowRoot.querySelectorAll('.links a .link-title')].map(a=>a.textContent.trim()))).toEqual(['Products','So far','Company','Notes','Notices','Revenue']); // T-261213-061 「공지」 탭 · T-261221-107 「매출」 탭
  const footerCopy=await page.locator('mb-footer').evaluate(el=>({blurb:el.shadowRoot.querySelector('.blurb').textContent,titles:[...el.shadowRoot.querySelectorAll('.sitemap h2')].map(node=>node.textContent),github:el.shadowRoot.querySelector('.sns a').getAttribute('aria-label'),columns:getComputedStyle(el.shadowRoot.querySelector('.sitemap')).gridTemplateColumns.split(' ').filter(Boolean).length}));
  expect(footerCopy).toEqual({blurb:"Here's what I build and use myself, all in one place.",titles:['Products','Company','Notes','Systems and experiments'],github:'GitHub (opens in a new tab)',columns:4});
@@ -93,14 +100,16 @@ test('the header toggle switches the whole page to English and back without relo
  expect(await page.evaluate(()=>localStorage.getItem('mb-lang'))).toBe('ko');
 });
 
-// T-261208-062: 제품 그림은 /products/ 줄마다 정본(catalog.json)의 WebP 별칭(1x·2x). 그림이 없는 제품은 이름 첫 글자 표식(<img> 없음).
+// T-261208-062: 제품 그림은 정본(catalog.json)의 WebP 별칭(1x·2x). 그림이 없는 제품은 이름 첫 글자 표식(<img> 없음). T-261222-102: /products/(큰 제품·잡탕 모음)와 /bridge/ 를 본다.
 test('product icons use catalog WebP aliases with 2x sources and valid JSON-LD is present',async({page})=>{
- await page.setViewportSize({width:1440,height:900}); await page.goto('/products/');
+ await page.setViewportSize({width:1440,height:900});
  const withIcon=new Set(catalog.products.filter(p=>p.icon).map(p=>p.id));
- const rows=await page.locator('.p-row').evaluateAll(rows=>rows.map(r=>({id:r.dataset.productId,img:Boolean(r.querySelector('img.p-mark')),letter:Boolean(r.querySelector('.p-letter'))})));
+ for(const path of ['/products/','/bridge/']) {
+ await page.goto(path);
+ const rows=await page.locator('main [data-product-id]').evaluateAll(rows=>rows.map(r=>({id:r.dataset.productId,img:Boolean(r.querySelector('img.p-mark')),letter:Boolean(r.querySelector('.p-letter'))})));
  expect(rows.length).toBeGreaterThan(0);
  for(const row of rows) { expect(row.img,row.id).toBe(withIcon.has(row.id)); expect(row.letter,row.id).toBe(!withIcon.has(row.id)); }
- const images=page.locator('.p-group:not(#retired) img.p-mark');
+ const images=page.locator('main [data-product-id] img.p-mark');
  for(const image of await images.all()) {
   const id=await image.evaluate(el=>el.closest('[data-product-id]').dataset.productId);
   const entry=catalog.products.find(product=>product.id===id);
@@ -108,6 +117,7 @@ test('product icons use catalog WebP aliases with 2x sources and valid JSON-LD i
   await expect(image).toHaveAttribute('src',entry.icon);
   if(entry.icon2x) await expect(image).toHaveAttribute('srcset',`${entry.icon}, ${entry.icon2x} 2x`); else await expect(image).not.toHaveAttribute('srcset',/./);
   await image.scrollIntoViewIfNeeded(); await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
+ }
  }
  for(const entry of catalog.products.filter(i=>i.icon2x)) {
   expect(entry.files.icon.source).toMatch(/-96\.webp$/);

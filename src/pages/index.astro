@@ -1,7 +1,7 @@
 ---
-// T-261222-098 회사 홈 새 판(대종님 「전권가지고 홈페이지 니 입맛에 맞게 싹 바꿔봐」) — 회사 한 줄 → 초대장 → 대표 제품 3개(로고가 단추) → 로고 선반 → 회사 노래 → 회사 이야기 4칸.
+// T-261222-098 회사 홈 새 판(대종님 「전권가지고 홈페이지 니 입맛에 맞게 싹 바꿔봐」) — 회사 한 줄 → 초대장 → 큰 제품 다섯(로고가 단추) → 잡탕 모음 → 회사 노래 → 회사 이야기 4칸.
 // 대종님 12/08 「데이터를 가지고 새로 새판을짜서 … 갈아엎기」 · 사장 결정(18시대): 제품 정본 = catalog.json, 긴 목록은 /products/.
-// 제품 이름·문장·링크·숫자는 모두 정본(public/brand/products/catalog.json)에서 온다 — 여기 손으로 적지 않는다(대표 = featured 순위).
+// 제품 이름·문장·링크·숫자는 모두 정본(public/brand/products/catalog.json)에서 온다 — 여기 손으로 적지 않는다(큰 것 = catalog.mjs 의 MAIN).
 // 옛 홈 앵커(#miniapps·#web-tools·#open-tools·#products·#everyday·#books·#new-books)는 /products/ 의 같은 자리로 보낸다(아래 스크립트).
 //   #projects = 대표 제품 칸, #contact = 공용 꼬리말, #company·#choso = 옛 별칭(맨 아래).
 import '../styles/home-simple.css';
@@ -10,15 +10,12 @@ import '../styles/pages.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BtcSupport from '../components/BtcSupport.astro';
 import InviteBand from '../components/InviteBand.astro';
-import ProductMark from '../components/ProductMark.astro';
+import MainProducts from '../components/MainProducts.astro';
+import MiscShelf from '../components/MiscShelf.astro';
 import CompanySong from '../components/CompanySong.astro';
-import { counts, featured, featuredActions, kindLabels, appSoon, shelf, shelfHref, shelfName } from '../lib/catalog.mjs';
+import { counts } from '../lib/catalog.mjs';
 
 const c = counts();
-const picks = featured();
-const rest = shelf();
-// 숫자 기준일 = 이 판을 만든 날(KST). 숫자는 빌드할 때 정본에서 센다.
-const asOf = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
 const roads = [
   { key: 'organization', title: '회사', href: '/organization/', line: '조직도와 일하는 방식', meta: '사람 1명 · AI 일꾼' },
   { key: 'work', title: '기록', href: 'https://kangdaejong.com/work/', line: '작업일지·뉴스레터·인사이트', meta: '날마다 적어요' },
@@ -61,37 +58,13 @@ const jsonLd = {
     <span id="products" class="anchor-alias"></span><span id="everyday" class="anchor-alias"></span><span id="miniapps" class="anchor-alias"></span><span id="web-tools" class="anchor-alias"></span><span id="open-tools" class="anchor-alias"></span><span id="books" class="anchor-alias"></span><span id="new-books" class="anchor-alias"></span>
     <section id="projects" class="home-section home-feat" aria-labelledby="projects-title">
       <div class="section-title"><h2 id="projects-title">대표 제품</h2><span>로고를 누르면 바로 열려요</span></div>
-      <div class="feat-list">
-        {picks.map((p) => {
-          const { cta, links } = featuredActions(p);
-          return (
-            <article class="feat-card mb-card" data-product-id={p.id}>
-              {/* T-261222-098: 큰 단추 = 제품 로고(대종님 「버튼이 로고였으면 좋겠어」). 로고·이름·여는 글이 링크 하나다. */}
-              {cta
-                ? <a class="feat-launch" href={cta.href}><ProductMark p={p} size={88} /><div class="feat-id"><h3>{p.name}</h3><span class="feat-go">{cta.label}<span aria-hidden="true"> ↗</span></span></div></a>
-                : <div class="feat-launch"><ProductMark p={p} size={88} /><div class="feat-id"><h3>{p.name}</h3></div></div>}
-              <div class="feat-kinds">{kindLabels(p).map((label) => <span class="mb-chip">{label}</span>)}</div>
-              <p class="p-line">{p.oneLine}</p>
-              {p.price && <p class="p-meta">{appSoon(p) ? `${p.price} · 휴대폰 앱은 출시 준비 중` : p.price}</p>}
-              {links.length > 0 && <div class="p-actions">{links.map((l) => <a href={l.href} aria-label={l.aria}>{l.label}<span aria-hidden="true">{l.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
-              {/* 열 주소가 없는 준비 중 카드는 단추 대신 글자만. */}
-              {!cta && <p class="p-meta">출시 준비 중</p>}
-            </article>
-          );
-        })}
-      </div>
+      <div class="home-main"><MainProducts /></div>
     </section>
 
-    {/* T-261222-098: 로고 선반 — 대표를 뺀 운영 중 제품 전부. 로고 하나하나가 단추다. 숫자는 빌드할 때 정본에서 센다. */}
+    {/* T-261222-102: 잡탕 모음 — 큰 것 다섯을 뺀 운영 중 제품. */}
     <section id="shelf" class="home-section shelf" aria-labelledby="shelf-title">
-      <div class="shelf-head">
-        <div class="section-title"><h2 id="shelf-title">이것도 직접 만들었어요</h2><span>공개 도구 · 책 · 콘텐츠</span></div>
-        <p class="shelf-count"><span>운영 중인 제품</span> <b>{c.live}</b><span aria-hidden="true"> · </span><span>접은 것</span> <b>{c.retired}</b><br /><time>{asOf}</time> <span>기준</span></p>
-      </div>
-      <ul class="shelf-list">
-        {rest.map((p) => <li><a class="shelf-item" href={shelfHref(p)} data-product-id={p.id} aria-label={shelfName(p) === p.name ? undefined : p.name}><ProductMark p={p} size={64} /><span class="shelf-name">{shelfName(p)}</span></a></li>)}
-      </ul>
-      <a class="mb-btn mb-btn--secondary p-more-btn" href="/products/">제품 전부 보기 <span aria-hidden="true">→</span></a>
+      <div class="section-title"><h2 id="shelf-title">잡탕 모음</h2><span>작게 만들어 본 것들</span></div>
+      <MiscShelf />
     </section>
 
     {/* T-261216-125: 회사 노래 뮤직비디오 — 로고 선반과 회사 이야기 사이. */}
@@ -120,7 +93,7 @@ const jsonLd = {
   <script>
     // T-261213-065: KO·EN 전환은 SiteLayout 이 모든 쪽에 같이 붙인다(lang-toggle.js).
     // 옛 홈 앵커 → /products/ 같은 칸. 블로그·SNS·작업장에 남은 옛 링크(kangdaejong.com/#web-tools 등)가 새 자리에 닿게 한다.
-    const MOVED: Record<string, string> = { miniapps: 'miniapps', 'web-tools': 'web-tools', 'open-tools': 'open-tools', products: 'apps', everyday: 'apps', books: 'content', 'new-books': 'content' };
+    const MOVED: Record<string, string> = { miniapps: 'misc', 'web-tools': 'misc', 'open-tools': 'misc', products: 'main', everyday: 'misc', books: 'misc', 'new-books': 'misc' };
     function follow() {
       let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       if (MOVED[id]) location.replace(`/products/#${MOVED[id]}`);

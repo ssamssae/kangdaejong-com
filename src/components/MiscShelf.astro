@@ -1,0 +1,10 @@
+---
+// T-261222-102: 잡탕 모음 — 큰 것 다섯을 뺀 운영 중 제품. 로고 하나하나가 단추다. detail 이면 한 줄 설명을 붙인다(/products/).
+import ProductMark from './ProductMark.astro';
+import { groupItems, shelf, shelfHref, shelfName, statusLabel } from '../lib/catalog.mjs';
+const { detail = false } = Astro.props;
+const items = detail ? groupItems('misc') : shelf();
+---
+{detail
+  ? <ul class="logo-list misc-list">{items.map((p) => <li><a class="logo-item" href={shelfHref(p)} data-product-id={p.id}><ProductMark p={p} size={48} /><span>{p.name}{statusLabel(p) === '준비 중' && <small>준비 중</small>}<small>{p.oneLine}</small></span></a></li>)}</ul>
+  : <ul class="shelf-list">{items.map((p) => <li><a class="shelf-item" href={shelfHref(p)} data-product-id={p.id}><ProductMark p={p} size={64} /><span class="shelf-name">{shelfName(p)}</span></a></li>)}</ul>}

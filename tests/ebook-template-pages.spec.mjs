@@ -5,5 +5,5 @@ test('retired free templates have no current download entry',async({page})=>{
   await expect(page.locator('a[href*="/templates/"]')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
- await expect(page.locator('#content .p-row[data-product-id^="book-"]')).toHaveCount(3);
+ await expect(page.locator('#misc a[data-product-id^="book-"]')).toHaveCount(3);
 });

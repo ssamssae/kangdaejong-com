@@ -2,6 +2,7 @@
 import "../styles/home-simple.css";
 import "../styles/company.css";
 import "../styles/pages.css";
+import { product } from "../lib/catalog.mjs";
 import SiteLayout from "../layouts/SiteLayout.astro";
 // T-261221-033: 테란 안내 쪽. 블로그·SNS 글의 앱 링크를 이 주소 하나로 모은다.
 // 테란은 우리 앱 여러 개를 한 앱에서 쓰는 앱이다. 아이폰·안드로이드·토스 미니앱으로 낼 예정이고 아직 출시 전이다.
@@ -11,7 +12,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 // 방문 신호(비콘)는 넣지 않는다.
 const IOS_URL = null;
 const ANDROID_URL = null;
-const TOSS_URL = null;
+const TOSS_URL = product("terran").links.toss ?? null;
 const stores = [
   { id: "ios", label: "아이폰(App Store)", url: IOS_URL },
   { id: "android", label: "안드로이드(Google Play)", url: ANDROID_URL },
@@ -28,7 +29,7 @@ const stores = [
 <p class="intro-description">계산기와 서류 도구를 한곳에 모았어요. 웹은 설치하지 않고 지금 바로 써요.</p>
 {/* T-261222-098: 웹판(terran.kangdaejong.com)이 먼저 열렸다. 로고가 단추다. */}
 <a class="terran-launch feat-launch" href="https://terran.kangdaejong.com/?src=kdj-terran" aria-label="테란 웹에서 시작하기"><img class="p-mark" src="/brand/products/terran@2x.webp" width="88" height="88" alt=""><span>웹에서 시작하기<span aria-hidden="true"> ↗</span></span></a>
-<p class="terran-soon">휴대폰 앱은 출시 준비 중이에요.</p>
+<p class="terran-soon">아이폰·안드로이드 앱은 곧 나와요.</p>
 <div class="terran-stores" data-terran-stores>
 {stores.map((store) => store.url
   ? <a class="mb-btn mb-btn--primary mb-btn--block terran-store" href={store.url} data-store={store.id}>{store.label}</a>

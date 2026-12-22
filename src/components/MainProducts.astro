@@ -1,0 +1,48 @@
+---
+// T-261222-102: 크게 보이는 제품 다섯 — 홈·/products/·회사 소개가 같은 칸을 쓴다.
+// 대종님 12/23 「테란 웹 / 앱 해서 앱에는 애플 구글 토스 3개 넣고 웹은 테란 웹 아이콘 덜렁 하나」·「브릿지 아이콘도 멋드러지게 만들어서 하나 놓고」.
+// 값은 모두 정본(catalog.json)과 src/lib/catalog.mjs 에서 온다. 앱 주소가 정본에 생기면 「곧 나와요」가 저절로 단추가 된다.
+import ProductMark from './ProductMark.astro';
+import { BRIDGE, actionsFor, appStores, groupItems, product } from '../lib/catalog.mjs';
+const { src = 'kdj-card' } = Astro.props;
+const terran = product('terran');
+const web = actionsFor(terran, { src }).find((a) => a.key === 'web');
+const stores = appStores(terran);
+const cards = [
+  { id: undefined, name: BRIDGE.name, line: BRIDGE.line, meta: '무료', href: BRIDGE.href, go: '골라 받기' },
+  ...groupItems('main').filter((p) => p.id !== 'terran').map((p) => { const [a] = actionsFor(p, { src }); return { id: p.id, p, name: p.name, line: p.oneLine, meta: p.price, href: a.href, go: a.label }; }),
+];
+---
+<div class="main-products">
+  <article class="tb mb-card" data-product-id={terran.id}>
+    <div class="tb-copy">
+      <h3>{terran.name}</h3>
+      <p class="p-line">{terran.oneLine}</p>
+      <p class="p-meta">{terran.price}</p>
+    </div>
+    <div class="tb-side">
+      <p class="tb-label">웹</p>
+      <a class="tb-web" href={web.href} aria-label="테란 웹에서 시작하기"><ProductMark p={terran} size={96} lazy={false} /></a>
+    </div>
+    <div class="tb-side">
+      <p class="tb-label">앱</p>
+      <ul class="tb-stores">
+        {stores.map((s) => <li data-store={s.key}>{s.href
+          ? <a class="tb-store" href={s.href} aria-label={`테란 ${s.label}에서 열기`}><span class="tb-tile" style={`--tile:url(${s.icon})`}></span><span aria-hidden="true">{s.label}</span></a>
+          : <span class="tb-store tb-store--soon"><span class="tb-tile" style={`--tile:url(${s.icon})`}></span><span>{s.label}</span><small>곧 나와요</small></span>}</li>)}
+      </ul>
+    </div>
+  </article>
+  <div class="mp-cards">
+    {cards.map((c) => (
+      <article class="mp-card mb-card" data-product-id={c.id} data-main={c.id ?? 'bridge'}>
+        <a class="feat-launch" href={c.href}>
+          {c.p ? <ProductMark p={c.p} size={88} lazy={false} /> : <img class="p-mark" src={BRIDGE.icon} srcset={`${BRIDGE.icon}, ${BRIDGE.icon2x} 2x`} width="88" height="88" alt="" decoding="async" />}
+          <div class="feat-id"><h3>{c.name}</h3><span class="feat-go">{c.go}<span aria-hidden="true">{c.href.startsWith('/') ? ' →' : ' ↗'}</span></span></div>
+        </a>
+        <p class="p-line">{c.line}</p>
+        {c.meta && <p class="p-meta">{c.meta}</p>}
+      </article>
+    ))}
+  </div>
+</div>

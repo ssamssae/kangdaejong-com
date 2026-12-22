@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
-const routes = ["/", "/products/", "/now/", "/organization/", "/system/", "/cheotireum/"];
+const routes = ["/", "/products/", "/bridge/", "/now/", "/organization/", "/system/", "/cheotireum/"];
 const retiredTemplateRoutes = [
   "/ai-team-ebook/vol2/templates/t01-task-queue/",
   "/ai-team-ebook/vol2/templates/t02-distribution-rules/",
@@ -29,23 +29,27 @@ const retiredTemplateRoutes = [
   "/ebook-automation-workshop/vol1/templates/t10-privacy-quality-check/",
 ];
 
-// T-261208-062: 앱·미니앱·책·브릿지 목록은 홈에서 /products/ 로 옮겼다(개수는 정본 catalog.json 에서 센다 — redesign.spec.mjs).
-test("products presents web services, books and all seven bridges", async ({ page }) => {
+// T-261222-102: 큰 제품·책은 /products/, 브릿지 7개는 /bridge/ 에 있다(개수는 정본 catalog.json 에서 센다 — redesign.spec.mjs).
+test("products and bridge pages present web services, books and all seven bridges", async ({ page }) => {
   await page.goto("/products/");
   await expect(page.locator("h1")).toBeVisible();
-  // T-261220-142: 스토어 앱을 모두 내려 휴대폰 앱 칸은 없다. 웹 서비스 칸에 테란이 있다(T-261222-098).
-  await expect(page.locator('#services .p-row[data-product-id="terran"]')).toBeVisible();
-  await expect(page.locator("#miniapps .p-row").first()).toBeVisible();
-  await expect(page.locator('#content .p-row[data-product-id^="book-"]')).toHaveCount(3);
-  await expect(page.locator('#open-tools .p-row[data-product-id^="bridge-"]')).toHaveCount(7);
+  await expect(page.locator('#main [data-product-id="terran"]')).toBeVisible();
+  await expect(page.locator('#misc a[data-product-id="yakguk"]')).toBeVisible();
+  await expect(page.locator('#misc a[data-product-id^="book-"]')).toHaveCount(3);
+  // T-261019-026: 10/18 닫은 초소 카드는 없다.
+  await expect(page.locator('a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
+  await page.locator('#main [data-main="bridge"] a').click();
+  await expect(page).toHaveURL(/\/bridge\/$/);
+  await expect(page.locator('.p-row[data-product-id^="bridge-"]')).toHaveCount(7);
   for (const name of ['codex', 'claude', 'cursor', 'grok']) {
-    await expect(page.locator(`#open-tools a[href="/product/${name}-telegram-bridge/"]`)).toBeVisible();
-    await expect(page.locator(`#open-tools a[href="https://github.com/ssamssae/${name}-telegram-bridge/releases"]`)).toBeVisible();
+    const row = page.locator(`.p-row[data-product-id="bridge-${name}"]`);
+    await expect(row.locator(`a[href="/product/${name}-telegram-bridge/"]`)).toBeVisible();
+    await expect(row.locator(`a[href="https://github.com/ssamssae/${name}-telegram-bridge/releases"]`)).toBeVisible();
   }
   // T-261024-056(#188): Grok Bot 은 웹 설명서가 아직 없어 설치 안내가 README 로 간다.
-  await expect(page.locator('#open-tools a[href="https://github.com/ssamssae/grokbot-telegram-bridge/blob/main/README.ko.md"]')).toBeVisible();
-  await expect(page.locator('#open-tools a[href="https://github.com/ssamssae/grokbot-telegram-bridge/releases"]')).toBeVisible();
-  // T-261019-026: 10/18 닫은 초소 카드는 없다.
+  const grokbot = page.locator('.p-row[data-product-id="bridge-grokbot"]');
+  await expect(grokbot.locator('a[href="https://github.com/ssamssae/grokbot-telegram-bridge/blob/main/README.ko.md"]')).toBeVisible();
+  await expect(grokbot.locator('a[href="https://github.com/ssamssae/grokbot-telegram-bridge/releases"]')).toBeVisible();
   await expect(page.locator('a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
 });
 
@@ -110,7 +114,7 @@ test("shared components use the homepage palette for every consumer", async ({ p
   });
 });
 
-test("static links, anchors, and images resolve on current home and service routes", async ({ page, request }) => {
+test("static links, anchors, and images resolve on current home and service routes", async ({ page, request, baseURL }) => {
   const imageFailures = [];
   page.on("response", (response) => {
     if (response.request().resourceType() === "image" && response.status() >= 400) {
@@ -125,12 +129,13 @@ test("static links, anchors, and images resolve on current home and service rout
     const hrefs = await page.locator("a[href]").evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
     for (const href of hrefs) {
       const url = new URL(href);
-      if (url.origin === "http://127.0.0.1:4321") internalLinks.add(`${url.pathname}${url.search}`);
+      if (url.origin === new URL(baseURL).origin) internalLinks.add(`${url.pathname}${url.search}`);
     }
     const brokenImages = await page.locator("img").evaluateAll((images) => images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.src));
     expect(brokenImages, route).toEqual([]);
   }
 
+  expect(internalLinks.size).toBeGreaterThan(0);
   for (const href of internalLinks) {
     // These exact guide routes are served by the Worker, covered by test:work-route.
     if (href === '/product/' || PRODUCT_PAGES.includes(new URL(href, 'https://kangdaejong.com').href)) continue;
@@ -145,16 +150,25 @@ test("static links, anchors, and images resolve on current home and service rout
   }
 });
 
-test("home text colors meet WCAG AA contrast", async ({ page }) => {
-  await page.goto("/");
-  const colors = await page.evaluate(() => {
-    const body = getComputedStyle(document.body);
-    const muted = getComputedStyle(document.querySelector(".intro-description"));
-    // T-261222-098: 대표 카드의 단추는 로고와 그 옆 파란 글이다 — 카드 바탕과 비교한다.
-    const accent = getComputedStyle(document.querySelector(".feat-launch"));
-    const card = getComputedStyle(document.querySelector(".feat-card"));
-    return { background: body.backgroundColor, foreground: body.color, muted: muted.color, accent: accent.color, accentBackground: card.backgroundColor };
-  });
+// 글자색은 그 글자가 실제로 놓인 바탕(색이 칠해진 가장 가까운 조상)과 비교한다. T-261222-102: 새 제품 칸·잡탕 모음·브릿지·접은 것 줄도 같이 본다.
+for (const [route, selectors] of [
+  ["/", ["body", ".intro-description", ".feat-launch", ".feat-go", ".mp-card .p-line", ".mp-card .p-meta", ".tb .p-line", ".tb-label", ".tb-store--soon span:not(.tb-tile)", ".tb-store--soon small", "a.tb-store", ".section-title > span", ".shelf-name"]],
+  ["/products/", [".lead", ".feat-go", ".misc-list a", ".misc-list small", ".split-head p", ".quiet-line", ".quiet-line a"]],
+  ["/bridge/", [".lead", ".p-go", ".p-row .p-line", ".p-row .p-meta", ".p-row .p-actions a", ".split-head p"]],
+  ["/now/", [".app-help", "#dropped .logo-item small", ".why", ".group-count"]],
+]) test(`text colors meet WCAG AA contrast on ${route}`, async ({ page }) => {
+  await page.goto(route);
+  const colors = await page.evaluate((selectors) => selectors.flatMap((selector) => {
+    const nodes = [...document.querySelectorAll(selector)];
+    if (nodes.length === 0) return [{ selector, missing: true }];
+    return nodes.map((node) => {
+      let ground = node;
+      while (ground.parentElement && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)") ground = ground.parentElement;
+      let opacity = 1;
+      for (let n = node; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
+      return { selector, color: getComputedStyle(node).color, background: getComputedStyle(ground).backgroundColor, opacity };
+    });
+  }), selectors);
   const rgb = (value) => value.match(/[\d.]+/g).slice(0, 3).map(Number);
   const luminance = (value) => {
     const channels = rgb(value).map((channel) => channel / 255).map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
@@ -164,9 +178,11 @@ test("home text colors meet WCAG AA contrast", async ({ page }) => {
     const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
     return (values[0] + 0.05) / (values[1] + 0.05);
   };
-  expect(contrast(colors.foreground, colors.background)).toBeGreaterThanOrEqual(4.5);
-  expect(contrast(colors.muted, colors.background)).toBeGreaterThanOrEqual(4.5);
-  expect(contrast(colors.accent, colors.accentBackground)).toBeGreaterThanOrEqual(4.5);
+  for (const item of colors) {
+    expect(item.missing, `${item.selector} is on the page`).toBeUndefined();
+    expect(item.opacity, `${item.selector} is not faded`).toBe(1);
+    expect(contrast(item.color, item.background), `${item.selector} ${item.color} on ${item.background}`).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 test("shared menu closes with Escape and keeps button state in sync", async ({ page }) => {

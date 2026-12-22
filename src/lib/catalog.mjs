@@ -12,14 +12,16 @@ const shown = (p) => p.status !== 'retired' && !p.hidden;
 // T-261222-098: 휴대폰 앱이면서 웹에서도 열리는 제품(테란).
 const webApp = (p) => p.kind === 'app' && Boolean(p.links?.web);
 
-// /products/ 묶음(앵커 = 옛 홈 앵커 이름). 바로 써 볼 수 있는 웹 서비스가 맨 앞이다(T-261222-102). 한 제품이 토스 미니앱이면서 휴대폰 앱이면 두 묶음에 다 나온다 — 숫자와 칸 수를 맞춘다.
+// T-261222-102: 대종님 「제품쪽이 좀 깔끔해졌으면 … 내가 테란을 만든거야 슬롭 정리하려고」·「나머지는 … 잡탕 모음으로 몰아서」.
+//   크게 보이는 것은 MAIN 넷 + 브릿지 한 묶음뿐이다. 나머지 운영 중 제품은 모두 「잡탕 모음」 한 칸에 작은 로고로 모은다.
+//   새 제품은 저절로 잡탕 모음에 들어간다. 크게 올리려면 MAIN 에 id 를 적는다. 한 제품은 한 묶음에만 나온다.
+export const MAIN = ['terran', 'ipta', 'tojeong', 'cheotireum'];
+export const isBridge = (p) => p.id.startsWith('bridge-');
+export const BRIDGE = { name: '브릿지', line: '폰의 텔레그램·슬랙에서 내 컴퓨터의 AI와 이야기해요.', href: '/bridge/', icon: '/product-3d/icon-bridge.webp', icon2x: '/product-3d/icon-bridge@2x.webp' };
 export const GROUPS = [
-  { key: 'services', title: '웹 서비스', lead: '브라우저에서 바로 써요.', match: (p) => shown(p) && (p.kind === 'service' || webApp(p)) },
-  { key: 'miniapps', title: '토스 미니앱', lead: '토스 앱에서 설치 없이 바로 써요.', match: (p) => shown(p) && Boolean(p.links?.toss) },
-  { key: 'apps', title: '휴대폰 앱', lead: 'App Store·Google Play에서 받아요.', match: (p) => shown(p) && isStore(p) },
-  { key: 'web-tools', title: '무료 웹 도구', lead: '설치 없이 브라우저에서 바로 써요.', match: (p) => shown(p) && p.kind === 'web' },
-  { key: 'open-tools', title: '공개 도구', lead: '내 컴퓨터에 받아 쓰는 도구예요. 대부분 소스를 공개했어요.', match: (p) => shown(p) && p.kind === 'tool' },
-  { key: 'content', title: '책·콘텐츠', lead: '만들며 배운 것을 책·글·노래로 남겨요.', match: (p) => shown(p) && (p.kind === 'book' || p.kind === 'content') },
+  { key: 'main', title: '대표 제품', lead: '로고를 누르면 바로 열려요.', match: (p) => shown(p) && MAIN.includes(p.id) },
+  { key: 'bridges', title: '브릿지', lead: BRIDGE.line, match: (p) => shown(p) && isBridge(p) },
+  { key: 'misc', title: '잡탕 모음', lead: '작게 만들어 본 것들을 한데 모았어요.', match: (p) => shown(p) && p.kind in KIND_RANK && !MAIN.includes(p.id) && !isBridge(p) },
   { key: 'retired', title: '접은 것', lead: '반응이 없거나 정책에 걸려 접은 것들이에요.', match: (p) => p.status === 'retired' },
 ];
 
@@ -38,17 +40,13 @@ export function groupItems(key, list = products) {
   const group = GROUPS.find((g) => g.key === key);
   if (!group) throw Error(`Unknown product group: ${key}`);
   const items = list.filter(group.match);
-  // 웹 서비스는 종류를 섞어 정본 order 순서로 둔다 — 테란(app)이 맨 앞(T-261222-102).
-  return items.sort(key === 'retired' ? byRetired : key === 'services' ? (a, b) => a.order - b.order : byOrder);
+  return items.sort(key === 'retired' ? byRetired : key === 'main' ? (a, b) => MAIN.indexOf(a.id) - MAIN.indexOf(b.id) : byOrder);
 }
 
 export const groups = (list = products) => GROUPS.map((g) => ({ ...g, items: groupItems(g.key, list) }));
 
-// 홈 첫 화면 대표 제품 = featured 순위(1·2·3).
-export const featured = (list = products) => list.filter((p) => Number.isInteger(p.featured) && shown(p)).sort((a, b) => a.featured - b.featured);
-
-// 홈 로고 선반 = 대표를 뺀 운영 중 제품 전부(T-261222-098). 로고 하나가 대표 주소(primary)로 가는 단추다.
-export const shelf = (list = products) => list.filter((p) => p.status === 'live' && shown(p) && !Number.isInteger(p.featured)).sort(byOrder);
+// 홈 로고 선반 = 잡탕 모음 가운데 운영 중인 것(T-261222-098·102). 로고 하나가 대표 주소(primary)로 가는 단추다.
+export const shelf = (list = products) => groupItems('misc', list).filter((p) => p.status === 'live');
 // 선반의 짧은 이름: 브릿지는 폰 폭에서 「… Bridge」가 잘려 뗀다(전체 이름은 aria-label).
 export const shelfName = (p) => p.name.replace(/ Bridge$/, '');
 export const shelfHref = (p) => (p.primary === 'web' && /^https:\/\/[a-z0-9-]+\.kangdaejong\.com\//.test(p.links.web) ? withSrc(p.links.web, 'kdj-shelf') : hrefOf(p, p.primary));
@@ -99,61 +97,51 @@ export function statusLabel(p) {
 const PLATFORM = { ios: 'iPhone', android: 'Android', toss: '토스', web: '웹', mac: 'Mac', windows: 'Windows', linux: 'Linux', chrome: '크롬 확장', line: '라인', youtube: '유튜브', blog: '블로그', pdf: 'PDF', ebook: '전자책' };
 export const platformLabel = (p) => (p.platforms || []).map((x) => PLATFORM[x]).join(' · ');
 
-// /products/ 한 줄의 단추. 묶음마다 그 묶음에 맞는 단추를 먼저 둔다. web 주소에는 src 꼬리표를 붙여 유입을 센다.
-export function actionsFor(p, groupKey, { src = 'kdj-products' } = {}) {
+// 제품 하나의 단추. 첫 단추가 로고에 걸린다. web 주소에는 src 꼬리표를 붙여 유입을 센다.
+const withSrcOnce = (href) => (href.startsWith('https://') && !new URL(href).searchParams.has('src') ? withSrc(href, 'kdj-guides') : href);
+export function actionsFor(p, { src = 'kdj-products' } = {}) {
   const out = [];
   const add = (key, label, extra = {}) => { const href = hrefOf(p, key); if (href && !out.some((a) => a.href === href)) out.push({ key, label, href, label2: `${p.name} ${label}`, ...extra }); };
-  const web = () => { if (p.links?.web) out.push({ key: 'web', label: p.kind === 'content' ? '보러 가기' : '웹에서 열기', label2: `${p.name} ${p.kind === 'content' ? '보러 가기' : '웹에서 열기'}`, href: p.links.web.startsWith('/') ? p.links.web : withSrc(p.links.web, groupKey === 'web-tools' ? 'kdj-tools' : src) }); };
-  if (groupKey === 'miniapps') add('toss', '토스에서 열기');
-  if (groupKey === 'apps') { add('appStoreId', 'App Store', { label2: `${p.name} App Store` }); add('playPackage', 'Google Play', { label2: `${p.name} Google Play` }); }
-  if (groupKey === 'web-tools' || p.kind === 'service' || p.kind === 'content' || webApp(p)) web();
+  if (p.kind === 'toss') add('toss', '토스에서 열기');
+  if (p.links?.web && (p.kind === 'service' || p.kind === 'web' || p.kind === 'content' || webApp(p))) {
+    const label = p.kind === 'content' ? '보러 가기' : '웹에서 열기';
+    out.push({ key: 'web', label, label2: `${p.name} ${label}`, href: p.links.web.startsWith('/') ? p.links.web : withSrc(p.links.web, src) });
+  }
   if (p.kind === 'tool') {
     if (p.links?.store) add('store', '크롬 웹스토어에서 받기');
     if (p.links?.page) add('page', '알아보기');
     if (p.links?.guide) add('guide', '설치 안내');
-    else if (p.id.startsWith('bridge-') && BRIDGE_GUIDES.has(p.id)) out.push({ key: 'guide', label: '설치 안내', label2: `${p.name} 설치 안내`, href: `/product/${p.repo.split('/').pop()}/` });
+    else if (BRIDGE_GUIDES.has(p.id)) out.push({ key: 'guide', label: '설치 안내', label2: `${p.name} 설치 안내`, href: `/product/${p.repo.split('/').pop()}/` });
     add('release', '받기');
     if (!p.links?.release && !p.links?.store) add('repo', 'GitHub에서 보기');
   }
   if (p.kind === 'book') { add('pdf', '무료로 읽기', { pdf: true }); add('page', '소개 보기'); }
   if (p.kind === 'content' && p.links?.store) add('store', '스토어에서 보기');
-  if (groupKey !== 'miniapps' && p.kind !== 'tool') add('page', '안내');
-  if (groupKey !== 'miniapps' && groupKey !== 'apps' && p.links?.toss) add('toss', '토스에서 열기');
+  if (p.kind !== 'tool') add('page', '안내');
+  add('appStoreId', 'App Store');
+  add('playPackage', 'Google Play');
+  add('toss', '토스에서 열기');
   if (p.links?.support && p.links.support !== p.links.page) add('support', '앱 안내·지원');
-  if (groupKey === 'web-tools' && p.guides) for (const guide of p.guides) out.push({ key: 'guide', label: guide.name, href: withSrc(guide.href, 'kdj-guides'), small: true });
+  for (const guide of p.guides || []) out.push({ key: 'guide', label: guide.name, href: withSrcOnce(guide.href), label2: `${p.name} ${guide.name}`, small: true });
   return out;
 }
-// 홈 대표 카드의 단추: 큰 단추 하나(cta) + 작은 링크들. 유입 꼬리표 = 토스 없음 · 웹 서비스 kdj-card · 웹 도구 kdj-tools · 안내 글 kdj-guides(이미 붙은 꼬리표는 그대로).
-// T-261221-110: 준비 중(review)인데 열 주소(web·toss·스토어)가 없으면 cta 를 만들지 않는다. web 이 없는 제품에 withSrc 를 쓰면 주소가 깨진다.
-export function featuredActions(p) {
-  const guideHref = (href) => (href.startsWith('https://') && !new URL(href).searchParams.has('src') ? withSrc(href, 'kdj-guides') : href);
-  const hasLaunch = Boolean(p.links?.web || p.links?.toss || p.links?.appStoreId || p.links?.playPackage);
-  const cta = p.status === 'review' && !hasLaunch ? null
-    : p.links.toss && p.kind === 'toss' ? { label: '토스에서 열기', href: p.links.toss }
-    : p.kind === 'service' || webApp(p) ? { label: '웹에서 시작하기', href: withSrc(p.links.web, 'kdj-card') }
-      : { label: '바로 써 보기', href: withSrc(p.links.web, 'kdj-tools') };
-  const links = [
-    ...(p.guides || []).map((g) => ({ label: g.name, href: guideHref(g.href) })),
-    ...(p.links.page ? [{ label: p.kind === 'service' ? '서비스 안내' : '안내', href: p.links.page }] : []),
-    ...(p.links.toss && cta?.href !== p.links.toss ? [{ label: '토스에서 열기', href: p.links.toss }] : []),
-    ...(p.links.appStoreId ? [{ label: 'App Store', href: appStoreHref(p.links.appStoreId) }] : []),
-    ...(p.links.playPackage ? [{ label: 'Google Play', href: playHref(p.links.playPackage) }] : []),
-  ].map((l) => ({ ...l, aria: `${p.name} ${l.label}` }));
-  // 홈 카드는 짧게: 작은 링크는 앞에서 3개까지(나머지 스토어·안내 링크는 /products/ 한 줄에 다 있다).
-  return { cta: cta ? { ...cta, aria: `${p.name} ${cta.label}` } : null, links: links.slice(0, 3) };
-}
+
+// 웹과 앱이 다 있는 제품(테란)의 앱 세 자리(애플·구글·토스). 주소가 정본에 생기면 저절로 눌리는 단추가 된다.
+export const appStores = (p) => [
+  { key: 'apple', label: '애플', icon: '/store-icons/apple.svg', href: p.links?.appStoreId && appStoreHref(p.links.appStoreId) },
+  { key: 'google', label: '구글', icon: '/store-icons/google-play.svg', href: p.links?.playPackage && playHref(p.links.playPackage) },
+  { key: 'toss', label: '토스', icon: '/store-icons/toss.webp', href: p.links?.toss },
+];
 
 const KIND_LABEL = { toss: '토스 미니앱', service: '웹 서비스', app: '휴대폰 앱', web: '무료 웹 도구', tool: '공개 도구', book: '책', content: '콘텐츠' };
 export const kindLabel = (p) => KIND_LABEL[p.kind];
-// 홈 대표 카드의 칩. 웹에서도 열리는 앱은 「웹 서비스」·「휴대폰 앱」 둘 다 붙인다(T-261222-098).
-export const kindLabels = (p) => (webApp(p) ? [KIND_LABEL.service, KIND_LABEL.app] : [KIND_LABEL[p.kind]]);
-// 웹은 열렸고 앱은 아직인 제품의 한 줄.
+// 웹은 열렸고 아이폰·안드로이드 앱은 아직인 제품.
 export const appSoon = (p) => webApp(p) && !isStore(p);
 
 // /product/<이름>/ 설치 안내가 있는 브릿지(workshop-router/product-guides.mjs GUIDE_NAMES 와 같은 넷).
 const BRIDGE_GUIDES = new Set(['bridge-claude', 'bridge-codex', 'bridge-cursor', 'bridge-grok']);
 
-// /now/ 「하는 중」 묶음 = /products/ 묶음에서 접은 것을 뺀 것. 줄 = {id, name, line, status, href}.
+// /now/ 「하는 중」 묶음 = 제품 묶음에서 접은 것을 뺀 것. 줄 = {id, name, line, status, href}.
 // T-261220-142: 빈 묶음(12/20 스토어 앱 전부 내림 → 휴대폰 앱 0)은 빼서 빈 칸을 그리지 않는다.
 export function nowGroups(list = products) {
   return groups(list).filter((g) => g.key !== 'retired' && g.items.length > 0).map((g) => ({

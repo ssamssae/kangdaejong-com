@@ -3,6 +3,7 @@ import "../styles/home-simple.css";
 import "../styles/company.css";
 import "../styles/pages.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import MainProducts from "../components/MainProducts.astro";
 import BtcSupport from "../components/BtcSupport.astro";
 const company = {
   name: "마이너스베타스튜디오",
@@ -86,7 +87,12 @@ const teams = [
       <p class="org-note">새 돈이 드는 일, 미리 받은 권한 밖의 대외 연락, 되돌리기 어려운 일은 대표가 먼저 승인해요.</p>
       <p class="org-ranks">직급은 {ranks.join(" · ")} 순으로 올라가요.</p>
     </section>
-    <section class="now" aria-labelledby="now-title"><p class="eyebrow">지금</p><div><h2 id="now-title">작은 도구를 만들어 운영하고 있어요.</h2><p>계산기와 서류 도구를 모은 테란, 토정비결, 첫이름을 웹에서 운영해요.<br />텔레그램 브릿지와 입타 같은 공개 도구도 직접 다듬어요.</p><p class="now-links"><a class="mb-link" href="/products/">제품 전부 보기</a><a class="mb-link" href="/building/">회사 건물 구경하기</a><a class="mb-link" href="/now/">지금까지 한눈에 보기</a></p></div></section>
+    <section class="products" aria-labelledby="now-title">
+      <p class="eyebrow">지금</p>
+      <h2 id="now-title">작은 도구를 만들어 운영하고 있어요.</h2>
+      <MainProducts src="kdj-org" />
+      <p class="now-links"><a class="mb-link" href="/products/">제품 전부 보기</a><a class="mb-link" href="/building/">회사 건물 구경하기</a><a class="mb-link" href="/now/">지금까지 한눈에 보기</a></p>
+    </section>
     <section class="company" aria-labelledby="company-title"><div><p class="eyebrow">기본 정보</p><h2 id="company-title">스튜디오 정보</h2></div><dl><div><dt>상호</dt><dd>{company.name}</dd></div><div><dt>대표</dt><dd>{company.representative}</dd></div><div><dt>개업일</dt><dd>{company.since}</dd></div><div><dt>사업자등록번호</dt><dd>878-21-02478</dd></div><div><dt>통신판매업 신고</dt><dd>제 2026-서울마포-1177 호</dd></div><div><dt>소재지</dt><dd>서울특별시 마포구 만리재로10길 4 (공덕동)</dd></div><div><dt>전화</dt><dd><a href="tel:01074848537">010-7484-8537</a></dd></div></dl></section>
     <section id="contact" class="contact"><p class="eyebrow">문의</p><h2>문의는 이곳으로 보내주세요.</h2><p>스튜디오 및 기존 서비스에 관한 문의를 받아요.</p><div class="contact-links"><a class="mb-link" href="tel:01048672382">010-4867-2382 ↗</a><a class="mb-link" href={`mailto:${company.email}`}>{company.email} ↗</a></div></section>
   </main>
@@ -103,6 +109,7 @@ const teams = [
 @media(min-width:1024px){.org-card--lead,.org-card--ceo{max-width:var(--tone-flow-max);margin-inline:auto;text-align:center}.org-card--ceo{margin-top:var(--org-gap)}.org-card--ceo::before{content:"";position:absolute;top:calc(-1 * var(--org-gap));left:50%;height:var(--org-gap);border-left:1px solid var(--border)}.org-offices,.org-team{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--org-gap)}.org-offices{position:relative;margin-top:var(--org-gap)}.org-offices::before{content:"";position:absolute;top:calc(-1 * var(--org-gap));bottom:calc(-1 * var(--org-drop) / 2);left:50%;border-left:1px solid var(--border)}.org-offices>li:first-child{grid-column:2}.org-offices>li::after{content:"";position:absolute;top:50%;width:calc(var(--org-gap) / 2);border-top:1px solid var(--border)}.org-offices>li:first-child::after{right:calc(-1 * var(--org-gap) / 2)}.org-offices>li:last-child::after{left:calc(-1 * var(--org-gap) / 2)}.org-team{position:relative;margin-top:var(--org-drop)}.org-team::after{content:"";position:absolute;top:calc(-1 * var(--org-drop) / 2);left:calc((100% - 3 * var(--org-gap)) / 8);right:calc((100% - 3 * var(--org-gap)) / 8);border-top:1px solid var(--border)}.org-team>li::before{content:"";position:absolute;top:calc(-1 * var(--org-drop) / 2);left:50%;height:calc(var(--org-drop) / 2);border-left:1px solid var(--border)}}
 @media(max-width:1023px){.org-card--ceo{margin-top:var(--tone-space-3)}.org-card--ceo::before{content:"";position:absolute;top:calc(-1 * var(--tone-space-3));left:var(--tone-space-4);height:var(--tone-space-3);border-left:1px solid var(--border)}.org-offices,.org-team{display:grid;grid-template-columns:1fr;gap:var(--tone-space-2);padding-left:var(--tone-space-6)}.org-offices{margin-top:var(--tone-space-3)}.org-team{margin-top:var(--tone-space-2)}.org-offices>li::after,.org-team>li::after{content:"";position:absolute;top:calc(-1 * var(--tone-space-2));bottom:0;left:calc(var(--tone-space-4) - var(--tone-space-6));border-left:1px solid var(--border)}.org-offices>li:first-child::after{top:calc(-1 * var(--tone-space-3))}.org-team>li:last-child::after{bottom:auto;height:calc(var(--tone-space-2) + var(--org-stub))}.org-offices>li::before,.org-team>li::before{content:"";position:absolute;top:var(--org-stub);left:calc(var(--tone-space-4) - var(--tone-space-6));width:calc(var(--tone-space-6) - var(--tone-space-4));border-top:1px solid var(--border)}}
 @media(max-width:760px){.org{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}}
+.products{margin-top:var(--tone-section-gap);padding-top:var(--tone-section-gap);border-top:1px solid var(--border)}.products h2{margin:0 0 var(--tone-space-4)}.now-links{display:flex;flex-wrap:wrap;gap:0 var(--tone-space-3);margin-top:var(--tone-space-3)!important}
 /* T-261222-102: 직원 얼굴. */
 .org-face{display:block;margin:0 0 var(--tone-space-2);border-radius:var(--tone-radius-card);background:var(--accent-tint)}
 .org-card--lead .org-face{background:var(--bg)}

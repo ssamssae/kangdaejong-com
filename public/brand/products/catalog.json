@@ -23,6 +23,7 @@
         "workshop"
       ],
       "links": {
+        "toss": "https://tossminiapp.com/d/terran",
         "web": "https://terran.kangdaejong.com/",
         "page": "/terran/",
         "privacy": "/privacy-app-in-minusbeta/"
@@ -468,17 +469,17 @@
         "checkedAt": "2026-09-22"
       },
       "repo": "https://github.com/ssamssae/ipta",
-      "source": "https://github.com/ssamssae/ipta",
-      "sourceSha256": "907fa5eba1aed1e9227deca9e6f149b64b899c56b8f5c414a3d6cdc61c21bcd8",
-      "sourceNote": "대종님 2026-11-18 「요고 아이콘도 클 코 그 커 입 자 이렇게 색깔만다르게 바꾸자」(T-261118-012) — 앱 아이콘 한 글자 통일(T-261117-088)과 같은 모양: 단색(색은 옛 그림에서 실측)·흰 Pretendard ExtraBold 한 글자. 1024 PNG 와 생성 스크립트 = 아폴론 ~/icon-forge/letter-20261118-tools/(make_letters.py). WebP = PIL lanczos, quality 90.",
+      "source": "https://kangdaejong.com/product-icons/ipta-002a4f57-1024.png",
+      "sourceSha256": "002a4f57f387b064f844738684cd4c43508c1834dd7043874134d7410d7c82c3",
+      "sourceNote": "대종님 2026-12-23 텔레그램 50794 「입타도 아이콘 좀 변경하고싶고」·50804 「잘골랐어」 — 테란 아이콘과 같은 결(라벤더 바탕, 유리 같은 보라→파랑)로 블렌더에서 만듦(T-261222-102). 목소리 물결이 글줄이 되는 말풍선. 만드는 코드 = scripts/blender/icon3d.py say, 1024px 160샘플. 앱 안의 아이콘은 다음 판에서 바꾼다. 옛 그림 = /product-icons/ipta-907fa5eb-192.webp",
       "files": {
         "icon": {
-          "source": "/product-icons/ipta-907fa5eb-96.webp",
-          "sha256": "67917996dcbdb36d2c86f84f013b8d4f5ed5ef76e33ce964cad7f4603cbd3c20"
+          "source": "/product-icons/ipta-002a4f57-96.webp",
+          "sha256": "eb271d1b99d068bd8c0731d824fd20d217433ca91686768080165ac8efae17d7"
         },
         "icon2x": {
-          "source": "/product-icons/ipta-907fa5eb-192.webp",
-          "sha256": "661ba9ee24be78903259ff642773d8eedf8462003577c01bce5a74266c107dd3"
+          "source": "/product-icons/ipta-002a4f57-192.webp",
+          "sha256": "956d296d5fad24897208461cd41e45984595746e5666c0c3332807e1b69163e5"
         }
       },
       "icon": "https://kangdaejong.com/brand/products/ipta.webp",

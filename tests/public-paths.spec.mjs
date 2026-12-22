@@ -1,18 +1,14 @@
 import {test,expect} from '@playwright/test';
 import {appSupport} from '../src/data/app-support.mjs';
-import {products} from '../src/lib/catalog.mjs';
 import {paidServices} from '../src/data/paid-services.mjs';
 import {handleProductRequest,GUIDE_NAMES} from '../workshop-router/product-guides.mjs';
 
 // T-261208-062: 앱 줄은 홈에서 /products/ 로 옮겼다. 지원 쪽이 새로 생긴 다섯 앱(한줄일기·모여요·할일요·통역요·말해줘)은 옛 웹 버전이 없다.
-// T-261210-144: 한줄일기·메모요는 #miniapps, 판매를 멈춘 나눠요·약먹자·말해줘는 #retired(접힌 묶음은 #retired 로 연다). 나머지 /apps/ 지원 쪽은 #apps.
-// T-261220-142: 12/20 스토어 앱을 전부 내렸다(휴대폰 앱 칸 0). 손으로 적은 목록 대신 정본(catalog.json)에서 칸을 정한다 — 접은 것 #retired · 토스 링크 #miniapps · 나머지 #apps.
-const productsSection=id=>{const p=products.find(x=>x.id===id);return p?.status==='retired'?'#retired':p?.links?.toss?'#miniapps':'#apps';};
-for(const [id,support] of Object.entries(appSupport))test(`${id}: products entry, privacy and saved web-app origin survive language changes`,async({page,context})=>{
-  const section=productsSection(id);
-  await page.goto(section==='#retired'?'/products/#retired':'/products/');
-  const row=page.locator(`${section} [data-product-id="${id}"]`);
-  await row.getByRole('link',{name:/앱 안내·지원/}).click();
+// T-261220-142: 12/20 스토어 앱을 전부 내렸다. T-261222-102: 접은 앱의 「앱 안내·지원」은 /now/#dropped 에 있다 — 이미 받은 사람은 거기서 지원·처리방침을 찾는다.
+const supportLink=(page,id)=>page.locator(`#dropped [data-dropped-id="${id}"]`).getByRole('link',{name:/앱 안내·지원/});
+for(const [id,support] of Object.entries(appSupport))test(`${id}: dropped-list entry, privacy and saved web-app origin survive language changes`,async({page,context})=>{
+  await page.goto('/now/#dropped');
+  await supportLink(page,id).click();
   await expect(page).toHaveURL(new RegExp(`/apps/${support.slug}/$`));
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',`https://kangdaejong.com/apps/${support.slug}/`);
   if(support.web)await expect(page.locator('[data-app-web]')).toHaveAttribute('href',support.web);
@@ -41,8 +37,7 @@ for(const [id,choice,saved,storageBlocked] of [
   ['yakmeokja','en',null,true],
 ])test(`${id}: first language choice survives a delayed translation module`,async({page})=>{
   const support=appSupport[id];
-  const section=productsSection(id);
-  await page.goto(section==='#retired'?'/products/#retired':'/products/');
+  await page.goto('/now/#dropped');
   if(saved)await page.evaluate(value=>localStorage.setItem('mb-lang',value),saved);
   if(storageBlocked)await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage unavailable','SecurityError');}}));
   let release;
@@ -54,7 +49,8 @@ for(const [id,choice,saved,storageBlocked] of [
     await route.continue();
   });
   try{
-    await page.locator(`${section} [data-product-id="${id}"] a[href="/apps/${support.slug}/"]`).click({noWaitAfter:true});
+    await expect(supportLink(page,id)).toHaveAttribute('href',`/apps/${support.slug}/`);
+    await supportLink(page,id).click({noWaitAfter:true});
     await expect(page).toHaveURL(new RegExp(`/apps/${support.slug}/$`));
     await expect.poll(()=>moduleRequested).toBe(true);
     if(choice==='ko')await page.getByRole('button',{name:'EN',exact:true}).click();

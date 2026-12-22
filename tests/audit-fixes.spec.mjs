@@ -39,16 +39,20 @@ test('download buttons keep readable contrast including hover', async ({page}) =
     }
   }
 });
-test('mobile books show retirement status without false links', async ({page}) => {
-  // T-261208-062: 책·접은 것은 /products/ 로 옮겼다.
+test('mobile dropped list shows why each product was retired without false links', async ({page}) => {
+  // T-261222-102: 접은 것은 /now/#dropped 한 곳에만 있다(/products/ 에는 한 줄 링크만). 까닭이 같은 것끼리 한 칸이라 까닭은 그 칸에 한 번 적힌다.
   // T-261210-144: 접은 줄의 스토어 링크는 없다. links.support 가 있는 줄만 「앱 안내·지원」 하나다. 지원 링크가 없는 옛 접은 줄은 링크 0개다.
-  await page.setViewportSize({width:320,height:850});await page.goto('/products/#retired');
-  await expect(page.locator('#retired .p-row').first()).toBeVisible();
+  await page.setViewportSize({width:320,height:850});await page.goto('/now/#dropped');
+  await expect(page.locator('#dropped [data-dropped-id]').first()).toBeVisible();
   const retired = products.filter((p) => p.status === 'retired');
   const withSupport = retired.filter((p) => p.links?.support);
-  await expect(page.locator('#retired .p-row a')).toHaveCount(withSupport.length);
+  expect(withSupport.length).toBeGreaterThan(0);
+  await expect(page.locator('#dropped a')).toHaveCount(withSupport.length);
   for (const p of retired) {
-    const links = page.locator(`#retired [data-product-id="${p.id}"] a`);
+    const row = page.locator(`#dropped [data-dropped-id="${p.id}"]`);
+    await expect(row).toHaveCount(1);
+    await expect(page.locator('#dropped .reason').filter({ has: page.locator(`[data-dropped-id="${p.id}"]`) }).locator('.why')).toHaveText(p.retiredReason);
+    const links = row.locator('a');
     if (p.links?.support) {
       await expect(links).toHaveCount(1);
       await expect(links).toHaveAttribute('href', p.links.support);
@@ -57,9 +61,6 @@ test('mobile books show retirement status without false links', async ({page}) =
       await expect(links).toHaveCount(0);
     }
   }
-  await expect(page.locator('#retired a[href*="apps.apple.com"], #retired a[href*="play.google.com"]')).toHaveCount(0);
-  for(const why of await page.locator('#retired .p-why').all())await expect(why).not.toBeEmpty();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await expect(page.locator('a[href*="callta.kangdaejong.com"]')).toHaveCount(0);
-  await expect(page.getByRole('link',{name:'인사이트 모아보기'})).toBeAttached();
 });
