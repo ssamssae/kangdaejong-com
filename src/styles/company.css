@@ -138,6 +138,14 @@
 .simple-home .support-body h2{margin:var(--tone-section-gap) 0 var(--tone-space-2);font-size:var(--tone-subtitle-size);line-height:var(--tone-subtitle-line)}
 .simple-home .support-body p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
 .simple-home .support-body a{color:var(--accent-hover);font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+.simple-home .support-body{margin-top:var(--tone-space-4)}
+/* T-261222-102: 넓은 화면은 왼쪽 = 앱 이름과 상태, 오른쪽 = 줄 단추와 안내 글. */
+@media(min-width:960px){
+  .simple-home .support-page{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 var(--tone-space-6);max-width:none;align-items:start}
+  .simple-home .support-page>.support-head{grid-row:1/span 3}
+  .simple-home .support-page>:not(.support-head){grid-column:2}
+  .simple-home .support-page>.help-links{margin-top:var(--tone-hero-top)}
+}
 /* 평상시 색이 올림 색과 같은 글자 링크. 마우스가 있는 화면에서만 밑줄로 알린다. 색·글꼴·크기는 그대로다. */
 @media(hover:hover){
   .simple-home .p-actions a:not(.mb-btn):hover,
