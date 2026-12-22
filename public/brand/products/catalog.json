@@ -6,12 +6,13 @@
       "id": "terran",
       "name": "테란",
       "kind": "app",
-      "status": "review",
-      "statusNote": "출시 준비 중 — 아이폰·안드로이드",
+      "status": "live",
+      "statusNote": "웹은 지금 사용 · 앱은 출시 준비 중(아이폰·안드로이드)",
       "order": 0,
-      "primary": "page",
-      "oneLine": "자주 쓰는 작은 앱들을 한 앱에 모았어요.",
+      "primary": "web",
+      "oneLine": "계산기와 서류 도구를 한곳에 모았어요.",
       "platforms": [
+        "web",
         "ios",
         "android"
       ],
@@ -22,6 +23,7 @@
         "workshop"
       ],
       "links": {
+        "web": "https://terran.kangdaejong.com/",
         "page": "/terran/",
         "privacy": "/privacy-app-in-minusbeta/"
       },

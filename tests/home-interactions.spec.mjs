@@ -53,6 +53,15 @@ test.describe('pressable road cards', () => {
     await expect(page.locator('.p-row.mb-press-card')).toHaveCount(0);
   });
 
+  test('hovering a featured logo button draws an outline around the logo (T-261222-098)', async ({ page }) => {
+    await page.goto('/');
+    const launch = page.locator('#projects .feat-launch').first();
+    const mark = launch.locator('.p-mark');
+    await expect(mark).toHaveCSS('outline-style', 'none');
+    await launch.hover();
+    await expect(mark).toHaveCSS('outline-style', 'solid');
+  });
+
   test('hover darkens the card one grey step and pressing shrinks it like a button', async ({ page }) => {
     await page.goto('/');
     const card = road(page, 'now');

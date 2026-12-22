@@ -2,7 +2,7 @@
 // T-261208-062 U2: /products/ 한 줄(레퍼런스 = Mobbin Vercel 「Browse Models」 목록 줄: 표식 · 이름 · 한 줄 · 오른쪽 단추).
 // 값은 모두 정본(catalog.json)에서 온다 — 이 부품에 제품 글·주소를 손으로 적지 않는다.
 import ProductMark from './ProductMark.astro';
-import { actionsFor, platformLabel, monthLabel, statusLabel } from '../lib/catalog.mjs';
+import { actionsFor, appSoon, platformLabel, monthLabel, statusLabel } from '../lib/catalog.mjs';
 const { p, group } = Astro.props;
 // T-261210-144: 접은 줄은 판매 단추를 두지 않는다. 이미 받은 사람을 위해 links.support 가 있을 때만 「앱 안내·지원」 하나를 남긴다. 라벨·aria·화살표는 live 줄의 support 와 같다.
 const actions = group === 'retired'
@@ -14,7 +14,7 @@ const guides = actions.filter((a) => a.small);
 const SAME = { miniapps: 'toss', 'web-tools': 'web' };
 const meta = group === 'retired'
   ? [monthLabel(p.retiredAt), '접음']
-  : [p.status === 'review' ? statusLabel(p) : null, p.price].filter(Boolean);
+  : [p.status === 'review' ? statusLabel(p) : null, p.price, appSoon(p) ? '휴대폰 앱은 출시 준비 중' : null].filter(Boolean);
 const where = group === 'retired' ? '' : platformLabel({ platforms: (p.platforms || []).filter((x) => x !== SAME[group]) });
 ---
 <article class="p-row" data-product-id={p.id}>

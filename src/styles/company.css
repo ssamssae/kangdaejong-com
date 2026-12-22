@@ -74,7 +74,10 @@
 .simple-home .feat-top{display:flex;align-items:center;gap:var(--tone-space-2)}
 .simple-home .feat-card .mb-chip{background:var(--bg)}
 .simple-home .feat-card h3{margin-top:var(--tone-space-1)}
-.simple-home .feat-card .feat-cta{margin-top:auto}
+.simple-home .feat-kinds{display:flex;flex-wrap:wrap;gap:var(--tone-space-1);margin-top:var(--tone-space-2)}
+/* T-261222-098: 로고가 단추다. 로고 88px 과 옆 글이 링크 하나. */
+.simple-home .feat-top .p-mark{width:88px;height:88px;flex-basis:88px;border-radius:var(--tone-radius-card)} /* tone:fixed: 홈 대표 로고 단추 88px */
+.simple-home .feat-launch{display:inline-flex;align-items:center;gap:var(--tone-space-3);border-radius:var(--tone-radius-card);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-body-size)/var(--tone-body-line) var(--tone-font);word-break:keep-all}
 .simple-home .feat-card .p-actions{margin-bottom:var(--tone-space-2)}
 .simple-home .feat-card .p-actions{margin-top:0}
 .simple-home .p-more-btn{margin-top:var(--tone-space-3)}
@@ -114,6 +117,8 @@
   .simple-home .p-more:not(.mb-btn):hover,
   .simple-home .stats-foot a:not(.mb-btn):hover,
   .simple-home .support-body a:not(.mb-btn):hover{text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+  /* T-261222-098: 제품 로고에 마우스를 대면 외곽선(대종님 「다른 로고들도 마우스대면 외곽선 생기면 좋겠어」). */
+  .simple-home .p-mark:hover,.simple-home .feat-launch:hover .p-mark{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}
 }
 .simple-home .all-apps{margin-top:var(--tone-section-gap)}
 

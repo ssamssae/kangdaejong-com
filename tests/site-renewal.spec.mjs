@@ -149,9 +149,10 @@ test("home text colors meet WCAG AA contrast", async ({ page }) => {
   const colors = await page.evaluate(() => {
     const body = getComputedStyle(document.body);
     const muted = getComputedStyle(document.querySelector(".intro-description"));
-    // T-261208-062: 새 판 첫 파란 단추 = 대표 카드의 큰 단추(흰 글자) — 버튼 바탕과 비교한다.
-    const accent = getComputedStyle(document.querySelector(".feat-cta"));
-    return { background: body.backgroundColor, foreground: body.color, muted: muted.color, accent: accent.color, accentBackground: accent.backgroundColor };
+    // T-261222-098: 대표 카드의 단추는 로고와 그 옆 파란 글이다 — 카드 바탕과 비교한다.
+    const accent = getComputedStyle(document.querySelector(".feat-launch"));
+    const card = getComputedStyle(document.querySelector(".feat-card"));
+    return { background: body.backgroundColor, foreground: body.color, muted: muted.color, accent: accent.color, accentBackground: card.backgroundColor };
   });
   const rgb = (value) => value.match(/[\d.]+/g).slice(0, 3).map(Number);
   const luminance = (value) => {

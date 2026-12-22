@@ -12,7 +12,7 @@ import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
 import InviteBand from '../components/InviteBand.astro';
 import ProductMark from '../components/ProductMark.astro';
 import CompanySong from '../components/CompanySong.astro';
-import { counts, featured, featuredActions, kindLabel } from '../lib/catalog.mjs';
+import { counts, featured, featuredActions, kindLabels, appSoon } from '../lib/catalog.mjs';
 
 const c = counts();
 const picks = featured();
@@ -90,15 +90,19 @@ const jsonLd = {
           const { cta, links } = featuredActions(p);
           return (
             <article class="feat-card mb-card" data-product-id={p.id}>
-              <div class="feat-top"><ProductMark p={p} /><span class="mb-chip">{kindLabel(p)}</span></div>
+              {/* T-261222-098: 큰 단추 = 제품 로고(대종님 「버튼이 로고였으면 좋겠어」). 로고와 옆 글이 링크 하나다. */}
+              <div class="feat-top">
+                {cta
+                  ? <a class="feat-launch" href={cta.href} aria-label={cta.aria}><ProductMark p={p} size={88} /><span class="feat-go">{cta.label}<span aria-hidden="true"> ↗</span></span></a>
+                  : <ProductMark p={p} size={88} />}
+              </div>
+              <div class="feat-kinds">{kindLabels(p).map((label) => <span class="mb-chip">{label}</span>)}</div>
               <h3>{p.name}</h3>
               <p class="p-line">{p.oneLine}</p>
-              {p.price && <p class="p-meta">{p.price}</p>}
+              {p.price && <p class="p-meta">{appSoon(p) ? `${p.price} · 휴대폰 앱은 출시 준비 중` : p.price}</p>}
               {links.length > 0 && <div class="p-actions">{links.map((l) => <a href={l.href} aria-label={l.aria}>{l.label}<span aria-hidden="true">{l.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
-              {/* 큰 단추는 카드 맨 아래 — 세 카드의 단추 높이가 맞는다. 열 주소가 없는 준비 중 카드는 단추 대신 글자만. */}
-              {cta
-                ? <a class="mb-btn mb-btn--primary feat-cta" href={cta.href} aria-label={cta.aria}>{cta.label} <span aria-hidden="true">↗</span></a>
-                : <p class="p-meta">출시 준비 중</p>}
+              {/* 열 주소가 없는 준비 중 카드는 단추 대신 글자만. */}
+              {!cta && <p class="p-meta">출시 준비 중</p>}
             </article>
           );
         })}

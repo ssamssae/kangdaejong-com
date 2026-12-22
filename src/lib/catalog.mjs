@@ -9,12 +9,14 @@ export const ORIGIN = 'https://kangdaejong.com';
 
 const isStore = (p) => Boolean(p.links?.appStoreId || p.links?.playPackage);
 const shown = (p) => p.status !== 'retired' && !p.hidden;
+// T-261222-098: 휴대폰 앱이면서 웹에서도 열리는 제품(테란).
+const webApp = (p) => p.kind === 'app' && Boolean(p.links?.web);
 
 // /products/ 묶음(앵커 = 옛 홈 앵커 이름). 한 제품이 토스 미니앱이면서 휴대폰 앱이면 두 묶음에 다 나온다 — 숫자와 칸 수를 맞춘다.
 export const GROUPS = [
   { key: 'miniapps', title: '토스 미니앱', lead: '토스 앱에서 설치 없이 바로 써요.', match: (p) => shown(p) && Boolean(p.links?.toss) },
   { key: 'apps', title: '휴대폰 앱', lead: 'App Store·Google Play에서 받아요.', match: (p) => shown(p) && isStore(p) },
-  { key: 'services', title: '웹 서비스', lead: '브라우저에서 바로 써요.', match: (p) => shown(p) && p.kind === 'service' },
+  { key: 'services', title: '웹 서비스', lead: '브라우저에서 바로 써요.', match: (p) => shown(p) && (p.kind === 'service' || webApp(p)) },
   { key: 'web-tools', title: '무료 웹 도구', lead: '설치 없이 브라우저에서 바로 써요.', match: (p) => shown(p) && p.kind === 'web' },
   { key: 'open-tools', title: '공개 도구', lead: '내 컴퓨터에 받아 쓰는 도구예요. 대부분 소스를 공개했어요.', match: (p) => shown(p) && p.kind === 'tool' },
   { key: 'content', title: '책·콘텐츠', lead: '만들며 배운 것을 책·글·노래로 남겨요.', match: (p) => shown(p) && (p.kind === 'book' || p.kind === 'content') },
@@ -97,7 +99,7 @@ export function actionsFor(p, groupKey, { src = 'kdj-products' } = {}) {
   const web = () => { if (p.links?.web) out.push({ key: 'web', label: p.kind === 'content' ? '보러 가기' : '웹에서 열기', label2: `${p.name} ${p.kind === 'content' ? '보러 가기' : '웹에서 열기'}`, href: p.links.web.startsWith('/') ? p.links.web : withSrc(p.links.web, groupKey === 'web-tools' ? 'kdj-tools' : src) }); };
   if (groupKey === 'miniapps') add('toss', '토스에서 열기');
   if (groupKey === 'apps') { add('appStoreId', 'App Store', { label2: `${p.name} App Store` }); add('playPackage', 'Google Play', { label2: `${p.name} Google Play` }); }
-  if (groupKey === 'web-tools' || p.kind === 'service' || p.kind === 'content') web();
+  if (groupKey === 'web-tools' || p.kind === 'service' || p.kind === 'content' || webApp(p)) web();
   if (p.kind === 'tool') {
     if (p.links?.store) add('store', '크롬 웹스토어에서 받기');
     if (p.links?.page) add('page', '알아보기');
@@ -121,7 +123,7 @@ export function featuredActions(p) {
   const hasLaunch = Boolean(p.links?.web || p.links?.toss || p.links?.appStoreId || p.links?.playPackage);
   const cta = p.status === 'review' && !hasLaunch ? null
     : p.links.toss && p.kind === 'toss' ? { label: '토스에서 열기', href: p.links.toss }
-    : p.kind === 'service' ? { label: '웹에서 시작하기', href: withSrc(p.links.web, 'kdj-card') }
+    : p.kind === 'service' || webApp(p) ? { label: '웹에서 시작하기', href: withSrc(p.links.web, 'kdj-card') }
       : { label: '바로 써 보기', href: withSrc(p.links.web, 'kdj-tools') };
   const links = [
     ...(p.guides || []).map((g) => ({ label: g.name, href: guideHref(g.href) })),
@@ -136,6 +138,10 @@ export function featuredActions(p) {
 
 const KIND_LABEL = { toss: '토스 미니앱', service: '웹 서비스', app: '휴대폰 앱', web: '무료 웹 도구', tool: '공개 도구', book: '책', content: '콘텐츠' };
 export const kindLabel = (p) => KIND_LABEL[p.kind];
+// 홈 대표 카드의 칩. 웹에서도 열리는 앱은 「웹 서비스」·「휴대폰 앱」 둘 다 붙인다(T-261222-098).
+export const kindLabels = (p) => (webApp(p) ? [KIND_LABEL.service, KIND_LABEL.app] : [KIND_LABEL[p.kind]]);
+// 웹은 열렸고 앱은 아직인 제품의 한 줄.
+export const appSoon = (p) => webApp(p) && !isStore(p);
 
 // /product/<이름>/ 설치 안내가 있는 브릿지(workshop-router/product-guides.mjs GUIDE_NAMES 와 같은 넷).
 const BRIDGE_GUIDES = new Set(['bridge-claude', 'bridge-codex', 'bridge-cursor', 'bridge-grok']);

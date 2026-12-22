@@ -1,4 +1,4 @@
-// T-261221-109: 테란은 제품 정본에 출시 준비 중(status review)으로 있다.
+// T-261221-109·T-261222-098: 테란은 웹이 열려 운영 중(status live)이고 휴대폰 앱은 출시 준비 중이다.
 // 아이콘 바이트는 app-in-minusbeta main 의 host/assets/icon/icon_1024.png 를 줄인 파일이다.
 // 휴대폰 앱 칸(src/lib/catalog.mjs)은 스토어 id 가 있는 항목만 고른다.
 // 이 시험은 정본·아이콘·「준비 중」 글자 규칙을 실제 파일로 본다.
@@ -8,23 +8,27 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { statusLabel } from '../src/lib/catalog.mjs';
+import { appSoon, groupItems, kindLabels, statusLabel } from '../src/lib/catalog.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const catalog = JSON.parse(readFileSync(new URL('../public/brand/products/catalog.json', import.meta.url), 'utf8'));
 const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 
-test('terran is a coming-soon phone app with the real app icon', () => {
+test('terran is a live web service with a coming-soon phone app and the real app icon', () => {
   const terran = catalog.products.find((p) => p.id === 'terran');
   assert.ok(terran, 'catalog products must include terran');
   assert.equal(catalog.products.filter((p) => p.id === 'terran').length, 1);
   assert.equal(terran.name, '테란');
   assert.equal(terran.kind, 'app');
-  assert.equal(terran.status, 'review');
-  assert.equal(statusLabel(terran), '준비 중');
-  assert.equal(terran.statusNote, '출시 준비 중 — 아이폰·안드로이드');
-  assert.equal(terran.oneLine, '자주 쓰는 작은 앱들을 한 앱에 모았어요.');
-  assert.deepEqual(terran.platforms, ['ios', 'android']);
+  // T-261222-098: 웹판이 열려 운영 중이다. 휴대폰 앱만 출시 준비 중이다.
+  assert.equal(terran.status, 'live');
+  assert.equal(statusLabel(terran), '운영 중');
+  assert.equal(appSoon(terran), true);
+  assert.deepEqual(kindLabels(terran), ['웹 서비스', '휴대폰 앱']);
+  assert.equal(terran.links.web, 'https://terran.kangdaejong.com/');
+  assert.equal(terran.oneLine, '계산기와 서류 도구를 한곳에 모았어요.');
+  assert.deepEqual(terran.platforms, ['web', 'ios', 'android']);
+  assert.ok(groupItems('services', catalog.products).some((p) => p.id === 'terran'), 'terran must be listed under web services');
   assert.equal(terran.price, '무료');
   assert.deepEqual(terran.surfaces, ['home', 'workshop']);
   assert.equal(terran.links.privacy, '/privacy-app-in-minusbeta/');
