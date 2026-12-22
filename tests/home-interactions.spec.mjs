@@ -33,21 +33,24 @@ test.describe('pressable road cards', () => {
 
   test('a single-link road card opens its link from anywhere on the card', async ({ page }) => {
     await page.goto('/');
-    for (const [key, href] of [['products', '/products/'], ['now', '/now/'], ['organization', '/organization/'], ['work', 'https://kangdaejong.com/work/']]) {
+    for (const [key, href] of [['organization', '/organization/'], ['work', 'https://kangdaejong.com/work/'], ['now', '/now/'], ['revenue', '/revenue/']]) {
+      await road(page, key).scrollIntoViewIfNeeded();
       await expect(road(page, key)).toHaveClass(/mb-press-card/);
       // 갈래 설명 글자 자리도 그 링크가 받는다(덮개 링크).
       expect(await linkUnderTitle(road(page, key).locator('p').first()), key).toBe(href);
     }
-    const description = await road(page, 'products').locator('p').first().boundingBox();
+    const description = await road(page, 'revenue').locator('p').first().boundingBox();
     await page.mouse.click(description.x + description.width / 2, description.y + description.height / 2);
-    await expect(page).toHaveURL(/\/products\/$/);
+    await expect(page).toHaveURL(/\/revenue\/$/);
   });
 
   test('cards with several links stay plain so each link keeps its own target', async ({ page }) => {
     await page.goto('/');
     const cheotireum = page.locator('#projects .feat-card[data-product-id="cheotireum"]');
     await cheotireum.scrollIntoViewIfNeeded();
-    expect(await linkUnderTitle(cheotireum.locator('h3'))).toBeNull();
+    // T-261222-098: 제목은 로고와 같은 여는 링크 안에 있다. 나머지 카드 면은 아무 데로도 안 간다.
+    expect(await linkUnderTitle(cheotireum.locator('h3'))).toBe(await cheotireum.locator('.feat-launch').getAttribute('href'));
+    expect(await linkUnderTitle(cheotireum.locator('.p-line'))).toBeNull();
     await expect(cheotireum).not.toHaveClass(/mb-press-card/);
     await page.goto('/products/');
     await expect(page.locator('.p-row.mb-press-card')).toHaveCount(0);

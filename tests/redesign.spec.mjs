@@ -1,9 +1,9 @@
-// T-261208-062 회사 홈 새 판 — 홈(갈림길 4칸·숫자 3개·대표 3개)·/products/(묶음 6개)·/now/(자동 목록)·앱 지원 한 틀·새 메뉴.
+// T-261208-062·T-261222-098 회사 홈 새 판 — 홈(대표 3개·로고 선반·회사 이야기 4칸)·/products/(묶음 6개)·/now/(자동 목록)·앱 지원 한 틀·새 메뉴.
 // 기대값은 모두 제품 정본(public/brand/products/catalog.json)에서 센다 — 화면 글을 시험에 손으로 베끼지 않는다.
 import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
-import { counts, featured, groupItems, products, GROUPS } from '../src/lib/catalog.mjs';
+import { counts, featured, groupItems, products, shelf, shelfHref, GROUPS } from '../src/lib/catalog.mjs';
 import { appSupport } from '../src/data/app-support.mjs';
 
 const c = counts();
@@ -20,7 +20,7 @@ const noSideScroll = async (page) => {
 };
 
 for (const width of [390, 1440]) {
-  test(`home ${width}px: company line, four roads, three numbers, three picks`, async ({ browser }) => {
+  test(`home ${width}px: company line, four roads, three picks, logo shelf`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 } });
     const page = await context.newPage();
     const errors = [];
@@ -30,8 +30,14 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const roads = page.getByRole('navigation', { name: '갈림길' }).getByRole('link');
     await expect(roads).toHaveCount(4);
-    expect(await roads.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(['/products/', '/now/', '/organization/', 'https://kangdaejong.com/work/']);
-    await expect(page.locator('.stat-grid dd')).toHaveText([String(c.live), String(c.toss), String(c.store)]);
+    expect(await roads.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(['/organization/', 'https://kangdaejong.com/work/', '/now/', '/revenue/']);
+    // T-261222-098: 소개 → 초대장 → 대표 제품 → 로고 선반 → 노래 → 회사 이야기. 제품이 첫 칸이다.
+    await expect(page.locator('.shelf-count b')).toHaveText([String(c.live), String(c.retired)]);
+    const logos = page.locator('#shelf .shelf-item');
+    expect(await logos.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(shelf().map(shelfHref));
+    expect(shelf().length + featured().length).toBe(c.live);
+    await expect(page.locator('#projects + #shelf')).toHaveCount(1);
+    await expect(page.locator('#shelf + #song')).toHaveCount(1);
     const picks = featured();
     expect(picks).toHaveLength(3);
     await expect(page.locator('#projects .feat-card')).toHaveCount(3);
@@ -41,8 +47,8 @@ for (const width of [390, 1440]) {
     // 빈 링크 0.
     for (const href of await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) expect(href && href !== '#').toBeTruthy();
     await noSideScroll(page);
-    // 휴대폰 홈은 5화면 안(T-261216-125: 회사 노래 영상 칸이 들어와 4화면 → 5화면).
-    if (width === 390) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 5);
+    // 휴대폰 홈은 5.5화면 안(T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5 → 5.5화면).
+    if (width === 390) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 5.5);
     expect(errors).toEqual([]);
     await context.close();
   });
@@ -52,7 +58,9 @@ for (const [from, to] of [['miniapps', 'miniapps'], ['web-tools', 'web-tools'], 
   test(`old home anchor #${from} lands on /products/#${to}`, async ({ page }) => {
     await page.goto(`/#${from}`);
     await expect(page).toHaveURL(new RegExp(`/products/#${to}$`));
-    await expect(page.locator(`#${to}`)).toBeVisible();
+    // 지금 0개인 묶음은 「접은 것」 칸 안의 옛 앵커(높이 0)로 닿는다(T-261220-142).
+    if (groupItems(to).length > 0) await expect(page.locator(`#${to}`)).toBeVisible();
+    else await expect(page.locator(`#retired #${to}`)).toHaveCount(1);
   });
 }
 
@@ -66,7 +74,7 @@ test('old home anchors #projects and #contact stay on the home', async ({ page }
 test('products: six groups read straight from the catalog', async ({ page }) => {
   expect((await page.goto('/products/'))?.status()).toBe(200);
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://kangdaejong.com/products/');
-  await expect(page.locator('.chip-nav a')).toHaveCount(GROUPS.length);
+  await expect(page.locator('.chip-nav a')).toHaveCount(GROUPS.filter((g) => groupItems(g.key).length > 0).length);
   for (const g of GROUPS) {
     await expect(page.locator(`#${g.key}`)).toHaveCount(1);
     await expect(page.locator(`#${g.key} .p-row`)).toHaveCount(groupItems(g.key).length);
@@ -119,10 +127,10 @@ for (const [id, path] of supportPages) {
   });
 }
 
-test('header: four main menu items', async ({ page }) => {
+test('header: six main menu items', async ({ page }) => {
   await page.goto('/now/');
   const nav = page.getByRole('navigation', { name: '주요 메뉴' });
-  await expect(nav.getByRole('link')).toHaveText([/^제품/, /^지금까지/, /^회사/, /^기록/]);
+  await expect(nav.getByRole('link')).toHaveText([/^제품/, /^지금까지/, /^회사/, /^기록/, /^공지/, /^매출/]);
   await expect(nav.getByRole('link', { name: /^지금까지/ })).toHaveAttribute('aria-current', 'page');
 });
 

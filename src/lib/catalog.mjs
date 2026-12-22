@@ -46,6 +46,12 @@ export const groups = (list = products) => GROUPS.map((g) => ({ ...g, items: gro
 // 홈 첫 화면 대표 제품 = featured 순위(1·2·3).
 export const featured = (list = products) => list.filter((p) => Number.isInteger(p.featured) && shown(p)).sort((a, b) => a.featured - b.featured);
 
+// 홈 로고 선반 = 대표를 뺀 운영 중 제품 전부(T-261222-098). 로고 하나가 대표 주소(primary)로 가는 단추다.
+export const shelf = (list = products) => list.filter((p) => p.status === 'live' && shown(p) && !Number.isInteger(p.featured)).sort(byOrder);
+// 선반의 짧은 이름: 브릿지는 폰 폭에서 「… Bridge」가 잘려 뗀다(전체 이름은 aria-label).
+export const shelfName = (p) => p.name.replace(/ Bridge$/, '');
+export const shelfHref = (p) => (p.primary === 'web' && /^https:\/\/[a-z0-9-]+\.kangdaejong\.com\//.test(p.links.web) ? withSrc(p.links.web, 'kdj-shelf') : hrefOf(p, p.primary));
+
 // 숫자 산식(홈·/now/): 운영 중 = status live 이고 숨김 아님 · 토스 미니앱 = 그중 links.toss · 스토어 앱 = 그중 스토어 id 나 패키지 · 접은 것 = status retired.
 export function counts(list = products) {
   const live = list.filter((p) => p.status === 'live' && !p.hidden);

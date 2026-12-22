@@ -18,11 +18,11 @@
   ];
   const NAV_GROUPS = [
     { label: '제품', items: [
+      // T-261222-098: 지금 0개인 「휴대폰 앱」「무료 웹 도구」를 빼고 실제로 있는 묶음만 둔다. 다시 생기면 같은 자리에 넣는다.
+      { key: 'services', label: '웹 서비스', href: 'https://kangdaejong.com/products/#services' },
       { key: 'miniapps', label: '토스 미니앱', href: 'https://kangdaejong.com/products/#miniapps' },
-      { key: 'apps', label: '휴대폰 앱', href: 'https://kangdaejong.com/products/#apps' },
-      { key: 'web-tools', label: '무료 웹 도구', href: 'https://kangdaejong.com/products/#web-tools' },
       { key: 'tools', label: '공개 도구', href: 'https://kangdaejong.com/products/#open-tools' },
-      { key: 'guides', label: '제품 사용 안내', href: 'https://kangdaejong.com/product/' },
+      { key: 'content', label: '책·콘텐츠', href: 'https://kangdaejong.com/products/#content' },
     ] },
     { label: '회사', items: [
       { key: 'organization', label: '스튜디오 소개', description: '조직도와 책임지는 사람', href: 'https://kangdaejong.com/organization/' },

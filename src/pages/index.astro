@@ -1,5 +1,5 @@
 ---
-// T-261208-062 U3: 회사 홈 새 판 — 회사 한 줄 → 갈림길 4칸(제품·지금까지·회사·기록) → 숫자 3개 → 대표 제품 3개.
+// T-261222-098 회사 홈 새 판(대종님 「전권가지고 홈페이지 니 입맛에 맞게 싹 바꿔봐」) — 회사 한 줄 → 초대장 → 대표 제품 3개(로고가 단추) → 로고 선반 → 회사 노래 → 회사 이야기 4칸.
 // 대종님 12/08 「데이터를 가지고 새로 새판을짜서 … 갈아엎기」 · 사장 결정(18시대): 제품 정본 = catalog.json, 긴 목록은 /products/.
 // 제품 이름·문장·링크·숫자는 모두 정본(public/brand/products/catalog.json)에서 온다 — 여기 손으로 적지 않는다(대표 = featured 순위).
 // 옛 홈 앵커(#miniapps·#web-tools·#open-tools·#products·#everyday·#books·#new-books)는 /products/ 의 같은 자리로 보낸다(아래 스크립트).
@@ -8,22 +8,21 @@ import '../styles/home-simple.css';
 import '../styles/company.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BtcSupport from '../components/BtcSupport.astro';
-import TojeongSeasonBand from '../components/TojeongSeasonBand.astro';
 import InviteBand from '../components/InviteBand.astro';
 import ProductMark from '../components/ProductMark.astro';
 import CompanySong from '../components/CompanySong.astro';
-import { counts, featured, featuredActions, kindLabels, appSoon } from '../lib/catalog.mjs';
+import { counts, featured, featuredActions, kindLabels, appSoon, shelf, shelfHref, shelfName } from '../lib/catalog.mjs';
 
 const c = counts();
 const picks = featured();
+const rest = shelf();
 // 숫자 기준일 = 이 판을 만든 날(KST). 숫자는 빌드할 때 정본에서 센다.
 const asOf = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
 const roads = [
-  // 숫자는 아래 숫자 줄 한 곳에만 둔다(갈림길에 같은 44를 되풀이하지 않는다 — design-audit 12/08).
-  { key: 'products', title: '제품', href: '/products/', line: '만든 것을 갈래별로 모았어요', meta: '토스·스토어·웹·공개 도구' },
-  { key: 'now', title: '지금까지', href: '/now/', line: '해 본 것, 접은 것, 매출', meta: '접은 것', n: c.retired },
   { key: 'organization', title: '회사', href: '/organization/', line: '조직도와 일하는 방식', meta: '사람 1명 · AI 일꾼' },
   { key: 'work', title: '기록', href: 'https://kangdaejong.com/work/', line: '작업일지·뉴스레터·인사이트', meta: '날마다 적어요' },
+  { key: 'now', title: '지금까지', href: '/now/', line: '해 본 것과 접은 것', meta: '접은 것', n: c.retired },
+  { key: 'revenue', title: '매출', href: '/revenue/', line: '어디에서 얼마를 벌었는지', meta: '기간별로 공개해요' },
 ];
 // 검색엔진용 구조화 데이터. 공개 페이지에 이미 있는 정보만 담는다 (T-261011-068).
 const jsonLd = {
@@ -41,7 +40,7 @@ const jsonLd = {
   ],
 };
 ---
-<SiteLayout title="강대종 — 직접 만드는 작은 도구들" description={`강대종이 AI와 함께 만들어 직접 써 보는 작은 앱과 도구. 토스 미니앱 ${c.toss}개, 휴대폰 앱 ${c.store}개, 공개 도구를 만나 보세요.`} canonical="https://kangdaejong.com/" minimal bodyClass="simple-home" jsonLd={jsonLd} naverSiteVerification="2555d3aa1975c23a1b299d2114f6abcf2d21eeba">
+<SiteLayout title="강대종 — 직접 만드는 작은 도구들" description={`강대종이 AI와 함께 만들어 직접 써 보는 작은 앱과 도구. 지금 ${c.live}개를 운영하고, 설치 없이 웹에서 바로 쓸 수 있어요.`} canonical="https://kangdaejong.com/" minimal bodyClass="simple-home" jsonLd={jsonLd} naverSiteVerification="2555d3aa1975c23a1b299d2114f6abcf2d21eeba">
   <mb-header active="home" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width" tabindex="-1">
     <section class="hero" aria-labelledby="intro-title">
@@ -55,49 +54,18 @@ const jsonLd = {
 
     {/* 옛 홈 앵커 자리 — 스크립트가 없으면 여기(갈림길)에 닿고, 있으면 /products/ 같은 칸으로 간다. */}
     <span id="products" class="anchor-alias"></span><span id="everyday" class="anchor-alias"></span><span id="miniapps" class="anchor-alias"></span><span id="web-tools" class="anchor-alias"></span><span id="open-tools" class="anchor-alias"></span><span id="books" class="anchor-alias"></span><span id="new-books" class="anchor-alias"></span>
-    <nav aria-label="갈림길">
-      <ul class="crossroads">
-        {roads.map((road) => (
-          <li class="mb-card mb-press-card" data-road={road.key}>
-            <a class="mb-press-target" href={road.href}>{road.title}<span aria-hidden="true"> →</span></a>
-            <p>{road.line}</p>
-            <p class="cr-meta"><span>{road.meta}</span>{road.n !== undefined && <b> {road.n}</b>}</p>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    {/* T-261207-057 신년 토정 띠(src=home) — 대표 제품 칸 안에 두면 바로 아래 토정 카드와 겹쳐 「대표 4개」로 읽혀서(design-audit 12/08) 갈림길 바로 아래로 옮겼다. */}
-    <div class="season-slot"><TojeongSeasonBand /></div>
-
-    <section class="stats-row" aria-labelledby="stats-title">
-      <h2 id="stats-title" class="anchor-alias">숫자 한눈</h2>
-      <dl class="stat-grid">
-        <div><dt>운영 중인 제품</dt><dd>{c.live}</dd></div>
-        <div><dt>토스 미니앱</dt><dd>{c.toss}</dd></div>
-        <div><dt>스토어 앱</dt><dd>{c.store}</dd></div>
-      </dl>
-      <div class="stats-foot"><p><time>{asOf}</time> <span>기준 · 제품 목록에서 자동으로 세요</span></p></div>
-    </section>
-
-    {/* T-261216-125: 회사 노래 뮤직비디오 — 숫자 줄과 대표 제품 사이. */}
-    <CompanySong />
-
     <section id="projects" class="home-section home-feat" aria-labelledby="projects-title">
-      <div class="section-title"><h2 id="projects-title">대표 제품</h2><span>지금 힘을 싣는 것</span></div>
+      <div class="section-title"><h2 id="projects-title">대표 제품</h2><span>로고를 누르면 바로 열려요</span></div>
       <div class="feat-list">
         {picks.map((p) => {
           const { cta, links } = featuredActions(p);
           return (
             <article class="feat-card mb-card" data-product-id={p.id}>
-              {/* T-261222-098: 큰 단추 = 제품 로고(대종님 「버튼이 로고였으면 좋겠어」). 로고와 옆 글이 링크 하나다. */}
-              <div class="feat-top">
-                {cta
-                  ? <a class="feat-launch" href={cta.href} aria-label={cta.aria}><ProductMark p={p} size={88} /><span class="feat-go">{cta.label}<span aria-hidden="true"> ↗</span></span></a>
-                  : <ProductMark p={p} size={88} />}
-              </div>
+              {/* T-261222-098: 큰 단추 = 제품 로고(대종님 「버튼이 로고였으면 좋겠어」). 로고·이름·여는 글이 링크 하나다. */}
+              {cta
+                ? <a class="feat-launch" href={cta.href}><ProductMark p={p} size={88} /><div class="feat-id"><h3>{p.name}</h3><span class="feat-go">{cta.label}<span aria-hidden="true"> ↗</span></span></div></a>
+                : <div class="feat-launch"><ProductMark p={p} size={88} /><div class="feat-id"><h3>{p.name}</h3></div></div>}
               <div class="feat-kinds">{kindLabels(p).map((label) => <span class="mb-chip">{label}</span>)}</div>
-              <h3>{p.name}</h3>
               <p class="p-line">{p.oneLine}</p>
               {p.price && <p class="p-meta">{appSoon(p) ? `${p.price} · 휴대폰 앱은 출시 준비 중` : p.price}</p>}
               {links.length > 0 && <div class="p-actions">{links.map((l) => <a href={l.href} aria-label={l.aria}>{l.label}<span aria-hidden="true">{l.href.startsWith('/') ? ' →' : ' ↗'}</span></a>)}</div>}
@@ -107,7 +75,37 @@ const jsonLd = {
           );
         })}
       </div>
+    </section>
+
+    {/* T-261222-098: 로고 선반 — 대표를 뺀 운영 중 제품 전부. 로고 하나하나가 단추다. 숫자는 빌드할 때 정본에서 센다. */}
+    <section id="shelf" class="home-section shelf" aria-labelledby="shelf-title">
+      <div class="shelf-head">
+        <div class="section-title"><h2 id="shelf-title">이것도 직접 만들었어요</h2><span>공개 도구 · 책 · 콘텐츠</span></div>
+        <p class="shelf-count"><span>운영 중인 제품</span> <b>{c.live}</b><span aria-hidden="true"> · </span><span>접은 것</span> <b>{c.retired}</b><br /><time>{asOf}</time> <span>기준</span></p>
+      </div>
+      <ul class="shelf-list">
+        {rest.map((p) => <li><a class="shelf-item" href={shelfHref(p)} data-product-id={p.id} aria-label={shelfName(p) === p.name ? undefined : p.name}><ProductMark p={p} size={64} /><span class="shelf-name">{shelfName(p)}</span></a></li>)}
+      </ul>
       <a class="mb-btn mb-btn--secondary p-more-btn" href="/products/">제품 전부 보기 <span aria-hidden="true">→</span></a>
+    </section>
+
+    {/* T-261216-125: 회사 노래 뮤직비디오 — 로고 선반과 회사 이야기 사이. */}
+    <CompanySong />
+
+    {/* 회사 쪽 갈림길. 제품은 위에서 다 보였으니 회사·기록·지금까지·매출만 둔다. */}
+    <section class="home-section paths" aria-labelledby="paths-title">
+      <div class="section-title"><h2 id="paths-title">회사 이야기</h2><span>있는 그대로 적어요</span></div>
+      <nav aria-label="갈림길">
+        <ul class="crossroads">
+          {roads.map((road) => (
+            <li class="mb-card mb-press-card" data-road={road.key}>
+              <a class="mb-press-target" href={road.href}>{road.title}<span aria-hidden="true"> →</span></a>
+              <p>{road.line}</p>
+              <p class="cr-meta"><span>{road.meta}</span>{road.n !== undefined && <b> {road.n}</b>}</p>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
     {/* T-261120-020: 옛 주소 #company·#choso 는 여기로, #contact 는 꼬리말로 닿는다. */}
     <span id="company" class="anchor-alias"></span><span id="choso" class="anchor-alias"></span>

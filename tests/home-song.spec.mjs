@@ -12,11 +12,11 @@ test.beforeEach(async ({ page }) => {
 const layout = (player) => player.evaluate((el) => { let top = 0; for (let n = el; n; n = n.offsetParent) top += n.offsetTop; return { top, height: el.offsetHeight, header: document.querySelector('mb-header').offsetHeight }; });
 const widthAt = async (page, player, y) => { await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(150); return (await player.boundingBox()).width; };
 
-for (const [width, height] of [[360, 740], [820, 1100], [1440, 800], [2560, 1300]]) test(`company song player sits between the numbers and the picks at ${width}px`, async ({ page }) => {
+for (const [width, height] of [[360, 740], [820, 1100], [1440, 800], [2560, 1300]]) test(`company song player sits between the logo shelf and the company links at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height });
   await page.goto('/');
-  await expect(page.locator('.stats-row + #song')).toHaveCount(1);
-  await expect(page.locator('#song + #projects')).toHaveCount(1);
+  await expect(page.locator('#shelf + #song')).toHaveCount(1);
+  await expect(page.locator('#song + .paths')).toHaveCount(1);
   await expect(page.locator('#song h2')).toHaveText('마이너스에서 시작해도 괜찮아');
   const player = page.locator('#song iframe');
   await expect(player).toHaveCount(1);

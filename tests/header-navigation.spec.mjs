@@ -12,8 +12,8 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
   await page.goto('/system/');
   await more(page).click();
   // T-261129-019: 「제품과 도구」에 「무료 웹 도구」를 더해 14개.
-  // T-261208-062: 새 묶음 = 제품 5 · 회사 4(지금까지 더함) · 기록 4 · 시스템과 실험 3 = 16개. 「전체 제품」은 머리 메뉴 「제품」이 맡는다.
-  await expect(menu(page).getByRole('link')).toHaveCount(16);
+  // T-261222-098: 제품 4(0개인 묶음과 /products/ 로 되돌아가던 「제품 사용 안내」를 뺌) · 회사 6 · 기록 4 · 시스템과 실험 3 = 17개. 「전체 제품」은 머리 메뉴 「제품」이 맡는다.
+  await expect(menu(page).getByRole('link')).toHaveCount(17);
   // T-261013-003: 오프보딩한 전자책 메뉴는 없다.
   await expect(menu(page).getByRole('link', { name: /^책·템플릿/ })).toHaveCount(0);
   // T-261019-026: 10/18 닫은 초소의 「초소」·「운영 정의」 메뉴는 없다.
@@ -23,9 +23,9 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
     ['스튜디오 소개', '/organization/'],
     ['지금까지', '/now/'],
     ['작업장', 'https://kangdaejong.com/work/'],
-    ['제품 사용 안내', 'https://kangdaejong.com/product/'],
     ['토스 미니앱', '/products/#miniapps'],
-    ['무료 웹 도구', '/products/#web-tools'],
+    ['웹 서비스', '/products/#services'],
+    ['책·콘텐츠', '/products/#content'],
     ['개발·운영 시스템', 'https://kangdaejong.com/work/system/'],
     ['실험실', 'https://kangdaejong.com/work/lab/'],
     ['타임라인', 'https://kangdaejong.com/work/timeline/'],
@@ -53,7 +53,7 @@ test('keyboard opens at the first destination and Escape restores the trigger', 
   await page.goto('/system/');
   await more(page).focus();
   await page.keyboard.press('ArrowDown');
-  await expect(menu(page).getByRole('link', { name: /^토스 미니앱/ })).toBeFocused();
+  await expect(menu(page).getByRole('link', { name: /^웹 서비스/ })).toBeFocused();
   // The deep-document destination is on work.kangdaejong.com, not this local summary.
   await expect(menu(page).getByRole('link', { name: /^개발·운영 시스템/ })).not.toHaveAttribute('aria-current', 'page');
   await page.keyboard.press('Escape');
@@ -99,8 +99,8 @@ test("protein remains reachable from the shared menu and opens the company path"
   await context.route('https://kangdaejong.com/protein/', route => route.fulfill({ body: 'Protein atlas' }));
   await page.goto('/system/');
   const links = page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link');
-  // T-261208-062: 새 머리 메뉴 = 제품 · 지금까지 · 회사 · 기록.
-  await expect(links).toHaveText(['제품', '지금까지', '회사', '기록']);
+  // 머리 메뉴 = 제품 · 지금까지 · 회사 · 기록 · 공지(T-261213-061) · 매출(T-261221-107).
+  await expect(links).toHaveText(['제품', '지금까지', '회사', '기록', '공지', '매출']);
   await more(page).click();
   await menu(page).getByRole('link', { name: /^단백질(?: 현재 위치)? 아미노산 구조를 살펴보는 실험$/ }).click();
   await expect(page).toHaveURL(/\/protein\/$/);
