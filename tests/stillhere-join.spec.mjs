@@ -96,15 +96,19 @@ test('assetlinks.json ships in the build for StillHere Android app links', async
   ]);
 });
 
-test('apple-app-site-association ships in the build for /stillhere/join', async ({ request }) => {
+test('apple-app-site-association serves the same /stillhere/join paths for StillHere and Terran', async ({ request }) => {
   const response = await request.get('/.well-known/apple-app-site-association');
   expect(response.status()).toBe(200);
   const { applinks } = JSON.parse(await response.text());
   expect(applinks.apps).toEqual([]);
-  expect(applinks.details).toHaveLength(1);
-  const [detail] = applinks.details;
-  expect(detail.appID).toBe('46UH85U2B8.com.daejongkang.stillhere');
-  expect(detail.appIDs).toEqual(['46UH85U2B8.com.daejongkang.stillhere']);
-  expect(detail.paths).toEqual(['/stillhere/join', '/stillhere/join/*']);
-  expect(detail.components.map(component => component['/'])).toEqual(['/stillhere/join', '/stillhere/join/*']);
+  expect(applinks.details.map(detail => detail.appID)).toEqual([
+    '46UH85U2B8.com.daejongkang.stillhere',
+    '46UH85U2B8.com.daejongkang.appinminusbeta',
+  ]);
+  const paths = ['/stillhere/join', '/stillhere/join/*'];
+  for (const detail of applinks.details) {
+    expect(detail.appIDs, detail.appID).toEqual([detail.appID]);
+    expect(detail.paths, detail.appID).toEqual(paths);
+    expect(detail.components.map(component => component['/']), detail.appID).toEqual(paths);
+  }
 });

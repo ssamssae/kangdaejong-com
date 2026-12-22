@@ -21,6 +21,26 @@
             "comment": "StillHere invite"
           }
         ]
+      },
+      {
+        "appID": "46UH85U2B8.com.daejongkang.appinminusbeta",
+        "appIDs": [
+          "46UH85U2B8.com.daejongkang.appinminusbeta"
+        ],
+        "paths": [
+          "/stillhere/join",
+          "/stillhere/join/*"
+        ],
+        "components": [
+          {
+            "/": "/stillhere/join",
+            "comment": "Terran StillHere invite"
+          },
+          {
+            "/": "/stillhere/join/*",
+            "comment": "Terran StillHere invite"
+          }
+        ]
       }
     ]
   }
