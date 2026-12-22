@@ -27,9 +27,21 @@
 .simple-home .p-group-head h2 span{color:var(--fg-dim);font-weight:var(--tone-weight)}
 .simple-home .p-group-lead{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
 .simple-home .p-list{display:grid;grid-template-columns:1fr;gap:var(--tone-space-1);margin-top:var(--tone-space-3)}
-.simple-home .p-row{display:flex;gap:var(--tone-space-3);align-items:flex-start;min-width:0;padding:var(--tone-space-3) var(--tone-space-3) var(--tone-space-1);border-radius:var(--tone-radius-card);background:var(--bg-elev)}
-.simple-home .p-body{flex:1;min-width:0}
-.simple-home .p-row h3{font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
+.simple-home .p-row{display:flex;flex-direction:column;min-width:0;padding:var(--tone-card-padding);border-radius:var(--tone-radius-card);background:var(--bg-elev)}
+/* T-261222-102: 로고 64px 과 이름·여는 글이 링크 하나. 홈 대표 카드(.feat-launch)와 같은 모양이다. */
+.simple-home .p-launch{display:flex;align-items:center;gap:var(--tone-space-3);border-radius:var(--tone-radius-control);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);word-break:keep-all}
+.simple-home .p-launch .p-mark{width:64px;height:64px;flex-basis:64px} /* tone:fixed: 제품 칸 로고 단추 64px */
+.simple-home .p-id{min-width:0}
+.simple-home .p-go{display:block}
+.simple-home .p-row h3{color:var(--fg);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
+.simple-home .p-row .p-line{margin-top:var(--tone-space-2)!important}
+.simple-home .p-row .p-actions{margin-bottom:calc(var(--tone-space-2) * -1)}
+/* 3D 폰은 칸 아래에서 위로 올라온다. 폰 아래쪽은 칸 밖으로 잘린다. */
+.simple-home .p-row--phone{overflow:hidden;padding-bottom:0}
+.simple-home .p-phone{margin-top:auto;padding-top:var(--tone-space-4)}
+.simple-home .p-phone img{display:block;width:min(72%,200px);height:auto;margin:0 auto -62%;filter:drop-shadow(0 12px 20px rgb(20 40 90 / .16))} /* tone:fixed: 3D 폰 폭과 그림자 */ /* tokens:fixed */
+.simple-home .p-fold .p-launch .p-mark{width:40px;height:40px;flex-basis:40px} /* tone:fixed: 접은 것 로고 40px */
+.simple-home .p-fold .p-row{background:var(--bg)}
 .simple-home .p-line{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all;overflow-wrap:anywhere}
 .simple-home .p-meta+.p-where{margin-top:0!important}
 .simple-home .p-why{margin-top:var(--tone-space-1)!important;color:var(--fg);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
@@ -48,7 +60,7 @@
 .simple-home .p-fold .video-note{padding:0 0 var(--tone-space-3)}
 
 /* 홈 첫 화면: 회사 한 줄 → 갈림길 4칸(2×2) → 숫자 3개 → 대표 제품 3개. */
-.simple-home .hero{padding:var(--tone-hero-top) 0 0;max-width:var(--tone-prose-max)}
+.simple-home .hero{padding:var(--tone-hero-top) 0 0}
 .simple-home .hero h1{margin:0 0 var(--tone-space-2)}
 .simple-home .invite-slot{margin-top:var(--tone-space-4)}
 .simple-home .crossroads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2);margin:var(--tone-space-4) 0 0;padding:0;list-style:none}
@@ -83,8 +95,8 @@
 .simple-home .p-more-btn{margin-top:var(--tone-space-3)}
 /* 로고 단추는 마우스를 대면 살짝 뜨고, 누르면 살짝 눌린다. 「동작 줄이기」 설정에서는 가만히 있는다. */
 @media(prefers-reduced-motion:no-preference){
-  .simple-home :is(.feat-launch,.shelf-item) .p-mark{transition:transform .16s ease}
-  .simple-home :is(a.feat-launch,.shelf-item):active .p-mark{transform:scale(.96)}
+  .simple-home :is(.feat-launch,.shelf-item,.p-launch,.logo-item) .p-mark{transition:transform .16s ease}
+  .simple-home :is(a.feat-launch,.shelf-item,a.p-launch,a.logo-item):active .p-mark{transform:scale(.96)}
 }
 /* 로고 선반(T-261222-098). 폰 4칸, 넓은 화면은 폭에 맞춰 채운다. */
 .simple-home .shelf-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--tone-space-2) var(--tone-space-4)}
@@ -133,12 +145,13 @@
   .simple-home .stats-foot a:not(.mb-btn):hover,
   .simple-home .support-body a:not(.mb-btn):hover{text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
   /* T-261222-098: 제품 로고에 마우스를 대면 외곽선(대종님 「다른 로고들도 마우스대면 외곽선 생기면 좋겠어」). */
-  .simple-home .p-mark:hover,.simple-home .feat-launch:hover .p-mark,.simple-home .shelf-item:hover .p-mark{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}
+  .simple-home .feat-launch:hover .p-mark,.simple-home a.p-launch:hover .p-mark,.simple-home .shelf-item:hover .p-mark{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}
 }
 .simple-home .all-apps{margin-top:var(--tone-section-gap)}
 
 @media(min-width:760px){
   .simple-home .p-list,.simple-home .feat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .simple-home #services .p-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .simple-home .crossroads{grid-template-columns:repeat(4,minmax(0,1fr))}
   .simple-home .shelf-count{text-align:right}
   .simple-home .shelf-list{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--tone-space-4) var(--tone-space-2)}

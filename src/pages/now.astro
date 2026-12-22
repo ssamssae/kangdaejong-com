@@ -1,20 +1,40 @@
 ---
-// T-261203-096: 「지금까지」 한눈 쪽 — 해 본 것·접은 것·하는 중인 것·매출. 모양은 organization.astro 를 따른다(숫자는 공용 톤 값만).
+// T-261203-096: 「지금까지」 한눈 쪽 — 해 본 것·접은 것·하는 중인 것·매출.
+// T-261222-102: 왼쪽 제목·오른쪽 내용. 「하는 중」은 로고로, 「접은 것」은 까닭이 같은 것끼리 묶어 같은 글을 되풀이하지 않는다.
 // T-261208-062 U3: 숫자·「하는 중」·「접은 것」은 정본(catalog.json)에서 자동. 「하는 중」은 이름만 한 줄로 모으고 자세한 줄은 /products/ 가 맡는다.
 import "../styles/home-simple.css";
+import "../styles/company.css";
+import "../styles/pages.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import BtcSupport from "../components/BtcSupport.astro";
+import ProductMark from "../components/ProductMark.astro";
+import revenue from "../data/revenue.json";
+import { product } from "../lib/catalog.mjs";
 import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLessons } from "../data/now";
 const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }).format(new Date());
+// 접은 달(새것 먼저) → 까닭이 같은 것끼리.
+const months = [];
+for (const row of nowDropped) {
+  let month = months.find((m) => m.when === row.when);
+  if (!month) months.push((month = { when: row.when, count: 0, reasons: [] }));
+  let reason = month.reasons.find((r) => r.why === row.why);
+  if (!reason) month.reasons.push((reason = { why: row.why, items: [] }));
+  reason.items.push(row);
+  month.count += 1;
+}
+months.reverse();
+for (const month of months) month.reasons.sort((a, b) => b.items.length - a.items.length);
+// 가장 최근 매출은 매출 쪽과 같은 자료(revenue.json)에서 읽는다.
+const latest = [...revenue].sort((a, b) => b.asOf.localeCompare(a.asOf))[0];
+const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" });
 ---
 <SiteLayout title="지금까지" description="강대종 1인 스튜디오가 해 본 것·접은 것·하는 중인 것과 매출을 한 장에 모았어요." canonical="https://kangdaejong.com/now/" minimal bodyClass="simple-home">
   <mb-header active="now" tone="studio" lang-toggle></mb-header>
-  <main id="main-content" class="home-width">
-    <section class="intro" aria-labelledby="now-page-title">
-      <p class="eyebrow">{nowHead.eyebrow}</p>
+  <main id="main-content" class="home-width page-end">
+    <section class="page-head" aria-labelledby="now-page-title">
+      <p class="intro-label">{nowHead.eyebrow}</p>
       <h1 id="now-page-title">{nowHead.title}</h1>
       <p class="lead">{nowHead.lead}</p>
-      <p class="as-of"><span>숫자·목록</span> <time>{built}</time> <span>기준(제품 목록에서 자동) · 매출·글 {nowHead.asOf}</span></p>
     </section>
 
     <section class="stats" aria-label="숫자 한눈">
@@ -23,40 +43,52 @@ const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "
           <li class="stat"><p class="stat-value">{stat.value}</p><p class="stat-label">{stat.label}</p></li>
         ))}
       </ul>
+      <p class="as-of"><span>숫자·목록</span> <time>{built}</time> <span>기준(제품 목록에서 자동) · 매출·글 {nowHead.asOf}</span></p>
     </section>
 
-    <section id="active" class="block" aria-labelledby="active-title">
-      <h2 id="active-title">하는 중</h2>
-      {nowActive.map((group) => (
-        <div class="group" data-now-group={group.key}>
-          <h3>{group.title} <span class="group-count">{group.items.length}</span></h3>
-          <ul class="name-list">
-            {group.items.map((item) => (
-              <li>{item.href ? <a href={item.href} target="_blank" rel="noopener">{item.name}</a> : <span>{item.name}</span>}{item.status === "준비 중" && <small> · 준비 중</small>}</li>
-            ))}
-          </ul>
-          <a class="mb-link group-more" href={`/products/#${group.key}`}>{group.title} 자세히 →</a>
-        </div>
-      ))}
-    </section>
-
-    <section id="dropped" class="block" aria-labelledby="dropped-title">
-      <h2 id="dropped-title">접은 것</h2>
-      <div class="table-wrap">
-        <table class="mb-table fold-table" data-now-dropped>
-          <thead><tr><th scope="col">이름</th><th scope="col">무엇</th><th scope="col">언제</th><th scope="col">까닭</th></tr></thead>
-          <tbody>
-            {nowDropped.map((row) => (
-              <tr><th scope="row" data-label="이름">{row.name}</th><td data-label="무엇">{row.what}</td><td data-label="언제">{row.when}</td><td data-label="까닭">{row.why}</td></tr>
-            ))}
-          </tbody>
-        </table>
+    <section id="active" class="split" aria-labelledby="active-title">
+      <div class="split-head"><h2 id="active-title">하는 중</h2><p>로고를 누르면 바로 열려요.</p></div>
+      <div class="groups">
+        {nowActive.map((group) => (
+          <div class="group" data-now-group={group.key}>
+            <h3><a href={`/products/#${group.key}`}>{group.title} <span class="group-count">{group.items.length}</span><span aria-hidden="true"> →</span></a></h3>
+            <ul class="logo-list name-list">
+              {group.items.map((item) => {
+                const p = product(item.id);
+                const label = <span>{p.name}{item.status === "준비 중" && <small>준비 중</small>}</span>;
+                return <li>{item.href ? <a class="logo-item" href={item.href} target="_blank" rel="noopener"><ProductMark p={p} size={40} />{label}</a> : <span class="logo-item"><ProductMark p={p} size={40} />{label}</span>}</li>;
+              })}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
 
-    <section class="block" aria-labelledby="revenue-title">
-      <h2 id="revenue-title">매출</h2>
-      <div class="table-wrap">
+    <section id="dropped" class="split" aria-labelledby="dropped-title">
+      <div class="split-head"><h2 id="dropped-title">접은 것</h2><p>언제, 왜 접었는지 그대로 적어요.</p></div>
+      <div class="months" data-now-dropped>
+        {months.map((month) => (
+          <div class="month">
+            <h3>{month.when} <span class="group-count">{month.count}</span></h3>
+            <div class="reasons">
+              {month.reasons.map((reason) => (
+                <div class:list={["soft-card", "reason", { "reason--one": reason.items.length === 1 }]}>
+                  <ul class="logo-list">
+                    {reason.items.map((row) => <li data-dropped-id={row.id}><div class="logo-item"><ProductMark p={product(row.id)} size={40} /><span>{row.name}<small>{row.what}</small></span></div></li>)}
+                  </ul>
+                  <p class="why">{reason.why}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="split" aria-labelledby="revenue-title">
+      <div class="split-head"><h2 id="revenue-title">매출</h2><p>작아도 그대로 적어요.</p></div>
+      <div>
+        <a class="soft-card latest" href="/revenue/"><span class="latest-period">{latest.period}</span><b>{latest.total.amountKrw === null ? "집계 중" : won.format(latest.total.amountKrw)}</b><span class="latest-more">판매처별로 보기<span aria-hidden="true"> →</span></span></a>
         <table class="mb-table fold-table" data-now-revenue>
           <thead><tr><th scope="col">기간</th><th scope="col">들어온 돈</th><th scope="col">비고</th></tr></thead>
           <tbody>
@@ -65,58 +97,48 @@ const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "
             ))}
           </tbody>
         </table>
-      </div>
-      <div class="state">
-        <h3>지금 상태</h3>
-        <ol>
-          {nowState.map((line) => <li>{line}</li>)}
-        </ol>
+        <h3 class="state-title">12월 3일에 적은 상태</h3>
+        <ol class="num-list">{nowState.map((line) => <li>{line}</li>)}</ol>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="lessons-title">
-      <h2 id="lessons-title">배운 것</h2>
-      <ol class="lessons">
-        {nowLessons.map((line) => <li>{line}</li>)}
-      </ol>
+    <section class="split" aria-labelledby="lessons-title">
+      <div class="split-head"><h2 id="lessons-title">배운 것</h2><p>돈과 시간을 내고 배웠어요.</p></div>
+      <ol class="num-list lessons">{nowLessons.map((line) => <li>{line}</li>)}</ol>
     </section>
   </main>
   <BtcSupport />
   <mb-footer tone="studio"></mb-footer>
 </SiteLayout>
 <style>
-/* T-261203-096: organization 과 같은 톤 — 숫자는 공용 톤 값만, 색은 공용 이름만. */
-.eyebrow{margin:0 0 var(--tone-space-1);color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);letter-spacing:normal}
-.lead{margin:var(--tone-space-3) 0 0!important;color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line)}
-.as-of{margin:var(--tone-space-2) 0 0;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line)}
-.stat-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--tone-space-3);margin:0;padding:0;list-style:none}
+.stats{margin-top:var(--tone-space-5)}
+.stat-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--tone-space-2);margin:0;padding:0;list-style:none}
 .stat{margin:0;padding:var(--tone-card-padding);background:var(--bg-elev);border-radius:var(--tone-radius-card)}
+.stat:first-child{background:var(--accent-tint)}
 .stat p{margin:0}
-.stat-value{color:var(--fg);font:var(--tone-weight-bold) var(--tone-title-size)/var(--tone-title-line) var(--tone-font)}
+.stat-value{color:var(--fg);font:var(--tone-weight-bold) var(--tone-display-size)/var(--tone-display-line) var(--tone-font);font-variant-numeric:tabular-nums}
 .stat-label{margin-top:var(--tone-space-1)!important;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);word-break:keep-all}
-.block{margin-top:var(--tone-section-gap);padding-top:var(--tone-section-gap);border-top:1px solid var(--border)}
-.block h2{margin:0 0 var(--tone-space-3)}
-.group+.group{margin-top:var(--tone-space-5)}
-.group h3,.state h3{margin:0 0 var(--tone-space-2);color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font)}
+.as-of{margin:var(--tone-space-2) 0 0!important;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line)}
+.groups,.months{display:grid;gap:var(--tone-space-5)}
+.group h3,.month h3,.state-title{margin:0 0 var(--tone-space-2);color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font)}
+.group h3 a{display:inline-flex;align-items:center;gap:var(--tone-space-1);min-height:var(--tone-tap-height);color:var(--fg)}
 .group-count{color:var(--fg-dim);font-weight:var(--tone-weight)}
-/* 이름 칩 줄 — 누르면 그 제품을 연다. 손가락 높이 44px. */
-.name-list{display:flex;flex-wrap:wrap;gap:var(--tone-space-1);margin:0;padding:0;list-style:none}
-.name-list li{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);padding:0 var(--tone-space-3);background:var(--bg-elev);border-radius:var(--tone-radius-pill);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);word-break:keep-all}
-.name-list a{color:var(--fg)}
-.name-list a:hover{color:var(--accent-hover)}
-.name-list small{color:var(--fg-dim);font-weight:var(--tone-weight)}
-.group-more.mb-link{margin-top:var(--tone-space-1)}
-.table-wrap{max-width:100%;overflow-x:auto}
+.reasons{display:grid;gap:var(--tone-space-2)}
+.why{margin:var(--tone-space-2) 0 0;color:var(--fg);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
+.reason:not(.reason--one) .why{padding-top:var(--tone-space-2);border-top:1px solid var(--border)}
+.reason--one .why{margin-top:var(--tone-space-1)}
+.latest{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--tone-space-1) var(--tone-space-3);margin-bottom:var(--tone-space-3)}
+.latest-period{color:var(--fg-dim);font-size:var(--tone-label-size)}
+.latest b{color:var(--fg);font:var(--tone-weight-bold) var(--tone-title-size)/var(--tone-title-line) var(--tone-font);font-variant-numeric:tabular-nums}
+.latest-more{margin-left:auto;color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
+.state-title{margin-top:var(--tone-space-5)}
 .fold-table th,.fold-table td{word-break:keep-all;overflow-wrap:anywhere}
 .mb-table.mb-table.fold-table tbody th{color:var(--fg)}
-.state{margin-top:var(--tone-space-5)}
-.state ol,.lessons{margin:0;padding-left:var(--tone-space-5);color:var(--fg);font-size:var(--tone-body-size);line-height:var(--tone-body-line)}
-.state li+li,.lessons li+li{margin-top:var(--tone-space-1)}
+@media(min-width:760px){.reasons{grid-template-columns:repeat(2,minmax(0,1fr))}.reason:not(.reason--one){grid-column:1/-1}}
 @media(max-width:760px){
-.stat-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-2)}
+.stat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* 다섯째 칸이 혼자 남지 않게 두 칸을 다 쓴다(design-audit 12/08). */
-.stat:last-child:nth-child(odd){grid-column:1/-1}
-.block{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}
+.stat:first-child{grid-column:1/-1}
 /* 760px 아래: 표를 줄마다 카드로 접는다 — 칸 이름은 data-label 로 앞에 붙인다. 가로로 넘치지 않는다. */
 .fold-table,.fold-table tbody,.fold-table tr,.fold-table th,.fold-table td{display:block;width:auto}
 .fold-table thead{display:none}

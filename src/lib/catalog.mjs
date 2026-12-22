@@ -12,11 +12,11 @@ const shown = (p) => p.status !== 'retired' && !p.hidden;
 // T-261222-098: 휴대폰 앱이면서 웹에서도 열리는 제품(테란).
 const webApp = (p) => p.kind === 'app' && Boolean(p.links?.web);
 
-// /products/ 묶음(앵커 = 옛 홈 앵커 이름). 한 제품이 토스 미니앱이면서 휴대폰 앱이면 두 묶음에 다 나온다 — 숫자와 칸 수를 맞춘다.
+// /products/ 묶음(앵커 = 옛 홈 앵커 이름). 바로 써 볼 수 있는 웹 서비스가 맨 앞이다(T-261222-102). 한 제품이 토스 미니앱이면서 휴대폰 앱이면 두 묶음에 다 나온다 — 숫자와 칸 수를 맞춘다.
 export const GROUPS = [
+  { key: 'services', title: '웹 서비스', lead: '브라우저에서 바로 써요.', match: (p) => shown(p) && (p.kind === 'service' || webApp(p)) },
   { key: 'miniapps', title: '토스 미니앱', lead: '토스 앱에서 설치 없이 바로 써요.', match: (p) => shown(p) && Boolean(p.links?.toss) },
   { key: 'apps', title: '휴대폰 앱', lead: 'App Store·Google Play에서 받아요.', match: (p) => shown(p) && isStore(p) },
-  { key: 'services', title: '웹 서비스', lead: '브라우저에서 바로 써요.', match: (p) => shown(p) && (p.kind === 'service' || webApp(p)) },
   { key: 'web-tools', title: '무료 웹 도구', lead: '설치 없이 브라우저에서 바로 써요.', match: (p) => shown(p) && p.kind === 'web' },
   { key: 'open-tools', title: '공개 도구', lead: '내 컴퓨터에 받아 쓰는 도구예요. 대부분 소스를 공개했어요.', match: (p) => shown(p) && p.kind === 'tool' },
   { key: 'content', title: '책·콘텐츠', lead: '만들며 배운 것을 책·글·노래로 남겨요.', match: (p) => shown(p) && (p.kind === 'book' || p.kind === 'content') },
@@ -38,7 +38,8 @@ export function groupItems(key, list = products) {
   const group = GROUPS.find((g) => g.key === key);
   if (!group) throw Error(`Unknown product group: ${key}`);
   const items = list.filter(group.match);
-  return items.sort(key === 'retired' ? byRetired : byOrder);
+  // 웹 서비스는 종류를 섞어 정본 order 순서로 둔다 — 테란(app)이 맨 앞(T-261222-102).
+  return items.sort(key === 'retired' ? byRetired : key === 'services' ? (a, b) => a.order - b.order : byOrder);
 }
 
 export const groups = (list = products) => GROUPS.map((g) => ({ ...g, items: groupItems(g.key, list) }));

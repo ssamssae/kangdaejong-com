@@ -12,8 +12,12 @@ async function visitOrganization(page) {
   await expect(page.locator('h1')).toContainText('강대종이에요.');
   await expect(page.locator('dl')).toContainText('878-21-02478');
   await expect(page.getByRole('heading', {name:'작은 도구를 만들어 운영하고 있어요.'})).toBeVisible();
-  await expect(page.getByRole('link', {name:'프로젝트 보기'})).toHaveAttribute('href','/#projects');
-  await expect(page.getByRole('link', {name:'앱 보기'})).toHaveAttribute('href','/#products');
+  await expect(page.getByRole('link', {name:'제품 전부 보기'})).toHaveAttribute('href','/products/');
+  await expect(page.getByRole('link', {name:'회사 건물 구경하기'})).toHaveAttribute('href','/building/');
+  // T-261222-102: 조직도의 열한 명 모두 얼굴 그림이 있고 다 열린다.
+  const faces = page.locator('.org-face');
+  await expect(faces).toHaveCount(11);
+  for (const face of await faces.all()) { await face.scrollIntoViewIfNeeded(); await expect.poll(() => face.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0); }
   await expect(page.locator('main')).not.toContainText('새로운 서비스를 준비하고 있습니다');
   await expect(page.getByRole('link', {name:'minusbetastudio@gmail.com ↗'})).toHaveAttribute('href','mailto:minusbetastudio@gmail.com');
   await expect(page.locator('mb-header')).toHaveCount(1);

@@ -1,5 +1,7 @@
 ---
 import "../../styles/home-simple.css";
+import "../../styles/company.css";
+import "../../styles/pages.css";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import revenue from "../../data/revenue.json";
 
@@ -16,11 +18,15 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
 >
   <mb-header active="revenue" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width revenue-page">
+    <section class="page-head">
+    <p class="intro-label">있는 그대로 적어요</p>
     <h1>매출 공개</h1>
     <p class="lead">어디에서 얼마를 벌었는지 기간별로 적었어요. 정확한 금액을 확인하지 못한 칸은 집계 중이에요.</p>
+    </section>
     <div class="periods">
       {periods.map(({ asOf, period, total, channels }, index) => (
-        <section class="period-card" data-revenue-period={asOf} aria-labelledby={`period-${index}`}>
+        <section class:list={["period-card", "soft-card", { "period-card--latest": index === 0 }]} data-revenue-period={asOf} aria-labelledby={`period-${index}`}>
+          <div class="period-side">
           <p class="as-of"><span>기준일</span> <time datetime={asOf}>{date.format(new Date(asOf))}</time></p>
           <h2 id={`period-${index}`}>{period}</h2>
           <div class="period-total" data-revenue-entry={total.channel}>
@@ -31,6 +37,7 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
             {total.source && (total.source.startsWith("https://")
               ? <a href={total.source}>공개 기록</a>
               : <small>{total.source}</small>)}
+          </div>
           </div>
           <table class="mb-table revenue-table" aria-label="판매처별 매출">
             <thead>
@@ -59,24 +66,29 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
 </SiteLayout>
 
 <style>
-  .revenue-page { padding: var(--tone-space-5) 0 var(--tone-section-gap); }
-  .revenue-page h1 { font-size: var(--tone-title-size); margin-bottom: var(--tone-space-2); }
+  .revenue-page { padding-bottom: var(--tone-section-gap); }
   .lead, .notes, .as-of, .pending, .total-label, .channel-detail, .amount-note { color: var(--fg-dim); }
-  .periods { display: grid; gap: var(--tone-space-3); margin-block: var(--tone-space-4); }
-  .period-card { min-width: 0; padding: var(--tone-card-padding); border: 1px solid var(--border); border-radius: var(--tone-radius-card); }
+  .periods { display: grid; gap: var(--tone-space-3); margin-block: var(--tone-space-5) var(--tone-space-4); }
+  .period-card { min-width: 0; display: grid; gap: var(--tone-space-3); }
+  .period-card > * { min-width: 0; }
+  .period-card--latest { background: var(--accent-tint); }
   .as-of, .notes { font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); }
   .period-card h2 { font-size: var(--tone-subtitle-size); line-height: var(--tone-subtitle-line); margin-top: var(--tone-space-1); }
-  .period-total { margin-top: var(--tone-space-3); padding: var(--tone-space-3); border-radius: var(--tone-radius-control); background: var(--bg-elev); }
+  .period-total { margin-top: var(--tone-space-3); }
   .total-label { font-size: var(--tone-label-size); }
-  .total-amount { font-size: var(--tone-title-size); line-height: var(--tone-title-line); font-weight: var(--tone-weight-bold); }
-  .revenue-table.mb-table { margin-bottom: 0; }
+  .total-amount { font-size: var(--tone-display-size); line-height: var(--tone-display-line); font-weight: var(--tone-weight-bold); }
+  .period-total small { display: block; color: var(--fg-dim); font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); word-break: keep-all; }
+  .revenue-table.mb-table { margin: 0; padding: 0; border-radius: var(--tone-radius-control); background: var(--bg); }
   .revenue-table.mb-table tbody th { color: var(--fg); }
+  .revenue-table.mb-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
   .revenue-table th, .revenue-table td, .period-total small { overflow-wrap: anywhere; }
-  .revenue-table.mb-table :is(th, td) { padding-inline: var(--tone-space-1); }
+  .revenue-table.mb-table :is(th, td) { padding-inline: var(--tone-space-2); }
   .revenue-table.mb-table :is(th, td):nth-child(2) { text-align: end; }
   .amount, .total-amount { font-variant-numeric: tabular-nums; }
   .amount { white-space: nowrap; }
   .channel-detail, .amount-note { display: block; font-size: var(--tone-caption-size); font-weight: var(--tone-weight); }
   .amount-note { white-space: normal; }
   .revenue-page a { color: var(--accent-hover); text-decoration: underline; text-underline-offset: var(--tone-underline-offset); }
+  /* 넓은 화면: 왼쪽 = 기간과 합계, 오른쪽 = 판매처 표. */
+  @media (min-width: 900px) { .period-card { grid-template-columns: 220px minmax(0, 1fr); gap: var(--tone-space-5); } } /* tone:fixed: 기간·합계 칸 폭 */
 </style>

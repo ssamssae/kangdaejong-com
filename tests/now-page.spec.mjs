@@ -25,7 +25,12 @@ async function visitNow(page) {
   for (const name of ["하는 중", "접은 것", "매출", "배운 것"]) {
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   }
-  await expect(page.locator("[data-now-dropped] tbody tr")).toHaveCount(nowDropped.length);
+  // T-261222-102: 「접은 것」은 까닭이 같은 것끼리 묶은 칸이다. 빠진 제품이 없고 같은 달에 같은 까닭이 되풀이되지 않는다.
+  await expect(page.locator("[data-now-dropped] [data-dropped-id]")).toHaveCount(nowDropped.length);
+  for (const month of await page.locator("[data-now-dropped] .month").all()) {
+    const whys = await month.locator(".why").allTextContents();
+    expect(new Set(whys).size).toBe(whys.length);
+  }
   await expect(page.locator("[data-now-revenue] tbody tr")).toHaveCount(nowRevenue.length);
   await expect(page.locator("[data-now-revenue] tbody tr", { hasText: "2026년 11월" })).toHaveCount(1);
 
