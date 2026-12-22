@@ -87,20 +87,28 @@ test('published amounts and pending cells match the Dec 10 notice and November/D
   assertWon(byChannel(november, '토스 미니앱'), won(unit) * Number(novemberTossCount), recordSource);
   assertWon(byChannel(november, '앱 인앱 결제'), 1200, recordSource);
   assertWon(byChannel(november, '웹 결제'), 1000, recordSource);
-  const december = periods.find(({ asOf }) => asOf === '2026-12-21');
-  assert.ok(december, 'missing December 1~21 period');
-  assertWon(byChannel(december, '토스 미니앱'), won(unit) * 2, recordSource);
+  const december = periods.find(({ asOf }) => asOf === '2026-12-22');
+  assert.ok(december, 'missing December 1~22 period');
+  assertWon(byChannel(december, '토스 미니앱'), won(unit) * 2, '결제 기록 실측(2026-12-22)');
   // 12월 첫이름 1,200원은 웹이 아니라 앱스토어 결제다(결제 키 iap:ios, 앱스토어 판매 보고서 12/14).
   const measured = (name) => `${name} 실측(2026-12-22)`;
   assertWon(byChannel(december, '앱스토어'), 1200, measured('앱스토어 판매 보고서'));
-  assertWon(byChannel(december, '웹 결제'), 0, measured('결제 기록'));
-  assertWon(byChannel(december, '천원 토정비결 웹'), 0, recordSource);
+  assertWon(byChannel(december, '웹 결제'), 1000, measured('결제 기록'));
+  assertWon(byChannel(december, '천원 토정비결 웹'), 0, measured('결제 기록'));
   assertWon(byChannel(december, '쿠팡 파트너스'), 4309, measured('쿠팡 파트너스 보고서'));
   assertWon(byChannel(december, '구글 플레이'), 0, measured('구글 플레이 판매 보고서'));
   assertWon(byChannel(november, '구글 플레이'), 0, measured('구글 플레이 판매 보고서'));
   assert.equal(byChannel(december, '앱스토어 해외').amountText, '300엔');
-  assert.equal(byChannel(december, '광고').amountText, '0.50달러');
+  assert.equal(byChannel(december, '광고').amountText, '0.53달러');
   assert.equal(byChannel(november, '광고').amountText, '0.72달러');
+  // 대종님 12/22 「환불한것도 매출에 적어 환불사유랑」: 환불은 음수 줄로 두고 사유를 적는다(T-261222-045).
+  assertWon(byChannel(december, '환불'), -1900, measured('구글 플레이 주문 기록'));
+  assert.equal(byChannel(december, '환불 해외').amountText, '-2.43달러');
+  for (const { period, channels } of periods) {
+    for (const { channel, detail } of channels.filter((item) => item.channel.startsWith('환불'))) {
+      assert.match(detail ?? '', /사유: \S/, `${period} / ${channel}: refund reason`);
+    }
+  }
   for (const { period, total, channels } of [december, november]) {
     assert.equal(channels.reduce((sum, { amountKrw }) => sum + (amountKrw ?? 0), 0), total.amountKrw, `${period}: total is the sum of won amounts`);
   }
