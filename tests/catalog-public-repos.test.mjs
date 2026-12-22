@@ -79,11 +79,12 @@ function runJson({ repos, catalog: catalogFile, ignore: ignoreFile, now, args = 
 const quietNow = nowRows([{ name: '심사만', status: '심사 중', href: '' }]);
 
 test('a public repo is covered on the now page by its href', () => {
+  // 가짜 제품 id 는 큰 제품(catalog.mjs MAIN)과 겹치지 않게 둔다 — 겹치면 덜 채운 가짜 줄이 /now/ 에 올라간다(T-261222-102).
   const result = runJson({
-    repos: [{ name: 'ipta' }],
-    catalog: { products: [{ id: 'ipta', name: '다른 이름', repo: 'https://github.com/ssamssae/ipta' }] },
+    repos: [{ name: 'sample-tool' }],
+    catalog: { products: [{ id: 'sample-tool', name: '다른 이름', repo: 'https://github.com/ssamssae/sample-tool' }] },
     ignore: { ignore: [] },
-    now: nowRows([{ name: '입타', status: '공개', href: 'https://github.com/ssamssae/ipta' }]),
+    now: nowRows([{ name: '보기 도구', status: '공개', href: 'https://github.com/ssamssae/sample-tool' }]),
   });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(result.json.missingNow, []);
@@ -194,6 +195,7 @@ test('a retired product with a repo is on the dropped table, so its public repo 
   assert.equal(result.json.ok, true);
 });
 
+// T-261222-102: 접지 않은 제품은 모두 잡탕 모음에 들어가므로, 어느 표에도 없는 것은 숨긴 제품(hidden)뿐이다.
 test('a public repo whose product is on neither the active nor the dropped table is still missingNow', () => {
   const result = runJson({
     repos: [{ name: 'side-shelf' }],
@@ -201,7 +203,8 @@ test('a public repo whose product is on neither the active nor the dropped table
       id: 'side-shelf',
       name: '선반',
       kind: 'app',
-      status: 'paused',
+      status: 'live',
+      hidden: true,
       order: 1,
       oneLine: '어느 표에도 없는 제품.',
       repo: 'https://github.com/ssamssae/side-shelf',

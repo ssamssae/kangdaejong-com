@@ -1,14 +1,17 @@
 import { test, expect } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
 
 for (const width of [390, 1440]) {
-  test(`노래찾기 retired row keeps only the support link at ${width}px`, async ({ page }) => {
+  test(`노래찾기 dropped row keeps only the support link at ${width}px`, async ({ page }) => {
+    await page.route('https://kangdaejong.com/brand/products/*.webp', route => route.fulfill({ path: fileURLToPath(new URL('../public' + new URL(route.request().url()).pathname, import.meta.url)) }));
     await page.setViewportSize({ width, height: 900 });
-    // T-261220-142: 12/20 앱스토어 판매를 멈췄다 — 줄은 「접은 것」(/products/#retired)으로 가고, 이미 받은 사람을 위한 「앱 안내·지원」만 남는다.
-    await page.goto('/products/#retired');
-    const row = page.locator('#retired .p-row').filter({ has: page.getByRole('heading', { name: '노래찾기', exact: true }) });
+    // T-261220-142: 12/20 앱스토어 판매를 멈췄다 — 줄은 「접은 것」(T-261222-102 부터 /now/#dropped)으로 가고, 이미 받은 사람을 위한 「앱 안내·지원」만 남는다.
+    await page.goto('/now/#dropped');
+    const row = page.locator('#dropped [data-dropped-id="noraechatgi"]');
     await expect(row).toHaveCount(1);
+    await expect(row).toContainText('노래찾기');
     await expect(row).toContainText('음악 제목');
-    await expect(row.locator('.p-meta')).toContainText('접음');
+    await expect(page.locator('#active')).not.toContainText('노래찾기');
     await expect(row.locator('a')).toHaveCount(1);
     await expect(row.getByRole('link', { name: '노래찾기 앱 안내·지원' })).toHaveAttribute('href', '/support-noraechatgi/');
     await expect(row.locator('a[href*="apps.apple.com"]')).toHaveCount(0);
