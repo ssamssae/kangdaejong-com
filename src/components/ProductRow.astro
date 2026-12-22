@@ -1,5 +1,5 @@
 ---
-// T-261208-062 U2 → T-261222-102: /products/ 제품 칸. 홈 대표 카드와 같은 모양이다 — 로고·이름·여는 글이 링크 하나(대종님 「버튼이 로고였으면 좋겠어」).
+// T-261208-062 U2 → T-261222-102: 제품 칸(/bridge/). 홈 대표 카드와 같은 모양이다 — 로고·이름·여는 글이 링크 하나(대종님 「버튼이 로고였으면 좋겠어」).
 // 값은 모두 정본(catalog.json)에서 온다 — 이 부품에 제품 글·주소를 손으로 적지 않는다.
 import ProductMark from './ProductMark.astro';
 import { actionsFor, appSoon, platformLabel, monthLabel, statusLabel } from '../lib/catalog.mjs';
@@ -8,22 +8,17 @@ const retired = group === 'retired';
 // T-261210-144: 접은 줄은 판매 단추를 두지 않는다. 이미 받은 사람을 위해 links.support 가 있을 때만 「앱 안내·지원」 하나를 남긴다. 라벨·aria·화살표는 live 줄의 support 와 같다.
 const actions = retired
   ? (p.links?.support ? [{ key: 'support', label: '앱 안내·지원', href: p.links.support, label2: `${p.name} 앱 안내·지원` }] : [])
-  : actionsFor(p, group);
+  : actionsFor(p);
 const main = actions.filter((a) => !a.small);
 const guides = actions.filter((a) => a.small);
 const [launch, ...more] = retired ? [undefined, ...main] : main;
 const arrow = (a) => (a.href.startsWith('/') && !a.pdf ? ' →' : ' ↗');
-// 이용 정보는 두 줄: 값(가격·준비 중) 한 줄 + 쓰는 곳 한 줄. 묶음 이름과 같은 쓰는 곳(토스 미니앱 칸의 「토스」, 웹 도구 칸의 「웹」)은 되풀이하지 않는다(design-audit 12/08).
-const SAME = { miniapps: 'toss', 'web-tools': 'web' };
 const meta = retired
   ? [monthLabel(p.retiredAt), '접음']
   : [p.status === 'review' ? statusLabel(p) : null, p.price, appSoon(p) ? '휴대폰 앱은 출시 준비 중' : null].filter(Boolean);
-const where = retired || group === 'services' ? '' : platformLabel({ platforms: (p.platforms || []).filter((x) => x !== SAME[group]) });
-// 3D 폰 그림(블렌더, scripts/blender/phones.py) — 실제 서비스 화면을 넣은 제품만. 웹 서비스 묶음에서만 보인다.
-const PHONES = ['terran', 'tojeong', 'cheotireum'];
-const phone = group === 'services' && PHONES.includes(p.id) ? `/product-3d/${p.id}@2x.webp` : null;
+const where = retired ? '' : platformLabel(p);
 ---
-<article class:list={['p-row', { 'p-row--phone': phone }]} data-product-id={p.id}>
+<article class="p-row" data-product-id={p.id}>
   {launch
     ? <a class="p-launch" href={launch.href} {...(launch.pdf ? { target: '_blank', rel: 'noopener', type: 'application/pdf' } : {})}><ProductMark p={p} size={64} /><div class="p-id"><h3>{p.name}</h3><span class="p-go">{launch.label}<span aria-hidden="true">{arrow(launch)}</span></span></div></a>
     : <div class="p-launch"><ProductMark p={p} size={64} /><div class="p-id"><h3>{p.name}</h3></div></div>}
@@ -36,5 +31,4 @@ const phone = group === 'services' && PHONES.includes(p.id) ? `/product-3d/${p.i
     {more.map((a) => <a href={a.href} aria-label={a.label2}>{a.label}<span aria-hidden="true">{arrow(a)}</span></a>)}
   </div>}
   {guides.length > 0 && <div class="p-guides" role="group" aria-label={`${p.name} 안내 글`}>{guides.map((a) => <a href={a.href}>{a.label}<span aria-hidden="true"> ↗</span></a>)}</div>}
-  {phone && <div class="p-phone" aria-hidden="true">{/* srcset 을 쓰지 않는다: 배포 검사(contract.mjs)가 제품 칸의 srcset 을 모두 제품 로고로 본다. */}<img src={phone} width="280" height="588" alt="" loading="lazy" decoding="async" /></div>}
 </article>

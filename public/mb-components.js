@@ -18,11 +18,13 @@
   ];
   const NAV_GROUPS = [
     { label: '제품', items: [
-      // T-261222-098: 지금 0개인 「휴대폰 앱」「무료 웹 도구」를 빼고 실제로 있는 묶음만 둔다. 다시 생기면 같은 자리에 넣는다.
-      { key: 'services', label: '웹 서비스', href: 'https://kangdaejong.com/products/#services' },
-      { key: 'miniapps', label: '토스 미니앱', href: 'https://kangdaejong.com/products/#miniapps' },
-      { key: 'tools', label: '공개 도구', href: 'https://kangdaejong.com/products/#open-tools' },
-      { key: 'content', label: '책·콘텐츠', href: 'https://kangdaejong.com/products/#content' },
+      // T-261222-102: 제품은 큰 것 다섯과 잡탕 모음뿐이다(kangdaejong-com src/lib/catalog.mjs 의 MAIN·GROUPS).
+      { key: 'terran', label: '테란', href: 'https://kangdaejong.com/terran/' },
+      { key: 'bridge', label: '브릿지', href: 'https://kangdaejong.com/bridge/' },
+      { key: 'ipta', label: '입타', href: 'https://kangdaejong.com/ipta/' },
+      { key: 'tojeong', label: '토정비결', href: 'https://kangdaejong.com/tojeong/' },
+      { key: 'cheotireum', label: '첫이름', href: 'https://kangdaejong.com/cheotireum/' },
+      { key: 'misc', label: '잡탕 모음', href: 'https://kangdaejong.com/products/#misc' },
     ] },
     { label: '회사', items: [
       { key: 'organization', label: '스튜디오 소개', description: '조직도와 책임지는 사람', href: 'https://kangdaejong.com/organization/' },

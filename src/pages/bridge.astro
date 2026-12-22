@@ -1,0 +1,36 @@
+---
+// T-261222-102: 브릿지 한 쪽 — 제품 쪽에 일곱 줄로 흩어져 있던 브릿지를 아이콘 하나로 묶고, 고르는 일은 여기서 한다.
+import '../styles/home-simple.css';
+import '../styles/company.css';
+import '../styles/pages.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProductRow from '../components/ProductRow.astro';
+import { BRIDGE, groupItems } from '../lib/catalog.mjs';
+const bridges = groupItems('bridges');
+---
+<SiteLayout title="브릿지" description="폰의 텔레그램·슬랙에서 내 컴퓨터의 AI와 이야기하는 무료 공개 도구예요. 쓰는 AI에 맞는 브릿지를 골라 받으세요." canonical="https://kangdaejong.com/bridge/" active="products" bodyClass="simple-home">
+  <main id="main-content" class="home-width page-end" tabindex="-1">
+    <section class="page-head bridge-head" aria-labelledby="bridge-title">
+      <img src={BRIDGE.icon2x} width="144" height="144" alt="" decoding="async" />
+      <div>
+        <h1 id="bridge-title">브릿지</h1>
+        <p class="lead">{BRIDGE.line}</p>
+        <p class="lead">컴퓨터에 받아 켜 두면, 밖에서도 폰으로 일을 시키고 답을 받아요.</p>
+      </div>
+    </section>
+    <section class="split" aria-labelledby="pick-title">
+      <div class="split-head"><h2 id="pick-title">쓰는 AI를 고르세요</h2><p>모두 무료이고 소스를 공개했어요. 하나로 합친 판을 준비하고 있어요.</p></div>
+      <div class="p-list">{bridges.map((p) => <ProductRow p={p} group="bridges" />)}</div>
+    </section>
+    <section class="split" aria-labelledby="demo-title">
+      <div class="split-head"><h2 id="demo-title">시연 영상</h2><p>2026.09.23 시연 · 대기 일부 생략 · 한국어 자막</p></div>
+      <video controls playsinline preload="none" width="768" height="500" poster="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.jpg" aria-label="텔레그램 브릿지 실제 시연"><source src="https://kangdaejong.com/work/product-demos/bridge-iphone-20260923.mp4" type="video/mp4"/><track kind="captions" src="/bridge-demo.ko.vtt" srclang="ko" label="한국어" default/></video>
+    </section>
+  </main>
+</SiteLayout>
+<style>
+.bridge-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tone-space-4)}
+.bridge-head>div{flex:1 1 280px;min-width:0} /* tone:fixed: 글 칸이 아이콘 아래로 내려가는 폭 */
+.bridge-head img{flex:none;border-radius:var(--tone-radius-card)}
+.split video{display:block;width:100%;height:auto;border-radius:var(--tone-radius-card);background:var(--bg-elev2)}
+</style>

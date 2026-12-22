@@ -4,11 +4,12 @@ import '../styles/home-simple.css';
 import '../styles/company.css';
 import '../styles/pages.css';
 import ProductMark from './ProductMark.astro';
-import {products} from '../lib/catalog.mjs';
+import {products,actionsFor} from '../lib/catalog.mjs';
 const {service}=Astro.props;
 const canonical=`https://kangdaejong.com/${service.slug}/`;
 // T-261222-102: 새 홈과 같은 틀 — 로고 단추 + 3D 폰(scripts/blender/phones.py) 머리, 아래는 왼쪽 제목·오른쪽 내용.
 const item=products.find(p=>p.id===service.slug&&p.status!=='retired');
+const guides=item?actionsFor(item).filter(a=>a.small):[];
 const phone=item?`/product-3d/${item.id}`:null;
 // T-261129-035: 종료한 서비스는 결제로 가는 단추 없이 종료 안내만 보여 준다(ai-setup 종료 화면처럼 noindex,follow).
 const retired=service.retired;
@@ -60,6 +61,7 @@ const retired=service.retired;
         <a class="mb-btn mb-btn--primary" href={service.start} data-service-start>{service.action} ↗</a>
         {service.sample&&<a class="mb-btn mb-btn--secondary" href={service.sample} data-service-sample>{service.sampleLabel} ↗</a>}
       </div>
+      {guides.length>0&&<p class="service-guides">{guides.map(g=><a href={g.href}>{g.label}<span aria-hidden="true">{g.href.startsWith("/")?" →":" ↗"}</span></a>)}</p>}
       <p class="service-note">입력과 결제는 {service.name} 서비스 화면에서 이어져요.</p>
     </div>
     </section>
@@ -85,6 +87,7 @@ const retired=service.retired;
   .actions,.policies{display:flex;flex-wrap:wrap;gap:var(--tone-space-1) var(--tone-space-3);margin-top:var(--tone-space-3)}
   .actions{gap:var(--tone-space-1)}
   .policies{margin-top:var(--tone-section-gap)}
+  .service-guides{display:flex;flex-wrap:wrap;gap:0 var(--tone-space-3);margin-top:var(--tone-space-2)!important}
   .service-note{margin-top:var(--tone-space-3)!important;font-size:var(--tone-caption-size)}
   .service-note img{max-width:180px;height:auto} /* tone:fixed: QR 폭 */
   .service-body a:not(.mb-btn),.policies a,.service-page>p a{display:inline-flex;align-items:center;min-height:var(--tone-tap-height);color:var(--accent-hover);font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
