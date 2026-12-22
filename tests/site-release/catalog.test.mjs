@@ -48,9 +48,11 @@ test('a broken catalog file is an input error', () => {
 
 test('the /products/ groups, /now/ list and home picks come from the catalog', () => {
   // T-261220-142: 숫자는 scripts/verify-catalog.mjs · groups/nowItems 실제 출력. 12/20 메모요·노래찾기 판매 중지 → 토스 미니앱 1 · 휴대폰 앱 0 · 웹 서비스 2 · 무료 웹 도구 6 · 공개 도구 14 · 책·콘텐츠 9 · 접은 것 47.
-  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 1], ['apps', 0], ['services', 3], ['web-tools', 0], ['open-tools', 14], ['content', 9], ['retired', 47]]);
+  // T-261222-102: 웹 서비스가 맨 앞이고 테란이 첫 칸이다.
+  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['services', 3], ['miniapps', 1], ['apps', 0], ['web-tools', 0], ['open-tools', 14], ['content', 9], ['retired', 47]]);
+  assert.deepEqual(groups(real.products)[0].items.map((p) => p.id), ['terran', 'cheotireum', 'tojeong']);
   // /now/ 「하는 중」은 빈 묶음(휴대폰 앱 0)을 빼고 그린다.
-  assert.deepEqual(nowGroups(real.products).map((g) => [g.key, g.items.length]), [['miniapps', 1], ['services', 3], ['open-tools', 14], ['content', 9]]);
+  assert.deepEqual(nowGroups(real.products).map((g) => [g.key, g.items.length]), [['services', 3], ['miniapps', 1], ['open-tools', 14], ['content', 9]]);
   const items = nowItems(real.products);
   assert.equal(items.length, 27); // 운영 중 25 + 준비 중 책 2, 같은 제품은 한 번. T-261221-100: 무료 웹 도구 6개 숨김.
   for (const item of items) assert.match(item.href, /^https:\/\//);

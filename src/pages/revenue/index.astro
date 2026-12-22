@@ -17,7 +17,7 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
   bodyClass="simple-home"
 >
   <mb-header active="revenue" tone="studio" lang-toggle></mb-header>
-  <main id="main-content" class="home-width revenue-page page-end">
+  <main id="main-content" class="home-width revenue-page">
     <section class="page-head">
     <p class="intro-label">있는 그대로 적어요</p>
     <h1>매출 공개</h1>
@@ -66,6 +66,7 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
 </SiteLayout>
 
 <style>
+  .revenue-page { padding-bottom: var(--tone-section-gap); }
   .lead, .notes, .as-of, .pending, .total-label, .channel-detail, .amount-note { color: var(--fg-dim); }
   .periods { display: grid; gap: var(--tone-space-3); margin-block: var(--tone-space-5) var(--tone-space-4); }
   .period-card { min-width: 0; display: grid; gap: var(--tone-space-3); }
