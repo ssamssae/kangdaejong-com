@@ -333,3 +333,14 @@ html:not([lang="en"]) [data-en-only] { display: none; }
   font-size: var(--tone-caption-size);
   line-height: var(--tone-caption-line);
 }
+
+/* T-261222-102: 약관·개인정보·우리 사이 안내 = 새 홈 쪽들과 같은 배치. 글은 그대로 두고 자리만 바꾼다.
+   넓은 화면은 왼쪽 = 구역 제목, 오른쪽 = 글. 첫 구역 앞의 제목·운영자 글은 전체 폭을 쓴다. */
+@media(min-width:960px){
+  html body.studio-page.legal-page main#main-content{display:grid;grid-template-columns:280px minmax(0,1fr);width:min(var(--page-max),calc(100% - var(--tone-gutter) * 2));align-items:start} /* tone:fixed: 왼쪽 제목 칸 폭 */
+  html body.legal-page main#main-content>*{grid-column:2;min-width:0;max-width:var(--tone-prose-max)}
+  html body.legal-page main#main-content>:not(h2):not(h2~*),html body.legal-page main#main-content>nav{grid-column:1/-1}
+  html body.studio-page.legal-page main#main-content>h2{grid-column:1;max-width:none;margin:var(--tone-space-6) 0 0;padding:var(--tone-space-4) var(--tone-space-5) 0 0;border-top:1px solid var(--border);word-break:keep-all}
+  html body.studio-page.legal-page main#main-content>h2+*{max-width:none;margin-top:var(--tone-space-6);padding-top:var(--tone-space-4);border-top:1px solid var(--border)}
+  html body.studio-page.legal-page main#main-content>h2+:is(table,div){padding-top:0}
+}

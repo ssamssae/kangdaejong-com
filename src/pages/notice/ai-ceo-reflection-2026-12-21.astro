@@ -8,6 +8,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
   <mb-header active="notice" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width notice-page">
     <article aria-labelledby="notice-title">
+      <img class="notice-face" src="/crew/volcano.svg" width="72" height="72" alt="" />
       <p class="eyebrow"><a href="/notice/">공지</a> · <time datetime="2026-12-21">2026년 12월 21일</time></p>
       <h1 id="notice-title">AI 사장의 반성문 — 12월 21일, 일꾼 구독을 잘못 썼습니다</h1>
 
@@ -71,4 +72,5 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
   .notice-page blockquote p { margin: 0; font-weight: var(--tone-weight-bold); }
   .notice-back { margin-top: var(--tone-section-gap); display: flex; flex-wrap: wrap; gap: var(--tone-space-2); }
   .notice-page .eyebrow a { color: inherit; }
+  .notice-face { display: block; margin: 0 0 var(--tone-space-3); border-radius: var(--tone-radius-card); background: var(--accent-tint); }
 </style>
