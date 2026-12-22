@@ -24,7 +24,7 @@ function featCards(html) {
 
 test('real catalog puts terran first, then tojeong, then cheotireum', () => {
   const terran = byId('terran');
-  assert.equal(terran.status, 'review');
+  assert.equal(terran.status, 'live');
   assert.equal(terran.featured, 1);
   assert.equal(byId('tojeong').featured, 2);
   assert.equal(byId('cheotireum').featured, 3);
@@ -33,14 +33,15 @@ test('real catalog puts terran first, then tojeong, then cheotireum', () => {
 });
 
 test('a review product with no launch address has no button and no broken href', () => {
-  const terran = byId('terran');
-  const actions = featuredActions(terran);
+  // 테란은 웹이 열렸으니, 주소를 뺀 가짜 준비 중 제품으로 규칙을 본다(T-261222-098).
+  const actions = featuredActions({ ...byId('terran'), status: 'review', links: { page: '/terran/' } });
   assert.equal(actions.cta, null);
   for (const link of actions.links) {
     assert.equal(typeof link.href, 'string');
     assert.notEqual(link.href, '');
     assert.equal(link.href.includes('undefined'), false, link.href);
   }
+  assert.equal(featuredActions(byId('terran')).cta.href, 'https://terran.kangdaejong.com/?src=kdj-card');
   const tojeong = featuredActions(byId('tojeong'));
   const cheotireum = featuredActions(byId('cheotireum'));
   assert.match(tojeong.cta.href, /^https:\/\/tojeong\.kangdaejong\.com\/\?src=kdj-card$/);
@@ -58,7 +59,13 @@ test('built home html shows terran first with its icon and coming-soon text', ()
   assert.ok(img, 'terran card needs an img');
   assert.match(img[0], new RegExp(`\\bsrc="${terran.icon.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
   assert.match(img[0], new RegExp(terran.icon2x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(card, /출시 준비 중/);
+  assert.match(card, /휴대폰 앱은 출시 준비 중/);
+  // T-261222-098: 세 카드 모두 로고가 단추다 — 로고 그림이 여는 링크 안에 있다.
+  for (const { id, html: body } of cards) {
+    const launch = body.match(/<a class="feat-launch"[^>]*href="([^"]+)"[^>]*>\s*<img\b/);
+    assert.ok(launch, `${id}: logo must sit inside the launch link`);
+    assert.equal(launch[1], featuredActions(byId(id)).cta.href);
+  }
   assert.equal(/<a\b[^>]*href="undefined"/.test(card), false);
   assert.equal(/<button\b[^>]*>[^<]*출시 준비 중/.test(card), false);
   assert.equal((html.match(/href="undefined"/g) || []).length, 0);

@@ -30,13 +30,14 @@ const retiredTemplateRoutes = [
 ];
 
 // T-261208-062: 앱·미니앱·책·브릿지 목록은 홈에서 /products/ 로 옮겼다(개수는 정본 catalog.json 에서 센다 — redesign.spec.mjs).
-test("products presents apps, books and all six bridges", async ({ page }) => {
+test("products presents web services, books and all seven bridges", async ({ page }) => {
   await page.goto("/products/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator("#apps .p-row").first()).toBeVisible();
+  // T-261220-142: 스토어 앱을 모두 내려 휴대폰 앱 칸은 없다. 웹 서비스 칸에 테란이 있다(T-261222-098).
+  await expect(page.locator('#services .p-row[data-product-id="terran"]')).toBeVisible();
   await expect(page.locator("#miniapps .p-row").first()).toBeVisible();
   await expect(page.locator('#content .p-row[data-product-id^="book-"]')).toHaveCount(3);
-  await expect(page.locator('#open-tools .p-row[data-product-id^="bridge-"]')).toHaveCount(6);
+  await expect(page.locator('#open-tools .p-row[data-product-id^="bridge-"]')).toHaveCount(7);
   for (const name of ['codex', 'claude', 'cursor', 'grok']) {
     await expect(page.locator(`#open-tools a[href="/product/${name}-telegram-bridge/"]`)).toBeVisible();
     await expect(page.locator(`#open-tools a[href="https://github.com/ssamssae/${name}-telegram-bridge/releases"]`)).toBeVisible();
@@ -132,7 +133,7 @@ test("static links, anchors, and images resolve on current home and service rout
 
   for (const href of internalLinks) {
     // These exact guide routes are served by the Worker, covered by test:work-route.
-    if (PRODUCT_PAGES.includes(new URL(href, 'https://kangdaejong.com').href)) continue;
+    if (href === '/product/' || PRODUCT_PAGES.includes(new URL(href, 'https://kangdaejong.com').href)) continue;
     const response = await request.get(href);
     expect(response.status(), href).toBeLessThan(400);
   }
@@ -149,9 +150,10 @@ test("home text colors meet WCAG AA contrast", async ({ page }) => {
   const colors = await page.evaluate(() => {
     const body = getComputedStyle(document.body);
     const muted = getComputedStyle(document.querySelector(".intro-description"));
-    // T-261208-062: 새 판 첫 파란 단추 = 대표 카드의 큰 단추(흰 글자) — 버튼 바탕과 비교한다.
-    const accent = getComputedStyle(document.querySelector(".feat-cta"));
-    return { background: body.backgroundColor, foreground: body.color, muted: muted.color, accent: accent.color, accentBackground: accent.backgroundColor };
+    // T-261222-098: 대표 카드의 단추는 로고와 그 옆 파란 글이다 — 카드 바탕과 비교한다.
+    const accent = getComputedStyle(document.querySelector(".feat-launch"));
+    const card = getComputedStyle(document.querySelector(".feat-card"));
+    return { background: body.backgroundColor, foreground: body.color, muted: muted.color, accent: accent.color, accentBackground: card.backgroundColor };
   });
   const rgb = (value) => value.match(/[\d.]+/g).slice(0, 3).map(Number);
   const luminance = (value) => {

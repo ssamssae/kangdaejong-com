@@ -1,5 +1,5 @@
 // T-261219-076: 회사 홈 첫 화면 「AI 에이전트 초대장 나눔」 띠.
-//   ① 소개 칸(.hero) 바로 다음, 갈림길 4칸 바로 위에 있고 누르면 https://invite.kangdaejong.com/ 으로 간다.
+//   ① 소개 칸(.hero) 바로 다음, 대표 제품 바로 위에 있고 누르면 https://invite.kangdaejong.com/ 으로 간다.
 //      소개 칸 안에는 두지 않는다(T-261129-039: 첫 화면 맨 위 소개 칸은 스튜디오 소개만).
 //   ② 폰(360×740)과 PC(1280×800) 모두 스크롤 없이 첫 화면에 보인다 — 대종님 「잘보이는데다」.
 //   ③ 360px 폭에서 가로 넘침이 없고 누르는 높이가 44px 이상이다.
@@ -19,19 +19,19 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
-test('invite band sits between the intro and the four roads and links to the invite site', async ({ page }) => {
+test('invite band sits between the intro and the featured products and links to the invite site', async ({ page }) => {
   await page.goto('/');
   await expect(band(page)).toHaveCount(1);
   await expect(page.locator('#main-content > *').first()).toHaveClass(/hero/);
   await expect(page.locator('.hero [data-invite-band]')).toHaveCount(0);
   await expect(page.locator('.hero + .invite-slot > [data-invite-band]')).toHaveCount(1);
-  // 갈림길 앞에는 옛 홈 앵커 별칭(빈 span)만 있다 — 띠 다음 보이는 칸이 갈림길이다.
+  // 대표 제품 앞에는 옛 홈 앵커 별칭(빈 span)만 있다 — 띠 다음 보이는 칸이 대표 제품이다(T-261222-098).
   const nextVisible = await page.locator('.invite-slot').evaluate(node => {
     let n = node.nextElementSibling;
     while (n && n.classList.contains('anchor-alias')) n = n.nextElementSibling;
-    return n && n.getAttribute('aria-label');
+    return n && n.id;
   });
-  expect(nextVisible).toBe('갈림길');
+  expect(nextVisible).toBe('projects');
   await expect(band(page)).toHaveAttribute('href', HREF);
   await expect(band(page)).toContainText(KO_TITLE);
   await expect(page.locator('.crossroads li')).toHaveCount(4);

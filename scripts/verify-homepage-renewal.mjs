@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-// T-261208-062 U3: 새 홈 = 회사 한 줄 → 갈림길 4칸 → 숫자 3개 → 대표 제품 3개. 긴 목록은 /products/, 제품 글·링크는 공용 정본 catalog.json.
+// T-261208-062 U3·T-261222-098: 새 홈 = 회사 한 줄 → 대표 제품 3개 → 로고 선반 → 회사 이야기 4칸. 긴 목록은 /products/, 제품 글·링크는 공용 정본 catalog.json.
 //   그래서 홈 소스(index.astro)·/products/ 소스·정본·읽기 함수(src/lib/catalog.mjs)를 함께 본다. 그려진 링크는 tests/cheotireum-src-tags.test.mjs 가 dist 로 본다.
 const home = read('src/pages/index.astro');
 const products = read('src/pages/products.astro');
@@ -12,7 +12,8 @@ const footer = read('public/mb-components.js').split('class MbFooter')[1] || '';
 const checks = [
  ['single home keeps all destinations (old anchors land on the home)', ['projects','products','books','open-tools','contact','company','miniapps','web-tools'].every(id => home.includes(`id="${id}"`))],
  ['old home anchors move to the same /products/ sections', ["miniapps: 'miniapps'", "'web-tools': 'web-tools'", "'open-tools': 'open-tools'", "products: 'apps'", "books: 'content'"].every(pair => home.includes(pair)) && home.includes('location.replace(`/products/#') && ['miniapps','apps','web-tools','open-tools','content','retired'].every(key => lib.includes(`key: '${key}'`)) && products.includes('id="retired-products"')],
- ['home shows the four crossroads, three numbers and the featured products', ["href: '/products/'", "href: '/now/'", "href: '/organization/'", "href: 'https://kangdaejong.com/work/'"].every(road => home.includes(road)) && /<dd>\{c\.live\}<\/dd>/.test(home) && /<dd>\{c\.toss\}<\/dd>/.test(home) && /<dd>\{c\.store\}<\/dd>/.test(home) && home.includes('featured()') && catalog.products.filter(p => Number.isInteger(p.featured)).length === 3],
+ // T-261222-098: 홈 = 소개 → 초대장 → 대표 제품 3개(로고 단추) → 로고 선반 → 노래 → 회사 이야기 4칸.
+ ['home shows the featured logo buttons, the logo shelf and the four company links', ["href: '/organization/'", "href: 'https://kangdaejong.com/work/'", "href: '/now/'", "href: '/revenue/'"].every(road => home.includes(road)) && home.includes('class="feat-launch"') && home.includes('shelfHref(p)') && home.includes('<b>{c.live}</b>') && home.includes('<b>{c.retired}</b>') && home.indexOf('id="projects"') < home.indexOf('id="shelf"') && home.includes('featured()') && catalog.products.filter(p => Number.isInteger(p.featured)).length === 3],
  ['chapter navigation is gone', !home.includes('ProjectVersions') && !home.includes('/archive/')],
  ['old archive forwards query and fragment', archive.includes('window.location.replace') && archive.includes('window.location.search') && archive.includes('window.location.hash')],
  ['edge redirects old archive', read('public/_redirects').includes('/archive/ / 301')],

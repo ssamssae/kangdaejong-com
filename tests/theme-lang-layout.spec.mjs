@@ -17,7 +17,7 @@ test.beforeEach(async({page})=>{
 const header=page=>page.locator('mb-header');
 
 // T-261024-050: 회사 홈은 다크를 풀었다(대종님 「다크도 풀자」) — 기기 설정이 다크여도 첫이름과 같은 라이트 값 하나. 다크 블록은 작업장·대표소개·단백질 몫이다.
-// T-261208-062: 새 판 — 카드 = 갈림길 칸(.crossroads li)·대표 카드(.feat-card), 큰 파란 단추 = 대표 카드 단추(.feat-cta).
+// T-261208-062: 새 판 — 카드 = 갈림길 칸(.crossroads li)·대표 카드(.feat-card), 대표 카드의 단추 = 로고(.feat-launch).
 test('company home stays light even when the device prefers dark',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
  await page.emulateMedia({colorScheme:'light'}); await page.goto('/');
@@ -41,7 +41,9 @@ test('company home stays light even when the device prefers dark',async({page})=
 test('home parts share the 첫이름 tone values from the shared tone file',async({page})=>{
  await page.setViewportSize({width:1440,height:900}); await page.goto('/'); await page.evaluate(()=>document.fonts.ready);
  const read=(selector,props)=>page.locator(selector).first().evaluate((e,props)=>Object.fromEntries(props.map(p=>[p,getComputedStyle(e)[p]])),props);
- expect(await read('.feat-cta',['height','borderTopLeftRadius','fontSize','lineHeight','fontWeight','paddingLeft','backgroundColor','color'])).toEqual({height:brand.light['--tone-control-height'],borderTopLeftRadius:brand.light['--tone-radius-control'],fontSize:brand.light['--tone-body-size'],lineHeight:brand.light['--tone-body-line'],fontWeight:brand.light['--tone-weight-bold'],paddingLeft:brand.light['--tone-control-padding'],backgroundColor:rgb('light','--cta-bg'),color:rgb('light','--cta-fg')});
+ // T-261222-098: 대표 카드의 큰 단추는 로고다. 공용 단추 값은 「제품 전부 보기」로 본다.
+ expect(await read('.feat-launch .p-mark',['width','height','borderTopLeftRadius'])).toEqual({width:'88px',height:'88px',borderTopLeftRadius:brand.light['--tone-radius-card']});
+ expect(await read('.p-more-btn',['height','borderTopLeftRadius','fontSize','lineHeight','fontWeight','paddingLeft'])).toEqual({height:brand.light['--tone-control-height'],borderTopLeftRadius:brand.light['--tone-radius-control'],fontSize:brand.light['--tone-body-size'],lineHeight:brand.light['--tone-body-line'],fontWeight:brand.light['--tone-weight-bold'],paddingLeft:brand.light['--tone-control-padding']});
  expect(await read('.feat-card',['borderTopLeftRadius','paddingTop','borderTopWidth','backgroundColor'])).toEqual({borderTopLeftRadius:brand.light['--tone-radius-card'],paddingTop:'24px',borderTopWidth:'0px',backgroundColor:rgb('light','--bg-elev')});
  expect(await read('.feat-card .p-actions a',['fontSize','fontWeight','minHeight'])).toEqual({fontSize:brand.light['--tone-label-size'],fontWeight:brand.light['--tone-weight-bold'],minHeight:brand.light['--tone-tap-height']});
  expect(await read('h1',['fontSize','lineHeight','fontWeight'])).toEqual({fontSize:'44px',lineHeight:'56px',fontWeight:brand.light['--tone-weight-bold']});
@@ -74,7 +76,8 @@ test('the header toggle switches the whole page to English and back without relo
  await expect(page.locator('h1')).toHaveText('Build it, use it, polish it.');
  await expect(page.locator('#projects-title')).toHaveText('Featured');
  await expect(page.locator('[data-product-id="cheotireum"] h3')).toHaveText('Cheotireum (First Name)');
- await expect(page.locator('[data-road="products"] a')).toContainText('Products');
+ await expect(page.locator('[data-road="organization"] a')).toContainText('Company');
+ await expect(page.locator('#shelf-title')).toHaveText('I made these too');
  expect(await header(page).evaluate(e=>[...e.shadowRoot.querySelectorAll('.links a .link-title')].map(a=>a.textContent.trim()))).toEqual(['Products','So far','Company','Notes','Notices','Revenue']); // T-261213-061 「공지」 탭 · T-261221-107 「매출」 탭
  const footerCopy=await page.locator('mb-footer').evaluate(el=>({blurb:el.shadowRoot.querySelector('.blurb').textContent,titles:[...el.shadowRoot.querySelectorAll('.sitemap h2')].map(node=>node.textContent),github:el.shadowRoot.querySelector('.sns a').getAttribute('aria-label'),columns:getComputedStyle(el.shadowRoot.querySelector('.sitemap')).gridTemplateColumns.split(' ').filter(Boolean).length}));
  expect(footerCopy).toEqual({blurb:"Here's what I build and use myself, all in one place.",titles:['Products','Company','Notes','Systems and experiments'],github:'GitHub (opens in a new tab)',columns:4});

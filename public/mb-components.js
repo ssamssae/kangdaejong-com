@@ -18,11 +18,11 @@
   ];
   const NAV_GROUPS = [
     { label: '제품', items: [
+      // T-261222-098: 지금 0개인 「휴대폰 앱」「무료 웹 도구」를 빼고 실제로 있는 묶음만 둔다. 다시 생기면 같은 자리에 넣는다.
+      { key: 'services', label: '웹 서비스', href: 'https://kangdaejong.com/products/#services' },
       { key: 'miniapps', label: '토스 미니앱', href: 'https://kangdaejong.com/products/#miniapps' },
-      { key: 'apps', label: '휴대폰 앱', href: 'https://kangdaejong.com/products/#apps' },
-      { key: 'web-tools', label: '무료 웹 도구', href: 'https://kangdaejong.com/products/#web-tools' },
       { key: 'tools', label: '공개 도구', href: 'https://kangdaejong.com/products/#open-tools' },
-      { key: 'guides', label: '제품 사용 안내', href: 'https://kangdaejong.com/product/' },
+      { key: 'content', label: '책·콘텐츠', href: 'https://kangdaejong.com/products/#content' },
     ] },
     { label: '회사', items: [
       { key: 'organization', label: '스튜디오 소개', description: '조직도와 책임지는 사람', href: 'https://kangdaejong.com/organization/' },
@@ -108,6 +108,7 @@
           .inner { width:min(calc(100% - var(--tone-gutter) * 2),var(--mb-max)); min-height:var(--tone-header-height); margin:0 auto; display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:var(--tone-space-3); }
           .brand { display:inline-flex; align-items:center; gap:var(--tone-space-2); min-height:var(--tone-tap-height); color:var(--mb-fg); font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font); letter-spacing:var(--tone-tracking-title); text-decoration:none; white-space:nowrap; }
           .brand img { width:32px; height:32px; display:block; border-radius:25%; } /* tone:fixed: T-261215-219 로고 모서리 = 회사 건물 아티팩트와 같은 비율(36px 에 9px). 24px 로 줄어도 같은 모양 */
+          @media(hover:hover) { .brand:hover img { outline:var(--tone-focus-width) solid var(--mb-accent); outline-offset:var(--tone-focus-offset); } } /* T-261222-098: 로고에 마우스를 대면 외곽선 */
           .brand small { display:block; color:var(--mb-dim); font:var(--tone-weight) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font); letter-spacing:normal; }
           .links { display:flex; justify-content:center; align-items:center; gap:var(--tone-space-1); min-width:0; white-space:nowrap; }
           .links a { display:inline-flex; align-items:center; min-height:var(--tone-tap-height); padding:0 var(--tone-space-1); color:var(--mb-fg); font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font); text-decoration:none; }

@@ -71,13 +71,31 @@
 .simple-home .home-feat .section-title{gap:var(--tone-space-1)}
 .simple-home .feat-list{display:grid;grid-template-columns:1fr;gap:var(--tone-space-2);margin-top:var(--tone-space-3)}
 .simple-home .feat-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--tone-space-1);min-width:0}
-.simple-home .feat-top{display:flex;align-items:center;gap:var(--tone-space-2)}
 .simple-home .feat-card .mb-chip{background:var(--bg)}
-.simple-home .feat-card h3{margin-top:var(--tone-space-1)}
-.simple-home .feat-card .feat-cta{margin-top:auto}
-.simple-home .feat-card .p-actions{margin-bottom:var(--tone-space-2)}
-.simple-home .feat-card .p-actions{margin-top:0}
+.simple-home .feat-kinds{display:flex;flex-wrap:wrap;gap:var(--tone-space-1);margin-top:var(--tone-space-2)}
+/* T-261222-098: 로고가 단추다. 로고 88px 과 옆 글이 링크 하나. */
+.simple-home .feat-launch .p-mark{width:88px;height:88px;flex-basis:88px;border-radius:var(--tone-radius-card)} /* tone:fixed: 홈 대표 로고 단추 88px */
+.simple-home .feat-launch{display:flex;align-items:center;gap:var(--tone-space-3);width:100%;border-radius:var(--tone-radius-card);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-body-size)/var(--tone-body-line) var(--tone-font);word-break:keep-all}
+.simple-home .feat-id{min-width:0}
+.simple-home .feat-id h3{color:var(--fg)}
+.simple-home .feat-go{display:block;margin-top:var(--tone-space-1);font-size:var(--tone-label-size);line-height:var(--tone-label-line)}
+.simple-home .feat-card .p-actions{margin-top:auto}
 .simple-home .p-more-btn{margin-top:var(--tone-space-3)}
+/* 로고 단추는 마우스를 대면 살짝 뜨고, 누르면 살짝 눌린다. 「동작 줄이기」 설정에서는 가만히 있는다. */
+@media(prefers-reduced-motion:no-preference){
+  .simple-home :is(.feat-launch,.shelf-item) .p-mark{transition:transform .16s ease}
+  .simple-home :is(a.feat-launch,.shelf-item):active .p-mark{transform:scale(.96)}
+}
+/* 로고 선반(T-261222-098). 폰 4칸, 넓은 화면은 폭에 맞춰 채운다. */
+.simple-home .shelf-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--tone-space-2) var(--tone-space-4)}
+.simple-home :is(.shelf,.paths) .section-title{gap:var(--tone-space-1)}
+.simple-home .shelf-count{color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);font-variant-numeric:tabular-nums}
+.simple-home .shelf .p-more-btn{margin-top:var(--tone-space-4)}
+.simple-home .shelf-count b{color:var(--fg);font-size:var(--tone-body-size)}
+.simple-home .shelf-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tone-space-3) var(--tone-space-1);margin:var(--tone-space-4) 0 0;padding:0;list-style:none}
+.simple-home .shelf-item{display:flex;flex-direction:column;align-items:center;gap:var(--tone-space-1);border-radius:var(--tone-radius-control);text-align:center}
+.simple-home .shelf-item .p-mark{width:64px;height:64px;flex-basis:64px;border-radius:var(--tone-radius-control)} /* tone:fixed: 로고 선반 64px */
+.simple-home .shelf-name{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--fg);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);word-break:keep-all;overflow-wrap:anywhere}
 /* 회사 노래(T-261216-125·T-261216-134). 본문 폭 안에 둔다 — 화면 폭을 꽉 채운 첫 판은 큰 모니터에서 화면을 다 덮었다(대종님 12/16 「너무크다 … 상식적으로 바꿔줘」).
    휴대폰은 글 아래 영상, 760px 이상은 글 왼쪽·영상 오른쪽. 크게 보고 싶으면 재생기의 전체 화면 단추를 쓴다.
    스크롤하면 조금 작게 들어와 제 크기로 커지고, 지나가면 다시 작아진다(「작아졋다가 커졌다가」). 이 움직임을 모르는 브라우저와 「동작 줄이기」 설정에서는 늘 제 크기다. */
@@ -114,12 +132,16 @@
   .simple-home .p-more:not(.mb-btn):hover,
   .simple-home .stats-foot a:not(.mb-btn):hover,
   .simple-home .support-body a:not(.mb-btn):hover{text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+  /* T-261222-098: 제품 로고에 마우스를 대면 외곽선(대종님 「다른 로고들도 마우스대면 외곽선 생기면 좋겠어」). */
+  .simple-home .p-mark:hover,.simple-home .feat-launch:hover .p-mark,.simple-home .shelf-item:hover .p-mark{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}
 }
 .simple-home .all-apps{margin-top:var(--tone-section-gap)}
 
 @media(min-width:760px){
   .simple-home .p-list,.simple-home .feat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .simple-home .crossroads{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .simple-home .shelf-count{text-align:right}
+  .simple-home .shelf-list{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--tone-space-4) var(--tone-space-2)}
   .simple-home .feat-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .simple-home .song{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
 }

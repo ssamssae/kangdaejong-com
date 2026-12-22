@@ -15,10 +15,13 @@ const stores = [
   { id: "toss", label: "토스에서 열기", url: TOSS_URL },
 ];
 ---
-<SiteLayout title="테란" description="우리 앱 여러 개를 한 앱에서 쓰는 앱이에요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal>
+<SiteLayout title="테란" description="계산기와 서류 도구를 한곳에 모았어요. 웹에서 바로 쓸 수 있어요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal>
 <main id="main-content" data-terran>
 <h1>테란</h1>
-<p>우리 앱 여러 개를 한 앱에서 쓰는 앱이에요.</p>
+<p>계산기와 서류 도구를 한곳에 모았어요. 웹은 설치하지 않고 지금 바로 써요.</p>
+{/* T-261222-098: 웹판(terran.kangdaejong.com)이 먼저 열렸다. 로고가 단추다. */}
+<a class="terran-launch" href="https://terran.kangdaejong.com/?src=kdj-terran" aria-label="테란 웹에서 시작하기"><img src="/brand/products/terran@2x.webp" width="88" height="88" alt=""><span>웹에서 시작하기<span aria-hidden="true"> ↗</span></span></a>
+<p>휴대폰 앱은 출시 준비 중이에요.</p>
 <div class="terran-stores" data-terran-stores>
 {stores.map((store) => store.url
   ? <a class="mb-btn mb-btn--primary mb-btn--block terran-store" href={store.url} data-store={store.id}>{store.label}</a>
@@ -58,4 +61,4 @@ const stores = [
 })();
 </script>
 </main></SiteLayout>
-<style>/* T-261221-033: /go/tojeong/ 와 같은 한 줄 흐름. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.terran-stores{display:grid;gap:var(--tone-space-2);margin:0 0 var(--tone-space-4)}.terran-store{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}.terran-privacy{margin-top:var(--tone-space-4)}.terran-privacy a{font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}</style>
+<style>/* T-261221-033: /go/tojeong/ 와 같은 한 줄 흐름. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.terran-launch{display:inline-flex;align-items:center;gap:var(--tone-space-3);margin:0 0 var(--tone-space-4);border-radius:var(--tone-radius-card);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-body-size)/var(--tone-body-line) var(--tone-font)}.terran-launch img{display:block;border-radius:var(--tone-radius-card)}@media(hover:hover){.terran-launch:hover img{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}.terran-stores{display:grid;gap:var(--tone-space-2);margin:0 0 var(--tone-space-4)}.terran-store{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}.terran-privacy{margin-top:var(--tone-space-4)}.terran-privacy a{font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}</style>
