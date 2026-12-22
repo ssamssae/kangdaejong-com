@@ -4,10 +4,15 @@
     "period": "2026년 12월 1~21일",
     "total": {
       "channel": "기간 합계",
-      "amountKrw": null,
-      "source": null
+      "amountKrw": 7489,
+      "source": "확인한 판매처의 원화를 더한 값(환불은 빼지 않음)"
     },
     "channels": [
+      {
+        "channel": "쿠팡 파트너스",
+        "amountKrw": 4309,
+        "source": "쿠팡 파트너스 보고서 실측(2026-12-22)"
+      },
       {
         "channel": "토스 미니앱",
         "detail": "천원 토정비결 2건",
@@ -15,10 +20,29 @@
         "source": "결제 기록 실측(2026-12-21)"
       },
       {
-        "channel": "웹 결제",
-        "detail": "첫이름 1건",
+        "channel": "앱스토어",
+        "detail": "첫이름 1건 (12월 20일까지)",
         "amountKrw": 1200,
-        "source": "결제 기록 실측(2026-12-21)"
+        "source": "앱스토어 판매 보고서 실측(2026-12-22)"
+      },
+      {
+        "channel": "앱스토어 해외",
+        "detail": "약먹자 광고 제거 1건 (12월 20일까지)",
+        "amountKrw": null,
+        "amountText": "300엔",
+        "source": "앱스토어 판매 보고서 실측(2026-12-22)"
+      },
+      {
+        "channel": "구글 플레이",
+        "detail": "새 판매 0건. 7월과 9월에 판 2건(1,900원, 2.43달러)은 12월 21일에 환불됐어요.",
+        "amountKrw": 0,
+        "source": "구글 플레이 판매 보고서 실측(2026-12-22)"
+      },
+      {
+        "channel": "웹 결제",
+        "detail": "첫이름 0건",
+        "amountKrw": 0,
+        "source": "결제 기록 실측(2026-12-22)"
       },
       {
         "channel": "천원 토정비결 웹",
@@ -27,14 +51,11 @@
         "source": "결제 기록 실측(2026-12-21)"
       },
       {
-        "channel": "쿠팡 파트너스",
+        "channel": "광고",
+        "detail": "애드몹 예상 수익",
         "amountKrw": null,
-        "source": null
-      },
-      {
-        "channel": "앱스토어·구글 플레이·광고",
-        "amountKrw": null,
-        "source": null
+        "amountText": "0.50달러",
+        "source": "애드몹 보고서 실측(2026-12-22)"
       }
     ]
   },
@@ -98,8 +119,8 @@
     "period": "2026년 11월",
     "total": {
       "channel": "기간 합계",
-      "amountKrw": null,
-      "source": "https://kangdaejong.com/now/"
+      "amountKrw": 19434,
+      "source": "확인한 판매처의 원화를 더한 값"
     },
     "channels": [
       {
@@ -124,6 +145,19 @@
         "detail": "첫이름 1건",
         "amountKrw": 1000,
         "source": "결제 기록 실측(2026-12-21)"
+      },
+      {
+        "channel": "구글 플레이",
+        "detail": "새 판매 0건",
+        "amountKrw": 0,
+        "source": "구글 플레이 판매 보고서 실측(2026-12-22)"
+      },
+      {
+        "channel": "광고",
+        "detail": "애드몹 예상 수익",
+        "amountKrw": null,
+        "amountText": "0.72달러",
+        "source": "애드몹 보고서 실측(2026-12-22)"
       }
     ]
   }
