@@ -1,4 +1,7 @@
 ---
+import "../styles/home-simple.css";
+import "../styles/company.css";
+import "../styles/pages.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 // T-261221-033: 테란 안내 쪽. 블로그·SNS 글의 앱 링크를 이 주소 하나로 모은다.
 // 테란은 우리 앱 여러 개를 한 앱에서 쓰는 앱이다. 아이폰·안드로이드·토스 미니앱으로 낼 예정이고 아직 출시 전이다.
@@ -15,13 +18,17 @@ const stores = [
   { id: "toss", label: "토스에서 열기", url: TOSS_URL },
 ];
 ---
-<SiteLayout title="테란" description="계산기와 서류 도구를 한곳에 모았어요. 웹에서 바로 쓸 수 있어요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal>
-<main id="main-content" data-terran>
+<SiteLayout title="테란" description="계산기와 서류 도구를 한곳에 모았어요. 웹에서 바로 쓸 수 있어요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal bodyClass="simple-home">
+<mb-header active="products" tone="studio" lang-toggle></mb-header>
+<main id="main-content" class="home-width page-end" data-terran>
+<section class="hero mock-hero terran-hero">
+<div>
+<p class="intro-label">웹 서비스 · 휴대폰 앱</p>
 <h1>테란</h1>
-<p>계산기와 서류 도구를 한곳에 모았어요. 웹은 설치하지 않고 지금 바로 써요.</p>
+<p class="intro-description">계산기와 서류 도구를 한곳에 모았어요. 웹은 설치하지 않고 지금 바로 써요.</p>
 {/* T-261222-098: 웹판(terran.kangdaejong.com)이 먼저 열렸다. 로고가 단추다. */}
-<a class="terran-launch" href="https://terran.kangdaejong.com/?src=kdj-terran" aria-label="테란 웹에서 시작하기"><img src="/brand/products/terran@2x.webp" width="88" height="88" alt=""><span>웹에서 시작하기<span aria-hidden="true"> ↗</span></span></a>
-<p>휴대폰 앱은 출시 준비 중이에요.</p>
+<a class="terran-launch feat-launch" href="https://terran.kangdaejong.com/?src=kdj-terran" aria-label="테란 웹에서 시작하기"><img class="p-mark" src="/brand/products/terran@2x.webp" width="88" height="88" alt=""><span>웹에서 시작하기<span aria-hidden="true"> ↗</span></span></a>
+<p class="terran-soon">휴대폰 앱은 출시 준비 중이에요.</p>
 <div class="terran-stores" data-terran-stores>
 {stores.map((store) => store.url
   ? <a class="mb-btn mb-btn--primary mb-btn--block terran-store" href={store.url} data-store={store.id}>{store.label}</a>
@@ -30,6 +37,9 @@ const stores = [
 </div>
 <p class="terran-web" data-terran-web hidden><a data-terran-web-link>지금은 웹에서 쓰기</a></p>
 <p class="terran-privacy"><a href="/privacy-app-in-minusbeta/">개인정보 처리방침</a></p>
+</div>
+<img class="terran-phone" src="/product-3d/terran.webp" srcset="/product-3d/terran.webp 280w, /product-3d/terran@2x.webp 560w" sizes="280px" width="280" height="588" alt="테란 첫 화면을 띄운 휴대폰" decoding="async">
+</section>
 <script is:inline>
 (() => {
   // T-261221-033: 토스 앱 안이면 토스 단추를, 아이폰·아이패드면 아이폰 단추를, 안드로이드면 안드로이드 단추를 맨 위로.
@@ -60,5 +70,16 @@ const stores = [
   }
 })();
 </script>
-</main></SiteLayout>
-<style>/* T-261221-033: /go/tojeong/ 와 같은 한 줄 흐름. 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}p{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere;word-break:keep-all}.terran-launch{display:inline-flex;align-items:center;gap:var(--tone-space-3);margin:0 0 var(--tone-space-4);border-radius:var(--tone-radius-card);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-body-size)/var(--tone-body-line) var(--tone-font)}.terran-launch img{display:block;border-radius:var(--tone-radius-card)}@media(hover:hover){.terran-launch:hover img{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}.terran-stores{display:grid;gap:var(--tone-space-2);margin:0 0 var(--tone-space-4)}.terran-store{height:auto;min-height:var(--tone-control-height);padding-block:var(--tone-space-1);white-space:normal;text-align:center}.terran-privacy{margin-top:var(--tone-space-4)}.terran-privacy a{font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}</style>
+</main>
+<mb-footer tone="studio"></mb-footer>
+</SiteLayout>
+<style>
+/* T-261221-033 → T-261222-102: 왼쪽 = 여는 단추, 오른쪽 = 3D 폰. 숫자는 공용 톤 값만. */
+.terran-launch{margin:var(--tone-space-4) 0}
+.terran-hero p{overflow-wrap:anywhere;word-break:keep-all}
+.terran-soon{margin:0 0 var(--tone-space-2)!important;color:var(--fg-dim)}
+.terran-stores{display:grid;gap:var(--tone-space-1);max-width:var(--tone-flow-max)}
+.terran-web,.terran-privacy{margin-top:var(--tone-space-3)!important}
+.terran-hero p a{color:var(--accent-hover);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+.mock-hero.terran-hero img.terran-phone{justify-self:center;width:min(70%,280px)} /* tone:fixed: 3D 폰 폭 */
+</style>

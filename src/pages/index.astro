@@ -6,6 +6,7 @@
 //   #projects = 대표 제품 칸, #contact = 공용 꼬리말, #company·#choso = 옛 별칭(맨 아래).
 import '../styles/home-simple.css';
 import '../styles/company.css';
+import '../styles/pages.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BtcSupport from '../components/BtcSupport.astro';
 import InviteBand from '../components/InviteBand.astro';
@@ -43,10 +44,14 @@ const jsonLd = {
 <SiteLayout title="강대종 — 직접 만드는 작은 도구들" description={`강대종이 AI와 함께 만들어 직접 써 보는 작은 앱과 도구. 지금 ${c.live}개를 운영하고, 설치 없이 웹에서 바로 쓸 수 있어요.`} canonical="https://kangdaejong.com/" minimal bodyClass="simple-home" jsonLd={jsonLd} naverSiteVerification="2555d3aa1975c23a1b299d2114f6abcf2d21eeba">
   <mb-header active="home" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width" tabindex="-1">
-    <section class="hero" aria-labelledby="intro-title">
+    <section class="hero mock-hero" aria-labelledby="intro-title">
+      <div>
       <p class="intro-label">마이너스베타스튜디오 · 대표 강대종</p>
       <h1 id="intro-title">만들고, 써 보고, <span>다듬어요.</span></h1>
       <p class="intro-description">강대종이 AI와 함께 작은 앱과 도구를 만들어 직접 써 보는 1인 스튜디오예요.</p>
+      </div>
+      {/* T-261222-102: 블렌더로 만든 3D 폰(scripts/blender/phones.py). 화면은 실제 서비스 화면이다. */}
+      <img class="hero-phones" src="/product-3d/trio.webp" srcset="/product-3d/trio.webp 600w, /product-3d/trio@2x.webp 1200w" sizes="(min-width:900px) 500px, 420px" width="600" height="485" alt="토정비결, 테란, 첫이름을 띄운 휴대폰 세 대" fetchpriority="high" decoding="async" />
     </section>
 
     {/* T-261219-076: 초대장 나눔 띠 — 대종님 「잘보이는데다」. 소개 칸 밖, 갈림길 바로 위. */}

@@ -1,5 +1,7 @@
 ---
 import "../styles/home-simple.css";
+import "../styles/company.css";
+import "../styles/pages.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import BtcSupport from "../components/BtcSupport.astro";
 const company = {
@@ -9,33 +11,34 @@ const company = {
   since: "2026년 5월 4일",
 };
 // T-261208-058: 사장이 임명한 직책·직급(12/08). 직급 순서 = 인턴 · 사원 · 대리 · 과장 · 차장 · 부장 · 이사 · 상무 · 전무 · 대표이사.
+// T-261222-102: 얼굴 그림(public/crew/*.svg)은 회사 건물 쪽(/building/)의 직원 그림과 같다.
 const ranks = ["인턴", "사원", "대리", "과장", "차장", "부장", "이사", "상무", "전무", "대표이사"];
 const offices = [
   // T-261212-008: 12/12 전략기획실 교체 — 실장 = 찰떡이(뮤즈), 페이블은 검증 이사로 남는다.
   { unit: "전략기획실", members: [
-    { title: "전략기획실장 · 이사", name: "찰떡이(Muse)", desc: "매주 월요일, 이번 주 돈이 되는 일 하나와 그만둘 일 하나를 골라요." },
-    { title: "검증 담당 · 이사", name: "페이블(Claude Fable)", desc: "실장의 답을 실제 숫자로 확인하고, 출시 전 앱을 검수해요." },
+    { title: "전략기획실장 · 이사", name: "찰떡이(Muse)", face: "mochi", desc: "매주 월요일, 이번 주 돈이 되는 일 하나와 그만둘 일 하나를 골라요." },
+    { title: "검증 담당 · 이사", name: "페이블(Claude Fable)", face: "book", desc: "실장의 답을 실제 숫자로 확인하고, 출시 전 앱을 검수해요." },
   ] },
-  { unit: "품질검수실", members: [{ title: "품질검수실장(반장) · 상무", name: "아테나 클로드", desc: "모든 변경을 검수하고 합쳐요(머지·설치)." }] },
+  { unit: "품질검수실", members: [{ title: "품질검수실장(반장) · 상무", name: "아테나 클로드", face: "owl", desc: "모든 변경을 검수하고 합쳐요(머지·설치)." }] },
 ];
 const teams = [
   { unit: "개발팀", desc: "앱과 웹의 코드를 짜고 고쳐요.", members: [
-    { title: "팀장 · 차장", name: "제우스 클로드" },
-    { title: "팀원 · 과장", name: "아폴론 클로드" },
-    { title: "팀원 · 사원", name: "커서(Cursor)" },
+    { title: "팀장 · 차장", name: "제우스 클로드", face: "cloud" },
+    { title: "팀원 · 과장", name: "아폴론 클로드", face: "sun", desc: "질문에 답하고 작은 일을 맡아요." },
+    { title: "팀원 · 사원", name: "커서(Cursor)", face: "arrow" },
   ] },
-  { unit: "콘텐츠팀", members: [{ title: "팀원 · 대리", name: "그록(Grok)", desc: "블로그와 스레드 원고를 맡아 왔어요. 지금은 쉬고 있고, 일은 커서가 이어받았어요." }] },
+  { unit: "콘텐츠팀", members: [{ title: "팀원 · 대리", name: "그록(Grok)", face: "pencil", desc: "글 원고와 코드를 함께 맡아요." }] },
   { unit: "비서실", members: [
-    { title: "비서 · 대리", name: "베리", desc: "전화·카톡으로 대외 연락을 맡고, 승인 앱과 책상 버튼 사용을 안내해요." },
+    { title: "비서 · 대리", name: "베리", face: "berry", desc: "전화·카톡으로 대외 연락을 맡고, 승인 앱과 책상 버튼 사용을 안내해요." },
   ] },
-  { unit: "인턴", members: [{ title: "인턴", name: "로컬 모델", desc: "아이디어와 요약만 해요. 밖에 내기 전에는 클로드가 검수해요." }] },
+  { unit: "인턴", members: [{ title: "인턴", name: "로컬 모델", face: "bot", desc: "아이디어와 요약만 해요. 밖에 내기 전에는 클로드가 검수해요." }] },
 ];
 ---
 <SiteLayout title="스튜디오 소개" description="강대종이 만들고 운영하는 1인 소프트웨어 스튜디오, 마이너스베타스튜디오를 소개해요." canonical="https://kangdaejong.com/organization/" minimal bodyClass="simple-home">
   <mb-header active="organization" tone="studio" lang-toggle></mb-header>
   <main id="main-content" class="home-width">
-    <section class="intro" aria-labelledby="studio-title">
-      <p class="eyebrow">스튜디오 소개</p>
+    <section class="page-head" aria-labelledby="studio-title">
+      <p class="intro-label">스튜디오 소개</p>
       <h1 id="studio-title">만들고, 운영하는 사람.<br /><span>강대종이에요.</span></h1>
       <p class="lead">마이너스베타스튜디오는 서울 마포에서 시작한<br class="desktop" /> 1인 소프트웨어 스튜디오예요.</p>
       <p class="detail">기획부터 운영까지 직접 책임지고, AI 직원들과 함께 만들어요.<br />실제로 필요한 문제를 해결하는 서비스를 만들려고 해요.</p>
@@ -46,11 +49,13 @@ const teams = [
       <p class="org-lead">사람은 대표 한 명이에요. AI 사장이 미리 받은 권한 안에서 할 일을 정하고, AI 직원들에게 나눠 맡겨요.</p>
       <div class="org-tree">
         <div class="org-card org-card--lead">
+          <img class="org-face" src="/crew/man.svg" width="72" height="72" alt="" />
           <p class="org-role">대표 · 대표이사</p>
           <p class="org-name">강대종</p>
           <p class="org-desc">무엇을 만들지 정하고, 새 돈·대외·되돌리기 어려운 일을 승인해요.</p>
         </div>
         <div class="org-card org-card--ceo">
+          <img class="org-face" src="/crew/volcano.svg" width="72" height="72" alt="" />
           <p class="org-unit">사장실</p>
           <p class="org-role">사장(운영 총괄) · 전무</p>
           <p class="org-name">볼칸 클로드</p>
@@ -61,7 +66,7 @@ const teams = [
             <li class="org-card">
               <p class="org-unit">{office.unit}</p>
               {office.members.map((member) => (
-                <div class="org-member"><p class="org-role">{member.title}</p><p class="org-name">{member.name}</p><p class="org-desc">{member.desc}</p></div>
+                <div class="org-member"><img class="org-face" src={`/crew/${member.face}.svg`} width="56" height="56" alt="" loading="lazy" /><p class="org-role">{member.title}</p><p class="org-name">{member.name}</p><p class="org-desc">{member.desc}</p></div>
               ))}
             </li>
           ))}
@@ -72,7 +77,7 @@ const teams = [
               <p class="org-unit">{team.unit}</p>
               {team.desc && <p class="org-desc">{team.desc}</p>}
               {team.members.map((member) => (
-                <div class="org-member"><p class="org-role">{member.title}</p><p class="org-name">{member.name}</p>{member.desc && <p class="org-desc">{member.desc}</p>}</div>
+                <div class="org-member"><img class="org-face" src={`/crew/${member.face}.svg`} width="56" height="56" alt="" loading="lazy" /><p class="org-role">{member.title}</p><p class="org-name">{member.name}</p>{member.desc && <p class="org-desc">{member.desc}</p>}</div>
               ))}
             </li>
           ))}
@@ -81,7 +86,7 @@ const teams = [
       <p class="org-note">새 돈이 드는 일, 미리 받은 권한 밖의 대외 연락, 되돌리기 어려운 일은 대표가 먼저 승인해요.</p>
       <p class="org-ranks">직급은 {ranks.join(" · ")} 순으로 올라가요.</p>
     </section>
-    <section class="now" aria-labelledby="now-title"><p class="eyebrow">지금</p><div><h2 id="now-title">작은 도구를 만들어 운영하고 있어요.</h2><p>생활 앱과 토스 미니앱을 만들어 운영해요.<br />텔레그램 브릿지와 입타 같은 공개 도구도 직접 다듬어요.</p><p class="now-links"><a class="mb-link" href="/#projects">프로젝트 보기</a><a class="mb-link" href="/#products">앱 보기</a><a class="mb-link" href="/now/">지금까지 한눈에 보기</a></p></div></section>
+    <section class="now" aria-labelledby="now-title"><p class="eyebrow">지금</p><div><h2 id="now-title">작은 도구를 만들어 운영하고 있어요.</h2><p>계산기와 서류 도구를 모은 테란, 토정비결, 첫이름을 웹에서 운영해요.<br />텔레그램 브릿지와 입타 같은 공개 도구도 직접 다듬어요.</p><p class="now-links"><a class="mb-link" href="/products/">제품 전부 보기</a><a class="mb-link" href="/building/">회사 건물 구경하기</a><a class="mb-link" href="/now/">지금까지 한눈에 보기</a></p></div></section>
     <section class="company" aria-labelledby="company-title"><div><p class="eyebrow">기본 정보</p><h2 id="company-title">스튜디오 정보</h2></div><dl><div><dt>상호</dt><dd>{company.name}</dd></div><div><dt>대표</dt><dd>{company.representative}</dd></div><div><dt>개업일</dt><dd>{company.since}</dd></div><div><dt>사업자등록번호</dt><dd>878-21-02478</dd></div><div><dt>통신판매업 신고</dt><dd>제 2026-서울마포-1177 호</dd></div><div><dt>소재지</dt><dd>서울특별시 마포구 만리재로10길 4 (공덕동)</dd></div><div><dt>전화</dt><dd><a href="tel:01074848537">010-7484-8537</a></dd></div></dl></section>
     <section id="contact" class="contact"><p class="eyebrow">문의</p><h2>문의는 이곳으로 보내주세요.</h2><p>스튜디오 및 기존 서비스에 관한 문의를 받아요.</p><div class="contact-links"><a class="mb-link" href="tel:01048672382">010-4867-2382 ↗</a><a class="mb-link" href={`mailto:${company.email}`}>{company.email} ↗</a></div></section>
   </main>
@@ -98,4 +103,8 @@ const teams = [
 @media(min-width:1024px){.org-card--lead,.org-card--ceo{max-width:var(--tone-flow-max);margin-inline:auto;text-align:center}.org-card--ceo{margin-top:var(--org-gap)}.org-card--ceo::before{content:"";position:absolute;top:calc(-1 * var(--org-gap));left:50%;height:var(--org-gap);border-left:1px solid var(--border)}.org-offices,.org-team{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--org-gap)}.org-offices{position:relative;margin-top:var(--org-gap)}.org-offices::before{content:"";position:absolute;top:calc(-1 * var(--org-gap));bottom:calc(-1 * var(--org-drop) / 2);left:50%;border-left:1px solid var(--border)}.org-offices>li:first-child{grid-column:2}.org-offices>li::after{content:"";position:absolute;top:50%;width:calc(var(--org-gap) / 2);border-top:1px solid var(--border)}.org-offices>li:first-child::after{right:calc(-1 * var(--org-gap) / 2)}.org-offices>li:last-child::after{left:calc(-1 * var(--org-gap) / 2)}.org-team{position:relative;margin-top:var(--org-drop)}.org-team::after{content:"";position:absolute;top:calc(-1 * var(--org-drop) / 2);left:calc((100% - 3 * var(--org-gap)) / 8);right:calc((100% - 3 * var(--org-gap)) / 8);border-top:1px solid var(--border)}.org-team>li::before{content:"";position:absolute;top:calc(-1 * var(--org-drop) / 2);left:50%;height:calc(var(--org-drop) / 2);border-left:1px solid var(--border)}}
 @media(max-width:1023px){.org-card--ceo{margin-top:var(--tone-space-3)}.org-card--ceo::before{content:"";position:absolute;top:calc(-1 * var(--tone-space-3));left:var(--tone-space-4);height:var(--tone-space-3);border-left:1px solid var(--border)}.org-offices,.org-team{display:grid;grid-template-columns:1fr;gap:var(--tone-space-2);padding-left:var(--tone-space-6)}.org-offices{margin-top:var(--tone-space-3)}.org-team{margin-top:var(--tone-space-2)}.org-offices>li::after,.org-team>li::after{content:"";position:absolute;top:calc(-1 * var(--tone-space-2));bottom:0;left:calc(var(--tone-space-4) - var(--tone-space-6));border-left:1px solid var(--border)}.org-offices>li:first-child::after{top:calc(-1 * var(--tone-space-3))}.org-team>li:last-child::after{bottom:auto;height:calc(var(--tone-space-2) + var(--org-stub))}.org-offices>li::before,.org-team>li::before{content:"";position:absolute;top:var(--org-stub);left:calc(var(--tone-space-4) - var(--tone-space-6));width:calc(var(--tone-space-6) - var(--tone-space-4));border-top:1px solid var(--border)}}
 @media(max-width:760px){.org{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}}
+/* T-261222-102: 직원 얼굴. */
+.org-face{display:block;margin:0 0 var(--tone-space-2);border-radius:var(--tone-radius-card);background:var(--accent-tint)}
+.org-card--lead .org-face{background:var(--bg)}
+@media(min-width:1024px){.org-card--lead .org-face,.org-card--ceo .org-face{margin-inline:auto}}
 </style>

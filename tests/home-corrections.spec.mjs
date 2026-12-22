@@ -34,7 +34,7 @@ for (const width of [390, 1440]) test(`home corrections and organization tone at
   await page.goto('/products/#retired');
   const assertProductIcon = async (section, name) => {
     const row = page.locator(`${section} .p-row`).filter({ has: page.getByRole('heading', { name, exact: true }) });
-    const image = row.locator('img');
+    const image = row.locator('img.p-mark'); // 웹 서비스 칸에는 3D 폰 그림이 하나 더 있다(T-261222-102)
     await expect(image).toHaveCount(1);
     await expect(image).toHaveAttribute('src', products.find((p) => p.name === name)?.icon || 'missing-icon');
     await loads(image);

@@ -1,0 +1,41 @@
+/* T-261222-102 회사 홈 말고 나머지 쪽(제품·지금까지·회사·공지·매출·만드는 방식·테란)의 공용 배치.
+   규칙 하나: 넓은 화면은 왼쪽 = 칸 제목, 오른쪽 = 내용. 폰은 위아래로 쌓는다.
+   색은 공용 tokens.css 이름, 모양·글자·간격은 공용 톤 값(--tone-*)만 쓴다. */
+.simple-home .split{display:grid;gap:var(--tone-space-4);margin-top:var(--tone-section-gap);padding-top:var(--tone-space-5);border-top:1px solid var(--border);scroll-margin-top:var(--tone-space-4)}
+.simple-home .split>*{min-width:0}
+.simple-home .split-head h2{overflow-wrap:anywhere}
+.simple-home .split-head h2 span{color:var(--fg-dim);font-weight:var(--tone-weight)}
+.simple-home .split-head p{margin-top:var(--tone-space-1);color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line);word-break:keep-all}
+.simple-home .split .p-list{margin-top:0}
+.simple-home .split .p-fold .p-list{margin-bottom:var(--tone-space-3)}
+.simple-home .split :is(.p-list,.p-fold)+*{margin-top:var(--tone-space-3)}
+.simple-home .page-end{padding-bottom:var(--tone-section-gap)}
+@media(min-width:960px){
+  .simple-home .split{grid-template-columns:200px minmax(0,1fr);gap:var(--tone-space-6)} /* tone:fixed: 왼쪽 제목 칸 폭 */
+  .simple-home .split-head{position:sticky;top:calc(var(--mb-header-block,var(--tone-header-height)) + var(--tone-space-4));align-self:start}
+}
+
+/* 3D 폰이 있는 쪽 머리. 넓은 화면은 글 왼쪽·폰 오른쪽. */
+.simple-home .mock-hero{display:grid;gap:var(--tone-space-4);align-items:center}
+.simple-home .mock-hero img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 28px rgb(20 40 90 / .16))} /* tone:fixed: 3D 폰 그림자 */ /* tokens:fixed */
+.simple-home .hero-phones{justify-self:center;width:min(100%,420px)} /* tone:fixed: 폰 세 대 그림 폭 */
+@media(min-width:900px){
+  .simple-home .mock-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--tone-space-6)}
+  .simple-home .hero-phones{justify-self:end;width:min(100%,500px)} /* tone:fixed: 폰 세 대 그림 폭 */
+}
+
+/* 작은 로고 줄(지금까지). 로고 + 이름이 링크 하나. */
+.simple-home .logo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:var(--tone-space-1) var(--tone-space-3);margin:0;padding:0;list-style:none} /* tone:fixed: 이름 한 줄이 들어가는 칸 폭 */
+.simple-home .logo-list>li{min-width:0}
+@media(max-width:650px){.simple-home .name-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-1) var(--tone-space-2)}}
+.simple-home .logo-item{display:flex;align-items:center;gap:var(--tone-space-2);min-height:var(--tone-control-height);color:var(--fg);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);word-break:keep-all;overflow-wrap:anywhere}
+.simple-home .logo-item .p-mark{width:40px;height:40px;flex-basis:40px} /* tone:fixed: 작은 로고 40px */
+.simple-home .logo-item .p-letter{font-size:var(--tone-body-size)}
+.simple-home .logo-item small{display:block;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);font-weight:var(--tone-weight)}
+@media(hover:hover){.simple-home a.logo-item:hover .p-mark{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}
+
+/* 회색 면 카드와 번호 붙은 줄. */
+.simple-home .soft-card{padding:var(--tone-card-padding);border-radius:var(--tone-radius-card);background:var(--bg-elev)}
+.simple-home .num-list{display:grid;gap:var(--tone-space-2);margin:0;padding:0;list-style:none;counter-reset:n}
+.simple-home .num-list>li{display:flex;gap:var(--tone-space-3);padding:var(--tone-space-3) var(--tone-card-padding);border-radius:var(--tone-radius-card);background:var(--bg-elev);counter-increment:n;word-break:keep-all}
+.simple-home .num-list>li::before{content:counter(n);flex:none;color:var(--accent);font-weight:var(--tone-weight-bold);font-variant-numeric:tabular-nums}

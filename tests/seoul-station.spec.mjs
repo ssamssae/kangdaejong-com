@@ -3,7 +3,8 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const guideSource = readFileSync(new URL("../src/data/seoul-station/guide.ts", import.meta.url), "utf8");
-const titles = [...guideSource.matchAll(/title: "([^"]+)"/g)].map((match) => match[1]).filter((title) => !title.startsWith("코레일") && !title.startsWith("공항철도") && !title.startsWith("서울교통") && !title.startsWith("서울시"));
+// 안내 제목만 센다(들여쓰기 4칸). 출처 제목은 한 줄 안에 들어 있어 빠진다. 앞 글자로 거르면 「공항철도와 KTX …」 안내까지 빠졌다(T-261222-102).
+const titles = [...guideSource.matchAll(/^ {4}title: "([^"]+)"/gm)].map((match) => match[1]);
 
 test("seoul station home links to the four sections", async ({ page }) => {
   const response = await page.goto("/seoul-station/");

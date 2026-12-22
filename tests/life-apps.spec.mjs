@@ -23,10 +23,11 @@ for (const width of [390, 1440]) {
 }
 
 // T-261024-020·026: 앱 줄은 구분선 대신 회색 면 카드다(첫이름·토스 톤). 모서리는 공용 톤 파일 값.
+// T-261222-102: 휴대폰 앱이 0개라 #apps 에는 줄이 없다. 같은 부품을 쓰는 공개 도구 칸으로 본다.
 test('app rows are gray cards without divider lines at 1440px', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/products/');
-  const rows = await page.locator('#apps .p-row').evaluateAll(els => els.map(e => { const s = getComputedStyle(e); return { border: s.borderBottomWidth, radius: s.borderTopLeftRadius, background: s.backgroundColor }; }));
+  const rows = await page.locator('#open-tools .p-row').evaluateAll(els => els.map(e => { const s = getComputedStyle(e); return { border: s.borderBottomWidth, radius: s.borderTopLeftRadius, background: s.backgroundColor }; }));
   expect(rows.length).toBeGreaterThan(0);
   for (const row of rows) {
     expect(row.border).toBe('0px');

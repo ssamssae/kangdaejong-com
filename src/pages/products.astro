@@ -4,6 +4,7 @@
 // public/_redirects 가 #retired 로 보낸다(#retired-products 는 작업장 옛 링크 별칭).
 import '../styles/home-simple.css';
 import '../styles/company.css';
+import '../styles/pages.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProductRow from '../components/ProductRow.astro';
 import InsightBanner from '../components/InsightBanner.astro';
@@ -30,9 +31,9 @@ const retired = all.find((g) => g.key === 'retired');
     </section>
 
     {live.map((g) => (
-      <section id={g.key} class="p-group" aria-labelledby={`${g.key}-title`}>
-        <div class="p-group-head"><h2 id={`${g.key}-title`}>{g.title} <span>{g.items.length}</span></h2></div>
-        <p class="p-group-lead">{g.lead}</p>
+      <section id={g.key} class="p-group split" aria-labelledby={`${g.key}-title`}>
+        <div class="split-head"><h2 id={`${g.key}-title`}>{g.title} <span>{g.items.length}</span></h2><p>{g.lead}</p></div>
+        <div>
         <div class="p-list">{g.items.map((p) => <ProductRow p={p} group={g.key} />)}</div>
         {g.key === 'open-tools' && (
           <details class="mb-faq p-fold">
@@ -42,19 +43,24 @@ const retired = all.find((g) => g.key === 'retired');
           </details>
         )}
         {g.key === 'content' && <InsightBanner />}
+        </div>
       </section>
     ))}
 
-    <section id="retired" class="p-group" aria-labelledby="retired-title">
+    <section id="retired" class="p-group split page-end" aria-labelledby="retired-title">
+      <div class="split-head">
       <span id="retired-products" class="anchor-alias"></span>
       {emptyLive.map((g) => <span id={g.key} class="anchor-alias" data-retired-alias></span>)}
-      <div class="p-group-head"><h2 id="retired-title">{retired.title} <span>{retired.items.length}</span></h2></div>
-      <p class="p-group-lead">{retired.lead} 왜 접었는지도 적어 둬요.</p>
+      <h2 id="retired-title">{retired.title} <span>{retired.items.length}</span></h2>
+      <p>{retired.lead} 왜 접었는지도 적어 둬요.</p>
+      </div>
+      <div>
       <details class="mb-faq p-fold" data-retired-fold>
         <summary>접은 것 {retired.items.length}개 보기</summary>
         <div class="p-list">{retired.items.map((p) => <ProductRow p={p} group="retired" />)}</div>
       </details>
       <a class="p-more" href="/now/">해 본 것·매출까지 보기<span aria-hidden="true"> →</span></a>
+      </div>
     </section>
   </main>
   <script>

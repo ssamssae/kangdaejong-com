@@ -48,7 +48,7 @@ for (const width of [390, 1440]) {
     for (const href of await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) expect(href && href !== '#').toBeTruthy();
     await noSideScroll(page);
     // 휴대폰 홈은 5.5화면 안(T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5 → 5.5화면).
-    if (width === 390) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 5.5);
+    if (width === 390) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 5.7); // T-261222-102: 3D 폰 그림이 들어가 5.5 → 5.7 화면
     expect(errors).toEqual([]);
     await context.close();
   });
@@ -80,7 +80,11 @@ test('products: six groups read straight from the catalog', async ({ page }) => 
     await expect(page.locator(`#${g.key} .p-row`)).toHaveCount(groupItems(g.key).length);
   }
   for (const p of shownLive) expect(await page.locator(`.p-row[data-product-id="${p.id}"]`).count(), p.id).toBeGreaterThan(0);
-  for (const row of await page.locator('.p-group:not(#retired) .p-row').all()) expect(await row.locator('.p-actions a').count()).toBeGreaterThan(0);
+  // T-261222-102: 운영 중 칸은 로고가 여는 단추다. 웹 서비스가 맨 앞이고 테란이 첫 칸이다.
+  for (const row of await page.locator('.p-group:not(#retired) .p-row').all()) await expect(row.locator('a.p-launch .p-mark')).toHaveCount(1);
+  await expect(page.locator('.p-group').first()).toHaveAttribute('id', 'services');
+  await expect(page.locator('#services .p-row').first()).toHaveAttribute('data-product-id', 'terran');
+  await expect(page.locator('#services .p-phone img')).toHaveCount(3);
   for (const href of await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) expect(href && href !== '#').toBeTruthy();
   await expect(page.locator('[data-retired-fold]')).not.toHaveAttribute('open', '');
 });
@@ -101,7 +105,7 @@ test('now: numbers and lists come from the catalog, open repos are listed', asyn
   await expect(page.locator('.stat-value').nth(1)).toHaveText(String(c.toss));
   await expect(page.locator('.stat-value').nth(2)).toHaveText(String(c.store));
   await expect(page.locator('.stat-value').nth(3)).toHaveText(String(c.retired));
-  await expect(page.locator('[data-now-dropped] tbody tr')).toHaveCount(c.retired);
+  await expect(page.locator('[data-now-dropped] [data-dropped-id]')).toHaveCount(c.retired);
   const tools = page.locator('[data-now-group="open-tools"] .name-list li');
   await expect(tools).toHaveCount(groupItems('open-tools').length);
   for (const p of products.filter((p) => p.repo && p.status === 'live' && !p.hidden)) await expect(page.locator('[data-now-group] .name-list li', { hasText: p.name }).first()).toBeVisible();

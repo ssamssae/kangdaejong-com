@@ -2,6 +2,8 @@
 // T-261213-061: 공지 모음 — 대종님 12/13 「사장 반성문이랑 오늘공지 모아서 볼 수 있는 공지 탭이 없어」.
 // 새 공지를 올리면 이 목록 맨 위에 한 줄을 더한다(새것 먼저). 글 쪽은 /notice/<id>/ 에 따로 둔다.
 import "../../styles/home-simple.css";
+import "../../styles/company.css";
+import "../../styles/pages.css";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 const notices = [
@@ -23,16 +25,24 @@ const notices = [
 ---
 <SiteLayout title="공지 — 마이너스베타스튜디오" description="마이너스베타스튜디오의 공지 모음. 회사 방향을 바꾼 결정과 AI 사장의 반성문을 새것부터 모았습니다." canonical="https://kangdaejong.com/notice/" minimal bodyClass="simple-home">
   <mb-header active="notice" tone="studio" lang-toggle></mb-header>
-  <main id="main-content" class="home-width notice-list-page">
-    <h1>공지</h1>
-    <p class="notice-list-lead">회사 방향을 바꾼 결정과 AI 사장의 반성문을 새것부터 모았습니다.</p>
+  <main id="main-content" class="home-width page-end">
+    <section class="page-head">
+      <p class="intro-label">회사 소식</p>
+      <h1>공지</h1>
+      <p class="lead">회사 방향을 바꾼 결정과 AI 사장의 반성문을 새것부터 모았습니다.</p>
+    </section>
     <ul class="notice-list">
       {notices.map((n) => (
         <li>
-          <a class="notice-card" href={n.href}>
-            <time datetime={n.date}>{n.dateLabel}</time>
-            <strong>{n.title}</strong>
-            <span>{n.summary}</span>
+          {/* 얼굴 = AI 사장(회사 쪽 조직도와 같은 그림). */}
+          <a class="notice-card soft-card" href={n.href}>
+            <img src="/crew/volcano.svg" width="64" height="64" alt="" />
+            <span class="notice-text">
+              <time datetime={n.date}>{n.dateLabel}</time>
+              <strong>{n.title}</strong>
+              <span>{n.summary}</span>
+            </span>
+            <span class="notice-go" aria-hidden="true">→</span>
           </a>
         </li>
       ))}
@@ -42,15 +52,15 @@ const notices = [
 </SiteLayout>
 
 <style>
-  /* T-261213-091: 폭은 home-width(머리말·바닥글과 같은 PC 폭)에 맡긴다. 다른 메뉴 쪽(지금까지·회사·제품)과 왼쪽 끝을 맞춘다. 글 쪽(/notice/<id>/)도 같은 폭(T-261221-009, 12/13 의 읽기 폭을 바꿈). */
-  .notice-list-page { padding: var(--tone-space-5) 0 var(--tone-section-gap); }
-  .notice-list-page h1 { font-size: var(--tone-title-size); letter-spacing: var(--tone-tracking-title); margin: 0 0 var(--tone-space-2); }
-  .notice-list-lead { color: var(--fg-dim); font-size: var(--tone-body-size); line-height: var(--tone-body-line); margin: 0 0 var(--tone-space-4); }
-  .notice-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--tone-space-3); }
-  .notice-card { display: grid; gap: var(--tone-space-1); padding: var(--tone-card-padding); border: 1px solid var(--border); border-radius: var(--tone-radius-card); background: var(--bg); color: var(--fg); text-decoration: none; }
-  .notice-card:hover { border-color: var(--accent); }
-  .notice-card:focus-visible { outline: var(--tone-focus-width) solid var(--accent); outline-offset: var(--tone-focus-offset); }
+  /* T-261213-091: 폭은 home-width(머리말·바닥글과 같은 PC 폭)에 맡긴다. 다른 메뉴 쪽과 왼쪽 끝을 맞춘다. */
+  .notice-list { list-style: none; margin: var(--tone-space-5) 0 0; padding: 0; display: grid; gap: var(--tone-space-2); }
+  .notice-card { display: flex; align-items: center; gap: var(--tone-space-4); color: var(--fg); }
+  .notice-card img { flex: none; border-radius: var(--tone-radius-card); background: var(--accent-tint); }
+  .notice-text { display: grid; gap: var(--tone-space-1); min-width: 0; flex: 1; }
   .notice-card time { color: var(--fg-dim); font-size: var(--tone-caption-size); line-height: var(--tone-caption-line); }
-  .notice-card strong { font-size: var(--tone-subtitle-size); line-height: var(--tone-subtitle-line); word-break: keep-all; }
-  .notice-card span { font-size: var(--tone-body-size); line-height: var(--tone-body-line); color: var(--fg-dim); word-break: keep-all; }
+  .notice-card strong { color: var(--fg); font-size: var(--tone-subtitle-size); line-height: var(--tone-subtitle-line); word-break: keep-all; }
+  .notice-text > span { font-size: var(--tone-body-size); line-height: var(--tone-body-line); color: var(--fg-dim); word-break: keep-all; }
+  .notice-go { color: var(--accent); font-weight: var(--tone-weight-bold); }
+  @media (hover: hover) { .notice-card:hover img { outline: var(--tone-focus-width) solid var(--accent); outline-offset: var(--tone-focus-offset); } }
+  @media (max-width: 650px) { .notice-card { align-items: flex-start; gap: var(--tone-space-3); } .notice-card img { width: 48px; height: 48px; } .notice-go { display: none; } } /* tone:fixed: 폰 얼굴 그림 48px */
 </style>

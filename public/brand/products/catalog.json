@@ -1015,17 +1015,17 @@
         "page": "/tojeong/",
         "privacy": "/privacy-tojeong-app/"
       },
-      "source": "https://kangdaejong.com/product-icons/tojeong-95282801-1024.png",
-      "sourceSha256": "95282801fe8e8bf2e7a5939be53cccf6adcca8b7f04d5d67964db3306a35d777",
-      "sourceNote": "대종님 2026-11-29 23:5x KST 승인 카드 「승인 (추천)」(T-261129-055, 홈페이지 글자 아이콘 6개 비율 통일) — 약먹자 「약」 기준(글자 높이 59%)으로 다시 그림. 모양 = 폰 앱 한 글자 통일(T-261117-088) gen.py 와 같음: 단색 바탕·흰 Pretendard ExtraBold 한 글자·옅은 그림자. 글자 「천」·바탕 #2F6FEB. 바탕 = 앱 --accent(첫이름과 같은 파랑, 색은 이번에 안 바꿈). 옛 홈은 그림 없이 CSS 글자 표식(글자 44%). 1024 PNG = 이 저장소 public/product-icons/tojeong-95282801-1024.png(생성 = 볼칸 ~/reports/T-261129-055/kit/gen.py). WebP = PIL lanczos, quality 90.",
+      "source": "https://kangdaejong.com/product-icons/tojeong-9c77fe22-1024.png",
+      "sourceSha256": "9c77fe22e6d6b51a14eb903331a260dce51db358dfca1ecc1412494cbaf798a0",
+      "sourceNote": "대종님 2026-12-22 텔레그램 50785 「천원은 삭제하기로 했는데」 — 이름에서 「천원」을 떼며 글자를 「천」에서 「토」로 바꿈(T-261222-102). 만든 도구 = claude-skills app-icon/letter_icon.py make --char 토 --color '#2F6FEB', check 통과(글자 크기 58.8%, 표준 59.0%). 옛 그림 = /product-icons/tojeong-95282801-1024.png",
       "files": {
         "icon": {
-          "source": "/product-icons/tojeong-95282801-96.webp",
-          "sha256": "7a8886186668dfc8e686645ffff2bd1023d3c59ce8852130e51719329d5420cd"
+          "source": "/product-icons/tojeong-9c77fe22-96.webp",
+          "sha256": "98d17f6e90cd0f719490a33a0f0d517e527d1caacea1e663cbf1df1bac4d841c"
         },
         "icon2x": {
-          "source": "/product-icons/tojeong-95282801-192.webp",
-          "sha256": "744ff02c0b25fb9ac398bd3392100af57b8303b30c82b2f202df15a62898dfaa"
+          "source": "/product-icons/tojeong-9c77fe22-192.webp",
+          "sha256": "7e7c5cbb63d495f39262e1ea4d07135da50cd2814676e6c74fd3b431b88740c1"
         }
       },
       "icon": "https://kangdaejong.com/brand/products/tojeong.webp",
