@@ -18,7 +18,7 @@ test('terran is a live web service with a coming-soon phone app and the real app
   const terran = catalog.products.find((p) => p.id === 'terran');
   assert.ok(terran, 'catalog products must include terran');
   assert.equal(catalog.products.filter((p) => p.id === 'terran').length, 1);
-  assert.equal(terran.name, '테란');
+  assert.equal(terran.name, '듬뿍');
   assert.equal(terran.kind, 'app');
   // T-261222-098: 웹판이 열려 운영 중이다. 스토어 앱만 출시 준비 중이다.
   assert.equal(terran.status, 'live');

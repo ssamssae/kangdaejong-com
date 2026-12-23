@@ -443,25 +443,25 @@
 ## 이번 주 토스 앱 3개 — T-261218-036
 
 - 사전 조건: 로그인 없음. 로컬은 `npm run build` 뒤 빌드 결과를 연다.
-- 진입점: `/products/#miniapps`. 정본 = `public/brand/products/catalog.json` 의 `juhyu-toss` · `sadae-toss`. 문 연 약국은 아래 「문 연 약국은 테란 안의 칸」을 본다.
+- 진입점: `/products/#miniapps`. 정본 = `public/brand/products/catalog.json` 의 `juhyu-toss` · `sadae-toss`. 문 연 약국은 아래 「문 연 약국은 듬뿍 안의 칸」을 본다.
 - 조작: 제품 쪽에서 이름과 그림을 보고 「토스에서 열기」를 누른다.
 - 기대 결과: 두 줄이 이름·그림과 함께 보이고, 단추는 `https://tossminiapp.com/d/juhyu` · `https://tossminiapp.com/d/sadae` 로 간다. 첫 화면 대표 제품은 그대로다.
 - 순서: 주휴수당 계산기 `order` 81, 4대보험 계산기 82. 실업급여 계산기 80 다음이다.
 - 검증: `npm run build`, `node scripts/verify-catalog.mjs`, `npm run verify:i18n-coverage`, `node --test tests/site-release/catalog.test.mjs`. 화면 사진은 `~/reports/T-261218-036/shots/`.
 - 공개 배포: 머지 뒤 아테나. 이 PR 은 no-auto-merge.
 
-## 문 연 약국은 테란 안의 칸 — T-261222-039
+## 문 연 약국은 듬뿍 안의 칸 — T-261222-039
 
 - 근거: 대종님 2026-12-23 「문연약국은 내리고 테란 안에 문연약국으로 열거다」. 토스 미니앱 「문 연 약국」은 2027-01-22 에 닫힌다.
 - 진입점: 홈 「잡탕 모음」, `/products/#misc`, `/now/`. 정본 = `catalog.json` 의 `yakguk`(kind `web`).
-- 기대 결과: 이름을 누르면 테란 웹의 약국 칸 `https://terran.kangdaejong.com/yakguk/` 이 열린다(홈·제품 쪽은 `?src=kdj-shelf` 가 붙는다). `/products/` 의 한 줄 설명 끝에 「테란 안에 있어요.」가 보인다. 토스 미니앱 수는 1(테란)이다.
+- 기대 결과: 이름을 누르면 듬뿍 웹의 약국 칸 `https://terran.kangdaejong.com/yakguk/` 이 열린다(홈·제품 쪽은 `?src=kdj-shelf` 가 붙는다). `/products/` 의 한 줄 설명 끝에 「「듬뿍」 안에 있어요.」가 보인다. 토스 미니앱 수는 1(듬뿍)이다.
 - 검증: `node --test tests/site-release/catalog.test.mjs tests/site-release/yakguk-terran.test.mjs`, `npm run build`, `npm run verify:i18n-coverage`.
 
 ## 앱인마이너스베타 개인정보처리방침 쪽 — T-261220-111
 
 - 근거: 대종님 2026-12-20 텔레그램 「101 102 는 그록워커 시켜서 해」. 모음앱 첫 스토어 제출 전에 공개 방침 주소가 필요하다. 초안 = `ssamssae/app-in-minusbeta` origin/main `docs/store/privacy-ko.md`.
 - 진입점: `/privacy-app-in-minusbeta/` (스토어 제출용 개인정보처리방침 URL). 홈 목록에는 넣지 않는다. 앱 안 연결은 T-261220-102.
-- 기대 결과: h1 「앱인마이너스베타 개인정보처리방침」, 회원가입 없이 기기에서 처리·운영자 서버로 자동 전송 안 함·도구 표(홈·글자 수 … 한 걸음 밖)·문의 메일 `minusbetastudio@gmail.com`·시행일, canonical `https://kangdaejong.com/privacy-app-in-minusbeta/`.
+- 기대 결과: h1 「듬뿍 개인정보처리방침」(옛 이름 앱인마이너스베타 → 테란 → 듬뿍, T-261223-046), 회원가입 없이 기기에서 처리·운영자 서버로 자동 전송 안 함·도구 표(홈·글자 수 … 한 걸음 밖)·문의 메일 `minusbetastudio@gmail.com`·시행일, canonical `https://kangdaejong.com/privacy-app-in-minusbeta/`.
 - 검증: `node --test tests/privacy-app-in-minusbeta.test.mjs`, `npm run build`.
 - 공개 배포: 머지 뒤 자동 배포. 이 PR 은 no-auto-merge.
 
@@ -469,6 +469,17 @@
 
 - 근거: 2026-12-18 출간. 12/23 에 예스24·알라딘·리디 책 쪽을 직접 읽어 판매 중·제목·정가(4,900원·5,900원)를 확인했다. 교보문고는 책 제목으로 찾아도 없어서 넣지 않았다. 직접 판매는 하지 않는다(e퍼플 문의 22906 답).
 - 진입점: `/books/ai-app-shift-worker/` · `/books/five-computers-one-assistant/`, 홈 로고 선반과 `/products/#misc`. 정본 = `src/data/new-books.mjs`(서점 주소·정가·ISBN) · `catalog.json`(목록 줄).
-- 조작: 책 소개 쪽 「서점에서 사기」의 로고를 누른다. 로고 단추는 테란 앱 가게 단추(`.tb-stores`)와 같은 부품이다.
+- 조작: 책 소개 쪽 「서점에서 사기」의 로고를 누른다. 로고 단추는 듬뿍 앱 가게 단추(`.tb-stores`)와 같은 부품이다.
 - 기대 결과: 그 서점의 책 쪽이 열린다. 구조화 자료(Book)에 서점별 Offer 세 줄이 있다. 「준비 중」 글이 없다.
 - 검증: `npm run build`, `npm run verify:catalog`, `npm run verify:i18n-coverage`, `node --test tests/site-release/ebook-stores.test.mjs`, `npx playwright test tests/ebook-stores.spec.mjs`.
+
+## 올인원 앱 이름 「듬뿍」 — T-261223-046
+
+- 근거: 대종님 2026-12-23 승인 카드. 올인원 앱 이름을 「테란」에서 「듬뿍」(Deumppuk)으로 바꿨다. 뜻 = 도구를 듬뿍 담은 앱.
+- 진입점: 홈 첫 제품 칸, 머리·바닥글 메뉴, `/products/`, `/terran/`, `/privacy-app-in-minusbeta/`, `/support-deumppuk/`, `/support-stillhere/`, `/stillhere/join/`.
+- 기대 결과: 손님이 보는 글과 읽기 이름, 영어 화면, 3D 폰 그림(`/product-3d/trio.webp`·`terran.webp`)에 「테란」·「Terran」이 없다. 문장 속에서 헷갈리는 자리는 「듬뿍 앱」이나 낫표로 쓴다.
+- 그대로 두는 것: 제품 id `terran`, 주소 `/terran/`·`https://terran.kangdaejong.com/`·`https://tossminiapp.com/d/terran`, 방침 주소, 파일·CSS 이름, 코드 주석.
+- 지원 쪽: 새 주소 `/support-deumppuk/`. 옛 주소 `/support-terran/` 은 `public/_redirects` 가 301 로 넘긴다. 로컬 `astro preview` 는 `_redirects` 를 따르지 않아 옛 주소가 404 다.
+- 3D 폰 그림: 듬뿍 웹 첫 화면을 390x844 3배로 찍고 `scripts/blender/phones.py` 로 다시 그렸다(1800x1400·900x1300, 128샘플). 그림은 테두리에 맞춰 자르고 WebP quality 86 으로 줄였다.
+- 검증: `npm run test:site-release`, `node --test tests/support-deumppuk.test.mjs tests/terran-home.test.mjs tests/privacy-app-in-minusbeta.test.mjs`, `npm run build`, `npm run verify:i18n-coverage`.
+- 공개 배포: 머지 뒤 `npm run deploy:site`. 배포 뒤 `curl -I https://kangdaejong.com/support-terran/` 이 301 과 새 주소를 주는지 본다.

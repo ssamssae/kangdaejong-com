@@ -23,7 +23,7 @@ test('all secondary destinations are reachable in one panel', async ({ page }) =
     ['스튜디오 소개', '/organization/'],
     ['지금까지', '/now/'],
     ['작업장', 'https://kangdaejong.com/work/'],
-    ['테란', '/terran/'],
+    ['듬뿍', '/terran/'],
     ['브릿지', '/bridge/'],
     ['입타', '/ipta/'],
     ['토정비결', '/tojeong/'],
@@ -56,7 +56,7 @@ test('keyboard opens at the first destination and Escape restores the trigger', 
   await page.goto('/system/');
   await more(page).focus();
   await page.keyboard.press('ArrowDown');
-  await expect(menu(page).getByRole('link', { name: /^테란/ })).toBeFocused();
+  await expect(menu(page).getByRole('link', { name: /^듬뿍/ })).toBeFocused();
   // The deep-document destination is on work.kangdaejong.com, not this local summary.
   await expect(menu(page).getByRole('link', { name: /^개발·운영 시스템/ })).not.toHaveAttribute('aria-current', 'page');
   await page.keyboard.press('Escape');

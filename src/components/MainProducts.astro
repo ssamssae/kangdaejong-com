@@ -22,13 +22,13 @@ const cards = [
     </div>
     <div class="tb-side">
       <p class="tb-label">웹</p>
-      <a class="tb-web" href={web.href} aria-label="테란 웹에서 시작하기"><ProductMark p={terran} size={96} lazy={false} /></a>
+      <a class="tb-web" href={web.href} aria-label="듬뿍 웹에서 시작하기"><ProductMark p={terran} size={96} lazy={false} /></a>
     </div>
     <div class="tb-side">
       <p class="tb-label">앱</p>
       <ul class="tb-stores">
         {stores.map((s) => <li data-store={s.key}>{s.href
-          ? <a class="tb-store" href={s.href} aria-label={`테란 ${s.label}에서 열기`}><span class="tb-tile" style={`--tile:url(${s.icon})`}></span><span aria-hidden="true">{s.label}</span></a>
+          ? <a class="tb-store" href={s.href} aria-label={`듬뿍 ${s.label}에서 열기`}><span class="tb-tile" style={`--tile:url(${s.icon})`}></span><span aria-hidden="true">{s.label}</span></a>
           : <span class="tb-store tb-store--soon"><span class="tb-tile" style={`--tile:url(${s.icon})`}></span><span>{s.label}</span><small>곧 나와요</small></span>}</li>)}
       </ul>
     </div>

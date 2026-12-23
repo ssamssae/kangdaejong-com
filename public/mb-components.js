@@ -19,7 +19,7 @@
   const NAV_GROUPS = [
     { label: '제품', items: [
       // T-261222-102: 제품은 큰 것 다섯과 잡탕 모음뿐이다(kangdaejong-com src/lib/catalog.mjs 의 MAIN·GROUPS).
-      { key: 'terran', label: '테란', href: 'https://kangdaejong.com/terran/' },
+      { key: 'terran', label: '듬뿍', href: 'https://kangdaejong.com/terran/' },
       { key: 'bridge', label: '브릿지', href: 'https://kangdaejong.com/bridge/' },
       { key: 'ipta', label: '입타', href: 'https://kangdaejong.com/ipta/' },
       { key: 'tojeong', label: '토정비결', href: 'https://kangdaejong.com/tojeong/' },

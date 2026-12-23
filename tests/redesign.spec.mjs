@@ -91,14 +91,14 @@ test('terran shows one web icon and three app places, and a place without an add
     await page.goto(path);
     const terran = page.locator('.main-products .tb');
     await expect(terran.locator('a.tb-web')).toHaveCount(1);
-    await expect(terran.locator('a.tb-web')).toHaveAccessibleName('테란 웹에서 시작하기');
+    await expect(terran.locator('a.tb-web')).toHaveAccessibleName('듬뿍 웹에서 시작하기');
     expect(await terran.locator('[data-store]').evaluateAll((places) => places.map((li) => li.dataset.store))).toEqual(stores.map((s) => s.key));
     for (const store of stores) {
       const place = terran.locator(`[data-store="${store.key}"]`);
       await expect(place).toContainText(store.label);
       if (store.href) {
         await expect(place.locator('a')).toHaveAttribute('href', store.href);
-        await expect(place.locator('a')).toHaveAccessibleName(`테란 ${store.label}에서 열기`);
+        await expect(place.locator('a')).toHaveAccessibleName(`듬뿍 ${store.label}에서 열기`);
         await expect(place).not.toContainText('곧 나와요');
       } else {
         await expect(place.locator('a, button, [role="link"], [tabindex], [onclick]')).toHaveCount(0);
@@ -214,7 +214,7 @@ test('now: numbers and lists come from the catalog, open repos are listed', asyn
 
 const supportPages = [
   ...Object.entries(appSupport).map(([id, s]) => [id, `/apps/${s.slug}/`]),
-  ['calcalarm', '/support-calcalarm/'], ['gagyebu', '/support-gagyebu/'], ['noraechatgi', '/support-noraechatgi/'], ['stillhere', '/support-stillhere/'], ['terran', '/support-terran/'],
+  ['calcalarm', '/support-calcalarm/'], ['gagyebu', '/support-gagyebu/'], ['noraechatgi', '/support-noraechatgi/'], ['stillhere', '/support-stillhere/'], ['terran', '/support-deumppuk/'],
 ];
 test('app support: eight /apps/ pages, including the five new ones', () => {
   expect(Object.values(appSupport).map((s) => s.slug).sort()).toEqual(['dutchpay', 'halilyo', 'hanjul', 'malhaejwo', 'memoyo', 'moyeoyo', 'tongyeokyo', 'yakmukja']);
