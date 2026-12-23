@@ -9,6 +9,44 @@ import { BRIDGE, groupItems } from '../lib/catalog.mjs';
 const all = groupItems('bridges');
 const unified = all.find((p) => p.id === 'bridge-unified');
 const bridges = all.filter((p) => p !== unified);
+// T-261223-064: 열두 조합과 「확인한 것」. 근거 = 통합 브릿지 저장소의 README 「되는 조합」·docs/files.md 「확인한 곳」. 진짜 메신저와 진짜 AI로 해 본 것만 적는다.
+const pairs = [
+  { ai: '클로드', rows: [
+    ['텔레그램', '글, 질문에 답하기, 멈추기'],
+    ['슬랙', '글, 사진·파일·음성, 질문에 답하기, 멈추기, 파일 받기'],
+    ['디스코드', '글, 사진·파일·음성, 질문에 답하기, 멈추기, 파일 받기'],
+  ] },
+  { ai: '코덱스', rows: [
+    ['텔레그램', '글, 질문에 답하기'],
+    ['슬랙', '글, 사진·파일, 질문에 답하기'],
+    ['디스코드', '글, 사진·파일, 질문에 답하기, 멈추기, 파일 받기'],
+  ] },
+  { ai: '그록 빌드', rows: [
+    ['텔레그램', '글, 질문에 답하기'],
+    ['슬랙', '글, 사진·파일, 질문에 답하기, 멈추기, 파일 받기'],
+    ['디스코드', '글, 사진·파일, 질문에 답하기'],
+  ] },
+  { ai: '로컬 모델', rows: [
+    ['텔레그램', '글, 사진·파일·음성, 멈추기'],
+    ['슬랙', '글, 사진·파일·음성, 멈추기'],
+    ['디스코드', '글, 사진·파일·음성, 멈추기'],
+  ] },
+];
+const features = [
+  ['사진·파일·음성 보내기', '폰에서 사진이나 파일을 보내면 AI가 보고 답해요. 음성은 클로드와 로컬 모델이 알아들었어요. 코덱스와 그록 빌드로 확인한 파일은 글 파일이에요. 로컬 모델로 하려면 사진을 보는 모델과, 말을 글로 바꾸는 도구를 따로 깔아야 해요.'],
+  ['질문에 답하기', 'AI가 물으면 폰에서 답해요. 명령을 실행해도 되는지 물으면, 그 명령을 보고 「허락」이나 「거절」을 눌러요. 허락은 그 한 번만이에요. 너무 길어서 다 보이지 않는 명령은 컴퓨터에서 확인해요.'],
+  ['하던 일 멈추기', '「멈춰」라고만 보내면 AI가 하던 일을 멈춰요. 이미 고친 파일은 그대로 남아요. 코덱스와 그록 빌드가 뒤에서 돌리던 명령은 꺼지지 않을 수 있어요.'],
+  ['AI가 만든 파일 받기', '파일을 달라고 하면 「이 파일을 보낼까요?」라고 먼저 물어요. 「보내기」를 눌러야 파일이 와요. 클로드, 코덱스, 그록 빌드에서 돼요.'],
+  ['저절로 켜기', '컴퓨터에 로그인하면 켜지도록 등록할 수 있어요. 꺼진 브릿지가 다시 켜지는 것까지 확인했어요. 컴퓨터를 껐다 켜는 것은 아직 해 보지 않았어요.'],
+  ['영어로 쓰기', '설치 화면과 메신저에 오는 말을 영어로 바꿀 수 있어요. 그록 빌드에 관한 말 일부와 안내문 두 개는 아직 한국어예요.'],
+];
+const limits = [
+  '단체방에서는 쓸 수 없어요. 등록한 한 사람의 1:1 대화만 받아요.',
+  '윈도우에서 바로 켤 수는 없어요. WSL 안에서 켜요.',
+  '코덱스는 음성 파일을 받아도 무슨 말인지 알아듣지 못했어요.',
+  '로컬 모델은 PDF·엑셀·한글 문서를 읽지 못하고, 만든 파일을 폰으로 보내지 못해요.',
+  '브릿지를 꺼 둔 동안 슬랙과 디스코드로 보낸 글은 다시 켜도 오지 않아요. 다시 보내 주세요.',
+];
 ---
 <SiteLayout title="브릿지" description="폰의 텔레그램·슬랙·디스코드에서 내 컴퓨터의 AI와 이야기하는 무료 공개 도구예요. 쓰는 AI에 맞는 브릿지를 골라 받으세요." canonical="https://kangdaejong.com/bridge/" active="products" bodyClass="simple-home">
   <main id="main-content" class="home-width page-end" tabindex="-1">
@@ -21,8 +59,27 @@ const bridges = all.filter((p) => p !== unified);
       </div>
     </section>
     <section class="split" aria-labelledby="unified-title">
-      <div class="split-head"><h2 id="unified-title">하나로 합친 판</h2><p>메신저와 AI를 골라 쓰는 새 브릿지예요. 무료이고 소스를 공개했어요. 클로드, 코덱스, 그록, 커서, 로컬 모델 모두 텔레그램·슬랙·디스코드에서 실제로 대화해 봤어요. 커서는 리눅스에서, 나머지는 맥에서 해 봤어요. 윈도우에서는 WSL 안에서 써요.</p><p><a href="/bridge/privacy/">개인정보 안내</a></p></div>
+      <div class="split-head"><h2 id="unified-title">하나로 합친 판</h2><p>메신저와 AI를 골라 쓰는 새 브릿지예요. 무료이고 소스를 공개했어요. 맥과 리눅스에서 쓰고, 윈도우에서는 WSL 안에서 써요.</p><p><a href="/bridge/privacy/">개인정보 안내</a></p></div>
       <div class="p-list"><ProductRow p={unified} group="bridges" /></div>
+    </section>
+    <section class="split" aria-labelledby="pairs-title">
+      <div class="split-head"><h2 id="pairs-title">열두 가지 조합</h2><p>2026년 12월 23일과 24일에 맥에서 진짜 메신저와 진짜 AI로 해 봤어요. 표에는 확인한 것만 적었어요. 표에 없는 것은 아직 해 보지 않았거나 안 되는 것이에요.</p><p>커서는 그록 빌드로 이름이 바뀌었어요. 로컬 모델은 내 컴퓨터 안에서 도는 AI예요.</p></div>
+      <table class="mb-table pair-table" aria-labelledby="pairs-title">
+        <thead><tr><th scope="col">AI</th><th scope="col">메신저</th><th scope="col">확인한 것</th></tr></thead>
+        {pairs.map(({ ai, rows }) => (
+          <tbody>{rows.map(([messenger, checked], i) => (
+            <tr>{i === 0 && <th scope="rowgroup" rowspan={rows.length}>{ai}</th>}<td>{messenger}</td><td>{checked}</td></tr>
+          ))}</tbody>
+        ))}
+      </table>
+    </section>
+    <section class="split" aria-labelledby="features-title">
+      <div class="split-head"><h2 id="features-title">할 수 있는 일</h2><p>앞의 네 가지는 어느 조합에서 확인했는지 위의 표에 적었어요.</p></div>
+      <div class="p-list">{features.map(([title, text]) => <div class="soft-card"><h3>{title}</h3><p class="p-line">{text}</p></div>)}</div>
+    </section>
+    <section class="split" aria-labelledby="limits-title">
+      <div class="split-head"><h2 id="limits-title">아직 안 되는 것</h2><p>모두 적은 목록은 GitHub 설명서에 있어요.</p></div>
+      <ul class="limits">{limits.map((line) => <li>{line}</li>)}</ul>
     </section>
     <section class="split" aria-labelledby="pick-title">
       <div class="split-head"><h2 id="pick-title">AI 하나만 쓰는 판</h2><p>먼저 나온 브릿지예요. 그록봇은 아직 여기에서만 쓸 수 있어요.</p></div>
@@ -38,5 +95,10 @@ const bridges = all.filter((p) => p !== unified);
 .bridge-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tone-space-4)}
 .bridge-head>div{flex:1 1 280px;min-width:0} /* tone:fixed: 글 칸이 아이콘 아래로 내려가는 폭 */
 .bridge-head img{flex:none;border-radius:var(--tone-radius-card)}
+.pair-table{margin-block:0!important}
+.pair-table td{word-break:keep-all;overflow-wrap:anywhere}
+.pair-table :is(th,td:nth-last-child(2)){white-space:nowrap}
+.mb-table.mb-table.pair-table tbody th{color:var(--fg)}
+.limits{display:grid;gap:var(--tone-space-2);margin:0;padding-left:var(--tone-space-4);color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line);word-break:keep-all}
 .split video{display:block;width:100%;height:auto;border-radius:var(--tone-radius-card);background:var(--bg-elev2)}
 </style>
