@@ -109,6 +109,30 @@ test("protein remains reachable from the shared menu and opens the company path"
   await expect(page).toHaveURL(/\/protein\/$/);
 });
 
+// T-261223-064: 영어는 낱말이 길다. 어느 너비에서도 메뉴가 화면 밖으로 나가거나 상호·둘러보기와 겹치지 않는다.
+for (const lang of ['ko', 'en']) test(`shared header fits every width in ${lang}`, async ({ page }) => {
+  await page.goto('/products/');
+  await page.locator(`mb-header .lang-button[data-lang="${lang}"]`).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', lang);
+  for (const width of [320, 360, 390, 411, 412, 430, 460, 461, 650, 651, 699, 700, 768, 899, 900, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const problems = await page.evaluate(() => {
+      const shadow = document.querySelector('mb-header').shadowRoot;
+      const items = [...shadow.querySelectorAll('.brand, .links a, .lang, .more-button')].map((n) => ({ name: n.textContent.trim().slice(0, 12), box: n.getBoundingClientRect() }));
+      const found = items.filter(({ box }) => box.left < 0 || box.right > document.documentElement.clientWidth).map(({ name }) => `${name} 화면 밖`);
+      items.forEach((a, i) => items.slice(i + 1).forEach((b) => {
+        const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left), y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+        if (x > 0.5 && y > 0.5) found.push(`${a.name}·${b.name} 겹침`);
+      }));
+      const lines = new Set([...shadow.querySelectorAll('.links a')].map((n) => Math.round(n.getBoundingClientRect().top))).size;
+      if (lines > 1 && innerWidth >= 360) found.push('메뉴가 두 줄');
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth) found.push('쪽이 옆으로 밀림');
+      return found;
+    });
+    expect(problems, `${lang} ${width}px`).toEqual([]);
+  }
+});
+
 // T-261024-062: 대종님 「헤더가 아래로 내려가면 안보이는데 틀고정 효과로 헤더가 항상 위로 보이게」 — 공용 헤더는 스크롤해도 화면 위에 붙고,
 // #앵커 이동은 헤더 높이만큼 비워 둔 scroll-padding 덕에 헤더 아래로 숨지 않는다(휴대전화 두 줄 헤더도 같다).
 for (const width of [390, 1440]) test(`shared header stays pinned to the top while scrolling at ${width}px`, async ({ page }) => {

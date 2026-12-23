@@ -77,6 +77,22 @@
   const hostTone = (element) => element.getAttribute('tone') || element.dataset.tone || '';
   const hostPalette = (element) => hostTone(element) === 'studio' ? PALETTE_STUDIO : PALETTE_DEFAULT;
 
+  // T-261223-064: 머리말이 넘치거나 겹치던 너비를 글 길이에 맞춘다(영어 폰에서 「Revenue」 47px 넘침, 768px 에서 메뉴가 상호·둘러보기와 46px 겹침).
+  //   한 줄에 다 들어가는 너비 = 한국어 700px, 영어 900px. 그보다 좁으면 두 줄이다. 영어 화면은 host 의 lang="en" 으로 가린다.
+  const EN = ':host([lang="en"])';
+  // 첫이름 휴대전화 헤더처럼 두 줄: 상호·둘러보기 줄, 그 아래 메뉴 줄. 그래도 안 들어가면(글자 확대·320px 영어) 메뉴가 다음 줄로 넘어간다.
+  const twoLines = (host = '') => `
+            ${host} .inner { width:calc(100% - 40px); min-height:0; padding-block:var(--tone-space-1); grid-template-columns:1fr auto; grid-template-areas:"brand actions" "links links"; gap:0 var(--tone-space-2); }
+            ${host} .brand { grid-area:brand; }
+            ${host} .brand small { display:none; }
+            ${host} .actions { grid-area:actions; }
+            ${host} .links { grid-area:links; flex-wrap:wrap; justify-content:flex-start; gap:0; margin-left:calc(var(--tone-space-1) * -1); }`;
+  const smallBrand = (host = '') => `
+            ${host} .brand { gap:var(--tone-space-1); font-size:var(--tone-label-size); line-height:var(--tone-label-line); }
+            ${host} .brand img { width:24px; height:24px; } /* tone:fixed: 미세 간격(의장) */
+            ${host} .lang-button { padding:0 var(--tone-space-1); }
+            ${host} .more-button { padding:0 4px; } /* tone:fixed: 미세 간격(의장) */`;
+
   class MbHeader extends HTMLElement {
     connectedCallback() {
       if (this.shadowRoot) return;
@@ -143,16 +159,24 @@
           .lang-button:hover { color:var(--mb-accent); }
           .lang-button[aria-pressed="true"] { background:var(--mb-bg); color:var(--mb-accent); }
           :where(a,button):focus-visible { outline:var(--tone-focus-width) solid var(--mb-accent); outline-offset:var(--tone-focus-offset); }
+          @media(max-width:699px) {${twoLines()}
+          }
+          @media(max-width:899px) {${twoLines(EN)}
+          }
           @media(max-width:650px) {
-            /* 첫이름 휴대전화 헤더처럼 두 줄: 상호·둘러보기 줄, 그 아래 메뉴 줄. */
-            .inner { width:calc(100% - 40px); min-height:0; padding-block:var(--tone-space-1); grid-template-columns:1fr auto; grid-template-areas:"brand actions" "links links"; gap:0 var(--tone-space-2); }
-            .brand { grid-area:brand; }.brand small { display:none; }
-            .actions { grid-area:actions; }
-            .links { grid-area:links; justify-content:flex-start; gap:0; margin-left:calc(var(--tone-space-1) * -1); }
             .more-panel { right:var(--tone-space-2); width:calc(100% - var(--tone-space-4)); padding:var(--tone-space-3); }
             .menu-groups { gap:var(--tone-space-3) var(--tone-space-1); }.menu-group a { padding:var(--tone-space-1); }.current { display:none; }
           }
-          @media(max-width:380px) { .brand { gap:var(--tone-space-1); font-size:var(--tone-label-size); line-height:var(--tone-label-line); }.brand img { width:24px; height:24px; }.lang-button { padding:0 var(--tone-space-1); }.more-button { padding:0 4px; } } /* tone:fixed: 미세 간격(의장) */
+          @media(max-width:460px) {
+            /* 영어 메뉴 여섯 개는 작은 글자로 줄 폭에 고르게 나눈다(360px 까지 한 줄). */
+            ${EN} .links { justify-content:space-between; margin-left:0; }
+            ${EN} .links a { padding:0; }
+            ${EN} .links .link-title { font-size:var(--tone-caption-size); line-height:var(--tone-caption-line); }
+          }
+          @media(max-width:380px) {${smallBrand()}
+          }
+          @media(max-width:411px) {${smallBrand(EN)}
+          }
           @media(prefers-reduced-motion:reduce) { .chevron { transition:none; } }
         </style>
         <header class="header">
