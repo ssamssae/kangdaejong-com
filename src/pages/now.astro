@@ -9,7 +9,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import BtcSupport from "../components/BtcSupport.astro";
 import ProductMark from "../components/ProductMark.astro";
 import revenue from "../data/revenue.json";
-import { product } from "../lib/catalog.mjs";
+import { nowHref, product } from "../lib/catalog.mjs";
 import { nowHead, nowStats, nowActive, nowDropped, nowRevenue, nowState, nowLessons } from "../data/now";
 const built = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }).format(new Date());
 // 접은 달(새것 먼저) → 까닭이 같은 것끼리.
@@ -56,7 +56,7 @@ const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" 
               {group.items.map((item) => {
                 const p = product(item.id);
                 const label = <span>{p.name}{item.status === "준비 중" && <small>준비 중</small>}</span>;
-                return <li>{item.href ? <a class="logo-item" href={item.href} target="_blank" rel="noopener"><ProductMark p={p} size={40} />{label}</a> : <span class="logo-item"><ProductMark p={p} size={40} />{label}</span>}</li>;
+                return <li>{item.href ? <a class="logo-item" href={nowHref(item)} target="_blank" rel="noopener"><ProductMark p={p} size={40} />{label}</a> : <span class="logo-item"><ProductMark p={p} size={40} />{label}</span>}</li>;
               })}
             </ul>
           </div>

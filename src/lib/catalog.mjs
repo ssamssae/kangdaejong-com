@@ -51,6 +51,9 @@ export const shelf = (list = products) => groupItems('misc', list).filter((p) =>
 export const shelfName = (p) => p.name.replace(/ Bridge$/, '');
 export const shelfHref = (p) => (p.primary === 'web' && /^https:\/\/[a-z0-9-]+\.kangdaejong\.com\//.test(p.links.web) ? withSrc(p.links.web, 'kdj-shelf') : hrefOf(p, p.primary));
 
+// /now/ 「하는 중」 로고 — 우리 웹이면 선반(kdj-shelf)처럼 어디서 왔는지 센다. 목록(nowItems)의 주소는 정본 그대로 둔다. (T-261223-077)
+export const nowHref = (item) => (/^https:\/\/[a-z0-9-]+\.kangdaejong\.com\//.test(item.href) ? withSrc(item.href, 'kdj-now') : item.href);
+
 // 숫자 산식(홈·/now/): 운영 중 = status live 이고 숨김 아님 · 토스 미니앱 = 그중 links.toss · 스토어 앱 = 그중 스토어 id 나 패키지 · 접은 것 = status retired.
 export function counts(list = products) {
   const live = list.filter((p) => p.status === 'live' && !p.hidden);
