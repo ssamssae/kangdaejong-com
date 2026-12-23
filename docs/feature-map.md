@@ -443,12 +443,19 @@
 ## 이번 주 토스 앱 3개 — T-261218-036
 
 - 사전 조건: 로그인 없음. 로컬은 `npm run build` 뒤 빌드 결과를 연다.
-- 진입점: `/products/#miniapps`. 정본 = `public/brand/products/catalog.json` 의 `juhyu-toss` · `sadae-toss` · `yakguk`.
+- 진입점: `/products/#miniapps`. 정본 = `public/brand/products/catalog.json` 의 `juhyu-toss` · `sadae-toss`. 문 연 약국은 아래 「문 연 약국은 테란 안의 칸」을 본다.
 - 조작: 제품 쪽에서 이름과 그림을 보고 「토스에서 열기」를 누른다.
-- 기대 결과: 세 줄이 이름·그림과 함께 보이고, 단추는 `https://tossminiapp.com/d/juhyu` · `https://tossminiapp.com/d/sadae` · `https://tossminiapp.com/d/mun-yeon-yakguk` 로 간다. 첫 화면 대표 제품은 그대로다.
-- 순서: 주휴수당 계산기 `order` 81, 4대보험 계산기 82. 실업급여 계산기 80 다음이다. 문 연 약국은 51. 무료 생활 앱은 우리 결혼 지원금 40·우리 아기 지원금 50이고, 바로 다음 빈 번호가 51이라 83을 쓰지 않았다.
+- 기대 결과: 두 줄이 이름·그림과 함께 보이고, 단추는 `https://tossminiapp.com/d/juhyu` · `https://tossminiapp.com/d/sadae` 로 간다. 첫 화면 대표 제품은 그대로다.
+- 순서: 주휴수당 계산기 `order` 81, 4대보험 계산기 82. 실업급여 계산기 80 다음이다.
 - 검증: `npm run build`, `node scripts/verify-catalog.mjs`, `npm run verify:i18n-coverage`, `node --test tests/site-release/catalog.test.mjs`. 화면 사진은 `~/reports/T-261218-036/shots/`.
 - 공개 배포: 머지 뒤 아테나. 이 PR 은 no-auto-merge.
+
+## 문 연 약국은 테란 안의 칸 — T-261222-039
+
+- 근거: 대종님 2026-12-23 「문연약국은 내리고 테란 안에 문연약국으로 열거다」. 토스 미니앱 「문 연 약국」은 2027-01-22 에 닫힌다.
+- 진입점: 홈 「잡탕 모음」, `/products/#misc`, `/now/`. 정본 = `catalog.json` 의 `yakguk`(kind `web`).
+- 기대 결과: 이름을 누르면 테란 웹의 약국 칸 `https://terran.kangdaejong.com/yakguk/` 이 열린다(홈·제품 쪽은 `?src=kdj-shelf` 가 붙는다). `/products/` 의 한 줄 설명 끝에 「테란 안에 있어요.」가 보인다. 토스 미니앱 수는 1(테란)이다.
+- 검증: `node --test tests/site-release/catalog.test.mjs tests/site-release/yakguk-terran.test.mjs`, `npm run build`, `npm run verify:i18n-coverage`.
 
 ## 앱인마이너스베타 개인정보처리방침 쪽 — T-261220-111
 
