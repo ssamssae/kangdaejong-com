@@ -48,3 +48,23 @@ test('초안 절 제목 네 개가 있고 게시 제외 문구는 없다', () =>
   assert.doesNotMatch(page, /초안 검수용 근거/);
   assert.match(page, /canonical="https:\/\/kangdaejong\.com\/privacy-app-in-minusbeta\/"/);
 });
+
+// T-261223-024: 앱 코드와 두 서버(첫이름 worker, 토정비결 terran-worker)로 다시 확인한 사실.
+test('Firebase 가 모으는 정보와 진단 기록을 밝힌다', () => {
+  assert.match(page, /폰 모델, 운영체제 판, 언어, 시간대, 앱 판이 Google Firebase에 갈 수 있습니다/);
+  assert.match(page, /운영자가 넣은 이용 분석 도구도 없습니다/);
+  assert.doesNotMatch(page, /광고와 이용 분석 도구가 없습니다/);
+});
+
+test('첫이름이 보내는 윤달 여부와 결제 전 동의를 밝힌다', () => {
+  assert.match(page, /태어난 날, 양력·음력, 윤달 여부, 주문번호와 스토어 결제 확인 정보를/);
+  assert.match(page, /결제하기 전에 보내는 정보와 받는 회사를 알리고 동의를 받습니다/);
+  assert.match(page, /체크를 풀어 거둘 수 있습니다/);
+  assert.match(page, /받은 이름과 풀이, 정보를 보내는 데 동의했는지/);
+});
+
+test('앱에 없는 사진 읽기와 응급의료포털 단추를 말하지 않는다', () => {
+  assert.match(page, /「백업 가져오기」와 PDF 합치기에서 직접 고른 것만 폰 안에서 읽습니다/);
+  assert.doesNotMatch(page, /사진은 직접 고른 것만/);
+  assert.doesNotMatch(page, /응급의료포털/);
+});
