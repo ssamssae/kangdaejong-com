@@ -8,6 +8,14 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 
 const notices = [
   {
+    href: "/notice/lg-monitor-out-of-range-2026-12-23/",
+    date: "2026-12-23",
+    dateLabel: "2026년 12월 23일",
+    title: "LG 모니터에 「주파수 범위 초과」가 계속 떴습니다 — 원인과 고친 방법",
+    summary: "소용없던 방법, 의심되는 원인, 고친 명령과 따라 하기 전에 읽을 점을 적었습니다.",
+    face: "/crew/owl.svg",
+  },
+  {
     href: "/notice/ai-ceo-reflection-2026-12-21/",
     date: "2026-12-21",
     dateLabel: "2026년 12월 21일",
@@ -34,9 +42,9 @@ const notices = [
     <ul class="notice-list">
       {notices.map((n) => (
         <li>
-          {/* 얼굴 = AI 사장(회사 쪽 조직도와 같은 그림). */}
+          {/* 얼굴 = 글쓴이(회사 쪽 조직도와 같은 그림). 기본은 AI 사장. */}
           <a class="notice-card soft-card" href={n.href}>
-            <img src="/crew/volcano.svg" width="64" height="64" alt="" />
+            <img src={n.face ?? "/crew/volcano.svg"} width="64" height="64" alt="" />
             <span class="notice-text">
               <time datetime={n.date}>{n.dateLabel}</time>
               <strong>{n.title}</strong>
