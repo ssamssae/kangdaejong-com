@@ -91,3 +91,13 @@ test('결제 확인에 실패하면 영수증 원문을 보관한다고 두 곳�
 test('AI 회사에 이름 후보와 한자도 간다고 밝힌다', () => {
   assert.match(page, /오행 개수, 만들고 있는 이름 후보와 한자만 보냅니다/);
 });
+
+// T-261224-009: 첫이름 서버(cheotireum worker/src/naming/llm.ts)가 Gemini 를 부르지 않는다. 결제·알림·번역의 Google 은 그대로다.
+test('AI 회사 목록에 Google 이 없고 바뀐 날과 까닭을 적는다', () => {
+  const companies = /<h2>어느 회사가 정보를 처리하나요\?<\/h2>([\s\S]*?)<h2>/.exec(page)[1];
+  assert.match(companies, /Anthropic, PBC\(미국\)/);
+  assert.match(companies, /OpenRouter, Inc\.\(미국\)/);
+  assert.doesNotMatch(companies, /Google/);
+  assert.equal(page.split('시행일: 2026-12-24').length - 1, 2);
+  assert.match(page, /예비 AI 회사에서 Google LLC를 뺐습니다\(앞 판 2026-12-23\)/);
+});
