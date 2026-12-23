@@ -8,20 +8,22 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ProductMark from './ProductMark.astro';
 import { appStoreHref, playHref, platformLabel } from '../lib/catalog.mjs';
 
-const { p, title, heading = title, description, canonical, langToggle = false, extraLinks = [], showWeb = true, contact = true } = Astro.props;
+const { p, title, heading = title, description, canonical, langToggle = false, extraLinks = [], showWeb = true, contact = true, moved } = Astro.props;
 const links = p.links;
 const privacyLabel = '개인정보처리방침 보기 ↗';
 const retired = p.status === 'retired';
-const meta = [retired ? '서비스 종료' : p.price, platformLabel(p)].filter(Boolean).join(' · ');
+// T-261223-019: 단독 앱은 내렸지만 다른 앱 안에서 이어지는 제품(살아있음 → 테란)은 「서비스 종료」 대신 moved = { label, notice } 를 보인다.
+const meta = [moved ? null : retired ? '서비스 종료' : p.price, platformLabel(p)].filter(Boolean).join(' · ');
 ---
 <SiteLayout title={title} description={description} canonical={canonical} active="products" bodyClass="simple-home" langToggle={langToggle}>
   <main id="main-content" class="home-width support-page" data-app-name={p.name} data-product-id={p.id} data-retired={retired ? 'true' : undefined} tabindex="-1">
     <header class="page-head support-head">
       <ProductMark p={p} size={64} lazy={false} />
-      <p class="intro-label">{retired ? '서비스 종료' : '앱 안내'}</p>
+      <p class="intro-label">{moved?.label ?? (retired ? '서비스 종료' : '앱 안내')}</p>
       <h1>{heading}</h1>
       <p class="lead">{p.oneLine}</p>
-      {retired && <p class="lead">{p.retiredReason} 이미 받은 분은 아래 안내와 개인정보 쪽을 볼 수 있어요.</p>}
+      {moved && <p class="lead">{moved.notice}</p>}
+      {retired && !moved && <p class="lead">{p.retiredReason} 이미 받은 분은 아래 안내와 개인정보 쪽을 볼 수 있어요.</p>}
       {meta && <p class="p-meta">{meta}</p>}
       {!retired && <div class="downloads">
         {links.appStoreId && <a class="mb-btn mb-btn--primary" href={appStoreHref(links.appStoreId)}>App Store ↗</a>}
