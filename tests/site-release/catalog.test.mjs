@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { validateCatalog, counts } from '../../scripts/verify-catalog.mjs';
-import { GROUPS, groups, nowDropped, nowGroups, nowItems } from '../../src/lib/catalog.mjs';
+import { GROUPS, groups, nowDropped, nowGroups, nowItems, shelf, shelfHref } from '../../src/lib/catalog.mjs';
 
 const SCRIPT = fileURLToPath(new URL('../../scripts/verify-catalog.mjs', import.meta.url));
 const fixture = (name) => fileURLToPath(new URL(`./fixtures/catalog/${name}.json`, import.meta.url));
@@ -82,7 +82,7 @@ test('featured ranks and retired dates are checked', () => {
 
 test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.deepEqual(c, { live: 25, toss: 2, store: 0, retired: 47 }); // T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로).
+  assert.deepEqual(c, { live: 25, toss: 1, store: 0, retired: 47 }); // T-261222-039: 문 연 약국이 테란 웹 칸으로 옮겨 토스 2 → 1(테란만). T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로).
 });
 
 test('paired desktop programs say every system they were released for', () => {
@@ -93,4 +93,13 @@ test('paired desktop programs say every system they were released for', () => {
   assert.deepEqual(on('live-subtitle'), ['windows']);
   assert.deepEqual(on('bridge-local'), ['mac', 'linux', 'windows']);
   for (const id of ['bridge-cursor', 'bridge-grokbot']) assert.deepEqual(on(id), ['mac'], id);
+});
+
+test('the open-pharmacy product opens its section inside Terran, not the closing Toss mini app', () => {
+  // T-261222-039: 토스 미니앱 「문 연 약국」은 2027-01-22 에 닫힌다. 약국은 테란 안의 칸이다.
+  const yakguk = shelf(real.products).find((p) => p.id === 'yakguk');
+  assert.equal(shelfHref(yakguk), 'https://terran.kangdaejong.com/yakguk/?src=kdj-shelf');
+  assert.match(yakguk.oneLine, /테란 안/);
+  assert.deepEqual(yakguk.platforms, ['web']);
+  assert.equal(JSON.stringify(real).includes('mun-yeon-yakguk'), false);
 });

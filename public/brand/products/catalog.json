@@ -1633,17 +1633,17 @@
     {
       "id": "yakguk",
       "name": "문 연 약국",
-      "kind": "toss",
+      "kind": "web",
       "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
+      "statusNote": "테란 안의 칸 · 테란 웹 약국 쪽 2026-12-23 curl 200 · 토스 미니앱은 2027-01-22 종료",
       "order": 51,
-      "primary": "toss",
-      "oneLine": "사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요.",
+      "primary": "web",
+      "oneLine": "사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요. 테란 안에 있어요.",
       "platforms": [
-        "toss"
+        "web"
       ],
       "links": {
-        "toss": "https://tossminiapp.com/d/mun-yeon-yakguk"
+        "web": "https://terran.kangdaejong.com/yakguk/"
       },
       "icon": "https://kangdaejong.com/brand/products/yakguk.webp",
       "icon2x": "https://kangdaejong.com/brand/products/yakguk@2x.webp",
