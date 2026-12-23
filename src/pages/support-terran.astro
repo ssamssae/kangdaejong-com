@@ -1,0 +1,26 @@
+---
+// T-261223-024: 테란 앱 지원 쪽. 스토어의 지원 주소로 쓴다. 모양은 다른 앱 지원 쪽과 같은 틀(AppSupport)이다.
+// 글의 초안은 ssamssae/app-in-minusbeta docs/store/listing-ko.md 의 「지원 쪽」이다. 고치면 두 곳을 같이 고친다.
+import AppSupport from "../components/AppSupport.astro";
+import { product } from "../lib/catalog.mjs";
+const p = product("terran");
+---
+<AppSupport p={p} title="테란 지원 안내" description="테란 지원 안내 · 마이너스베타스튜디오" canonical="https://kangdaejong.com/support-terran/" contact={false}>
+<h2>문의하기</h2>
+<p>궁금한 점이나 고장은 메일로 알려 주세요.<br /><a href="mailto:minusbetastudio@gmail.com">minusbetastudio@gmail.com</a></p>
+<p>메일에 적어 주시면 빨리 도와드려요.<br />· 쓰던 칸 이름<br />· 폰 종류와 앱 판 번호<br />· 유료 칸이라면 주문번호 (결과 화면이나 다시 확인 화면에 있어요)</p>
+<h2>결제했는데 결과가 안 보여요</h2>
+<p>같은 칸을 다시 열면 이어서 받아요. 다시 결제하지 마세요. 그래도 안 되면 주문번호를 보내 주세요.</p>
+<h2>환불하고 싶어요</h2>
+<p>앱스토어나 구글플레이의 환불 요청을 쓰거나 메일로 알려 주세요.</p>
+<h2>알림이 안 울려요</h2>
+<p>폰 설정에서 테란 알림이 켜져 있는지 봐 주세요.</p>
+<h2>안드로이드에서 알림이 늦게 와요</h2>
+<p>폰 설정에서 테란의 「알람 및 리마인더」를 켜 주세요. 꺼져 있으면 약먹자, 계산기알람, 포모도로, 쾌변 도우미의 알림이 늦게 올 수 있어요.</p>
+<h2>살아있음에서 사람을 끊고 싶어요</h2>
+<p>「서로 연결」에서 그 사람의 메뉴를 열고 「연결 해제」를 누르세요.</p>
+<h2>기록을 지우고 싶어요</h2>
+<p>앱을 지우면 폰에 저장한 기록이 지워져요. 유료 칸의 서버 기록은 메일로 요청해 주세요.</p>
+<h2>운영</h2>
+<p>운영: 마이너스베타스튜디오 (대표 강대종)<br /><a href="/privacy-app-in-minusbeta/">테란 개인정보처리방침</a></p>
+</AppSupport>

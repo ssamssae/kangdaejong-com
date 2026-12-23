@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
-import { appStores, counts, groupItems, nowGroups, product, products, shelf, shelfHref, withSrc } from '../src/lib/catalog.mjs';
+import { appSoon, appStores, counts, groupItems, nowGroups, product, products, shelf, shelfHref, withSrc } from '../src/lib/catalog.mjs';
 import { appSupport } from '../src/data/app-support.mjs';
 
 const c = counts();
@@ -214,7 +214,7 @@ test('now: numbers and lists come from the catalog, open repos are listed', asyn
 
 const supportPages = [
   ...Object.entries(appSupport).map(([id, s]) => [id, `/apps/${s.slug}/`]),
-  ['calcalarm', '/support-calcalarm/'], ['gagyebu', '/support-gagyebu/'], ['noraechatgi', '/support-noraechatgi/'], ['stillhere', '/support-stillhere/'],
+  ['calcalarm', '/support-calcalarm/'], ['gagyebu', '/support-gagyebu/'], ['noraechatgi', '/support-noraechatgi/'], ['stillhere', '/support-stillhere/'], ['terran', '/support-terran/'],
 ];
 test('app support: eight /apps/ pages, including the five new ones', () => {
   expect(Object.values(appSupport).map((s) => s.slug).sort()).toEqual(['dutchpay', 'halilyo', 'hanjul', 'malhaejwo', 'memoyo', 'moyeoyo', 'tongyeokyo', 'yakmukja']);
@@ -229,6 +229,7 @@ for (const [id, path] of supportPages) {
     if (p.links.playPackage) await expect(page.locator(`.downloads a[href$="id=${p.links.playPackage}"]`)).toHaveCount(1);
     if (p.links.privacy) await expect(page.locator('[data-app-privacy]')).toHaveAttribute('href', p.links.privacy);
     await expect(page.locator('.help-links a[href^="mailto:"]')).toHaveCount(1);
+    if (appSoon(p)) await expect(page.locator('.support-head .p-meta')).toContainText('휴대폰 앱은 출시 준비 중');
   });
 }
 
