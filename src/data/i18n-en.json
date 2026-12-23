@@ -2533,7 +2533,7 @@
  "AI 하나만 쓰는 판": "Editions for a single AI",
  "개인정보 안내": "Privacy notice",
  "먼저 나온 브릿지예요. 코덱스와 그록봇은 아직 여기에서만 쓸 수 있어요.": "These came first. Codex and Grok Bot are still available only here.",
- "메신저와 AI를 골라 쓰는 새 브릿지예요. 무료이고 소스를 공개했어요. 클로드와 로컬 모델은 맥에서 실제 대화까지 해 봤어요. 커서와 그록은 아직 실제 대화로 시험하지 않았어요. 리눅스는 설치까지만 해 봤고, 윈도우에서는 WSL 안에서 써요.": "The new Bridge lets you choose the messenger and the AI. It is free and open source. We have had real conversations with Claude and local models on macOS. We have not yet tested Cursor or Grok in real conversations. On Linux we have tested only installation. On Windows, use it inside WSL.",
+ "메신저와 AI를 골라 쓰는 새 브릿지예요. 무료이고 소스를 공개했어요. 클로드, 그록, 커서, 로컬 모델 모두 텔레그램·슬랙·디스코드에서 실제로 대화해 봤어요. 커서는 리눅스에서, 나머지는 맥에서 해 봤어요. 윈도우에서는 WSL 안에서 써요.": "The new Bridge lets you choose the messenger and the AI. It is free and open source. We have had real conversations with Claude, Grok, Cursor, and local models on Telegram, Slack, and Discord. We tested Cursor on Linux and the others on macOS. On Windows, use it inside WSL.",
  "브릿지(합친 판)": "Bridge (unified)",
  "텔레그램·슬랙·디스코드에서 클로드·커서·그록·로컬 모델을 쓰는 하나로 합친 브릿지.": "One bridge for using Claude, Cursor, Grok or a local model from Telegram, Slack or Discord.",
  "폰의 텔레그램·슬랙·디스코드에서 내 컴퓨터의 AI와 이야기하는 무료 공개 도구예요. 쓰는 AI에 맞는 브릿지를 골라 받으세요.": "A free, open-source tool for talking to the AI on your computer from Telegram, Slack or Discord on your phone. Pick the bridge that fits your AI.",
