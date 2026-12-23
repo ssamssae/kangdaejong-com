@@ -69,6 +69,29 @@ test('앱에 없는 사진 읽기와 응급의료포털 단추를 말하지 않�
   assert.doesNotMatch(page, /응급의료포털/);
 });
 
+// T-261224-011: 첫이름 서버(cheotireum worker)가 실제로 하는 일. 첫이름 자체 방침(cheotireum web/privacy.html)과 같은 사실이다.
+const companies = () => /<h2>어느 회사가 정보를 처리하나요\?<\/h2>([\s\S]*?)<h2>/.exec(page)[1];
+
+test('이름 만들기를 이어받는 회사를 재위탁까지 적고 회사마다 연락처와 보관 기간이 있다', () => {
+  const rows = companies().match(/<li>[\s\S]*?<\/li>/g);
+  for (const name of ['Anthropic, PBC', 'OpenRouter, Inc.', 'Amazon Web Services, Inc.', 'Cloudflare, Inc.']) {
+    const row = rows.find((r) => r.includes(`<strong>${name}(미국)</strong>`));
+    assert.ok(row, name);
+    assert.match(row, /[a-z-]+@[a-z.]+/, name);
+    assert.match(row, /보관 기간: /, name);
+  }
+  assert.doesNotMatch(companies(), /각 회사의 정책에 따름/);
+});
+
+test('결제 확인에 실패하면 영수증 원문을 보관한다고 두 곳에 밝힌다', () => {
+  assert.match(page, /결제 확인에 실패하면 [^.]*영수증 원문/);
+  assert.match(page, /<li>첫이름 결제 확인에 실패한 기록\(영수증 원문 포함\): 결제 문제가 풀릴 때까지/);
+});
+
+test('AI 회사에 이름 후보와 한자도 간다고 밝힌다', () => {
+  assert.match(page, /오행 개수, 만들고 있는 이름 후보와 한자만 보냅니다/);
+});
+
 // T-261224-009: 첫이름 서버(cheotireum worker/src/naming/llm.ts)가 Gemini 를 부르지 않는다. 결제·알림·번역의 Google 은 그대로다.
 test('AI 회사 목록에 Google 이 없고 바뀐 날과 까닭을 적는다', () => {
   const companies = /<h2>어느 회사가 정보를 처리하나요\?<\/h2>([\s\S]*?)<h2>/.exec(page)[1];
