@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { appStoreHref, playHref, product } from '../src/lib/catalog.mjs';
 
 // T-261102-002: 살아있음 초대 링크 착지 페이지(/stillhere/join/#STILLHERE2:…).
 // 기본 기기(Pixel 7)는 Android 라서 intent 링크, iPhone 은 stillhere:// 링크를 확인한다.
 // 초대는 주소의 # 뒤에만 있어야 한다 — 어떤 요청(주소·본문·헤더)이나 콘솔에도 나오면 안 된다.
-// T-261220-025: 스토어 판매를 멈춤. 받기 단추는 없고 「새 설치는 받지 않아요」만 남긴다. 이미 받은 분의 연결 단추는 그대로.
+// T-261223-019: 살아있음은 테란 앱 안에 살아 있다. 「서비스 종료 · 새 설치는 받지 않아요」는 옛 단독 앱 이야기라 뺀다.
+//   받기 단추는 정본(catalog.json)의 테란 스토어 주소를 따른다: 없으면 눌리지 않는 「곧 나와요」, 넣으면 그 스토어 링크.
 // T-261222-055: Android 단추는 테란(com.daejongkang.appinminusbeta)을 연다. 테란이 없으면
 //   S.browser_fallback_url 로 이 쪽에 돌아와 「버튼이 안 되면」 안내가 남는다. iPhone 링크는 그대로.
 const MARKER = 'T261102JoinMarker';
@@ -13,15 +15,31 @@ const TERRAN_PACKAGE = 'com.daejongkang.appinminusbeta';
 const STILLHERE_PACKAGE = 'com.daejongkang.stillhere';
 const iPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const INVALID = '초대 링크가 올바르지 않아요. 받은 링크를 다시 눌러 주세요.';
-const NO_NEW_INSTALL = '새 설치는 받지 않아요';
-const STAY_GUIDE = '살아있음 앱 「서로 연결」 탭에서 「클립보드에서 붙여넣기」를 누른 뒤 「코드로 연결」을 눌러 주세요.';
+const STAY_GUIDE = '「서로 연결」 탭에서 「클립보드에서 붙여넣기」를 누른 뒤 「코드로 연결」을 눌러 주세요.';
+const ENDED = /서비스 종료|새 설치는 받지|이미 받은 분만/;
+const terran = product('terran').links;
+const stores = [
+  { id: 'ios', name: '아이폰(App Store)', href: terran.appStoreId && appStoreHref(terran.appStoreId) },
+  { id: 'android', name: '안드로이드(Google Play)', href: terran.playPackage && playHref(terran.playPackage) },
+];
 
-const openButton = page => page.getByRole('link', { name: '살아있음 앱에서 연결하기' });
-async function expectNoStoreInstall(page) {
+const openButton = page => page.getByRole('link', { name: '앱에서 연결하기', exact: true });
+async function expectTerranInstall(page) {
   await expect(page.getByRole('heading', { name: '앱이 없나요?' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'App Store' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Google Play' })).toHaveCount(0);
-  await expect(page.getByText(NO_NEW_INSTALL)).toBeVisible();
+  for (const store of stores) {
+    const button = page.locator(`[data-store="${store.id}"]`);
+    if (store.href) {
+      await expect(button).toHaveText(store.name);
+      await expect(button).toHaveAttribute('href', store.href);
+    } else {
+      await expect(button).toHaveText(`${store.name} · 곧 나와요`);
+      await expect(button).toBeDisabled();
+    }
+  }
+  await expect(page.getByText('아이폰·안드로이드 앱은 곧 나와요.')).toHaveCount(stores.some(store => store.href) ? 0 : 1);
+  await expect(page.locator('main')).toContainText('「테란」 앱 안에 들어 있어요');
+  await expect(page.locator('main')).not.toContainText(ENDED);
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', ENDED);
 }
 async function expectStayOnPageGuide(page) {
   await expect(page.getByRole('heading', { name: '버튼이 안 되면' })).toBeVisible();
@@ -52,12 +70,14 @@ test('valid invite on Android: intent button, install links, copy fallback, invi
   const response = await page.goto(`/stillhere/join/#${invite}`);
   expect(response.status()).toBe(200);
   await expect(page.locator('h1')).toHaveText('살아있음 연결 초대');
-  await expect(page.locator('main')).toContainText('서비스 종료');
+  // 앱이 보내는 초대 글(invite_link.dart inviteText)과 같은 소개 한 줄.
+  await expect(page.locator('main')).toContainText('살아있음은 하루 한 번 버튼을 눌러 서로 잘 지내는지 알리는 앱이에요.');
+  await expect(page.locator('main')).toContainText('예전 살아있음 앱을 쓰던 분은 그 앱으로도 연결돼요.');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kangdaejong.com/stillhere/join/');
   await expectTerranAndroidIntent(page);
   await expect(page.getByText(INVALID)).toBeHidden();
-  await expectNoStoreInstall(page);
+  await expectTerranInstall(page);
   await expectStayOnPageGuide(page);
   await page.getByRole('button', { name: '초대 링크 복사' }).click();
   await expect(page.getByRole('status')).toHaveText('복사했어요');
@@ -92,13 +112,22 @@ test('missing or invalid invite shows the error with install links only', async 
     await expect(page.getByText(INVALID), hash).toBeVisible();
     await expect(openButton(page), hash).toHaveCount(0);
     await expect(page.getByRole('button', { name: '초대 링크 복사' }), hash).toBeHidden();
-    await expectNoStoreInstall(page);
+    await expectTerranInstall(page);
   }
   // 같은 화면에서 # 뒤만 바뀌어도 다시 판단한다.
   await page.evaluate(value => { location.hash = value; }, invite);
   await expectTerranAndroidIntent(page);
   await expect(page.getByText(INVALID)).toBeHidden();
   await expectStayOnPageGuide(page);
+});
+
+test('support page linked from the invite: goes on in Terran, and stays true for people with the old app', async ({ page }) => {
+  await page.goto('/support-stillhere/');
+  const main = page.locator('main');
+  await expect(main).not.toContainText(ENDED);
+  await expect(main).toContainText('「테란」 앱 안에');
+  await expect(main).toContainText('예전 살아있음 앱은 2026년 12월에 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요.');
+  await expect(main).toContainText('‘앱에서 연결하기’를 누르세요');
 });
 
 test('assetlinks.json ships in the build for StillHere and Terran Android app links', async ({ request }) => {
