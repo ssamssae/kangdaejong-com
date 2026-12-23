@@ -17,7 +17,7 @@ const webApp = (p) => p.kind === 'app' && Boolean(p.links?.web);
 //   새 제품은 저절로 잡탕 모음에 들어간다. 크게 올리려면 MAIN 에 id 를 적는다. 한 제품은 한 묶음에만 나온다.
 export const MAIN = ['terran', 'ipta', 'tojeong', 'cheotireum'];
 export const isBridge = (p) => p.id.startsWith('bridge-');
-export const BRIDGE = { name: '브릿지', line: '폰의 텔레그램·슬랙에서 내 컴퓨터의 AI와 이야기해요.', href: '/bridge/', icon: '/product-3d/icon-bridge.webp', icon2x: '/product-3d/icon-bridge@2x.webp' };
+export const BRIDGE = { name: '브릿지', line: '폰의 텔레그램·슬랙·디스코드에서 내 컴퓨터의 AI와 이야기해요.', href: '/bridge/', icon: '/product-3d/icon-bridge.webp', icon2x: '/product-3d/icon-bridge@2x.webp' };
 export const GROUPS = [
   { key: 'main', title: '대표 제품', lead: '로고를 누르면 바로 열려요.', match: (p) => shown(p) && MAIN.includes(p.id) },
   { key: 'bridges', title: '브릿지', lead: BRIDGE.line, match: (p) => shown(p) && isBridge(p) },
