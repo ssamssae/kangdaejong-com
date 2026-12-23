@@ -21,11 +21,11 @@ const bridges = all.filter((p) => p !== unified);
       </div>
     </section>
     <section class="split" aria-labelledby="unified-title">
-      <div class="split-head"><h2 id="unified-title">하나로 합친 판</h2><p>메신저와 AI를 골라 쓰는 새 브릿지예요. 무료이고 소스를 공개했어요. 클로드, 그록, 커서, 로컬 모델 모두 텔레그램·슬랙·디스코드에서 실제로 대화해 봤어요. 커서는 리눅스에서, 나머지는 맥에서 해 봤어요. 윈도우에서는 WSL 안에서 써요.</p><p><a href="/bridge/privacy/">개인정보 안내</a></p></div>
+      <div class="split-head"><h2 id="unified-title">하나로 합친 판</h2><p>메신저와 AI를 골라 쓰는 새 브릿지예요. 무료이고 소스를 공개했어요. 클로드, 코덱스, 그록, 커서, 로컬 모델 모두 텔레그램·슬랙·디스코드에서 실제로 대화해 봤어요. 커서는 리눅스에서, 나머지는 맥에서 해 봤어요. 윈도우에서는 WSL 안에서 써요.</p><p><a href="/bridge/privacy/">개인정보 안내</a></p></div>
       <div class="p-list"><ProductRow p={unified} group="bridges" /></div>
     </section>
     <section class="split" aria-labelledby="pick-title">
-      <div class="split-head"><h2 id="pick-title">AI 하나만 쓰는 판</h2><p>먼저 나온 브릿지예요. 코덱스와 그록봇은 아직 여기에서만 쓸 수 있어요.</p></div>
+      <div class="split-head"><h2 id="pick-title">AI 하나만 쓰는 판</h2><p>먼저 나온 브릿지예요. 그록봇은 아직 여기에서만 쓸 수 있어요.</p></div>
       <div class="p-list">{bridges.map((p) => <ProductRow p={p} group="bridges" />)}</div>
     </section>
     <section class="split" aria-labelledby="demo-title">
