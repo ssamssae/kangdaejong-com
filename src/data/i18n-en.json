@@ -2529,5 +2529,14 @@
  "AI 도구의 대화 기록은 그 도구에서 지웁니다.": "Delete the AI tool's conversation history in that tool.",
  "메신저에 있는 글은 메신저에서 지웁니다.": "Delete messages in the messenger itself.",
  "시험 봇에 보낸 글을 지우고 싶으면 아래 메일로 알려 주세요.": "To have messages you sent to the test bot deleted, email us at the address below.",
- "보안 문제를 알게 되면 이 쪽에 알리고, 연락할 수 있는 분께는 바로 알립니다.": "If we learn of a security problem, we will post it on this page and promptly tell everyone we can reach."
+ "보안 문제를 알게 되면 이 쪽에 알리고, 연락할 수 있는 분께는 바로 알립니다.": "If we learn of a security problem, we will post it on this page and promptly tell everyone we can reach.",
+ "AI 하나만 쓰는 판": "Editions for a single AI",
+ "개인정보 안내": "Privacy notice",
+ "먼저 나온 브릿지예요. 코덱스와 그록봇은 아직 여기에서만 쓸 수 있어요.": "These came first. Codex and Grok Bot are still available only here.",
+ "메신저와 AI를 골라 쓰는 새 브릿지예요. 무료이고 소스를 공개했어요. 맥에서 대화까지 해 봤어요. 리눅스는 설치까지만 해 봤고, 윈도우는 아직 안 해 봤어요.": "The new Bridge lets you choose the messenger and the AI. It is free and open source. We have tested full conversations on macOS. On Linux we have tested only installation, and we have not tested Windows yet.",
+ "브릿지(합친 판)": "Bridge (unified)",
+ "텔레그램·슬랙·디스코드에서 클로드·커서·그록·로컬 모델을 쓰는 하나로 합친 브릿지.": "One bridge for using Claude, Cursor, Grok or a local model from Telegram, Slack or Discord.",
+ "폰의 텔레그램·슬랙·디스코드에서 내 컴퓨터의 AI와 이야기하는 무료 공개 도구예요. 쓰는 AI에 맞는 브릿지를 골라 받으세요.": "A free, open-source tool for talking to the AI on your computer from Telegram, Slack or Discord on your phone. Pick the bridge that fits your AI.",
+ "폰의 텔레그램·슬랙·디스코드에서 내 컴퓨터의 AI와 이야기해요.": "Talk to the AI on your computer from Telegram, Slack or Discord on your phone.",
+ "하나로 합친 판": "The unified edition"
 }

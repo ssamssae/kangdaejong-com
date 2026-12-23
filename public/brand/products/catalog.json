@@ -800,6 +800,40 @@
       "sourceSha256": "6b203a0db40b061d3d7798645284fb7c01e2af19869793ab139f0da51892433c"
     },
     {
+      "id": "bridge-unified",
+      "name": "브릿지(합친 판)",
+      "kind": "tool",
+      "status": "live",
+      "order": 90,
+      "primary": "repo",
+      "oneLine": "텔레그램·슬랙·디스코드에서 클로드·커서·그록·로컬 모델을 쓰는 하나로 합친 브릿지.",
+      "platforms": [
+        "mac",
+        "linux"
+      ],
+      "price": "브릿지 무료 · 연결 서비스 비용 별도",
+      "account": "메신저 · AI 도구 계정",
+      "links": {},
+      "facts": {
+        "price": "브릿지 무료 · 연결 서비스 비용 별도",
+        "platform": "macOS에서 대화까지 확인 · Linux는 설치까지 확인",
+        "account": "메신저 · AI 도구 계정",
+        "source": "https://github.com/ssamssae/unified-bridge#readme",
+        "checkedAt": "2026-12-23"
+      },
+      "repo": "https://github.com/ssamssae/unified-bridge",
+      "source": "https://github.com/ssamssae/kangdaejong-com/tree/main/public/product-3d",
+      "sourceNote": "브릿지 묶음 아이콘(T-261222-102)을 그대로 쓴다.",
+      "files": {
+        "icon": {
+          "source": "/product-3d/icon-bridge@2x.webp",
+          "sha256": "bedb987b7674c199c3f807f249884c16766ca13012e7140e4091fec54663f7fd"
+        }
+      },
+      "icon": "https://kangdaejong.com/brand/products/bridge-unified.webp",
+      "sourceSha256": "42e5f8951c10bf5e0ebb0875ae38d7cba2df416c48f4d911a8807aed8f245b4f"
+    },
+    {
       "id": "bridge-claude",
       "name": "Claude Telegram Bridge",
       "kind": "tool",
