@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { validateCatalog, counts } from '../../scripts/verify-catalog.mjs';
-import { GROUPS, groups, nowDropped, nowGroups, nowItems, shelf, shelfHref } from '../../src/lib/catalog.mjs';
+import { GROUPS, groups, nowDropped, nowGroups, nowItems } from '../../src/lib/catalog.mjs';
 
 const SCRIPT = fileURLToPath(new URL('../../scripts/verify-catalog.mjs', import.meta.url));
 const fixture = (name) => fileURLToPath(new URL(`./fixtures/catalog/${name}.json`, import.meta.url));
@@ -93,13 +93,4 @@ test('paired desktop programs say every system they were released for', () => {
   assert.deepEqual(on('live-subtitle'), ['windows']);
   assert.deepEqual(on('bridge-local'), ['mac', 'linux', 'windows']);
   for (const id of ['bridge-cursor', 'bridge-grokbot']) assert.deepEqual(on(id), ['mac'], id);
-});
-
-test('the open-pharmacy product opens its section inside Terran, not the closing Toss mini app', () => {
-  // T-261222-039: 토스 미니앱 「문 연 약국」은 2027-01-22 에 닫힌다. 약국은 테란 안의 칸이다.
-  const yakguk = shelf(real.products).find((p) => p.id === 'yakguk');
-  assert.equal(shelfHref(yakguk), 'https://terran.kangdaejong.com/yakguk/?src=kdj-shelf');
-  assert.match(yakguk.oneLine, /테란 안/);
-  assert.deepEqual(yakguk.platforms, ['web']);
-  assert.equal(JSON.stringify(real).includes('mun-yeon-yakguk'), false);
 });

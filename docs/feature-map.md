@@ -455,7 +455,7 @@
 - 근거: 대종님 2026-12-23 「문연약국은 내리고 테란 안에 문연약국으로 열거다」. 토스 미니앱 「문 연 약국」은 2027-01-22 에 닫힌다.
 - 진입점: 홈 「잡탕 모음」, `/products/#misc`, `/now/`. 정본 = `catalog.json` 의 `yakguk`(kind `web`).
 - 기대 결과: 이름을 누르면 테란 웹의 약국 칸 `https://terran.kangdaejong.com/yakguk/` 이 열린다(홈·제품 쪽은 `?src=kdj-shelf` 가 붙는다). `/products/` 의 한 줄 설명 끝에 「테란 안에 있어요.」가 보인다. 토스 미니앱 수는 1(테란)이다.
-- 검증: `node --test tests/site-release/catalog.test.mjs`, `npm run build`, `npm run verify:i18n-coverage`.
+- 검증: `node --test tests/site-release/catalog.test.mjs tests/site-release/yakguk-terran.test.mjs`, `npm run build`, `npm run verify:i18n-coverage`.
 
 ## 앱인마이너스베타 개인정보처리방침 쪽 — T-261220-111
 
