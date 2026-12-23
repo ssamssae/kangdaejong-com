@@ -81,7 +81,7 @@ test('the header toggle switches the whole page to English and back without relo
  await expect(page.locator('[data-main="bridge"] h3')).toHaveText('Bridge');
  await expect(page.locator('.tb [data-store="apple"] small')).toHaveText('Coming soon');
  await expect(page.locator('.tb a.tb-web')).toHaveAttribute('aria-label',/^[^가-힣]+$/);
- await expect(page.locator('.tb [data-store="toss"] a')).toHaveAttribute('aria-label','Open Terran in Toss');
+ await expect(page.locator('.tb [data-store="toss"] a')).toHaveAttribute('aria-label','Open Deumppuk in Toss');
  await expect(page.locator('#projects')).not.toContainText(/[가-힣]/);
  await expect(page.locator('[data-road="organization"] a')).toContainText('Company');
  await expect(page.locator('#shelf-title')).toHaveText('Odds and ends');

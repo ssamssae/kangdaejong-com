@@ -634,7 +634,7 @@
       "id": "terran",
       "url": "https://terran.kangdaejong.com/",
       "mode": "exception",
-      "reason": "Standalone static hub of in-browser calculators and document tools (테란 웹, T-261222-075) with its own product identity and a strict same-origin CSP; corporate shared theme and shared scripts are not loaded.",
+      "reason": "Standalone static hub of in-browser calculators and document tools (듬뿍 웹, T-261222-075) with its own product identity and a strict same-origin CSP; corporate shared theme and shared scripts are not loaded.",
       "aliases": [
         "https://terran-kangdaejong.pages.dev/"
       ],

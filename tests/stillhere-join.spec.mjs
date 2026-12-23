@@ -37,7 +37,7 @@ async function expectTerranInstall(page) {
     }
   }
   await expect(page.getByText('아이폰·안드로이드 앱은 곧 나와요.')).toHaveCount(stores.some(store => store.href) ? 0 : 1);
-  await expect(page.locator('main')).toContainText('「테란」 앱 안에 들어 있어요');
+  await expect(page.locator('main')).toContainText('「듬뿍」 앱 안에 들어 있어요');
   await expect(page.locator('main')).not.toContainText(ENDED);
   await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', ENDED);
 }
@@ -125,7 +125,7 @@ test('support page linked from the invite: goes on in Terran, and stays true for
   await page.goto('/support-stillhere/');
   const main = page.locator('main');
   await expect(main).not.toContainText(ENDED);
-  await expect(main).toContainText('「테란」 앱 안에');
+  await expect(main).toContainText('「듬뿍」 앱 안에');
   await expect(main).toContainText('예전 살아있음 앱은 2026년 12월에 스토어 판매를 멈췄어요. 이미 받은 분은 계속 쓸 수 있어요.');
   await expect(main).toContainText('‘앱에서 연결하기’를 누르세요');
 });
