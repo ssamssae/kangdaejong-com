@@ -18,7 +18,7 @@ test('the real catalog passes and keeps the schema number the workshop accepts',
   assert.equal(real.schema, 1);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Catalog checks passed: 81 products \(live 32 · review 2 · retired 47/);
+  assert.match(result.stdout, /Catalog checks passed: 81 products \(live 34 · review 0 · retired 47/);
 });
 
 test('a valid fixture passes', () => {
@@ -82,7 +82,7 @@ test('featured ranks and retired dates are checked', () => {
 
 test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.deepEqual(c, { live: 25, toss: 2, store: 0, retired: 47 }); // T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로).
+  assert.deepEqual(c, { live: 27, toss: 2, store: 0, retired: 47 }); // T-261223-016: 전자책 2권이 서점에서 팔려 25 → 27. T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로).
 });
 
 test('paired desktop programs say every system they were released for', () => {

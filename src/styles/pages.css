@@ -50,19 +50,19 @@
 .simple-home .tb-label{color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
 .simple-home .tb-web{display:inline-block;margin-top:var(--tone-space-2);border-radius:var(--tone-radius-card)}
 .simple-home .tb-web .p-mark{width:60px;height:60px;flex-basis:60px;border-radius:var(--tone-radius-card)} /* tone:fixed: 폰에서 웹 하나와 앱 셋이 한 줄에 놓이는 60px */
-.simple-home .tb-stores{display:flex;gap:var(--tone-space-2);margin:var(--tone-space-2) 0 0;padding:0;list-style:none}
-.simple-home .tb-store{display:flex;flex-direction:column;align-items:center;gap:var(--tone-space-1);color:var(--fg);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);text-align:center}
-.simple-home .tb-tile{display:block;width:60px;height:60px;border-radius:var(--tone-radius-card);background:var(--bg) var(--tile) center/36px 36px no-repeat} /* tone:fixed: 앱 가게 아이콘 60px */
-.simple-home .tb-store small{color:var(--fg-dim);font-weight:var(--tone-weight)}
-.simple-home .tb-store--soon .tb-tile{opacity:.55}
+:is(.simple-home,.book-page) .tb-stores{display:flex;gap:var(--tone-space-2);margin:var(--tone-space-2) 0 0;padding:0;list-style:none}
+:is(.simple-home,.book-page) .tb-store{display:flex;flex-direction:column;align-items:center;gap:var(--tone-space-1);color:var(--fg);text-decoration:none;font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);text-align:center}
+:is(.simple-home,.book-page) .tb-tile{display:block;width:60px;height:60px;border-radius:var(--tone-radius-card);background:var(--bg) var(--tile) center/36px 36px no-repeat} /* tone:fixed: 앱 가게 아이콘 60px */
+:is(.simple-home,.book-page) .tb-store small{color:var(--fg-dim);font-weight:var(--tone-weight)}
+:is(.simple-home,.book-page) .tb-store--soon .tb-tile{opacity:.55}
 .simple-home .mp-cards{display:grid;gap:var(--tone-space-2)}
 .simple-home .mp-card{min-width:0}
 .simple-home .mp-card .p-line{margin-top:var(--tone-space-3)!important}
-@media(hover:hover){.simple-home a.tb-web:hover .p-mark,.simple-home a.tb-store:hover .tb-tile{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}
+@media(hover:hover){.simple-home a.tb-web:hover .p-mark,:is(.simple-home,.book-page) a.tb-store:hover .tb-tile{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}
 @media(min-width:650px){
   .simple-home .tb-web .p-mark{width:96px;height:96px;flex-basis:96px} /* tone:fixed: 테란 웹 아이콘 96px */
-  .simple-home .tb-tile{width:72px;height:72px;background-size:44px 44px} /* tone:fixed: 앱 가게 아이콘 72px */
-  .simple-home .tb-stores{gap:var(--tone-space-3)}
+  :is(.simple-home,.book-page) .tb-tile{width:72px;height:72px;background-size:44px 44px} /* tone:fixed: 앱 가게 아이콘 72px */
+  :is(.simple-home,.book-page) .tb-stores{gap:var(--tone-space-3)}
   .simple-home .mp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:900px){
