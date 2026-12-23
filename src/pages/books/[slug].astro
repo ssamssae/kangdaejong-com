@@ -1,7 +1,9 @@
 ---
-// T-261109-026: 출간 준비 중인 전자책 소개 페이지 — 소개·목차·지은이·「들어가며」 미리 읽기. 판매 링크·결제는 없다.
+// T-261109-026·T-261223-016: 서점에서 파는 전자책 소개 페이지 — 서점 단추·소개·목차·지은이·「들어가며」 미리 읽기. 결제는 서점에서 한다.
+// 서점 단추는 테란 앱 가게 단추(pages.css .tb-stores)와 같은 부품이다 — 로고가 단추이고, 마우스를 대면 외곽선이 생긴다.
+import "../../styles/pages.css";
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { newBooks } from "../../data/new-books.mjs";
+import { bookStores, newBooks } from "../../data/new-books.mjs";
 
 export function getStaticPaths() {
   return newBooks.map((book) => ({ params: { slug: book.slug }, props: { book } }));
@@ -12,6 +14,7 @@ const others = newBooks.filter((item) => item.slug !== book.slug);
 const won = (value) => `${value.toLocaleString("ko-KR")}원`;
 const coverSizes = "(max-width: 640px) 50vw, 240px"; // tone:fixed — 표지 그림 해상도를 고르는 sizes 힌트다(레이아웃 크기 값이 아니다).
 const canonical = `https://kangdaejong.com/books/${book.slug}/`;
+const stores = Object.entries(book.stores).map(([key, href]) => ({ key, href, ...bookStores[key] }));
 const isPart = (line) => /^(\d+부|부록 —)/.test(line);
 const jsonLd = {
   "@context": "https://schema.org",
@@ -26,10 +29,20 @@ const jsonLd = {
   image: `https://kangdaejong.com${book.cover.large}`,
   url: canonical,
   description: book.shortDescription,
+  isbn: book.isbn,
+  datePublished: book.publishedAt,
+  offers: stores.map((store) => ({
+    "@type": "Offer",
+    url: store.href,
+    price: book.price,
+    priceCurrency: "KRW",
+    availability: "https://schema.org/InStock",
+    seller: { "@type": "Organization", name: store.label },
+  })),
 };
 ---
 
-<SiteLayout title={book.title} description={`${book.shortDescription} 출간 준비 중인 전자책의 소개·목차·앞부분을 먼저 읽어 보세요.`} canonical={canonical} jsonLd={jsonLd}>
+<SiteLayout title={book.title} description={`${book.shortDescription} 예스24·알라딘·리디에서 파는 전자책이에요. 소개·목차·앞부분을 먼저 읽어 보세요.`} canonical={canonical} jsonLd={jsonLd}>
   <main id="main-content" class="book-page">
     <p class="book-back"><a href="/#new-books">← 새로 쓴 책</a></p>
     <header class="book-hero">
@@ -41,13 +54,19 @@ const jsonLd = {
         <dl class="book-facts">
           <div><dt>지은이</dt><dd>강대종</dd></div>
           <div><dt>분류</dt><dd>{book.category} · 전자책</dd></div>
-          <div><dt>분량</dt><dd>원고 PDF 기준 {book.pages}쪽</dd></div>
-          <div><dt>판매가</dt><dd>{won(book.price)} (출간 뒤)</dd></div>
+          <div><dt>분량</dt><dd>{book.pages}쪽</dd></div>
+          <div><dt>정가</dt><dd>{won(book.price)}</dd></div>
         </dl>
       </div>
     </header>
 
-    <p class="book-notice">교보문고 바로출판 제휴사 e퍼플에서 전자책으로 만들고 있어요. 출간되면 교보문고·리디북스·알라딘·예스24 같은 전자책 서점에서 살 수 있어요. 지금은 이 페이지에서 소개와 앞부분을 먼저 읽을 수 있어요.</p>
+    <section class="book-buy" aria-labelledby="book-buy-title">
+      <h2 id="book-buy-title">서점에서 사기</h2>
+      <p>로고를 누르면 그 서점의 책 쪽이 열려요. 쿠폰과 할인은 서점마다 다를 수 있어요.</p>
+      <ul class="tb-stores">
+        {stores.map((store) => <li data-store={store.key}><a class="tb-store" href={store.href} aria-label={`${store.label}에서 『${book.title}』 사기`}><span class="tb-tile" style={`--tile:url(${store.icon})`}></span><span aria-hidden="true">{store.label}</span></a></li>)}
+      </ul>
+    </section>
 
     <h2>책 소개</h2>
     <p>{book.intro}</p>
@@ -61,7 +80,7 @@ const jsonLd = {
     <div class="book-preview">
       {book.preview.map((paragraph) => <p>{paragraph}</p>)}
     </div>
-    <p class="book-preview-end">미리 읽기는 여기까지예요. 나머지는 출간 뒤 전자책으로 읽을 수 있어요.</p>
+    <p class="book-preview-end">미리 읽기는 여기까지예요. 나머지는 서점에서 산 전자책으로 읽을 수 있어요.</p>
 
     <h2>지은이</h2>
     <p>{book.author}</p>
@@ -150,12 +169,14 @@ const jsonLd = {
     font-size: var(--tone-label-size);
     line-height: var(--tone-label-line);
   }
-  .book-notice {
-    margin: var(--tone-space-4) 0 0;
+  .book-buy {
+    margin: var(--tone-space-4) 0;
     padding: var(--tone-card-padding);
     border-radius: var(--tone-radius-card);
     background: var(--bg-elev);
-    line-height: var(--tone-body-line);
+  }
+  .book-buy p {
+    margin: 0;
     word-break: keep-all;
   }
   h2 {
@@ -163,6 +184,12 @@ const jsonLd = {
     padding-top: var(--tone-space-3);
     border-top: 1px solid var(--border);
     word-break: keep-all;
+  }
+  .book-buy h2 {
+    margin: 0 0 var(--tone-space-1);
+    padding: 0;
+    border: 0;
+    font: var(--tone-weight-bold) var(--tone-subtitle-size) / var(--tone-subtitle-line) var(--tone-font);
   }
   p {
     margin: 0 0 var(--tone-space-3);

@@ -1633,17 +1633,17 @@
     {
       "id": "yakguk",
       "name": "문 연 약국",
-      "kind": "toss",
+      "kind": "web",
       "status": "live",
-      "statusNote": "토스 공개 상세 쪽 og:title 2026-12-18 curl 200",
+      "statusNote": "테란 안의 칸 · 테란 웹 약국 쪽 2026-12-23 curl 200 · 토스 미니앱은 2027-01-22 종료",
       "order": 51,
-      "primary": "toss",
-      "oneLine": "사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요.",
+      "primary": "web",
+      "oneLine": "사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요. 테란 안에 있어요.",
       "platforms": [
-        "toss"
+        "web"
       ],
       "links": {
-        "toss": "https://tossminiapp.com/d/mun-yeon-yakguk"
+        "web": "https://terran.kangdaejong.com/yakguk/"
       },
       "icon": "https://kangdaejong.com/brand/products/yakguk.webp",
       "icon2x": "https://kangdaejong.com/brand/products/yakguk@2x.webp",
@@ -2143,8 +2143,8 @@
       "id": "ai-app-shift-worker",
       "name": "퇴근 뒤, AI와 앱을 만드는 교대 근무자",
       "kind": "book",
-      "status": "review",
-      "statusNote": "출간 준비 중 — 긴 글은 src/data/new-books.mjs",
+      "status": "live",
+      "statusNote": "예스24·알라딘·리디에서 판매 중 — 긴 글과 서점 주소는 src/data/new-books.mjs",
       "order": 40,
       "primary": "page",
       "oneLine": "개발자가 아닌 교대 근무자가 AI와 앱을 만든 넉 달을 뉴스레터 31편으로 묶었어요.",
@@ -2174,8 +2174,8 @@
       "id": "five-computers-one-assistant",
       "name": "컴퓨터 다섯 대를 비서 한 명처럼",
       "kind": "book",
-      "status": "review",
-      "statusNote": "출간 준비 중 — 긴 글은 src/data/new-books.mjs",
+      "status": "live",
+      "statusNote": "예스24·알라딘·리디에서 판매 중 — 긴 글과 서점 주소는 src/data/new-books.mjs",
       "order": 50,
       "primary": "page",
       "oneLine": "컴퓨터 다섯 대에 AI 일꾼을 하나씩 앉혀 굴린 여름을 뉴스레터 42편으로 묶었어요.",
