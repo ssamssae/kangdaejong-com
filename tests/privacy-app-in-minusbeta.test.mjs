@@ -68,3 +68,13 @@ test('앱에 없는 사진 읽기와 응급의료포털 단추를 말하지 않�
   assert.doesNotMatch(page, /사진은 직접 고른 것만/);
   assert.doesNotMatch(page, /응급의료포털/);
 });
+
+// T-261224-009: 첫이름 서버(cheotireum worker/src/naming/llm.ts)가 Gemini 를 부르지 않는다. 결제·알림·번역의 Google 은 그대로다.
+test('AI 회사 목록에 Google 이 없고 바뀐 날과 까닭을 적는다', () => {
+  const companies = /<h2>어느 회사가 정보를 처리하나요\?<\/h2>([\s\S]*?)<h2>/.exec(page)[1];
+  assert.match(companies, /Anthropic, PBC\(미국\)/);
+  assert.match(companies, /OpenRouter, Inc\.\(미국\)/);
+  assert.doesNotMatch(companies, /Google/);
+  assert.equal(page.split('시행일: 2026-12-24').length - 1, 2);
+  assert.match(page, /예비 AI 회사에서 Google LLC를 뺐습니다\(앞 판 2026-12-23\)/);
+});
