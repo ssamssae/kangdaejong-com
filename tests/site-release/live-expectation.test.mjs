@@ -12,8 +12,11 @@ test('live check rebuilds a leftover stale release.json from the current checkou
   const before=existsSync(RELEASE)?readFileSync(RELEASE):null, out=mkdtempSync(path.join(tmpdir(),'live-expectation-'));
   try{
     writeFileSync(RELEASE,JSON.stringify(STALE));
-    spawnSync(process.execPath,['--import','./tests/site-release/offline-fetch.mjs','scripts/site-release/live.mjs','--no-screens','--output',out],{encoding:'utf8'});
-    const report=JSON.parse(readFileSync(path.join(out,'report.json'),'utf8'));
+    const run=spawnSync(process.execPath,['--import','./tests/site-release/offline-fetch.mjs','scripts/site-release/live.mjs','--no-screens','--output',out],{encoding:'utf8'});
+    // T-261224-040: 네트워크 없이 돌리면 멀쩡해도 종료값이 1 이라 종료값으로 판정하지 않는다. report.json 이 없을 때만 멈춘 까닭을 실패 글에 싣는다.
+    const file=path.join(out,'report.json');
+    assert.ok(existsSync(file),`live.mjs 가 report.json 을 남기지 않았다 — 종료값 ${run.status} · 신호 ${run.signal}${run.error?` · ${run.error.message}`:''}\nstderr 끝부분:\n${(run.stderr||'').trim().slice(-4000)}`);
+    const report=JSON.parse(readFileSync(file,'utf8'));
     assert.equal(report.sourceCommit,execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim());
     assert.notEqual(report.revision,STALE.revision);
   }finally{
