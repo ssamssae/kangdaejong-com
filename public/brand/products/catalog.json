@@ -806,7 +806,7 @@
       "status": "live",
       "order": 90,
       "primary": "repo",
-      "oneLine": "텔레그램·슬랙·디스코드에서 클로드·코덱스·그록 빌드·로컬 모델을 쓰는 하나로 합친 브릿지.",
+      "oneLine": "텔레그램·슬랙·디스코드에서 클로드·코덱스·그록 빌드·제미나이·로컬 모델을 쓰는 하나로 합친 브릿지.",
       "platforms": [
         "mac",
         "linux"
@@ -816,7 +816,7 @@
       "links": {},
       "facts": {
         "price": "브릿지 무료 · 연결 서비스 비용 별도",
-        "platform": "macOS에서 열두 조합의 대화까지 확인 · Linux(WSL)는 옛 커서 CLI로 대화까지 확인",
+        "platform": "macOS에서 열다섯 조합의 대화까지 확인 · Linux(WSL)는 옛 커서 CLI로 대화까지 확인",
         "account": "메신저 · AI 도구 계정",
         "source": "https://github.com/ssamssae/unified-bridge#readme",
         "checkedAt": "2026-12-24"
