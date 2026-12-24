@@ -721,6 +721,15 @@
       ]
     },
     {
+      "id": "bridge-feedback",
+      "url": "https://feedback.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Receiving endpoint for the bridge feedback form (T-261224-031) on a Cloudflare Worker: JSON only at /api/reports, with no human-facing page. The form itself is https://kangdaejong.com/bridge/feedback/, so the corporate shared theme and page checks do not apply.",
+      "deployments": [
+        "cloudflare-worker:bridge-feedback"
+      ]
+    },
+    {
       "id": "agent-desk",
       "url": "https://agent.kangdaejong.com/",
       "mode": "exception",
