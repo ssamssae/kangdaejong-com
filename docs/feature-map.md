@@ -490,6 +490,7 @@
 - 진입점: `/bridge/feedback/`. `/bridge/` 의 「안 될 때 알려 주기」·「안 되는 것 알리기」, 봇이 주는 링크(`?v=&ai=&m=&os=`).
 - 조작: 글을 적고 「보내기」를 누른다. 메일은 안 써도 된다. 링크의 값은 정한 값만 보이고 누르면 빠진다.
 - 기대 결과: `https://feedback.kangdaejong.com/api/reports` 로 한 번 보낸다. 201 이면 「보냈어요」, 400·403·429·그 밖·무응답(15초)이면 까닭을 말하고 쓴 글을 그대로 둔다.
+- 처음 보이는 말: `/bridge/`·`/bridge/feedback/`·`/bridge/privacy/` 는 저장된 말(`mb-lang`)이 없고 브라우저의 말이 한국어가 아니면 영어로 연다(`SiteLayout` 의 `browserLang`). 저장하지 않는다. 검색 로봇과 다른 쪽은 한국어다. 검증 `tests/bridge-language.spec.mjs`.
 - 보안 머리글: 회사 홈에는 `connect-src` 가 없어서(`public/_headers`) 따로 열 것이 없다.
 - 검증: `npx playwright test tests/bridge-feedback.spec.mjs`(가짜 서버), `npm run build`, `npm run verify:i18n-coverage`.
 - 저장: 싱가포르(D1 `served_by_colo: SIN`), 90일 뒤 매일 지우기, 되돌리기 기록 30일(Workers Paid. 2026-12-24 실측: 27일 전은 되고 34일 전은 거절).

@@ -18,6 +18,9 @@ const {
   // T-261213-065: 대종님 12/13 「홈페이지랑 헤더가 일치시켜줘」 — 자기 사전이 없는 모든 쪽도 회사 홈 사전(i18n-en.json)으로 KO·EN 단추를 띄운다.
   //   langToggle 쪽(단백질·앱 안내)은 자기 방식으로 시작하므로 여기서는 시작하지 않는다. 꺼야 하는 쪽만 siteLang={false}.
   siteLang = true,
+  // T-261224-031: 브릿지 쪽(/bridge/·글 칸·개인정보)은 깃허브와 봇에서 온 영어 손님이 많다. 저장된 말이 없고 브라우저의 말이 한국어가 아니면 영어로 연다.
+  //   고른 적이 없으므로 저장하지 않는다. 다른 쪽의 기본은 그대로 한국어다.
+  browserLang = false,
   fonts = "mono", // Google Fonts 요청 범위: "mono"(JetBrains Mono) | "mono-serif"(+Noto Serif KR) | "none". (T-261011-068)
   jsonLd = null, // schema.org 객체. 있으면 JSON-LD 로 넣는다. (T-261011-068)
   naverSiteVerification = null, // 네이버 서치어드바이저 소유 확인 값. 홈페이지만 넘긴다 — 네이버는 사이트 첫 화면 <head> 만 본다. (T-261101-007)
@@ -92,6 +95,25 @@ const showBtcSupport = !minimal && !Astro.site;
       </>
     )}
     <link rel="stylesheet" href="/studio-page.css" />
+    {browserLang && siteLangOn && (
+      <>
+        <style is:inline>html[data-lang-wait] body{visibility:hidden}</style>
+        <script is:inline>
+          // 영어로 열 쪽은 사전이 올 때까지 가려 둔다. 한국어가 번쩍 보이지 않게 한다. 4초 안에 안 오면 한국어라도 보여 준다.
+          // 검색 로봇은 브라우저 말이 영어(en-US)라서 뺀다. 그대로 두면 한국어 검색에 영어 제목이 걸린다.
+          (() => {
+            let saved = null;
+            try { saved = localStorage.getItem('mb-lang'); } catch { /* 저장이 막혀 있으면 브라우저의 말을 본다 */ }
+            const korean = /^ko\b/i.test(navigator.language || 'ko') || /bot|crawl|spider|yeti|slurp/i.test(navigator.userAgent);
+            if (saved ? saved !== 'en' : korean) return;
+            const root = document.documentElement;
+            root.dataset.firstLang = 'en';
+            root.dataset.langWait = '';
+            setTimeout(() => { delete root.dataset.langWait; }, 4000);
+          })();
+        </script>
+      </>
+    )}
     <title>{documentTitle}</title>
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
     <script is:inline src={componentsSrc} defer></script>
