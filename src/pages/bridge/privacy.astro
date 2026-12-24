@@ -11,24 +11,25 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 <ul>
 <li><strong>글:</strong> 브릿지는 글 내용을 저장하지 않습니다. 같은 글을 두 번 처리하지 않으려고 받은 글의 번호를 마지막 2,000개까지 둡니다. 작동 기록에는 글의 글자 수와 짧은 확인값만 남습니다.</li>
 <li><strong>받은 사진과 파일:</strong> 텔레그램, 슬랙, 디스코드로 받은 사진과 파일과 음성은 AI 도구가 읽을 수 있게 브릿지 폴더에 저장합니다. 저절로 지워지지 않습니다. 설치한 브릿지를 지울 때 함께 지워집니다.</li>
-<li><strong>AI가 만든 파일:</strong> 보낼지 물을 때 파일의 복사본을 브릿지 폴더에 둡니다. 보내거나 그만두면 복사본을 지웁니다. 답하지 않은 복사본은 브릿지를 끌 때 지웁니다. 허락한 파일을 다시 묻지 않으려고, 파일의 자리와 내용으로 만든 확인값을 마지막 2,000개까지 둡니다. 확인값으로 파일 내용을 되살릴 수는 없습니다.</li>
-<li><strong>등록한 사람:</strong> 봇과 이야기할 한 사람의 메신저 번호와 대화방 번호를 설정 파일에 둡니다.</li>
+<li><strong>AI가 만든 파일:</strong> 보낼지 물을 때 파일의 복사본을 브릿지 폴더에 둡니다. 보내거나 그만두면 복사본을 지웁니다. 답하지 않은 복사본은 브릿지를 끌 때 지웁니다. 허락한 파일을 다시 묻지 않으려고, 등록한 사람의 번호로 만든 확인값과, 파일의 자리와 내용으로 만든 확인값을 마지막 2,000개까지 둡니다. 확인값으로 파일 내용을 되살릴 수는 없습니다. 등록한 사람이 바뀌면 확인값을 지우고 다시 묻습니다.</li>
+<li><strong>등록한 사람과 폴더:</strong> 봇과 이야기할 한 사람의 메신저 번호와 대화방 번호, 설치할 때 AI가 켜져 있던 폴더의 자리를 설정 파일에 둡니다.</li>
 <li><strong>토큰:</strong> 봇 토큰은 그 컴퓨터의 사용자만 읽을 수 있는 파일에 둡니다. 파일을 따로 암호화하지는 않습니다.</li>
 <li><strong>대화 기록:</strong> AI 도구가 자기 대화 기록에 글과 답을 남길 수 있습니다. 브릿지가 관리하는 기록이 아닙니다.</li>
 </ul>
 <h2>다른 회사로 가는 것</h2>
 <ul>
 <li><strong>메신저 회사:</strong> 글과 답, 사진과 파일과 음성은 텔레그램, 슬랙, 디스코드 가운데 고른 메신저의 서버를 지나고 대화방에 남습니다. AI가 명령을 실행하거나 파일을 고쳐도 되는지 물으면, 그 명령이나 고칠 내용도 메신저로 갑니다. 각 회사의 개인정보 방침이 적용됩니다.</li>
+<li><strong>글 속의 웹 주소:</strong> 메신저는 미리보기를 만들려고 글 속의 주소를 스스로 열기도 합니다. 브릿지는 자기가 보내는 글의 주소를 메신저가 스스로 열지 않게 보냅니다. 쓰는 사람이 누르면 열립니다. 슬랙에서 이미 보낸 글을 고칠 때 새로 들어간 주소는 확인하지 못했습니다.</li>
 <li><strong>AI가 만든 파일:</strong> 쓰는 사람이 「보내기」를 눌러야 메신저의 서버로 갑니다. 허락한 파일을 같은 내용으로 다시 달라고 하면 묻지 않고 보냅니다.</li>
-<li><strong>AI 회사:</strong> 고른 AI의 회사로 글과 사진과 파일과 음성이 갑니다. 클로드는 Anthropic, PBC(미국), 코덱스는 OpenAI OpCo, LLC(미국), 그록 빌드는 SpaceX Super Intelligence LLC(미국)입니다. 커서는 2026년 11월 30일에 그록 빌드로 이름이 바뀌었습니다. 옛 커서 프로그램을 쓰면 Anysphere, Inc.(미국)로 갑니다. 유럽에서는 맡는 회사가 다를 수 있습니다. 얼마나 보관하는지, AI 학습에 쓰는지는 그 회사의 방침과 쓰는 사람의 계정 설정에 따릅니다.</li>
-<li><strong>로컬 모델:</strong> 이 컴퓨터에서 도는 모델을 고르면 글과 사진과 파일과 음성이 AI 회사로 가지 않습니다. 음성은 이 컴퓨터의 받아쓰기 도구가 글로 바꿉니다. 다만 Ollama의 클라우드 모델을 고르면 이 컴퓨터가 아니라 Ollama Inc.의 클라우드에서 돕니다. 그때는 글과 사진, 파일에서 읽은 글, 음성을 받아쓴 글이 그곳으로 가고, 미국에서 처리될 수 있습니다.</li>
+<li><strong>AI 회사:</strong> 고른 AI의 회사로 글과 사진과 파일이 갑니다. 음성은 AI가 이 컴퓨터의 받아쓰기 도구로 바꾼 글이 가거나, 음성 파일이 그대로 갈 수 있습니다. 클로드는 Anthropic, PBC(미국), 코덱스는 OpenAI OpCo, LLC(미국), 그록 빌드는 SpaceX Super Intelligence LLC(미국)입니다. 커서는 2026년 11월 30일에 그록 빌드로 이름이 바뀌었습니다. 옛 커서 프로그램을 쓰면 Anysphere, Inc.(미국)로 갑니다. 유럽에서는 맡는 회사가 다를 수 있습니다. 얼마나 보관하는지, AI 학습에 쓰는지는 그 회사의 방침과 쓰는 사람의 계정 설정에 따릅니다.</li>
+<li><strong>로컬 모델:</strong> 이 컴퓨터에서 도는 모델을 고르면 글과 사진과 파일과 음성이 AI 회사로 가지 않습니다. 음성은 이 컴퓨터의 받아쓰기 도구가 글로 바꿉니다. 다만 Ollama의 클라우드 모델을 고르면 이 컴퓨터가 아니라 Ollama Inc.의 클라우드에서 돕니다. 그때는 글과 사진, 파일에서 읽은 글, 음성을 받아쓴 글이 그곳으로 가고, 미국에서 처리될 수 있습니다. 설치할 때 그렇다고 알리고, 쓰는 사람이 y라고 답해야 씁니다. 고른 모델이 나중에 클라우드 모델로 바뀌면 아무것도 보내지 않고 알립니다. LM Studio의 LM Link를 켜 두면, 이어 둔 다른 기기에서 모델이 돌고 같은 내용이 그 기기로 갈 수 있습니다. LM Studio를 고르면 설치할 때 이 점을 알리지만, 어느 기기에서 도는지는 브릿지가 알 수 없습니다.</li>
 <li><strong>AI 회사의 방침:</strong> <a href="https://www.anthropic.com/legal/privacy">Anthropic</a> · <a href="https://openai.com/policies/row-privacy-policy/">OpenAI</a> · <a href="https://spacexsi.com/legal/privacy-policy">SpaceX Super Intelligence</a> · <a href="https://cursor.com/privacy">Anysphere</a> · <a href="https://ollama.com/privacy">Ollama</a></li>
 </ul>
 <h2>시험 봇 bridge-test</h2>
 <p>운영자가 브릿지를 시험하려고 만든 봇입니다. 운영자가 등록한 한 사람의 1:1 글만 처리합니다. 등록하지 않은 사람의 글은 AI에 넘기지 않고 버립니다. 시험할 때 쓴 글과 파일은 운영자의 컴퓨터와 그 컴퓨터의 AI 도구 기록에 남을 수 있습니다. 시험에는 클로드, 코덱스, 그록 빌드, 옛 커서 프로그램, 로컬 모델을 씁니다. 로컬 모델이 아니면 글과 파일이 위에 적은 그 AI의 회사로 갑니다. 운영자는 받은 글과 파일을 광고에 쓰거나, 팔거나, AI를 학습시키는 데 쓰지 않습니다.</p>
 <h2>지우는 방법</h2>
 <ul>
-<li>직접 설치한 브릿지는 <code>unified-bridge remove</code>로 지웁니다. 등록한 사람의 번호, 글 번호, 토큰, 받은 사진과 파일과 음성, 보내기 폴더, 보낸 파일의 확인값이 함께 지워집니다. AI가 자기 작업 폴더에 만든 파일은 남습니다.</li>
+<li>직접 설치한 브릿지는 <code>unified-bridge remove</code>로 지웁니다. 등록한 사람의 번호와 폴더의 자리, 글 번호, 토큰, 받은 사진과 파일과 음성, 보내기 폴더, 보낸 파일의 확인값이 함께 지워집니다. AI가 자기 작업 폴더에 만든 파일은 남습니다.</li>
 <li>AI 도구의 대화 기록은 그 도구에서 지웁니다.</li>
 <li>메신저에 있는 글은 메신저에서 지웁니다.</li>
 <li>시험 봇에 보낸 글을 지우고 싶으면 아래 메일로 알려 주세요.</li>
@@ -41,7 +42,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 </ul>
 <h2>바뀐 점</h2>
 <ul>
-<li>2026-12-24: 세 메신저 모두 받은 사진과 파일을 저장한다는 점, AI가 만든 파일을 보내는 일과 그 확인값, AI 회사의 이름과 나라, 로컬 모델의 음성과 클라우드 모델, 등록한 사람의 번호를 적었습니다. 앞 판은 2026-12-23부터 시행했습니다.</li>
+<li>2026-12-24: 세 메신저 모두 받은 사진과 파일을 저장한다는 점, AI가 만든 파일을 보내는 일과 그 확인값, 글 속의 웹 주소, AI 회사의 이름과 나라, 로컬 모델의 음성, 클라우드 모델과 다른 기기에서 도는 모델, 등록한 사람의 번호와 폴더의 자리를 적었습니다. 앞 판은 2026-12-23부터 시행했습니다.</li>
 </ul>
 </main></SiteLayout>
 <style>/* T-261024-050: 첫이름 .article-page 와 같은 값(680px 폭·제목 위 가는 줄·회색 본문) — 숫자는 공용 톤 값만. */body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-prose-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}h1{margin:0 0 var(--tone-space-3)}h2{margin:var(--tone-space-6) 0 var(--tone-space-2);padding-top:var(--tone-space-3);border-top:1px solid var(--border)}p,ul{margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);overflow-wrap:anywhere}ul{padding-left:var(--tone-space-4)}li{margin:0 0 var(--tone-space-2)}a{font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}.table-wrap{max-width:100%;margin:0 0 var(--tone-space-3);overflow-x:auto}table{color:var(--fg-dim)}</style>

@@ -166,11 +166,12 @@ test('bridge: every bridge has one row with a logo button', async ({ page }) => 
   const rows = page.locator('.p-row');
   expect(await rows.evaluateAll((nodes) => nodes.map((node) => node.dataset.productId))).toEqual(ids(bridges));
   for (const row of await rows.all()) await expect(row.locator('a.p-launch .p-mark')).toHaveCount(1);
-  // T-261223-064: AI 넷 × 메신저 셋 = 열두 줄. 진짜로 해 보지 않은 것은 적지 않는다(코덱스·그록 빌드의 음성, 로컬 모델의 파일 받기).
+  // T-261223-064: AI 넷 × 메신저 셋 = 열두 줄. 진짜로 해 보지 않은 것은 적지 않는다(코덱스의 음성, 로컬 모델의 파일 받기).
   const pairs = page.locator('.pair-table tbody');
   await expect(pairs).toHaveCount(4);
   await expect(pairs.locator('tr')).toHaveCount(12);
-  for (const ai of [1, 2]) await expect(pairs.nth(ai)).not.toContainText('음성');
+  await expect(pairs.nth(1)).not.toContainText('음성');
+  for (const ai of [0, 2, 3]) await expect(pairs.nth(ai).locator('tr').filter({ hasText: '음성' })).toHaveCount(3);
   await expect(pairs.nth(3)).not.toContainText('파일 받기');
   await noEmptyLinks(page);
   for (const width of [390, 1440]) { await page.setViewportSize({ width, height: 900 }); await noSideScroll(page); }
