@@ -10,6 +10,7 @@ export default defineConfig({
   use: {
     ...devices["Pixel 7"],
     baseURL: "http://127.0.0.1:4321",
+    locale: "ko-KR", // T-261224-031: 브릿지 쪽은 브라우저의 말을 본다. 정하지 않으면 en-US 라서 시험이 영어 화면을 본다.
     // T-261026-008: 실제 Chrome(channel "chrome")은 충돌 보고 도우미가 브라우저보다 오래 남아
     //   표준 오류를 물고 있어 작업자가 5분 뒤 강제 종료됐다. 기본 headless shell 은 도우미를 안 띄운다.
   },

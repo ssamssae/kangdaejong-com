@@ -14,6 +14,7 @@ export function bootSiteLang(extend = (dict) => dict) {
   try { saved = localStorage.getItem('mb-lang'); } catch { /* 저장 불가 환경은 한국어 */ }
   // 이 모듈이 늦게 와도 그 전에 누른 단추는 머리말의 lang 에 남는다 — 그것도 본다(앱 안내 쪽 시험 「delayed translation module」).
   const selected = document.querySelector('mb-header[lang-toggle]')?.getAttribute('lang');
-  if (saved === 'en' || selected === 'en') boot();
+  // T-261224-031: data-first-lang = 저장된 말이 없을 때 이 쪽이 처음 보일 말(SiteLayout 의 browserLang).
+  if (saved === 'en' || selected === 'en' || document.documentElement.dataset.firstLang === 'en') boot();
   else document.addEventListener('mb-lang-change', boot, { once: true });
 }

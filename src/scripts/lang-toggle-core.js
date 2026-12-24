@@ -179,8 +179,9 @@ export function startLangToggle(dict) {
     document.addEventListener('mb-lang-change', (event) => setLang(event.detail && event.detail.lang));
     for (const root of roots()) observer.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     if (selected === 'ko' || selected === 'en') setLang(selected);
-    else if (saved === 'en') setLang('en', { persist: false });
+    else if (saved === 'en' || (!saved && document.documentElement.dataset.firstLang === 'en')) setLang('en', { persist: false });
     else for (const host of document.querySelectorAll('mb-header')) host.setAttribute('lang', 'ko');
+    delete document.documentElement.dataset.langWait; // 영어로 바꾼 뒤에 보여 준다(SiteLayout 의 browserLang)
   }
 
   init();
