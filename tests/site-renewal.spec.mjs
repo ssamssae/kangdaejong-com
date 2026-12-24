@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { brand, rgb } from './brand-colors.mjs';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PRODUCT_PAGES } from '../workshop-router/product-guides.mjs';
 import { groupItems } from '../src/lib/catalog.mjs';
@@ -10,6 +10,14 @@ test.beforeEach(async ({ page }) => {
     path: fileURLToPath(new URL('../public/mb-components.js', import.meta.url)),
     contentType: 'application/javascript',
   }));
+  // T-261224-043: 제품 그림은 운영 주소(kangdaejong.com/brand/products/)를 가리킨다. 새 제품의 그림은 공개 전이라 거기에 없다.
+  //   그래서 이 가지로 빌드한 파일(dist/ — 시험이 보는 화면과 같은 빌드)을 준다. 1x·@2x 모두 같은 길로 읽는다.
+  //   빌드에 없는 그림은 404 로 답해 아래 그림 시험이 떨어지게 한다. route.fulfill 의 path 가 없는 파일이면
+  //   ENOENT 를 던지고 요청이 끝나지 않아, 그림이 「받는 중」으로 남고 깨진 그림 검사가 못 잡는다.
+  await page.route('https://kangdaejong.com/brand/products/*.webp', route => {
+    const file = fileURLToPath(new URL('../dist' + new URL(route.request().url()).pathname, import.meta.url));
+    return existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404, contentType: 'text/plain', body: 'product icon is not in the build' });
+  });
 });
 
 const routes = ["/", "/products/", "/bridge/", "/now/", "/organization/", "/system/", "/cheotireum/"];
