@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light"><head><meta charset="utf-8"><title>마이너스베타스튜디오 건물 — 사람 한 명과 AI 직원 열 명이 일하는 회사</title>
+<html lang="ko" data-theme="light"><head><meta charset="utf-8"><title>마이너스베타스튜디오 건물 — 사람 한 명과 AI 직원 아홉 명이 일하는 회사</title>
 <meta name="description" content="벽돌 건물을 반으로 자른 그림이에요. 방을 누르면 누가 무슨 일을 하는지 나와요. 만든 것과 접은 것도 그대로 적었어요.">
 <link rel="canonical" href="https://kangdaejong.com/building/">
 <meta name="theme-color" content="#6fc3cd">
@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="마이너스베타스튜디오">
-<meta property="og:title" content="마이너스베타스튜디오 건물 — 사람 한 명과 AI 직원 열 명이 일하는 회사">
+<meta property="og:title" content="마이너스베타스튜디오 건물 — 사람 한 명과 AI 직원 아홉 명이 일하는 회사">
 <meta property="og:description" content="벽돌 건물을 반으로 자른 그림이에요. 방을 누르면 누가 무슨 일을 하는지 나와요. 만든 것과 접은 것도 그대로 적었어요.">
 <meta property="og:url" content="https://kangdaejong.com/building/">
 <meta property="og:image" content="https://kangdaejong.com/building/og.png">
@@ -76,7 +76,7 @@ footer{padding-block:30px;font-size:15px;color:var(--dim)}footer .in{display:fle
 <header id="top">
 <svg id="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 150C160 60 300 70 430 140S720 30 900 90s220 40 300 10v200H0Z"/><path fill="var(--near)" d="M0 220c200-70 380-30 560-10s420-70 640-10v100H0Z"/></svg>
 <div class="in"><nav aria-label="주요 메뉴"><a class="logo" href="#top"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" fill="#f7f6f2"/><g transform="translate(38 38) scale(.703) translate(11 7)" fill="none" stroke="#a94830" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M36 121h46"/><path d="M111 204V78c0-25 17-40 39-40 24 0 39 15 39 34 0 22-17 35-38 35h-18m0 0h18c29 0 47 17 47 41 0 25-17 42-43 42-17 0-31-7-44-19"/></g></svg>마이너스베타스튜디오</a><a href="#made">만든 것</a><a href="#shut">접은 것</a><a href="#goal">목표</a></nav>
-<div class="hero"><div class="txt"><h1><span class="k">사람 한 명과</span> <span class="k">AI 직원 열 명이</span> <span class="k">일하는 회사</span></h1><p class="lead">강대종이 AI 직원들과 작은 앱과 도구를 만들어 직접 써 보는 1인 스튜디오예요. 건물 안의 방을 눌러 누가 무슨 일을 하는지 보세요.</p><div id="who" aria-live="polite"></div></div>
+<div class="hero"><div class="txt"><h1><span class="k">사람 한 명과</span> <span class="k">AI 직원 아홉 명이</span> <span class="k">일하는 회사</span></h1><p class="lead">강대종이 AI 직원들과 작은 앱과 도구를 만들어 직접 써 보는 1인 스튜디오예요. 건물 안의 방을 눌러 누가 무슨 일을 하는지 보세요.</p><div id="who" aria-live="polite"></div></div>
 <div class="bld"><div class="roof"><div class="sign">마이너스베타스튜디오</div></div><div class="wall" id="wall"></div></div></div></div><div class="street"></div></header>
 <main>
 <section class="band" id="made"><div class="in"><h2>만든 것</h2><div class="tools"><input id="q" type="search" placeholder="제품 찾기 (예: 자막, 텔레그램)" aria-label="제품 찾기"><span id="chips" style="display:contents"></span></div><div id="list"></div><p id="none" hidden>찾는 제품이 없어요. 다른 말로 찾아보세요.</p></div></section>
@@ -109,9 +109,9 @@ const shelf=x=>`<path d="M${x} 24h52M${x} 50h52" stroke="#7b4a2c" stroke-width="
 const ROOM=[
 ['대표실','half','#f3d9a4',320,win(28)+desk('man',160,'#2f7f86')+shelf(240)+plant(40),'강대종','대표','무엇을 만들지 정해요. 새 돈이 드는 일, 밖에 내보내는 일, 되돌리기 어려운 일은 먼저 승인해요.'],
 ['사장실','half','#f0b7a0',320,frame(30,14,64,38,'<path d="m38 44 14-14 10 8 22-18" stroke="#a94830" stroke-width="4" fill="none"/>')+desk('volcano',165,'#3b3230')+win(246)+plant(292),'볼칸 클로드','사장 · 전무','미리 받은 권한 안에서 할 일을 정하고 일꾼을 배치해요.'],
-['전략기획실','half','#bfe0c8',320,desk('mochi',92,'#e58fa0')+frame(138,12,44,36,'<circle cx="160" cy="30" r="11" fill="none" stroke="#a94830" stroke-width="4"/><circle cx="160" cy="30" r="3" fill="#a94830"/>')+desk('book',228,'#3c6ea8'),'찰떡이와 페이블','실장 · 검증 담당','찰떡이(Muse)는 매주 월요일에 집중할 일 하나와 그만둘 일 하나를 골라요. 페이블(Claude Fable)은 그 답을 실제 숫자로 확인해요.'],
+['전략기획실','half','#bfe0c8',320,desk('mochi',92,'#e58fa0')+frame(138,12,44,36,'<circle cx="160" cy="30" r="11" fill="none" stroke="#a94830" stroke-width="4"/><circle cx="160" cy="30" r="3" fill="#a94830"/>')+desk('sun',228,'#d9652b'),'찰떡이와 아폴론','실장 · 검증 이사','찰떡이(Muse)는 매주 월요일에 집중할 일 하나와 그만둘 일 하나를 골라요. 아폴론은 그 답을 실제 숫자로 확인해요. 아폴론의 모델은 페이블(Claude Fable)로 고정이에요.'],
 ['품질검수실','half','#cfc6ea',320,shelf(24)+desk('owl',160,'#5b4a8a')+frame(232,12,60,40,'<path d="m244 32 10 10 22-22" stroke="#2c8a57" stroke-width="6" fill="none"/>')+plant(296),'아테나 클로드','실장 · 상무','모든 변경을 검수하고 합쳐요. 통과하지 못하면 고쳐 오라고 돌려보내요.'],
-['개발팀','wide dev','#a9d8dc',480,desk('cloud',84,'#3b6fb5')+win(138)+desk('sun',240,'#d9652b')+shelf(290)+desk('arrow',396,'#5a6468'),'제우스 · 아폴론 · 커서','차장 · 과장 · 사원','앱과 웹의 코드를 짜고 고쳐요. 만든 것은 품질검수실로 올려 보내요.'],
+['개발팀','wide dev','#a9d8dc',480,desk('cloud',84,'#3b6fb5')+win(138)+plant(240)+shelf(290)+desk('arrow',396,'#5a6468'),'제우스 · 커서','차장 · 사원','앱과 웹의 코드를 짜고 고쳐요. 만든 것은 품질검수실로 올려 보내요.'],
 ['인턴실','','#e3dfa0',160,desk('bot',76,'#7aa79b')+plant(138),'로컬 모델','인턴','아이디어와 요약만 해요. 밖에 내기 전에는 클로드가 검수해요.'],
 ['콘텐츠팀','half','#f6c9d3',320,frame(26,12,50,40,'<path d="M34 24h34M34 32h34M34 40h20" stroke="#a94830" stroke-width="4"/>')+desk('pencil',150,'#41474d')+shelf(232)+plant(294),'그록','대리','블로그와 스레드 원고를 맡아 왔어요. 지금은 쉬고 있고, 일은 커서가 이어받았어요.'],
 ['비서실','','#c9e2a6',160,desk('berry',80,'#f1e6d8'),'베리','비서 · 대리','전화와 카톡으로 바깥 연락을 맡아요.'],
