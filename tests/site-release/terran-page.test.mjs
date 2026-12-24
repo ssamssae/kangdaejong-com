@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// T-261221-033: 테란 안내 쪽(/terran/). 출시 전 스토어 주소는 null 이고, 검색에는 안 나온다(noindex).
+// T-261221-033: 테란 안내 쪽(/terran/). 검색에는 안 나온다(noindex).
+// T-261221-023: 안드로이드는 2026-12-24 에 나왔다. 아이폰이 나오면 정본에 appStoreId 를 넣고 아래 시험을 고친다.
 // T-261222-102: 토스는 열렸다 — 주소는 정본(catalog.json)에서 온다.
 const source = readFileSync(new URL('../../src/pages/terran.astro', import.meta.url), 'utf8');
 const terran = JSON.parse(readFileSync(new URL('../../public/brand/products/catalog.json', import.meta.url), 'utf8')).products.find((p) => p.id === 'terran');
@@ -11,12 +12,10 @@ test('terran page file exists', () => {
   assert.ok(source.includes('data-terran'), 'src/pages/terran.astro must be the /terran/ page');
 });
 
-test('store constants stay null until a real launch URL is filled in, and toss reads the catalog', () => {
-  assert.match(source, /const IOS_URL = null;/);
-  assert.match(source, /const ANDROID_URL = null;/);
+test('store links come from the catalog: Android is out, iPhone is still in review', () => {
+  assert.match(source, /const \[IOS_URL, ANDROID_URL, TOSS_URL\] = appStores\(product\("terran"\)\)/);
   assert.equal(terran.links.appStoreId, undefined);
-  assert.equal(terran.links.playPackage, undefined);
-  assert.match(source, /const TOSS_URL = product\("terran"\)\.links\.toss \?\? null;/);
+  assert.equal(terran.links.playPackage, 'com.daejongkang.appinminusbeta');
   assert.match(terran.links.toss, /^https:\/\/tossminiapp\.com\/d\/[a-z-]+$/);
 });
 

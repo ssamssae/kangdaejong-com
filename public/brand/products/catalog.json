@@ -7,7 +7,7 @@
       "name": "듬뿍",
       "kind": "app",
       "status": "live",
-      "statusNote": "웹은 지금 사용 · 앱은 출시 준비 중(아이폰·안드로이드)",
+      "statusNote": "웹·안드로이드 앱은 지금 사용 · 아이폰 앱은 심사 중",
       "order": 0,
       "primary": "web",
       "oneLine": "계산기와 서류 도구를 한곳에 모았어요.",
@@ -24,6 +24,7 @@
       ],
       "links": {
         "toss": "https://tossminiapp.com/d/terran",
+        "playPackage": "com.daejongkang.appinminusbeta",
         "web": "https://terran.kangdaejong.com/",
         "page": "/terran/",
         "privacy": "/privacy-app-in-minusbeta/"

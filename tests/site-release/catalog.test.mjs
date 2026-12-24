@@ -82,7 +82,7 @@ test('featured ranks and retired dates are checked', () => {
 
 test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.deepEqual(c, { live: 28, toss: 1, store: 0, retired: 47 }); // T-261222-039: 문 연 약국이 테란 웹 칸으로 옮겨 토스 2 → 1(테란만). T-261223-016: 전자책 2권이 서점에서 팔려 25 → 27. T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로).
+  assert.deepEqual(c, { live: 28, toss: 1, store: 1, retired: 47 }); // T-261221-023: 듬뿍 안드로이드가 나와 스토어 0 → 1. T-261222-039: 문 연 약국이 테란 웹 칸으로 옮겨 토스 2 → 1(테란만). T-261223-016: 전자책 2권이 서점에서 팔려 25 → 27. T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로).
 });
 
 test('paired desktop programs say every system they were released for', () => {
