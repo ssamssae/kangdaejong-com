@@ -492,4 +492,5 @@
 - 기대 결과: `https://feedback.kangdaejong.com/api/reports` 로 한 번 보낸다. 201 이면 「보냈어요」, 400·403·429·그 밖·무응답(15초)이면 까닭을 말하고 쓴 글을 그대로 둔다.
 - 보안 머리글: 회사 홈에는 `connect-src` 가 없어서(`public/_headers`) 따로 열 것이 없다.
 - 검증: `npx playwright test tests/bridge-feedback.spec.mjs`(가짜 서버), `npm run build`, `npm run verify:i18n-coverage`.
-- 공개 배포: 서버(`ssamssae/bridge-feedback`)를 먼저 올린다. 저장 위치를 재서 `/bridge/privacy/#feedback` 의 지역을 나라로 바꾼 뒤 `npm run deploy:site`.
+- 저장: 싱가포르(D1 `served_by_colo: SIN`), 90일 뒤 매일 지우기, 되돌리기 기록 30일(Workers Paid. 2026-12-24 실측: 27일 전은 되고 34일 전은 거절).
+- 공개 배포: 서버(`ssamssae/bridge-feedback`)를 먼저 올린 뒤 `npm run deploy:site`.

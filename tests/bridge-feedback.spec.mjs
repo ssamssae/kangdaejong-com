@@ -161,6 +161,7 @@ test('브릿지 쪽과 개인정보 안내가 이 칸으로 이어진다', async
   await page.goto('/bridge/privacy/#feedback');
   await expect(page.locator('#feedback')).toHaveText('브릿지 피드백 칸');
   await expect(page.locator('main')).toContainText('90일이 지나면 저절로 지웁니다');
+  for (const fact of ['저장 위치는 싱가포르', '클로드(Anthropic, PBC, 미국)에게 보여 주고', '텔레그램에 온 알림은 저절로 지워지지 않습니다']) await expect(page.locator('main')).toContainText(fact);
   await page.locator('main a[href="/bridge/feedback/"]').click();
   await expect(page.getByRole('heading', { name: '안 되는 것을 알려 주세요' })).toBeVisible();
 });
