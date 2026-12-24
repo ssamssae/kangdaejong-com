@@ -8,22 +8,25 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { appSoon, groupItems, statusLabel } from '../src/lib/catalog.mjs';
+import { platformLabel, appSoon, groupItems, statusLabel } from '../src/lib/catalog.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const catalog = JSON.parse(readFileSync(new URL('../public/brand/products/catalog.json', import.meta.url), 'utf8'));
 const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 
-test('terran is a live web service with a coming-soon phone app and the real app icon', () => {
+test('terran is live on the web and Android, with the iPhone app still to come, and the real app icon', () => {
   const terran = catalog.products.find((p) => p.id === 'terran');
   assert.ok(terran, 'catalog products must include terran');
   assert.equal(catalog.products.filter((p) => p.id === 'terran').length, 1);
   assert.equal(terran.name, '듬뿍');
   assert.equal(terran.kind, 'app');
-  // T-261222-098: 웹판이 열려 운영 중이다. 스토어 앱만 출시 준비 중이다.
+  // T-261222-098: 웹판이 열려 운영 중이다. T-261221-023: 안드로이드는 2026-12-24 에 나왔고 아이폰은 심사 중이다.
   assert.equal(terran.status, 'live');
   assert.equal(statusLabel(terran), '운영 중');
-  assert.equal(appSoon(terran), true);
+  assert.equal(appSoon(terran), false);
+  assert.equal(platformLabel(terran), '웹 · Android');
+  assert.equal(platformLabel({ ...terran, links: { ...terran.links, appStoreId: '1234567890' } }), '웹 · iPhone · Android');
+  assert.equal(terran.links.playPackage, 'com.daejongkang.appinminusbeta');
   assert.equal(terran.links.web, 'https://terran.kangdaejong.com/');
   assert.equal(terran.oneLine, '계산기와 서류 도구를 한곳에 모았어요.');
   assert.deepEqual(terran.platforms, ['web', 'ios', 'android']);
@@ -33,7 +36,6 @@ test('terran is a live web service with a coming-soon phone app and the real app
   assert.equal(terran.links.privacy, '/privacy-app-in-minusbeta/');
   assert.equal(terran.links.page, '/terran/');
   assert.equal(terran.links.appStoreId, undefined);
-  assert.equal(terran.links.playPackage, undefined);
   assert.equal(terran.links.toss, 'https://tossminiapp.com/d/terran');
   const orders = catalog.products.filter((p) => p.id !== 'terran').map((p) => p.order);
   assert.ok(orders.every((order) => terran.order < order), 'terran order must be smaller than every other product');

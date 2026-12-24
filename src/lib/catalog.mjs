@@ -98,7 +98,9 @@ export function statusLabel(p) {
 }
 
 const PLATFORM = { ios: 'iPhone', android: 'Android', toss: '토스', web: '웹', mac: 'Mac', windows: 'Windows', linux: 'Linux', chrome: '크롬 확장', line: '라인', youtube: '유튜브', blog: '블로그', pdf: 'PDF', ebook: '전자책' };
-export const platformLabel = (p) => (p.platforms || []).map((x) => PLATFORM[x]).join(' · ');
+// 스토어 한쪽만 나온 앱(듬뿍)은 나온 쪽 기기만 적는다. 다른 쪽은 정본에 주소가 생기면 저절로 붙는다.
+const isOut = (p, x) => !(webApp(p) && isStore(p)) || !((x === 'ios' && !p.links.appStoreId) || (x === 'android' && !p.links.playPackage));
+export const platformLabel = (p) => (p.platforms || []).filter((x) => isOut(p, x)).map((x) => PLATFORM[x]).join(' · ');
 
 // 제품 하나의 단추. 첫 단추가 로고에 걸린다. web 주소에는 src 꼬리표를 붙여 유입을 센다.
 const withSrcOnce = (href) => (href.startsWith('https://') && !new URL(href).searchParams.has('src') ? withSrc(href, 'kdj-guides') : href);
