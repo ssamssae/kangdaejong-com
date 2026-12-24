@@ -29,8 +29,8 @@ const retiredTemplateRoutes = [
   "/ebook-automation-workshop/vol1/templates/t10-privacy-quality-check/",
 ];
 
-// T-261222-102: 큰 제품·책은 /products/, 브릿지 7개는 /bridge/ 에 있다(개수는 정본 catalog.json 에서 센다 — redesign.spec.mjs).
-test("products and bridge pages present web services, books and all seven bridges", async ({ page }) => {
+// T-261222-102: 큰 제품·책은 /products/, 브릿지 8개는 /bridge/ 에 있다(개수는 정본 catalog.json 에서 센다 — redesign.spec.mjs).
+test("products and bridge pages present web services, books and all eight bridges", async ({ page }) => {
   await page.goto("/products/");
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator('#main [data-product-id="terran"]')).toBeVisible();
@@ -40,7 +40,7 @@ test("products and bridge pages present web services, books and all seven bridge
   await expect(page.locator('a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
   await page.locator('#main [data-main="bridge"] a').click();
   await expect(page).toHaveURL(/\/bridge\/$/);
-  await expect(page.locator('.p-row[data-product-id^="bridge-"]')).toHaveCount(7);
+  await expect(page.locator('.p-row[data-product-id^="bridge-"]')).toHaveCount(8);
   for (const name of ['codex', 'claude', 'cursor', 'grok']) {
     const row = page.locator(`.p-row[data-product-id="bridge-${name}"]`);
     await expect(row.locator(`a[href="/product/${name}-telegram-bridge/"]`)).toBeVisible();
@@ -154,7 +154,7 @@ test("static links, anchors, and images resolve on current home and service rout
 for (const [route, selectors] of [
   ["/", ["body", ".intro-description", ".feat-launch", ".feat-go", ".mp-card .p-line", ".mp-card .p-meta", ".tb .p-line", ".tb-label", ".tb-store--soon span:not(.tb-tile)", ".tb-store--soon small", "a.tb-store", ".section-title > span", ".shelf-name"]],
   ["/products/", [".lead", ".feat-go", ".misc-list a", ".misc-list small", ".split-head p", ".quiet-line", ".quiet-line a"]],
-  ["/bridge/", [".lead", ".p-go", ".p-row .p-line", ".p-row .p-meta", ".p-row .p-actions a", ".split-head p"]],
+  ["/bridge/", [".lead", ".p-go", ".p-row .p-line", ".p-row .p-meta", ".p-row .p-actions a", ".split-head p", ".pair-table th", ".pair-table td", ".soft-card .p-line", ".limits li"]],
   ["/now/", [".app-help", "#dropped .logo-item small", ".why", ".group-count"]],
 ]) test(`text colors meet WCAG AA contrast on ${route}`, async ({ page }) => {
   await page.goto(route);

@@ -162,12 +162,28 @@ test('bridge: every bridge has one row with a logo button', async ({ page }) => 
   expect((await page.goto('/bridge/'))?.status()).toBe(200);
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://kangdaejong.com/bridge/');
   const bridges = groupItems('bridges');
-  expect(bridges).toHaveLength(7);
+  expect(bridges).toHaveLength(8);
   const rows = page.locator('.p-row');
   expect(await rows.evaluateAll((nodes) => nodes.map((node) => node.dataset.productId))).toEqual(ids(bridges));
   for (const row of await rows.all()) await expect(row.locator('a.p-launch .p-mark')).toHaveCount(1);
+  // T-261223-064: AI 넷 × 메신저 셋 = 열두 줄. 진짜로 해 보지 않은 것은 적지 않는다(코덱스의 음성, 로컬 모델의 파일 받기).
+  const pairs = page.locator('.pair-table tbody');
+  await expect(pairs).toHaveCount(4);
+  await expect(pairs.locator('tr')).toHaveCount(12);
+  await expect(pairs.nth(1)).not.toContainText('음성');
+  for (const ai of [0, 2, 3]) await expect(pairs.nth(ai).locator('tr').filter({ hasText: '음성' })).toHaveCount(3);
+  await expect(pairs.nth(3)).not.toContainText('파일 받기');
   await noEmptyLinks(page);
   for (const width of [390, 1440]) { await page.setViewportSize({ width, height: 900 }); await noSideScroll(page); }
+  // 영어로 바꿔도 표가 칸 밖으로 나가지 않는다(영어 낱말이 더 길다).
+  for (const lang of ['ko', 'en']) {
+    await page.locator(`mb-header .lang-button[data-lang="${lang}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    for (const width of [360, 390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.locator('.pair-table').evaluate((table) => table.getBoundingClientRect().right - table.parentElement.getBoundingClientRect().right), `${lang} ${width}`).toBeLessThanOrEqual(0.5);
+    }
+  }
 });
 
 test('every running product is on /products/ or /bridge/', async ({ page }) => {
