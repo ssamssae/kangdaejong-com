@@ -6,7 +6,6 @@ import "../styles/home-simple.css";
 import "../styles/company.css";
 import "../styles/pages.css";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import BtcSupport from "../components/BtcSupport.astro";
 import ProductMark from "../components/ProductMark.astro";
 import revenue from "../data/revenue.json";
 import { nowHref, product } from "../lib/catalog.mjs";
@@ -107,7 +106,6 @@ const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" 
       <ol class="num-list lessons">{nowLessons.map((line) => <li>{line}</li>)}</ol>
     </section>
   </main>
-  <BtcSupport />
   <mb-footer tone="studio"></mb-footer>
 </SiteLayout>
 <style>

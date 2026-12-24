@@ -8,7 +8,6 @@ import '../styles/home-simple.css';
 import '../styles/company.css';
 import '../styles/pages.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import BtcSupport from '../components/BtcSupport.astro';
 import InviteBand from '../components/InviteBand.astro';
 import MainProducts from '../components/MainProducts.astro';
 import MiscShelf from '../components/MiscShelf.astro';
@@ -88,7 +87,6 @@ const jsonLd = {
     {/* T-261120-020: 옛 주소 #company·#choso 는 여기로, #contact 는 꼬리말로 닿는다. */}
     <span id="company" class="anchor-alias"></span><span id="choso" class="anchor-alias"></span>
   </main>
-  <BtcSupport />
   <mb-footer tone="studio" id="contact"></mb-footer>
   <script>
     // T-261213-065: KO·EN 전환은 SiteLayout 이 모든 쪽에 같이 붙인다(lang-toggle.js).
