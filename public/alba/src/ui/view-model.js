@@ -11,6 +11,7 @@ import { comma, won, minusWon, durText, clock, parseClock } from '../engine/form
 import { listHolidays, STATUTORY_KINDS } from '../engine/holidays.js';
 import { exportWorkers, xlsxFileName } from '../xlsx/payroll-workbook.js';
 import { OVER5_NOTICE } from './texts.js';
+import { taxFace } from '../engine/tax.js';
 
 export const monthTitle = (y, m) => `${y}년 ${m}월`;
 
@@ -167,14 +168,15 @@ export function settleView(res) {
   const w = res.worker;
   const holder = w.accountHolder || w.name;
   const b = res.boundary;
+  const face = taxFace(res.payOn);
   const view = {
     notice: res.size === 'over5' ? OVER5_NOTICE : null,
     grossTitle: `${res.m}월 지급 합계 (세전)`,
     gross: won(t.gross),
-    netLabel: res.taxOn ? '세금 3.3% 공제 후 실수령' : '실수령액 (세금 공제 안 함)',
+    netLabel: res.taxOn ? face.netLabel : '실수령액 (세금 공제 안 함)',
     net: won(t.net),
     taxRows: res.taxOn ? [
-      ['소득세 3% (10원 미만 절사)', minusWon(t.incomeTax)],
+      [face.incomeLabel, minusWon(t.incomeTax)],
       ['지방소득세 (소득세의 10%)', minusWon(t.localTax)],
     ] : [],
     line: `유급 ${durText(t.baseHours * 60)} · 추가 ${durText(t.H * 60)} · 주휴 ${res.counts.paidWeeks}주 발생`,
@@ -193,7 +195,7 @@ export function settleView(res) {
     boundaryPaid: null,
     carry: null,
     account: { label: '입금 계좌', text: `${w.bank || ''} ${w.accountNumber || ''} · ${holder}`.trim() },
-    footer: '시급제 · 세금은 사업소득 3.3% 원천징수 기준',
+    footer: face.footer,
   };
   if (b && !b.noWorkday) {
     view.boundary = {
@@ -358,7 +360,22 @@ export function requiredBreak(spanMin, breakMin) {
   return 0;
 }
 
-export function contractView(draft) {
+/** 한국 시각의 해. 표에 없는 해는 숫자를 비운다. */
+const MIN_WAGE_WON = { 2026: 10320, 2027: 10700 };
+
+export function koreaYear(now = new Date()) {
+  const t = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  return new Date(t + 9 * 60 * 60 * 1000).getUTCFullYear();
+}
+
+export function minWageNotice(now = new Date()) {
+  const year = koreaYear(now);
+  const wage = MIN_WAGE_WON[year];
+  if (!wage) return '';
+  return `${year}년 최저시급 ${comma(wage)}원`;
+}
+
+export function contractView(draft, now = new Date()) {
   const start = parseClock(draft.start);
   const end = parseClock(draft.end);
   const bs = parseClock(draft.breakStart);
@@ -390,7 +407,7 @@ export function contractView(draft) {
     breakInfo = `${windowText} 구간 안에 ${breakMin}분 · 법정 기준(${req ? `${req}분 이상` : '의무 없음, 근로 4시간 미만'}) 충족`;
   }
   return {
-    minWage: '2026년 최저시급 10,320원',
+    minWage: minWageNotice(now),
     breakWindow: `설정 가능 ${windowText} · ${req ? `${req}분 이상` : '의무 없음, 근로 4시간 미만'}`,
     breakLen: `${breakMin}분`,
     breakInfo,

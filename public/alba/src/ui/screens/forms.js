@@ -93,7 +93,7 @@ export function contractScreen(app, route) {
             onchange: () => app.render(),
           }),
           h('span', null, '원')),
-        h('div', { class: 'helper' }, v.minWage)),
+        v.minWage ? h('div', { class: 'helper' }, v.minWage) : null),
       card(
         h('div', { class: 'field-label' }, '근무 요일'),
         h('div', { class: 'chips day-chips' }, DAYS.map((label, i) => {
@@ -118,8 +118,8 @@ export function contractScreen(app, route) {
         h('div', { class: 'field-label' }, '월말·월초에 걸친 주의 주휴수당 (기본값)'),
         segmented([[DEFER, '다음 달로 이관'], [PAY_NOW, '당월 지급']], d.boundaryPolicy, (p) => { d.boundaryPolicy = p; rerender(); }, 'bd-seg'),
         h('div', { class: 'switch-row' },
-          h('div', null, h('div', { class: 'row-title big' }, '세금 3.3% 공제 표시'), h('div', { class: 'row-sub' }, '정산과 엑셀에 세전·세후를 함께 표시')),
-          toggleSwitch(d.taxWithholding !== false, (val) => { d.taxWithholding = val; rerender(); }, '세금 3.3% 공제 표시'))),
+          h('div', null, h('div', { class: 'row-title big' }, '세금(사업소득) 공제 표시'), h('div', { class: 'row-sub' }, '정산과 엑셀에 세전·세후를 함께 표시')),
+          toggleSwitch(d.taxWithholding !== false, (val) => { d.taxWithholding = val; rerender(); }, '세금(사업소득) 공제 표시'))),
       h('section', { class: 'card weekly-card' },
         h('div', { class: 'wk-row' }, h('span', null, '주 소정근로시간'), h('strong', null, v.weeklyLine)),
         h('div', { class: 'wk-row' }, h('span', null, '주휴수당 · 매주'), h('strong', { class: 'big' }, v.weeklyPay)),

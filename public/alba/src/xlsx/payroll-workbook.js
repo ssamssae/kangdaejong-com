@@ -5,6 +5,7 @@ import { Workbook, sheetRef } from './writer.js';
 import {
   computeMonth, contractFor, employedInRange, payDate, workdaysText,
 } from '../engine/payroll.js';
+import { taxFace } from '../engine/tax.js';
 import { excelSerial, md, monthEnd, monthStart, WEEKDAY_KO, isoWeekday } from '../engine/dates.js';
 import { clock } from '../engine/format.js';
 
@@ -80,16 +81,17 @@ const ZEBRA = 'F8F9FB';
 const zebra = (st, on) => (on ? { ...st, fill: ZEBRA } : st);
 
 // ── 글자(정답 엑셀 그대로) ───────────────────────────────────────────────
-const RULES = [
+const RULE_HEAD = [
   '· 주휴수당(주) = min(주 소정근로시간, 40h) ÷ 40 × 8h × 시급. 주 15시간 이상이고 그 주 소정근로일을 개근(실제 근무 1일 이상)해야 발생. 지각·조퇴·승인 휴가·매장휴무는 결근이 아님, 무단결근만 그 주 주휴 미발생.',
   '· 추가근무(계약 시간 초과, 계약 외 근무일)는 시급 × 시간만 지급하고 주휴수당 계산에 미포함. 5인 이상 사업장이면 연장·휴일 가산 50% 별도 검토.',
   '· 휴게: 근로 4시간 이상 30분, 8시간 이상 1시간을 근로시간 도중에 부여(근로기준법 제54조). 휴게 급여처리 "예"는 휴게를 유급으로 보는 임금 보전이며 주휴 기준(소정근로시간)은 그대로.',
   '· 월말·월초에 걸친 주의 주휴수당은 주휴일이 속한 달에 지급하는 "이관"이 기본. 근무자 시트 K6을 "당월"로 바꾸면 당월에 선지급.',
-  '· 세금 3.3% = 소득세 3%(10원 미만 절사) + 지방소득세(소득세의 10%, 10원 미만 절사). 근무자 시트 K3이 "아니오"면 공제하지 않음. 초록 글씨는 다른 시트에서 가져온 값, 이체 확인 칸은 ☑로 바꿔 체크.',
-  '· 이 문서는 알바 급여 계산기 앱이 입력된 근태로 계산한 참고용 자료입니다. 지급·신고 전 노무사(근로·퇴직금·4대보험)·세무사(세금) 확인을 권합니다. 인쇄: A4 가로 1장 (요약·근무자 시트 각각).',
 ];
+const RULE_TAIL = '· 이 문서는 알바 급여 계산기 앱이 입력된 근태로 계산한 참고용 자료입니다. 지급·신고 전 노무사(근로·퇴직금·4대보험)·세무사(세금) 확인을 권합니다. 인쇄: A4 가로 1장 (요약·근무자 시트 각각).';
+function rulesFor(payOn) {
+  return [...RULE_HEAD, taxFace(payOn).rule, RULE_TAIL];
+}
 const SHEET_GUIDE = '파란 글씨 = 직접 입력·수정 / 검정 = 수식. 상태는 목록(정상·지각·조퇴·결근·추가근무·휴가·매장휴무·휴무)에서 선택, 색은 자동. 유급 시간 = (퇴근−출근) − 휴게(휴게 급여처리 "예"면 포함) · 추가근무 = 계약 시간 초과분(계약 외 근무일은 전부, 주휴 미반영) · 승인 휴가·매장휴무는 결근이 아니며 한 주 내내 근무가 없으면 주휴 미발생';
-const FOOTNOTE = '* 세금은 사업소득 3.3% 원천징수 기준(4대보험 가입 시 보험료·근로소득세 공제로 대체) · 수식은 5인 미만 사업장 기준(연장·휴일 가산 없음) · 주휴수당 = min(주 소정근로, 40h) ÷ 40 × 8h × 시급, 주 15h 이상 + 소정근로일 개근 + 그 주 실제 근무 1일 이상 · 휴게 급여처리는 임금 보전일 뿐 휴게 미부여 자체는 위반 소지 · 참고용 계산이며 지급 전 노무사 확인을 권합니다';
 const WEEK_REMARK_F = (r) => `IF(I${r}="개근","주휴수당 발생 (지각·조퇴·승인 휴가·매장휴무는 결근 아님)",IF(I${r}="결근 있음","주휴수당 미발생 (결근)","주휴수당 미발생 (이 주 근무 없음)"))`;
 const WEEK_STATUS_F = (a, b) => `IF(COUNTIFS(C${a}:C${b},"○",I${a}:I${b},"결근")>0,"결근 있음",IF(SUMPRODUCT((C${a}:C${b}="○")*(G${a}:G${b}>0))=0,"근무 없음","개근"))`;
 
@@ -154,6 +156,8 @@ export function buildPayrollWorkbook(data, y, m, { created } = {}) {
   const first = monthStart(y, m);
   const last = monthEnd(y, m);
   const pay = payDate(y, m, data.storeSettings?.payDay ?? 10);
+  const face = taxFace(pay);
+  const rules = rulesFor(pay);
   const store = String(data.storeSettings?.storeName || '').trim();
   const titlePrefix = store ? `${store} · ` : '';
   const n = workers.length;
@@ -172,7 +176,7 @@ export function buildPayrollWorkbook(data, y, m, { created } = {}) {
   sum.row(4, 16);
   sum.str('A4', '근무자', S.kpiLabel);
   sum.str('D4', '지급 합계 (세전)', S.kpiLabel);
-  sum.str('G4', '세금 3.3%', S.kpiLabel);
+  sum.str('G4', face.kpi, S.kpiLabel);
   sum.str('J4', '실수령 합계 (세후)', S.kpiLabelNet);
   const gSum = results.reduce((a, r) => a + r.totals.gross, 0);
   const tSum = results.reduce((a, r) => a + r.totals.incomeTax + r.totals.localTax, 0);
@@ -184,7 +188,7 @@ export function buildPayrollWorkbook(data, y, m, { created } = {}) {
   sum.fnum('J5', `SUM(I8:I${lastRow})`, nSum, S.kpiNet);
   sum.row(6, 8);
   sum.row(7, 30);
-  ['이름', '계약 (요일 · 시간 · 휴게)', '유급 시간(h)', '추가근무(h)', '시급분 급여(원)', '주휴수당(원)', '지급 합계 세전(원)', '세금 3.3%(원)', '실수령 세후(원)', '급여 계좌', '비고 (근태 · 주휴)', '이체 확인']
+  ['이름', '계약 (요일 · 시간 · 휴게)', '유급 시간(h)', '추가근무(h)', '시급분 급여(원)', '주휴수당(원)', '지급 합계 세전(원)', face.column, '실수령 세후(원)', '급여 계좌', '비고 (근태 · 주휴)', '이체 확인']
     .forEach((t, i) => sum.str(`${'ABCDEFGHIJKL'[i]}7`, t, S.sumHead));
   results.forEach((res, i) => {
     const r = 8 + i;
@@ -234,11 +238,11 @@ export function buildPayrollWorkbook(data, y, m, { created } = {}) {
   const rulesRow = totRow + 2;
   sum.row(rulesRow, 13);
   sum.str(`A${rulesRow}`, '계산 규칙 요약', S.rulesTitle);
-  RULES.forEach((t, i) => {
+  rules.forEach((t, i) => {
     sum.row(rulesRow + 1 + i, 13);
     sum.str(`A${rulesRow + 1 + i}`, t, S.rulesText);
   });
-  const sumLast = rulesRow + RULES.length;
+  const sumLast = rulesRow + rules.length;
   sum.dimension = `A1:L${sumLast}`;
   sum.printArea = `$A$1:$L$${sumLast}`;
   ['A1:I1', 'J1:L1', 'A2:L2', 'A4:C4', 'D4:F4', 'G4:I4', 'J4:L4', 'A5:C5', 'D5:F5', 'G5:I5', 'J5:L5']
@@ -265,7 +269,7 @@ export function buildPayrollWorkbook(data, y, m, { created } = {}) {
     if (w.startDate) sh.num('E3', excelSerial(w.startDate), S.inDate);
     sh.str('G3', '시급(원)', S.hLabel);
     sh.num('H3', c.hourlyWage, S.inMoney);
-    sh.str('J3', '세금 3.3% 공제 (예/아니오)', S.hLabel);
+    sh.str('J3', face.flag, S.hLabel);
     sh.str('K3', yesNo(c.taxWithholding !== false), S.inCenter);
     sh.row(4, 14);
     sh.str('A4', '계약 요일', S.hLabel);
@@ -363,8 +367,8 @@ export function buildPayrollWorkbook(data, y, m, { created } = {}) {
       `${m}월 지급 합계 · 세전 (시급분 + 주휴수당) · 입금 계좌: ${w.bank || ''} ${w.accountNumber || ''} (${holder})`, S.grossLabel);
     sh.fnum(`K${T + 1}`, `K${T}+L${T}`, res.totals.gross, S.grossValue);
     sh.row(T + 2, 13);
-    sh.str(`A${T + 2}`, '소득세 3% (10원 미만 절사) · 세금 3.3% 공제가 "예"일 때', S.taxLabel);
-    sh.fnum(`K${T + 2}`, `IF($K$3="예",ROUNDDOWN(K${T + 1}*0.03,-1),0)`, res.totals.incomeTax, S.taxValue);
+    sh.str(`A${T + 2}`, face.incomeRow, S.taxLabel);
+    sh.fnum(`K${T + 2}`, `IF($K$3="예",ROUNDDOWN(K${T + 1}*${face.excelRate},-1),0)`, res.totals.incomeTax, S.taxValue);
     sh.row(T + 3, 13);
     sh.str(`A${T + 3}`, '지방소득세 (소득세의 10%, 10원 미만 절사)', S.taxLabel);
     sh.fnum(`K${T + 3}`, `IF($K$3="예",ROUNDDOWN(K${T + 2}*0.1,-1),0)`, res.totals.localTax, S.taxValue);
@@ -373,7 +377,7 @@ export function buildPayrollWorkbook(data, y, m, { created } = {}) {
       res.taxOn ? '실수령액 · 세후 (지급 합계 − 소득세 − 지방소득세)' : '실수령액 (세금 공제 안 함)', S.netLabel);
     sh.fnum(`K${T + 4}`, `K${T + 1}-K${T + 2}-K${T + 3}`, res.totals.net, S.netValue);
     sh.row(T + 5, 20);
-    sh.str(`A${T + 5}`, FOOTNOTE, S.note);
+    sh.str(`A${T + 5}`, face.footnote, S.note);
     sh.dimension = `A1:L${T + 5}`;
     sh.printArea = `$A$1:$L$${T + 5}`;
     sh.printTitles = '$8:$8';
