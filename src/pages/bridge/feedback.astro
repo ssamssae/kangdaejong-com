@@ -1,0 +1,74 @@
+---
+// T-261224-031: 브릿지를 쓰다가 안 되는 것을 로그인 없이 알리는 글 칸.
+// 브릿지가 준 링크에는 판·AI·메신저·컴퓨터 종류만 들어 있다(?v=&ai=&m=&os=). 정한 값만 보여 주고, 누르면 빠진다.
+// 보내기와 실패 처리 = src/scripts/bridge-feedback.js. 받는 곳은 https://feedback.kangdaejong.com 하나다.
+// 화면에 나올 글은 모두 여기 마크업에 둔다(숨겨 두고 켠다). 그래야 영어 사전 검사(verify-i18n-coverage)가 본다.
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const facts = [
+  ["ai", [["claude", "AI: 클로드"], ["codex", "AI: 코덱스"], ["grok", "AI: 그록 빌드"], ["cursor", "AI: 옛 커서"], ["local", "AI: 로컬 모델"], ["gemini", "AI: 제미나이"]]],
+  ["m", [["telegram", "메신저: 텔레그램"], ["slack", "메신저: 슬랙"], ["discord", "메신저: 디스코드"]]],
+  ["os", [["macos", "컴퓨터: 맥"], ["linux", "컴퓨터: 리눅스"], ["wsl", "컴퓨터: 윈도우(WSL)"]]],
+];
+const mail = "minusbetastudio@gmail.com";
+---
+<SiteLayout title="브릿지 피드백" description="브릿지를 쓰다가 안 되는 것을 로그인 없이 바로 알리는 칸이에요." canonical="https://kangdaejong.com/bridge/feedback/" active="products">
+<main id="main-content" tabindex="-1" data-feedback>
+  <div data-view="write">
+    <h1>안 되는 것을 알려 주세요</h1>
+    <p>브릿지를 쓰다가 막힌 것을 적어 주세요. 로그인은 없어요. 보내면 만든 사람에게 알림이 가요.</p>
+    <form novalidate>
+      <div class="mb-field" data-field="text">
+        <label class="mb-label" for="feedback-text">무엇이 안 됐나요?</label>
+        <textarea class="mb-textarea" id="feedback-text" name="text" rows="6" maxlength="2000" required aria-describedby="feedback-text-help feedback-text-error" placeholder="예: 사진을 보냈는데 답이 오지 않아요."></textarea>
+        <p class="mb-help" id="feedback-text-help">2,000자까지 적을 수 있어요. 비밀번호나 토큰은 적지 마세요.</p>
+        <p class="mb-error" id="feedback-text-error">무엇이 안 됐는지 적어 주세요.</p>
+      </div>
+      <div class="mb-field" data-field="email">
+        <label class="mb-label" for="feedback-email">답 받을 메일(안 써도 돼요)</label>
+        <input class="mb-input" id="feedback-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" aria-describedby="feedback-email-help feedback-email-error" />
+        <p class="mb-help" id="feedback-email-help">더 물어볼 것이 있을 때만 써요. 답을 못 드릴 수도 있어요.</p>
+        <p class="mb-error" id="feedback-email-error">메일 주소를 다시 봐 주세요. 비워 두어도 돼요.</p>
+      </div>
+      <div class="mb-field" data-facts role="group" aria-labelledby="feedback-facts" hidden>
+        <p class="mb-label" id="feedback-facts">같이 보내는 값</p>
+        <p class="mb-help">브릿지가 링크에 적은 값이에요. 보내기 싫으면 눌러서 빼 주세요.</p>
+        <button type="button" class="mb-option mb-option--block" data-fact="v" aria-pressed="true" hidden><span>브릿지 판: <span data-version data-i18n-skip></span></span></button>
+        {facts.map(([key, values]) => values.map(([value, label]) => <button type="button" class="mb-option mb-option--block" data-fact={key} data-value={value} aria-pressed="true" hidden>{label}</button>))}
+      </div>
+      <div class="feedback-trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+      <div role="alert" class="feedback-failed">
+        <p data-failed="limit" hidden>오늘 받을 수 있는 횟수를 넘겼어요. 쓴 글은 그대로 있어요. 내일 다시 보내거나, 아래 메일로 보내 주세요.</p>
+        <p data-failed="refused" hidden>보낼 수 없는 글이에요. 글이 2,000자를 넘지 않는지, 메일 주소가 맞는지 봐 주세요. 쓴 글은 그대로 있어요.</p>
+        <p data-failed="forbidden" hidden>지금은 보낼 수 없어요. 쓴 글은 그대로 있어요. 잠시 뒤에 다시 눌러 주세요.</p>
+        <p data-failed="down" hidden>보내지 못했어요. 쓴 글은 그대로 있어요. 인터넷 연결을 보고 잠시 뒤에 다시 눌러 주세요.</p>
+        <p data-failed="silent" hidden>답이 오지 않아서 보내졌는지 알 수 없어요. 쓴 글은 그대로 있어요. 잠시 뒤에 다시 눌러 주세요.</p>
+        <p data-failed-mail hidden>계속 안 되면 메일로 보내 주세요: <a href={`mailto:${mail}`}>{mail}</a></p>
+      </div>
+      <button type="submit" class="mb-btn mb-btn--primary mb-btn--block" disabled><span data-idle>보내기</span><span data-busy hidden>보내는 중이에요</span></button>
+      <p class="mb-help">보내기를 누르면 위에 적은 것이 가요. 90일이 지나면 서버에서 지워요. <a href="/bridge/privacy/#feedback">개인정보 안내</a></p>
+    </form>
+    <noscript><p>이 칸은 자바스크립트가 있어야 보내져요. 메일로 보내 주세요. This form needs JavaScript. Please email us: {mail}</p></noscript>
+  </div>
+  <div data-view="done" tabindex="-1" hidden>
+    <h1>보냈어요. 고마워요</h1>
+    <p>만든 사람에게 알림이 가요. 밤 12시부터 아침 8시 사이에 온 글은 아침 8시에 알려요. 보낸 글은 90일이 지나면 서버에서 지워요.</p>
+    <button type="button" class="mb-btn mb-btn--secondary mb-btn--block" data-again>하나 더 알리기</button>
+  </div>
+  <p class="feedback-back"><a href="/bridge/">브릿지로 돌아가기</a></p>
+</main>
+<script>import "../../scripts/bridge-feedback.js";</script>
+</SiteLayout>
+<style>/* 양식 한 줄 흐름 폭(첫이름 .flow)과 공용 칸(.mb-field·.mb-option·.mb-btn)만 쓴다. */
+body.studio-page main#main-content{width:min(calc(100% - var(--tone-gutter) * 2),var(--tone-flow-max));margin:0 auto;padding:var(--tone-space-5) 0 var(--tone-section-gap)}
+main :global([hidden]){display:none!important}
+h1{margin:0 0 var(--tone-space-3)}
+p:not(.mb-help,.mb-error,.mb-label){margin:0 0 var(--tone-space-3);color:var(--fg-dim);line-height:var(--tone-body-line);word-break:keep-all;overflow-wrap:anywhere}
+.mb-help{word-break:keep-all}
+a{color:var(--accent);font-weight:var(--tone-weight-bold);text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}
+form{margin-top:var(--tone-space-4)}
+form>.mb-btn{margin:0 0 var(--tone-space-2)}
+.feedback-failed p:not(.mb-help){color:var(--danger)}
+[data-view="done"]:focus{outline:none}
+.feedback-back{margin-top:var(--tone-space-5)!important}
+.feedback-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
