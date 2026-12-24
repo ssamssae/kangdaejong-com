@@ -1,5 +1,5 @@
 // 회사 건물 링크 미리보기(1200×630). 쪽은 그대로 두고, 찍을 때만 메뉴·제목·움직임을 숨긴다.
-// 지문은 방 목록·얼굴·건물 꾸밈만 센다. 제품 목록과 아래쪽 글은 넣지 않는다.
+// 지문은 방 목록·얼굴·건물 꾸밈·간판 글꼴·본문 font 값·글꼴 주소만 센다. 제품 목록과 아래쪽 글은 넣지 않는다.
 import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
@@ -16,13 +16,15 @@ const CAPTURE_CSS = `
 html,body{margin:0!important;width:1200px!important;height:630px!important;overflow:hidden!important;background:#6fc3cd!important}
 #hills,nav,.txt,.street,main,footer,#who{display:none!important}
 #top{height:630px!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:linear-gradient(var(--sky1),var(--sky2))!important}
-#top>.in{max-width:none!important;width:auto!important;margin:0!important;padding:8px 70px 0!important}
+#top>.in{max-width:none!important;width:auto!important;margin:0!important;padding:40px 130px 0!important}
 .hero{display:block!important;grid-template-columns:none!important;gap:0!important;padding:0!important;margin:0!important}
 .bld{width:100%!important;margin:0!important}
 .wall{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .wall button.half{grid-column:span 2!important}
 .wall button.wide.dev{grid-column:span 3!important}
 .wall button[aria-pressed=true]{outline:none!important}
+.sign{font-size:46px!important;padding:13px 32px 11px!important}
+.wall button span{font-size:22px!important}
 .bob,.bob *{animation:none!important}
 *,*::before,*::after{animation:none!important;transition:none!important}
 `;
@@ -52,6 +54,38 @@ function buildingColors(html) {
   }).join(';');
 }
 
+function cssDecl(block, prop, label) {
+  const found = block.match(new RegExp(`(?:^|[{;])${prop}\\s*:\\s*([^;}]+)`));
+  if (!found) throw new Error(`건물 그림 글꼴을 찾지 못했어요: ${label}`);
+  return found[1].trim();
+}
+
+// 간판 줄(h1,h2,.sign,.n)의 font-family·font-weight·line-height 만. 그 줄의 margin 은 넣지 않는다.
+function signFont(html) {
+  const block = rule(html, 'h1,h2,.sign,.n{', '간판 글꼴');
+  return [
+    `font-family:${cssDecl(block, 'font-family', '간판 font-family')}`,
+    `font-weight:${cssDecl(block, 'font-weight', '간판 font-weight')}`,
+    `line-height:${cssDecl(block, 'line-height', '간판 line-height')}`,
+  ].join(';');
+}
+
+// body 줄 전체가 아니라 font 값만. font-family 같은 다른 속성은 이 정규식에 안 걸린다.
+function bodyFont(html) {
+  const block = rule(html, 'body{', '본문 글꼴');
+  return cssDecl(block, 'font', '본문 font');
+}
+
+function fontStylesheets(html) {
+  const hosts = ['fonts.googleapis.com', 'cdn.jsdelivr.net'];
+  return hosts.map((host) => {
+    const re = new RegExp(`<link\\b[^>]*href=["'](https://${host.replaceAll('.', '\\.')}[^"']*)["']`, 'i');
+    const found = html.match(re);
+    if (!found) throw new Error(`건물 그림 글꼴 주소를 찾지 못했어요: ${host}`);
+    return found[1];
+  }).join('\n');
+}
+
 // 굽는 스크립트와 시험이 같이 쓴다. 제품 목록(const G= 이후)과 아래쪽 글은 범위 밖이다.
 export function buildingPictureParts(html) {
   if (typeof html !== 'string') throw new Error('건물 쪽이 아닙니다.');
@@ -65,6 +99,9 @@ export function buildingPictureParts(html) {
     ['가구', part(html, 'const desk=', 'const ROOM=', '가구')],
     ['방목록', part(html, 'const ROOM=', 'const show=', '방 목록')],
     ['방붙이기', part(html, "$('#wall').innerHTML=", 'const G=', '방 붙이기')],
+    ['간판글꼴', signFont(html)],
+    ['본문글꼴', bodyFont(html)],
+    ['글꼴주소', fontStylesheets(html)],
   ].map(([name, text]) => `${name}\n${text.trim()}`).join('\n');
 }
 
@@ -134,25 +171,36 @@ function closeServer(server) {
 async function assertFonts(page, blocked) {
   const report = await page.evaluate(async () => {
     const sample = '마이너스베타스튜디오 대표실 사장실 전략기획실 품질검수실 개발팀 인턴실';
-    await document.fonts.load('400 30px "Do Hyeon"', sample);
-    await document.fonts.load('700 14px Pretendard', sample);
-    await document.fonts.load('400 16px Pretendard', sample);
-    await document.fonts.ready;
+    async function tryLoad(spec) {
+      try {
+        await document.fonts.load(spec, sample);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    const doLoad = await tryLoad('400 30px "Do Hyeon"');
+    const preBold = await tryLoad('700 14px Pretendard');
+    const preReg = await tryLoad('400 16px Pretendard');
+    try { await document.fonts.ready; } catch { /* 실패한 글꼴은 아래에서 못 받은 것으로 친다 */ }
     const faces = [...document.fonts].map((face) => ({
       family: face.family.replace(/["']/g, ''),
       weight: String(face.weight),
       status: face.status,
     }));
     const loaded = (family) => faces.some((face) => face.family === family && face.status === 'loaded');
+    const check = (spec) => {
+      try { return document.fonts.check(spec, sample); } catch { return false; }
+    };
     return {
-      doHyeon: loaded('Do Hyeon') && document.fonts.check('400 30px "Do Hyeon"', sample),
-      pretendard: loaded('Pretendard') && document.fonts.check('700 14px Pretendard', sample),
+      doHyeon: doLoad && loaded('Do Hyeon') && check('400 30px "Do Hyeon"'),
+      pretendard: preBold && preReg && loaded('Pretendard') && check('700 14px Pretendard'),
       families: [...new Set(faces.filter((face) => face.status === 'loaded').map((face) => face.family))],
     };
   });
   if (report.doHyeon && report.pretendard) return report;
   const missing = [
-    report.doHyeon ? '' : 'Do Hyeon(fonts.googleapis.com)',
+    report.doHyeon ? '' : 'Do Hyeon(fonts.googleapis.com, fonts.gstatic.com)',
     report.pretendard ? '' : 'Pretendard(cdn.jsdelivr.net)',
   ].filter(Boolean).join(', ');
   const blockedText = blocked.length ? `\n막힌 주소:\n${[...new Set(blocked)].slice(0, 12).join('\n')}` : '';

@@ -25,6 +25,13 @@ test('a changed face asks to re-render', () => {
   assert.throws(() => assertBuildingOgFresh(fake, stamp), /node scripts\/render-building-og\.mjs 를 돌리세요/);
 });
 
+test('a changed sign font asks to re-render', () => {
+  const needle = 'h1,h2,.sign,.n{font-family:"Do Hyeon",Pretendard,sans-serif;font-weight:400;line-height:1.08;margin:0}';
+  const fake = html.replace(needle, needle.replace('"Do Hyeon"', '"Other Face"'));
+  assert.notEqual(fake, html);
+  assert.throws(() => assertBuildingOgFresh(fake, stamp), /node scripts\/render-building-og\.mjs 를 돌리세요/);
+});
+
 test('product list and lower copy do not change the stamp', () => {
   const parts = buildingPictureParts(html);
   const outside = [
