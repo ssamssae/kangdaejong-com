@@ -17,14 +17,14 @@ const offices = [
   // T-261212-008: 12/12 전략기획실 교체 — 실장 = 찰떡이(뮤즈), 페이블은 검증 이사로 남는다.
   { unit: "전략기획실", members: [
     { title: "전략기획실장 · 이사", name: "찰떡이(Muse)", face: "mochi", desc: "매주 월요일, 이번 주 돈이 되는 일 하나와 그만둘 일 하나를 골라요." },
-    { title: "검증 담당 · 이사", name: "페이블(Claude Fable)", face: "book", desc: "실장의 답을 실제 숫자로 확인하고, 출시 전 앱을 검수해요." },
+    // T-261225-014: 대종님 12/25 「아폴론을 검증이사로 승격시키면 되겠다 모델은 페이블 고정이고」 — 개발팀 과장 칸(아폴론 클로드)을 없애고 검증 담당 · 이사 칸을 아폴론으로 바꿨다.
+    { title: "검증 담당 · 이사", name: "아폴론 페이블", face: "sun", desc: "실장의 답을 실제 숫자로 확인하고, 출시 전 앱을 검수해요. 질문에 답하고 어려운 개발 일도 맡아요. 모델은 페이블(Claude Fable)로 고정이에요." },
   ] },
   { unit: "품질검수실", members: [{ title: "품질검수실장(반장) · 상무", name: "아테나 클로드", face: "owl", desc: "모든 변경을 검수하고 합쳐요(머지·설치)." }] },
 ];
 const teams = [
   { unit: "개발팀", desc: "앱과 웹의 코드를 짜고 고쳐요.", members: [
     { title: "팀장 · 차장", name: "제우스 클로드", face: "cloud" },
-    { title: "팀원 · 과장", name: "아폴론 클로드", face: "sun", desc: "질문에 답하고 작은 일을 맡아요." },
     { title: "팀원 · 사원", name: "커서(Cursor)", face: "arrow" },
   ] },
   { unit: "콘텐츠팀", members: [{ title: "팀원 · 대리", name: "그록(Grok)", face: "pencil", desc: "글 원고와 코드를 함께 맡아요." }] },

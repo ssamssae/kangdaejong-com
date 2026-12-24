@@ -16,7 +16,8 @@ async function visitOrganization(page) {
   await expect(page.getByRole('link', {name:'회사 건물 구경하기'})).toHaveAttribute('href','/building/');
   // T-261222-102: 조직도의 열한 명 모두 얼굴 그림이 있고 다 열린다.
   const faces = page.locator('.org-face');
-  await expect(faces).toHaveCount(11);
+  // T-261225-014: 아폴론이 검증 이사로 올라가며 두 자리가 하나가 됐다. 대표 한 명 + AI 직원 아홉 명.
+  await expect(faces).toHaveCount(10);
   for (const face of await faces.all()) { await face.scrollIntoViewIfNeeded(); await expect.poll(() => face.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0); }
   await expect(page.locator('main')).not.toContainText('새로운 서비스를 준비하고 있습니다');
   await expect(page.getByRole('link', {name:'minusbetastudio@gmail.com ↗'})).toHaveAttribute('href','mailto:minusbetastudio@gmail.com');
