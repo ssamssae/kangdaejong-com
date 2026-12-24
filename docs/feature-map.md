@@ -461,7 +461,7 @@
 
 - 근거: 대종님 2026-12-20 텔레그램 「101 102 는 그록워커 시켜서 해」. 모음앱 첫 스토어 제출 전에 공개 방침 주소가 필요하다. 초안 = `ssamssae/app-in-minusbeta` origin/main `docs/store/privacy-ko.md`.
 - 진입점: `/privacy-app-in-minusbeta/` (스토어 제출용 개인정보처리방침 URL). 홈 목록에는 넣지 않는다. 앱 안 연결은 T-261220-102.
-- 기대 결과: h1 「듬뿍 개인정보처리방침」(옛 이름 앱인마이너스베타 → 테란 → 듬뿍, T-261223-046), 회원가입 없이 기기에서 처리·운영자 서버로 자동 전송 안 함·도구 표(홈·글자 수 … 한 걸음 밖)·문의 메일 `minusbetastudio@gmail.com`·시행일, canonical `https://kangdaejong.com/privacy-app-in-minusbeta/`.
+- 기대 결과: h1 「듬뿍 개인정보처리방침」(옛 이름 앱인마이너스베타 → 테란 → 듬뿍, T-261223-046), 회원가입 없이 기기에서 처리·따로 적은 기능 말고는 운영자 서버로 안 보냄·도구 표(홈·글자 수 … AI 초대장)·AI 초대장이 보내는 정보와 지우는 법(T-261224-023)·문의 메일 `minusbetastudio@gmail.com`·시행일, canonical `https://kangdaejong.com/privacy-app-in-minusbeta/`.
 - 검증: `node --test tests/privacy-app-in-minusbeta.test.mjs`, `npm run build`.
 - 공개 배포: 머지 뒤 자동 배포. 이 PR 은 no-auto-merge.
 

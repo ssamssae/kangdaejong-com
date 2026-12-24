@@ -11,8 +11,8 @@ test('회원가입 없이 기기에서 처리한다고 밝힌다', () => {
   assert.match(page, /계산과 기록은 기기에서 처리합니다/);
 });
 
-test('기록을 운영자 서버로 자동 전송하지 않는다고 밝힌다', () => {
-  assert.match(page, /운영자 서버로 자동 전송하지 않습니다/);
+test('따로 적은 기능 말고는 기록을 운영자 서버로 보내지 않는다고 밝힌다', () => {
+  assert.match(page, /「인터넷으로 정보를 보내는 기능」에 적은 것이 아니면 운영자 서버로 보내지 않습니다/);
 });
 
 test('문의 메일과 시행일이 있다', () => {
@@ -100,4 +100,23 @@ test('AI 회사 목록에 Google 이 없고 바뀐 날과 까닭을 적는다', 
   assert.doesNotMatch(companies, /Google/);
   assert.equal(page.split('시행일: 2026-12-24').length - 1, 2);
   assert.match(page, /예비 AI 회사에서 Google LLC를 뺐습니다\(앞 판 2026-12-23\)/);
+});
+
+// T-261224-023: AI 초대장 칸. 근거 = agent-invites src/app.ts·db.ts(060eb3f), app-in-minusbeta #89 의 칸, D1 위치 실측(SIN).
+test('AI 초대장이 보내고 저장하는 것을 밝힌다', () => {
+  assert.match(page, /AI 초대장\(안드로이드 앱과 듬뿍 웹\):/);
+  assert.match(page, /아이폰 앱에는 이 칸이 없습니다/);
+  assert.match(page, /이 칸이 만든 기기 표시를 운영자 서버로 보내 이미 받은 초대장이 있는지 확인합니다/);
+  assert.match(page, /초대 코드만 저장하고 나머지는 버립니다/);
+  assert.match(page, /받은 시각, 기기 표시와 IP 주소를 바꾼 값, 「잘 됐어요·안 돼요·안 쓸래요」/);
+  assert.match(page, /원래 IP 주소와 기기 표시는 서버에 저장하지 않습니다/);
+  assert.match(page, /버드·피클·부이의 초대 코드는 [^.]*각 회사의 초대 주소로 보냅니다/);
+});
+
+test('AI 초대장의 맡긴 회사, 저장 위치, 지우는 법을 밝힌다', () => {
+  assert.match(companies(), /두 유료 기능과 AI 초대장이 운영자 서버로 보내는 정보 전부/);
+  assert.match(companies(), /AI 초대장이 싱가포르이며/);
+  assert.match(companies(), /이 칸을 열지 않으면 정보를 보내지 않습니다/);
+  assert.match(page, /「내리기」를 누르면 함께 지웁니다/);
+  assert.match(page, /저절로 지우는 날은 정해져 있지 않습니다/);
 });
