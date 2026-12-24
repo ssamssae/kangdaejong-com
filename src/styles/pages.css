@@ -40,7 +40,7 @@
 .simple-home .num-list>li{display:flex;gap:var(--tone-space-3);padding:var(--tone-space-3) var(--tone-card-padding);border-radius:var(--tone-radius-card);background:var(--bg-elev);counter-increment:n;word-break:keep-all}
 .simple-home .num-list>li::before{content:counter(n);flex:none;color:var(--accent);font-weight:var(--tone-weight-bold);font-variant-numeric:tabular-nums}
 
-/* T-261222-102 크게 보이는 제품 다섯(MainProducts). 테란 한 칸 = 소개 · 웹(아이콘 하나) · 앱(애플·구글·토스). */
+/* T-261222-102 크게 보이는 제품 다섯(MainProducts). 테란 한 칸 = 소개 · 웹(아이콘 하나) · 앱(애플·구글·토스·피클). */
 .simple-home .home-main{margin-top:var(--tone-space-4)}
 .simple-home .main-products{display:grid;gap:var(--tone-space-2)}
 .simple-home .tb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--tone-space-4) var(--tone-space-5)}
@@ -49,7 +49,7 @@
 .simple-home .tb-copy h3{font-size:var(--tone-title-size);line-height:var(--tone-title-line)}
 .simple-home .tb-label{color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
 .simple-home .tb-web{display:inline-block;margin-top:var(--tone-space-2);border-radius:var(--tone-radius-card)}
-.simple-home .tb-web .p-mark{width:60px;height:60px;flex-basis:60px;border-radius:var(--tone-radius-card)} /* tone:fixed: 폰에서 웹 하나와 앱 셋이 한 줄에 놓이는 60px */
+.simple-home .tb-web .p-mark{width:60px;height:60px;flex-basis:60px;border-radius:var(--tone-radius-card)} /* tone:fixed: 폰에서 웹 하나와 앱이 한 줄에 놓이는 60px */
 :is(.simple-home,.book-page) .tb-stores{display:flex;gap:var(--tone-space-2);margin:var(--tone-space-2) 0 0;padding:0;list-style:none}
 :is(.simple-home,.book-page) .tb-store{display:flex;flex-direction:column;align-items:center;gap:var(--tone-space-1);color:var(--fg);text-decoration:none;font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);text-align:center}
 :is(.simple-home,.book-page) .tb-tile{display:block;width:60px;height:60px;border-radius:var(--tone-radius-card);background:var(--bg) var(--tile) center/36px 36px no-repeat} /* tone:fixed: 앱 가게 아이콘 60px */
@@ -58,6 +58,12 @@
 .simple-home .mp-cards{display:grid;gap:var(--tone-space-2)}
 .simple-home .mp-card{min-width:0}
 .simple-home .mp-card .p-line{margin-top:var(--tone-space-3)!important}
+/* T-261224-106 폰: 앱 자리가 넷(피클)이 되어도 한 줄에 들어가게 자리 폭을 나눠 쓴다. 아이콘은 60px 를 넘지 않는다. */
+@media(max-width:649px){
+  .simple-home .tb{column-gap:var(--tone-space-3)}
+  .simple-home .tb-stores{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,60px)} /* tone:fixed: 앱 가게 아이콘 60px */
+  .simple-home .tb-store .tb-tile{width:100%;height:auto;aspect-ratio:1;background-size:60%}
+}
 @media(hover:hover){.simple-home a.tb-web:hover .p-mark,:is(.simple-home,.book-page) a.tb-store:hover .tb-tile{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}
 @media(min-width:650px){
   .simple-home .tb-web .p-mark{width:96px;height:96px;flex-basis:96px} /* tone:fixed: 테란 웹 아이콘 96px */

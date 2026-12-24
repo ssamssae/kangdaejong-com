@@ -16,11 +16,12 @@ export const DEFAULT_CATALOG = `${ROOT}public/brand/products/catalog.json`;
 export const KINDS = ['toss', 'app', 'web', 'tool', 'content', 'book', 'service'];
 export const STATUSES = ['live', 'review', 'retired'];
 export const PLATFORMS = ['ios', 'android', 'toss', 'web', 'mac', 'windows', 'linux', 'chrome', 'line', 'youtube', 'blog', 'pdf', 'ebook'];
-export const LINK_KEYS = ['toss', 'appStoreId', 'playPackage', 'web', 'page', 'support', 'privacy', 'iosPrivacy', 'release', 'guide', 'store', 'pdf', 'legacyWeb'];
+export const LINK_KEYS = ['toss', 'appStoreId', 'playPackage', 'web', 'page', 'support', 'privacy', 'iosPrivacy', 'release', 'guide', 'store', 'pdf', 'legacyWeb', 'pickle'];
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const APP_STORE_ID = /^\d{6,12}$/;
 const PLAY_PACKAGE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/i;
 const TOSS = /^https:\/\/tossminiapp\.com\/d\/[a-z0-9-]+$/;
+const PICKLE = /^https:\/\/pickle\.com\/s\/[A-Za-z0-9_-]+$/;
 const REPO = /^https:\/\/github\.com\/ssamssae\/[A-Za-z0-9_.-]+$/;
 const HTTPS = /^https:\/\/[^\s/]+\.[^\s]+$/;
 const ROOTED = /^\/(?!\/)\S*$/;
@@ -77,8 +78,8 @@ export function validateCatalog(catalog) {
     for (const [key, value] of Object.entries(links)) {
       if (!LINK_KEYS.includes(key)) { errors.push(`${id}: unknown link ${key}`); continue; }
       if (!text(value)) { errors.push(`${id}: empty link ${key}`); continue; }
-      if (key === 'appStoreId' ? !APP_STORE_ID.test(value) : key === 'playPackage' ? !PLAY_PACKAGE.test(value) : key === 'toss' ? !TOSS.test(value) : !link(value)) {
-        errors.push(`${id}: link ${key} is not a valid ${key === 'appStoreId' ? 'App Store id' : key === 'playPackage' ? 'package name' : key === 'toss' ? 'tossminiapp.com/d/ address' : 'https:// or /path link'}: ${value}`);
+      if (key === 'appStoreId' ? !APP_STORE_ID.test(value) : key === 'playPackage' ? !PLAY_PACKAGE.test(value) : key === 'toss' ? !TOSS.test(value) : key === 'pickle' ? !PICKLE.test(value) : !link(value)) {
+        errors.push(`${id}: link ${key} is not a valid ${key === 'appStoreId' ? 'App Store id' : key === 'playPackage' ? 'package name' : key === 'toss' ? 'tossminiapp.com/d/ address' : key === 'pickle' ? 'pickle.com/s/ address' : 'https:// or /path link'}: ${value}`);
       }
     }
     for (const [i, guide] of (p.guides || []).entries()) if (!text(guide?.name) || !link(guide?.href)) errors.push(`${id}: guide #${i + 1} needs name and an https:// or /path href`);

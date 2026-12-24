@@ -132,10 +132,12 @@ export function actionsFor(p, { src = 'kdj-products' } = {}) {
 }
 
 // 웹과 앱이 다 있는 제품(테란)의 앱 세 자리(애플·구글·토스). 주소가 정본에 생기면 저절로 눌리는 단추가 된다.
+// 피클(T-261224-106)은 정본에 주소가 있을 때만 넷째 자리로 붙는다. 「곧 나와요」로는 안 나온다.
 export const appStores = (p) => [
   { key: 'apple', label: '애플', icon: '/store-icons/apple.svg', href: p.links?.appStoreId && appStoreHref(p.links.appStoreId) },
   { key: 'google', label: '구글', icon: '/store-icons/google-play.svg', href: p.links?.playPackage && playHref(p.links.playPackage) },
   { key: 'toss', label: '토스', icon: '/store-icons/toss.webp', href: p.links?.toss },
+  ...(p.links?.pickle ? [{ key: 'pickle', label: '피클', icon: '/store-icons/pickle.webp', href: p.links.pickle }] : []),
 ];
 
 const KIND_LABEL = { toss: '토스 미니앱', service: '웹 서비스', app: '휴대폰 앱', web: '무료 웹 도구', tool: '공개 도구', book: '책', content: '콘텐츠' };
