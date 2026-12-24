@@ -173,12 +173,17 @@ test('bridge: every bridge has one row with a logo button', async ({ page }) => 
   await expect(pairs.nth(1)).not.toContainText('음성');
   for (const ai of [0, 2, 3, 4]) await expect(pairs.nth(ai).locator('tr').filter({ hasText: '음성' })).toHaveCount(3);
   await expect(pairs.nth(4)).not.toContainText('파일 받기');
+  // AI가 묻지 않고 하는 일이 있다는 것을 맨 위에 알리고, 보는 말에 맞는 설명서로 보낸다.
+  const asks = page.locator('.limits li').first();
+  await expect(asks).toContainText('AI가 늘 묻지는 않아요');
+  await expect(asks.locator('a:visible')).toHaveAttribute('href', /\/docs\/permit\.md#/);
   await noEmptyLinks(page);
   for (const width of [390, 1440]) { await page.setViewportSize({ width, height: 900 }); await noSideScroll(page); }
   // 영어로 바꿔도 표가 칸 밖으로 나가지 않는다(영어 낱말이 더 길다).
   for (const lang of ['ko', 'en']) {
     await page.locator(`mb-header .lang-button[data-lang="${lang}"]`).click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(asks.locator('a:visible')).toHaveAttribute('href', lang === 'en' ? /\/docs\/permit\.en\.md#/ : /\/docs\/permit\.md#/);
     for (const width of [360, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(await page.locator('.pair-table').evaluate((table) => table.getBoundingClientRect().right - table.parentElement.getBoundingClientRect().right), `${lang} ${width}`).toBeLessThanOrEqual(0.5);
