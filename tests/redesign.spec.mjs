@@ -92,9 +92,23 @@ test('the same main products appear on the home, products and organization pages
   expect(seen[2]).toEqual(seen[0]);
 });
 
-test('terran shows one web icon and three app places, and a place without an address is not a link', async ({ page }) => {
+// T-261224-106: 앱 자리가 넷이 되자 360·390 폰에서 피클이 칸 밖으로 나갔다.
+test('terran app places stay inside the card on phones', async ({ page }) => {
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const box = await page.locator('.main-products .tb').evaluate((card) => {
+      const edge = card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight);
+      return { edge, rights: [...card.querySelectorAll('[data-store]')].map((place) => place.getBoundingClientRect().right), page: document.documentElement.scrollWidth };
+    });
+    for (const right of box.rights) expect(right, `${width}px`).toBeLessThanOrEqual(box.edge + 0.5);
+    expect(box.page).toBe(width);
+  }
+});
+
+test('terran shows one web icon and its app places, and a place without an address is not a link', async ({ page }) => {
   const stores = appStores(product('terran'));
-  expect(stores.map((s) => s.key)).toEqual(['apple', 'google', 'toss']);
+  expect(stores.map((s) => s.key)).toEqual(['apple', 'google', 'toss', 'pickle']);
   for (const path of ['/', '/products/', '/organization/']) {
     await page.goto(path);
     const terran = page.locator('.main-products .tb');

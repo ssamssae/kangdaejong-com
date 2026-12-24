@@ -33,6 +33,8 @@ test('an app place without an address has no href, and a filled address turns in
   assert.deepEqual(href({ page: '/terran/' }), { apple: undefined, google: undefined, toss: undefined });
   assert.deepEqual(href(undefined), { apple: undefined, google: undefined, toss: undefined });
   assert.deepEqual(href({ appStoreId: '1234567890', playPackage: 'com.example.app', toss: 'https://tossminiapp.com/d/example' }), { apple: appStoreHref('1234567890'), google: playHref('com.example.app'), toss: 'https://tossminiapp.com/d/example' });
+  // 피클은 주소가 있을 때만 넷째 자리로 나온다.
+  assert.deepEqual(href({ page: '/terran/', pickle: 'https://pickle.com/s/example' }), { apple: undefined, google: undefined, toss: undefined, pickle: 'https://pickle.com/s/example' });
   // 열 주소가 없는 준비 중 제품에도 깨진 주소를 만들지 않는다.
   for (const action of actionsFor({ ...byId('terran'), status: 'review', links: { page: '/terran/' } })) assert.equal(action.href, '/terran/');
 });
