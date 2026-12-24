@@ -3,9 +3,9 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 ---
 <SiteLayout title="브릿지 개인정보 안내" description="브릿지(unified-bridge)와 시험 봇의 개인정보 안내 · 마이너스베타스튜디오" canonical="https://kangdaejong.com/bridge/privacy/">
 <main id="main-content"><h1>브릿지 개인정보 안내</h1>
-<p>운영자: 마이너스베타스튜디오 (대표 강대종)<br />문의: <a href="mailto:minusbetastudio@gmail.com">minusbetastudio@gmail.com</a><br />시행일: 2026-12-24 · 대상: 브릿지 프로그램(unified-bridge)과 운영자의 시험 봇 bridge-test</p>
+<p>운영자: 마이너스베타스튜디오 (대표 강대종)<br />문의: <a href="mailto:minusbetastudio@gmail.com">minusbetastudio@gmail.com</a><br />시행일: 2026-12-24 · 대상: 브릿지 프로그램(unified-bridge), 브릿지 피드백 칸, 운영자의 시험 봇 bridge-test</p>
 <h2>직접 설치해 쓰는 브릿지</h2>
-<p>브릿지는 쓰는 사람의 컴퓨터에서 돕니다. 텔레그램·슬랙·디스코드의 글을 그 컴퓨터의 AI 도구에 넘기고, 답을 다시 메신저로 보냅니다. <strong>운영자의 서버를 거치지 않습니다.</strong> 운영자는 글, 파일, 토큰을 받지 않습니다. 이용 분석 도구와 광고도 없습니다.</p>
+<p>브릿지는 쓰는 사람의 컴퓨터에서 돕니다. 텔레그램·슬랙·디스코드의 글을 그 컴퓨터의 AI 도구에 넘기고, 답을 다시 메신저로 보냅니다. <strong>운영자의 서버를 거치지 않습니다.</strong> 운영자는 글, 파일, 토큰을 받지 않습니다. 쓰는 사람이 피드백 칸에 직접 적어 보낸 것만 받습니다. 이용 분석 도구와 광고도 없습니다.</p>
 <p>봇은 쓰는 사람이 자기 계정으로 만듭니다. 다른 사람에게 그 봇을 쓰게 한다면, 봇을 만든 사람이 자기 개인정보 안내를 따로 알려야 합니다.</p>
 <h2>컴퓨터에 남는 것</h2>
 <ul>
@@ -25,6 +25,15 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 <li><strong>로컬 모델:</strong> 이 컴퓨터에서 도는 모델을 고르면 글과 사진과 파일과 음성이 AI 회사로 가지 않습니다. 음성은 이 컴퓨터의 받아쓰기 도구가 글로 바꿉니다. 다만 Ollama의 클라우드 모델을 고르면 이 컴퓨터가 아니라 Ollama Inc.의 클라우드에서 돕니다. 그때는 글과 사진, 파일에서 읽은 글, 음성을 받아쓴 글이 그곳으로 가고, 미국에서 처리될 수 있습니다. 설치할 때 그렇다고 알리고, 쓰는 사람이 y라고 답해야 씁니다. 고른 모델이 나중에 클라우드 모델로 바뀌면 아무것도 보내지 않고 알립니다. LM Studio의 LM Link를 켜 두면, 이어 둔 다른 기기에서 모델이 돌고 같은 내용이 그 기기로 갈 수 있습니다. LM Studio를 고르면 설치할 때 이 점을 알리지만, 어느 기기에서 도는지는 브릿지가 알 수 없습니다.</li>
 <li><strong>AI 회사의 방침:</strong> <a href="https://www.anthropic.com/legal/privacy">Anthropic</a> · <a href="https://openai.com/policies/row-privacy-policy/">OpenAI</a> · <a href="https://spacexsi.com/legal/privacy-policy">SpaceX Super Intelligence</a> · <a href="https://cursor.com/privacy">Anysphere</a> · <a href="https://ollama.com/privacy">Ollama</a></li>
 </ul>
+<h2 id="feedback">브릿지 피드백 칸</h2>
+<p>브릿지를 쓰다가 안 되는 것을 알리는 칸입니다: <a href="/bridge/feedback/">kangdaejong.com/bridge/feedback/</a></p>
+<ul>
+<li><strong>받는 것:</strong> 쓰는 사람이 적은 글, 적었을 때만 답 받을 메일, 보낸 시각, 화면의 언어입니다. 브릿지가 준 링크로 열면 브릿지 판, AI, 메신저, 컴퓨터의 종류도 함께 보냅니다. 이 값은 화면에 보이고, 눌러서 뺄 수 있습니다. 대화, 파일, 토큰, 폴더 이름, 계정 이름은 넣지 않습니다. 브릿지가 저절로 보내는 것은 없습니다.</li>
+<li><strong>쓰는 곳:</strong> 안 되는 것을 찾아 고치는 데만 씁니다. 메일 주소는 답할 때만 씁니다. 광고에 쓰거나, 팔거나, AI를 학습시키는 데 쓰지 않습니다.</li>
+<li><strong>IP 주소:</strong> 하루에 보낸 횟수를 세려고 IP 주소를 바꾼 값을 저장하고 다음 날 지웁니다. 원래 IP 주소는 저장하지 않습니다.</li>
+<li><strong>받는 회사:</strong> Cloudflare, Inc.(미국)의 서버가 글을 받아 저장합니다. 저장 위치는 싱가포르이고, Cloudflare가 정해서 바뀔 수 있습니다. 새 글이 오면 글의 앞 1,000자와 위의 종류를 텔레그램(Telegram Messenger Inc.)으로 운영자에게 알립니다. 메일 주소는 알림에 넣지 않고, 적었는지만 알립니다. 텔레그램이 저장하는 나라는 텔레그램이 정합니다. 받은 글은 클로드(Anthropic, PBC, 미국)에게 보여 주고 고칩니다. 피드백을 받고 고치려고 맡기는 일이고, 보내기를 누를 때 암호화된 통신으로 갑니다. 원하지 않으면 이 칸을 쓰지 않고 아래 메일로 보내도 됩니다. Cloudflare의 개인정보 연락처: <a href="mailto:privacyquestions@cloudflare.com">privacyquestions@cloudflare.com</a></li>
+<li><strong>보관과 지우기:</strong> 서버에 저장한 글과 메일은 90일이 지나면 저절로 지웁니다. 지운 정보도 서버 복구 기록에 최대 30일 남습니다. 그래서 서버에서 완전히 없어지는 것은 길어야 121일 뒤입니다. 텔레그램에 온 알림은 저절로 지워지지 않습니다. 먼저 지우고 싶으면 보낸 날짜와 시각, 글의 앞부분을 아래 메일로 알려 주세요. 텔레그램 알림도 함께 지웁니다.</li>
+</ul>
 <h2>시험 봇 bridge-test</h2>
 <p>운영자가 브릿지를 시험하려고 만든 봇입니다. 운영자가 등록한 한 사람의 1:1 글만 처리합니다. 등록하지 않은 사람의 글은 AI에 넘기지 않고 버립니다. 시험할 때 쓴 글과 파일은 운영자의 컴퓨터와 그 컴퓨터의 AI 도구 기록에 남을 수 있습니다. 시험에는 클로드, 코덱스, 그록 빌드, 옛 커서 프로그램, 로컬 모델과, 아직 공개하지 않은 제미나이를 씁니다. 로컬 모델이 아니면 글과 파일이 위에 적은 그 AI의 회사로 갑니다. 제미나이는 Google(미국)로 갑니다. 운영자는 받은 글과 파일을 광고에 쓰거나, 팔거나, AI를 학습시키는 데 쓰지 않습니다.</p>
 <h2>지우는 방법</h2>
@@ -41,6 +50,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 <li>보안 문제를 알게 되면 이 쪽에 알리고, 연락할 수 있는 분께는 바로 알립니다.</li>
 </ul>
 <h2>바뀐 점</h2>
+<p>2026-12-24: 브릿지 피드백 칸이 받는 정보와 보관 기간을 더했습니다.</p>
 <ul>
 <li>2026-12-24: 세 메신저 모두 받은 사진과 파일을 저장한다는 점, AI가 만든 파일을 보내는 일과 그 확인값, 글 속의 웹 주소, AI 회사의 이름과 나라, 로컬 모델의 음성, 클라우드 모델과 다른 기기에서 도는 모델, 등록한 사람의 번호와 폴더의 자리를 적었습니다. 앞 판은 2026-12-23부터 시행했습니다.</li>
 </ul>
