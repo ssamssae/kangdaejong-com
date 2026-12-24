@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { brand, rgb } from './brand-colors.mjs';
+import { groupItems } from '../src/lib/catalog.mjs';
 
 const retiredApps = [
   { id: 'stillhere', name: '살아있음' },
@@ -33,10 +34,13 @@ for (const width of [390, 1440]) {
 // T-261222-102: 줄(.p-row)은 /bridge/ 에, 큰 제품 카드(.tb·.mp-card)는 /products/ 에 있다. 둘 다 같은 모양이다.
 test('product rows and cards are gray without divider lines at 1440px', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const [path, selector, count] of [['/bridge/', '.p-row', 7], ['/products/', '#main .mb-card', 5]]) {
+  // T-261224-040: 줄 수와 이름표는 정본(src/lib/catalog.mjs)에서 센다. 큰 제품 칸에는 브릿지 묶음 카드(data-main="bridge")가 하나 더 있다. 순서는 redesign.spec.mjs 가 본다.
+  const ids = (key) => groupItems(key).map((p) => p.id);
+  for (const key of ['bridges', 'main']) expect(ids(key).length, `정본의 ${key} 묶음이 비어 있지 않다`).toBeGreaterThan(0);
+  for (const [path, selector, expected] of [['/bridge/', '.p-row', ids('bridges')], ['/products/', '#main .mb-card', ['bridge', ...ids('main')]]]) {
     await page.goto(path);
-    const rows = await page.locator(selector).evaluateAll(els => els.map(e => { const s = getComputedStyle(e); return { border: s.borderBottomWidth, radius: s.borderTopLeftRadius, background: s.backgroundColor }; }));
-    expect(rows).toHaveLength(count);
+    const rows = await page.locator(selector).evaluateAll(els => els.map(e => { const s = getComputedStyle(e); return { id: e.dataset.main ?? e.dataset.productId, border: s.borderBottomWidth, radius: s.borderTopLeftRadius, background: s.backgroundColor }; }));
+    expect(rows.map((row) => row.id).toSorted(), path).toEqual(expected.toSorted());
     for (const row of rows) {
       expect(row.border).toBe('0px');
       expect(row.radius).toBe(brand.light['--tone-radius-card']);

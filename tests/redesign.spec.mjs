@@ -1,4 +1,4 @@
-// T-261208-062·T-261222-102 회사 홈 새 판 — 홈(큰 제품 다섯·잡탕 모음·회사 이야기 4칸)·/products/·/bridge/·/now/(자동 목록)·앱 지원 한 틀·새 메뉴.
+// T-261208-062·T-261222-102 회사 홈 새 판 — 홈(큰 제품·잡탕 모음·회사 이야기 4칸)·/products/·/bridge/·/now/(자동 목록)·앱 지원 한 틀·새 메뉴.
 // 기대값은 모두 제품 정본(public/brand/products/catalog.json)에서 센다 — 화면 글을 시험에 손으로 베끼지 않는다.
 import { test, expect } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +9,11 @@ import { appSupport } from '../src/data/app-support.mjs';
 const c = counts();
 const shown = products.filter((p) => p.status !== 'retired' && !p.hidden);
 const ids = (list) => list.map((p) => p.id);
-// 크게 보이는 제품 다섯 = 테란 칸 하나 + 카드 넷.
-const MAIN_FIVE = ['terran', 'bridge', 'ipta', 'tojeong', 'cheotireum'];
+// 크게 보이는 제품 = 테란 칸 하나 + 브릿지 묶음 카드 + 나머지 MAIN 카드(MainProducts.astro 순서). 목록은 정본의 main 묶음에서 온다(T-261224-040).
+const mainProducts = groupItems('main');
+const MAIN_CARDS = ['terran', 'bridge', ...ids(mainProducts).filter((id) => id !== 'terran')];
+// 정본에서 센 묶음이 비면 화면도 비어 둘 다 0 으로 통과한다 — 그 전에 떨어뜨린다.
+const notEmpty = (list, name) => expect(list.length, `정본의 ${name} 묶음이 비어 있지 않다`).toBeGreaterThan(0);
 const mainIds = (page) => page.locator('.main-products .mb-card').evaluateAll((cards) => cards.map((card) => card.dataset.main ?? card.dataset.productId));
 const noEmptyLinks = async (page) => { for (const href of await page.locator('main a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) expect(href && href !== '#').toBeTruthy(); };
 
@@ -24,7 +27,7 @@ const noSideScroll = async (page) => {
 };
 
 for (const width of [390, 1440]) {
-  test(`home ${width}px: company line, five main products, odds-and-ends shelf, four roads`, async ({ browser }) => {
+  test(`home ${width}px: company line, main products, odds-and-ends shelf, four roads`, async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 } });
     await useLocalHeader(context);
     const page = await context.newPage();
@@ -38,8 +41,9 @@ for (const width of [390, 1440]) {
     await expect(roads).toHaveCount(4);
     expect(await roads.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(['/organization/', 'https://kangdaejong.com/work/', '/now/', '/revenue/']);
     await expect(page.locator('[data-road="now"] .cr-meta b')).toHaveText(String(c.retired));
-    // T-261222-102: 소개 → 초대장 → 큰 제품 다섯 → 잡탕 모음 → 노래 → 회사 이야기.
-    expect(await mainIds(page)).toEqual(MAIN_FIVE);
+    // T-261222-102: 소개 → 초대장 → 큰 제품 → 잡탕 모음 → 노래 → 회사 이야기.
+    notEmpty(mainProducts, 'main');
+    expect(await mainIds(page)).toEqual(MAIN_CARDS);
     const logos = page.locator('#shelf .shelf-item');
     expect(await logos.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(shelf().map(shelfHref));
     for (const logo of await logos.all()) await expect(logo).toHaveAccessibleName(/\S/);
@@ -63,21 +67,25 @@ test('home stays within 5.7 phone screens at 390px', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 5.7);
 });
 
-test('the same five main products appear on the home, products and organization pages', async ({ page }) => {
+test('the same main products appear on the home, products and organization pages', async ({ page }) => {
   // T-261222-102: 세 쪽이 같은 부품을 쓴다. 다른 것은 유입 꼬리표(src)뿐이다.
   const seen = [];
+  const ourWeb = /^https:\/\/[a-z-]+\.kangdaejong\.com\//;
+  const webProducts = mainProducts.filter((p) => ourWeb.test(p.links.web ?? ''));
+  notEmpty(mainProducts, 'main');
+  notEmpty(webProducts, 'main 가운데 우리 웹');
   for (const [path, src] of [['/', 'kdj-card'], ['/products/', 'kdj-products'], ['/organization/', 'kdj-org']]) {
     await page.goto(path);
     await expect(page.locator('.main-products')).toHaveCount(1);
-    expect(await mainIds(page), path).toEqual(MAIN_FIVE);
+    expect(await mainIds(page), path).toEqual(MAIN_CARDS);
     const cards = await page.locator('.main-products .mb-card').evaluateAll((nodes) => nodes.map((card) => ({
       text: card.textContent.replace(/\s+/g, ' ').trim(),
       images: [...card.querySelectorAll('img')].map((img) => img.getAttribute('src')),
       links: [...card.querySelectorAll('a')].map((a) => a.getAttribute('href')),
     })));
     // 우리 웹(<이름>.kangdaejong.com)으로 가는 링크에는 그 쪽의 꼬리표가 붙는다.
-    const web = cards.flatMap((card) => card.links).filter((href) => /^https:\/\/[a-z-]+\.kangdaejong\.com\//.test(href));
-    expect(web, path).toEqual(['terran', 'tojeong', 'cheotireum'].map((id) => withSrc(product(id).links.web, src)));
+    const web = cards.flatMap((card) => card.links).filter((href) => ourWeb.test(href));
+    expect(web, path).toEqual(webProducts.map((p) => withSrc(p.links.web, src)));
     seen.push(cards.map((card) => ({ ...card, links: card.links.map((href) => href.replace(`src=${src}`, 'src=')) })));
   }
   expect(seen[1]).toEqual(seen[0]);
@@ -133,10 +141,11 @@ test('old home anchors #projects and #contact stay on the home', async ({ page }
   await expect(page.locator('#contact')).toHaveCount(1);
 });
 
-test('products: five main products, the odds-and-ends list and one line for retired ones', async ({ page }) => {
+test('products: main products, the odds-and-ends list and one line for retired ones', async ({ page }) => {
   expect((await page.goto('/products/'))?.status()).toBe(200);
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://kangdaejong.com/products/');
-  expect(await mainIds(page)).toEqual(MAIN_FIVE);
+  notEmpty(mainProducts, 'main');
+  expect(await mainIds(page)).toEqual(MAIN_CARDS);
   // 잡탕 모음 = 정본의 misc 묶음 그대로. 로고·이름·한 줄 설명이 링크 하나다.
   const misc = groupItems('misc');
   const items = page.locator('#misc .misc-list > li');
@@ -162,7 +171,7 @@ test('bridge: every bridge has one row with a logo button', async ({ page }) => 
   expect((await page.goto('/bridge/'))?.status()).toBe(200);
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://kangdaejong.com/bridge/');
   const bridges = groupItems('bridges');
-  expect(bridges).toHaveLength(8);
+  notEmpty(bridges, 'bridges');
   const rows = page.locator('.p-row');
   expect(await rows.evaluateAll((nodes) => nodes.map((node) => node.dataset.productId))).toEqual(ids(bridges));
   for (const row of await rows.all()) await expect(row.locator('a.p-launch .p-mark')).toHaveCount(1);
