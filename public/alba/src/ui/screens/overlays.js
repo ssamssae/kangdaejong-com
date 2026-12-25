@@ -6,6 +6,7 @@ import {
 } from '../view-model.js';
 import { computeDay } from '../../engine/payroll.js';
 import { restoreOverwrite, restoreMerge, summarize } from '../../data/backup.js';
+import { undoLastContract, undoContractText } from '../contract-change.js';
 import { RESTORE, DELETE_ALL } from '../texts.js';
 
 export function renderOverlay(app) {
@@ -16,6 +17,7 @@ export function renderOverlay(app) {
     case 'restore': return restoreDialog(app, ov);
     case 'deleteAll': return deleteAllDialog(app);
     case 'deleteWorker': return deleteWorkerDialog(app, ov);
+    case 'undoContract': return undoContractDialog(app, ov);
     case 'payday': return paydayMenu(app);
     default: return null;
   }
@@ -161,6 +163,40 @@ function deleteWorkerDialog(app, ov) {
           app.update((st) => { st.workers = st.workers.filter((x) => x.id !== w.id); });
         },
       }, '삭제')));
+}
+
+// ── 마지막 계약 되돌리기 ──────────────────────────────────
+function undoContractDialog(app, ov) {
+  const w = app.state.workers.find((x) => x.id === ov.workerId);
+  if (!w) return null;
+  const list = [...(w.contracts || [])].sort((a, b) => String(a.effectiveFrom || '').localeCompare(String(b.effectiveFrom || '')));
+  if (list.length < 2) return null;
+  const last = list.at(-1);
+  const prev = list.at(-2);
+  return dialog(app,
+    h('h2', { class: 'dlg-title' }, '마지막 계약을 되돌릴까요?'),
+    h('p', { class: 'desc' }, undoContractText(last, prev)),
+    h('div', { class: 'dlg-actions' },
+      h('button', { type: 'button', class: 'text-btn link', onclick: () => app.closeOverlay() }, '취소'),
+      h('button', {
+        type: 'button',
+        class: 'text-btn danger',
+        onclick: () => {
+          app.ui.overlay = null;
+          const route = app.ui.stack.at(-1);
+          if (route?.name === 'contract' && route.workerId === w.id) {
+            route.draft = null;
+            route.saved = null;
+            route.when = null;
+          }
+          app.update((st) => {
+            const worker = st.workers.find((x) => x.id === w.id);
+            const result = undoLastContract(worker.contracts, { confirmed: true });
+            if (result.ok) worker.contracts = result.contracts;
+          });
+          app.toast('마지막 계약을 되돌렸습니다');
+        },
+      }, '되돌리기')));
 }
 
 // ── 급여 지급일 목록 ──────────────────────────────────────
