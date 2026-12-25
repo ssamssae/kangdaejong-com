@@ -375,6 +375,57 @@ export function minWageNotice(now = new Date()) {
   return `${year}년 최저시급 ${comma(wage)}원`;
 }
 
+/** 한국 날짜 YYYY-MM-DD. 최저시급 안내의 해와 같은 시각이다. */
+export function koreaDateIso(now = new Date()) {
+  const t = now instanceof Date ? now.getTime() : new Date(now).getTime();
+  const k = new Date(t + 9 * 60 * 60 * 1000);
+  const y = k.getUTCFullYear();
+  const m = k.getUTCMonth() + 1;
+  const d = k.getUTCDate();
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+/** 그 해의 최저시급. 표에 없으면 가장 가까운 앞 해. 표보다 앞인 해는 표의 첫 해. */
+export function minWageForYear(year) {
+  const y = Number(year);
+  const years = Object.keys(MIN_WAGE_WON).map(Number).sort((a, b) => a - b);
+  if (MIN_WAGE_WON[y]) return MIN_WAGE_WON[y];
+  const prev = years.filter((x) => x <= y).at(-1);
+  return MIN_WAGE_WON[prev || years[0]];
+}
+
+function minWageYearUsed(year) {
+  const y = Number(year);
+  const years = Object.keys(MIN_WAGE_WON).map(Number).sort((a, b) => a - b);
+  if (MIN_WAGE_WON[y]) return y;
+  const prev = years.filter((x) => x <= y).at(-1);
+  return prev || years[0];
+}
+
+/** 새 근무자 기본 시급. 시작일이 없으면 오늘(한국 날짜)의 해. */
+export function defaultHourlyWage(startDate, now = new Date()) {
+  const iso = startDate || koreaDateIso(now);
+  return minWageForYear(Number(String(iso).slice(0, 4)));
+}
+
+/** 넣은 시급이 그 해 최저시급보다 낮을 때만. 저장은 막지 않는다. */
+export function lowWageNotice(wage, year) {
+  const n = Number(wage);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  const used = minWageYearUsed(year);
+  const floor = MIN_WAGE_WON[used];
+  if (n >= floor) return '';
+  return `${used}년 최저시급 ${comma(floor)}원보다 낮아요`;
+}
+
+/** 시급 경고에 쓸 해. 달을 고르면 그 달의 해, 아니면 계약·시작일·오늘. */
+export function applicableWageYear({ choice, saved, draft, startDate, now = new Date() } = {}) {
+  if (choice?.kind === 'month' && choice.effectiveFrom) return Number(choice.effectiveFrom.slice(0, 4));
+  const from = saved?.effectiveFrom || draft?.effectiveFrom || startDate || koreaDateIso(now);
+  const year = Number(String(from).slice(0, 4));
+  return Number.isFinite(year) && year > 0 ? year : koreaYear(now);
+}
+
 export function contractView(draft, now = new Date()) {
   const start = parseClock(draft.start);
   const end = parseClock(draft.end);

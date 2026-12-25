@@ -222,6 +222,14 @@ button:disabled { cursor: default; }
 .wage-field:focus-within { border-bottom-color: var(--blue); }
 .wage-field input { flex: 1; border: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; outline: none; background: transparent; min-width: 0; color: var(--grey900); } /* tone:fixed: 알바 앱 자체 톤 */
 .wage-field span { font-size: 20px; font-weight: 600; color: var(--grey800); } /* tone:fixed: 알바 앱 자체 톤 */
+.contract-history { display: flex; flex-wrap: wrap; gap: 4px 8px; max-width: 100%; margin: 0 0 8px; } /* tone:fixed: 알바 앱 자체 톤 */
+.contract-history .hist-item { flex: 1 1 140px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word; font-size: 14px; line-height: 1.5; color: var(--grey800); } /* tone:fixed: 알바 앱 자체 톤 */
+.when-box { margin-top: 14px; max-width: 100%; } /* tone:fixed: 알바 앱 자체 톤 */
+.when-choices { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; } /* tone:fixed: 알바 앱 자체 톤 */
+.when-choices .when-choice { flex: 1 1 140px; min-width: 0; max-width: 100%; height: auto; min-height: 44px; padding: 8px 10px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; text-align: center; line-height: 1.35; } /* tone:fixed: 알바 앱 자체 톤 */
+.pill-btn.contract-undo { display: flex; width: 100%; max-width: 100%; height: auto; min-height: 44px; margin: 0 0 12px; padding: 8px 12px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; line-height: 1.35; text-align: center; } /* tone:fixed: 알바 앱 자체 톤 */
+.helper.warn { color: var(--orange-ink); }
+.wage-help:empty { display: none; }
 .date-wrap { display: inline-flex; align-items: center; gap: 4px; } /* tone:fixed: 알바 앱 자체 톤 */
 .date-pill, .time-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; } /* tone:fixed: 알바 앱 자체 톤 */
 .date-pill { height: 44px; padding: 0 16px 0 12px; border-radius: 12px; background: var(--grey100); color: var(--grey800); font-size: 15px; font-weight: 600; } /* tone:fixed: 알바 앱 자체 톤 */
@@ -398,6 +406,12 @@ button:disabled { cursor: default; }
 }
 @media (max-width: 370px) {
   .seg-btn { font-size: 14.5px; padding: 0 6px; } /* tone:fixed: 알바 앱 자체 톤 */
+}
+@media (max-width: 320px) {
+  .contract-history, .when-choices { display: flex; flex-wrap: wrap; max-width: 100%; }
+  .contract-history .hist-item, .when-choices .when-choice, .contract-undo {
+    flex: 1 1 100%; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+  }
 }
 
 /* ── 넓은 화면(PC·가로 태블릿, 900px 이상) ─────────────────────────────

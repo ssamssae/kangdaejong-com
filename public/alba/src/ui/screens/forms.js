@@ -2,16 +2,20 @@
 
 import { h, icon } from '../dom.js';
 import { topbar, iconButton, card, segmented, toggleSwitch, bottomCta, openPicker, cols } from '../widgets.js';
-import { contractView, validateContract, PAY_NOW, DEFER } from '../view-model.js';
+import { contractView, validateContract, PAY_NOW, DEFER, defaultHourlyWage, applicableWageYear } from '../view-model.js';
 import { contractFor } from '../../engine/payroll.js';
-import { comma } from '../../engine/format.js';
 import { dotted } from '../../engine/dates.js';
 import { newWorkerId } from '../../data/store.js';
+import {
+  applyContractChange, payChanged, changeStartChoices, choiceFromId, sortContracts,
+  contractHistoryItems, futureContractNote, laterContractNote, BEGINNING_WARNING,
+} from '../contract-change.js';
+import { applyWageTyping, applyWageBlur, wageSaveError, wageShown, wageFieldMessage, parseHourlyWage } from '../wage-input.js';
 
 const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
 
-/** 새 근무자 기본 계약(앱 기본값은 확인하지 못함 — 추정) */
-function defaultContract(worker) {
+/** 새 근무자 기본 계약. 시급은 근로 시작일(없으면 오늘)의 해의 최저시급. */
+function defaultContract(worker, now = new Date()) {
   return {
     effectiveFrom: worker?.startDate || null,
     workdays: [1, 2, 3, 4, 5],
@@ -19,7 +23,7 @@ function defaultContract(worker) {
     end: '18:00',
     breakStart: '12:00',
     breakEnd: '13:00',
-    hourlyWage: 10320,
+    hourlyWage: defaultHourlyWage(worker?.startDate, now),
     breakPaid: false,
     restWeekday: 7,
     boundaryPolicy: DEFER,
@@ -37,30 +41,51 @@ function setDirty(route, root) {
 export function contractScreen(app, route) {
   const worker = app.state.workers.find((w) => w.id === route.workerId);
   if (!worker) { app.ui.stack.pop(); return h('div'); }
+  const now = app.now();
   if (!route.draft) {
     const c = (worker.contracts || []).length ? contractFor(worker, '9999-12-31') : null;
-    route.draft = structuredClone(c || defaultContract(worker));
+    route.saved = c ? structuredClone(c) : null;
     route.isNew = !c;
+    route.draft = structuredClone(c || defaultContract(worker, now));
     route.dirty = route.isNew;
+    route.when = changeStartChoices(now)[0].id;
   }
   const d = route.draft;
-  const v = contractView(d);
+  const choice = choiceFromId(route.when, now);
+  const v = contractView(d, now);
+  const showWhen = Boolean(route.saved) && payChanged(route.saved, d);
+  // 시급을 치는 동안에는 화면을 다시 그리지 않는다. 경고의 해는 그 순간 고른 달을 본다.
+  const wageYear = () => applicableWageYear({
+    choice: route.saved && payChanged(route.saved, d) ? choiceFromId(route.when, now) : null,
+    saved: route.saved,
+    draft: d,
+    startDate: worker.startDate,
+    now,
+  });
   const rerender = () => { route.dirty = true; app.render(); };
   const save = () => {
+    const wageErr = wageSaveError(d);
+    if (wageErr) { app.toast(wageErr); return; }
+    if (d.wageText != null) d.hourlyWage = parseHourlyWage(d.wageText).value;
     const err = validateContract(d);
     if (err) { app.toast(err); return; }
+    const changed = Boolean(route.saved) && payChanged(route.saved, d);
+    let notice = '';
     app.update((st) => {
       const w = st.workers.find((x) => x.id === worker.id);
-      const list = w.contracts || (w.contracts = []);
-      const clean = { ...d, workdays: [...d.workdays].sort((a, b) => a - b), hourlyWage: Number(d.hourlyWage) || 0 };
-      if (!list.length) list.push({ ...clean, effectiveFrom: clean.effectiveFrom || w.startDate });
-      else {
-        const cur = contractFor(w, '9999-12-31');
-        Object.assign(cur, clean);
+      const list = w.contracts || [];
+      if (!list.length) {
+        w.contracts = applyContractChange([], d, { kind: 'new', effectiveFrom: d.effectiveFrom || w.startDate || null }).contracts;
+        return;
       }
+      if (!changed) return;
+      const picked = choiceFromId(route.when, app.now());
+      const result = applyContractChange(list, d, picked);
+      w.contracts = result.contracts;
+      notice = result.notice || '';
     }, { render: false });
     app.ui.stack.pop();
-    app.toast('저장했습니다');
+    app.toast(notice && notice !== BEGINNING_WARNING ? `저장했습니다. ${notice}` : '저장했습니다');
   };
   const timePill = (key, cls) => h('label', { class: `time-pill ${cls}` },
     cls.includes('work') ? icon('clock', 20) : null,
@@ -70,6 +95,24 @@ export function contractScreen(app, route) {
       onclick: openPicker,
       onchange: (e) => { d[key] = e.target.value; rerender(); },
     }));
+  const history = contractHistoryItems(worker.contracts);
+  const opened = (worker.contracts || []).length ? contractFor(worker, '9999-12-31') : null;
+  const future = futureContractNote(opened, now);
+  const wageMessage = wageFieldMessage(d, wageYear());
+  const help = h('div', { class: `helper wage-help${wageMessage ? ' warn' : ''}` }, wageMessage);
+  const whenBox = h('div', { class: 'when-box', hidden: !showWhen },
+    h('div', { class: 'field-label' }, '언제부터 바뀌나요?'),
+    h('div', { class: 'when-choices', role: 'radiogroup', 'aria-label': '언제부터 바뀌나요?' },
+      changeStartChoices(now).map((c) => h('button', {
+        type: 'button',
+        class: `chip when-choice${route.when === c.id ? ' on' : ''}`,
+        role: 'radio',
+        'aria-checked': route.when === c.id ? 'true' : 'false',
+        onclick: () => { route.when = c.id; rerender(); },
+      }, c.label))),
+    h('div', { class: 'helper warn beginning-warn', hidden: choice.kind !== 'beginning' }, BEGINNING_WARNING),
+    h('div', { class: 'helper later-note', hidden: !(choice.kind === 'month' && laterContractNote(worker.contracts, choice.effectiveFrom)) },
+      choice.kind === 'month' ? laterContractNote(worker.contracts, choice.effectiveFrom) : ''));
   return h('div', { class: 'screen' },
     topbar({
       title: '근로계약 설정',
@@ -80,20 +123,39 @@ export function contractScreen(app, route) {
     }),
     h('main', { class: 'body' }, cols(
       card(
+        history.length
+          ? h('div', { class: 'contract-history' }, history.map((text, i) => h('span', { class: 'hist-item' }, i ? ` · ${text}` : text)))
+          : null,
+        future ? h('div', { class: 'helper future-note' }, future) : null,
+        (worker.contracts || []).length >= 2
+          ? h('button', {
+            type: 'button',
+            class: 'pill-btn contract-undo',
+            onclick: () => app.openOverlay({ type: 'undoContract', workerId: worker.id }),
+          }, `마지막 계약 되돌리기 · ${String(sortContracts(worker.contracts).at(-1)?.effectiveFrom || '').replaceAll('-', '.')}부터`)
+          : null,
         h('div', { class: 'field-label' }, '시급'),
         h('label', { class: 'wage-field' },
           h('input', {
-            type: 'text', inputmode: 'numeric', value: comma(Number(d.hourlyWage) || 0), 'aria-label': '시급',
+            type: 'text', inputmode: 'text', autocomplete: 'off', spellcheck: 'false',
+            value: wageShown(d), 'aria-label': '시급',
             oninput: (e) => {
-              const n = Number(e.target.value.replace(/[^\d]/g, '')) || 0;
-              d.hourlyWage = n;
-              e.target.value = n ? comma(n) : '';
+              applyWageTyping(d, e.target);
+              help.textContent = wageFieldMessage(d, wageYear());
+              help.classList.toggle('warn', Boolean(help.textContent));
+              whenBox.hidden = !(route.saved && payChanged(route.saved, d));
               setDirty(route, app.root);
             },
-            onchange: () => app.render(),
+            onblur: (e) => {
+              applyWageBlur(d, e.target);
+              help.textContent = wageFieldMessage(d, wageYear());
+              help.classList.toggle('warn', Boolean(help.textContent));
+            },
           }),
           h('span', null, '원')),
-        v.minWage ? h('div', { class: 'helper' }, v.minWage) : null),
+        help,
+        v.minWage ? h('div', { class: 'helper' }, v.minWage) : null,
+        whenBox),
       card(
         h('div', { class: 'field-label' }, '근무 요일'),
         h('div', { class: 'chips day-chips' }, DAYS.map((label, i) => {
