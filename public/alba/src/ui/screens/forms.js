@@ -8,7 +8,7 @@ import { dotted } from '../../engine/dates.js';
 import { newWorkerId } from '../../data/store.js';
 import {
   applyContractChange, payChanged, changeStartChoices, choiceFromId, sortContracts,
-  contractHistoryItems, futureContractNote, laterContractNote, BEGINNING_WARNING,
+  contractHistoryItems, contractStartText, futureContractNote, laterContractNote, BEGINNING_WARNING,
 } from '../contract-change.js';
 import { applyWageTyping, applyWageBlur, wageSaveError, wageShown, wageFieldMessage, parseHourlyWage } from '../wage-input.js';
 
@@ -132,7 +132,7 @@ export function contractScreen(app, route) {
             type: 'button',
             class: 'pill-btn contract-undo',
             onclick: () => app.openOverlay({ type: 'undoContract', workerId: worker.id }),
-          }, `마지막 계약 되돌리기 · ${String(sortContracts(worker.contracts).at(-1)?.effectiveFrom || '').replaceAll('-', '.')}부터`)
+          }, `마지막 계약 되돌리기 · ${contractStartText(sortContracts(worker.contracts).at(-1))}`)
           : null,
         h('div', { class: 'field-label' }, '시급'),
         h('label', { class: 'wage-field' },

@@ -223,7 +223,7 @@ button:disabled { cursor: default; }
 .wage-field input { flex: 1; border: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; outline: none; background: transparent; min-width: 0; color: var(--grey900); } /* tone:fixed: 알바 앱 자체 톤 */
 .wage-field span { font-size: 20px; font-weight: 600; color: var(--grey800); } /* tone:fixed: 알바 앱 자체 톤 */
 .contract-history { display: flex; flex-wrap: wrap; gap: 4px 8px; max-width: 100%; margin: 0 0 8px; } /* tone:fixed: 알바 앱 자체 톤 */
-.contract-history .hist-item { flex: 1 1 140px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word; font-size: 14px; line-height: 1.5; color: var(--grey800); } /* tone:fixed: 알바 앱 자체 톤 */
+.contract-history .hist-item { flex: 1 1 100%; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word; font-size: 14px; line-height: 1.5; color: var(--grey800); } /* tone:fixed: 알바 앱 자체 톤 */
 .when-box { margin-top: 14px; max-width: 100%; } /* tone:fixed: 알바 앱 자체 톤 */
 .when-choices { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; } /* tone:fixed: 알바 앱 자체 톤 */
 .when-choices .when-choice { flex: 1 1 140px; min-width: 0; max-width: 100%; height: auto; min-height: 44px; padding: 8px 10px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; text-align: center; line-height: 1.35; } /* tone:fixed: 알바 앱 자체 톤 */

@@ -32,7 +32,10 @@ export function parseHourlyWage(raw) {
   if (raw == null) return fail();
   let s = String(raw).normalize('NFKC').trim().replace(/\s*원\s*$/u, '').trim();
   if (!s) return fail();
-  if (/[만천]/.test(s)) return parseKorean(s.replace(/\s+/g, ''));
+  if (/[만천]/.test(s)) {
+    if (/\d\s+\d/u.test(s)) return fail();
+    return parseKorean(s.replace(/\s+/gu, ''));
+  }
   if (!/^[\d,]+$/.test(s)) return fail();
   if (s.includes(',') && !/^\d{1,3}(,\d{3})+$/.test(s)) return fail();
   const n = Number(s.replaceAll(',', ''));

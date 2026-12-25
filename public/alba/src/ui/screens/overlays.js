@@ -6,9 +6,7 @@ import {
 } from '../view-model.js';
 import { computeDay } from '../../engine/payroll.js';
 import { restoreOverwrite, restoreMerge, summarize } from '../../data/backup.js';
-import { undoLastContract } from '../contract-change.js';
-import { comma } from '../../engine/format.js';
-import { dotted } from '../../engine/dates.js';
+import { undoLastContract, undoContractText } from '../contract-change.js';
 import { RESTORE, DELETE_ALL } from '../texts.js';
 
 export function renderOverlay(app) {
@@ -177,7 +175,7 @@ function undoContractDialog(app, ov) {
   const prev = list.at(-2);
   return dialog(app,
     h('h2', { class: 'dlg-title' }, '마지막 계약을 되돌릴까요?'),
-    h('p', { class: 'desc' }, `${dotted(last.effectiveFrom)}부터 ${comma(last.hourlyWage)}원 계약을 지웁니다. ${dotted(prev.effectiveFrom)}부터 ${comma(prev.hourlyWage)}원이 다시 적용됩니다.`),
+    h('p', { class: 'desc' }, undoContractText(last, prev)),
     h('div', { class: 'dlg-actions' },
       h('button', { type: 'button', class: 'text-btn link', onclick: () => app.closeOverlay() }, '취소'),
       h('button', {

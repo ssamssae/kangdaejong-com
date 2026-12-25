@@ -49,8 +49,16 @@ export function payChanged(saved, draft) {
   return PAY_KEYS.some((key) => JSON.stringify(a[key]) !== JSON.stringify(b[key]));
 }
 
+const SCREEN_ONLY = ['wageText', 'wageUnreadable'];
+
+/** 저장용. 비교용 paySnapshot 은 null 을 빈 글로 바꾸므로, 저장은 원래 값(null 포함)을 둔다. */
 function cleanContract(draft, effectiveFrom) {
-  return { ...paySnapshot(draft), effectiveFrom: effectiveFrom ?? null };
+  const out = { ...paySnapshot(draft), effectiveFrom: effectiveFrom ?? null };
+  for (const key of ['start', 'end', 'breakStart', 'breakEnd']) {
+    out[key] = draft?.[key] == null ? null : draft[key];
+  }
+  for (const key of SCREEN_ONLY) delete out[key];
+  return out;
 }
 
 /** 한국 날짜의 이번 달부터 여섯 달, 그리고 「처음부터」. 첫 값이 기본이다. */
@@ -92,10 +100,21 @@ export function choiceFromId(id, now = new Date()) {
   return changeStartChoices(now)[0];
 }
 
+/** 계약 한 줄. 시작일이 없으면 「처음부터 10,320원」. */
+export function contractStartText(c) {
+  const wage = `${comma(Number(c?.hourlyWage) || 0)}원`;
+  if (!c?.effectiveFrom) return `처음부터 ${wage}`;
+  return `${String(c.effectiveFrom).replaceAll('-', '.')}부터 ${wage}`;
+}
+
+export function undoContractText(last, prev) {
+  return `${contractStartText(last)} 계약을 지웁니다. ${contractStartText(prev)}이 다시 적용됩니다.`;
+}
+
 export function contractHistoryItems(contracts) {
   const list = sortContracts(contracts);
   if (list.length < 2) return [];
-  return list.map((c) => `${String(c.effectiveFrom || '').replaceAll('-', '.')}부터 ${comma(Number(c.hourlyWage) || 0)}원`);
+  return list.map((c) => contractStartText(c));
 }
 
 export function contractHistoryText(contracts) {
@@ -113,13 +132,14 @@ export function laterContractNote(contracts, effectiveFrom) {
   if (!effectiveFrom) return '';
   const later = sortContracts(contracts).filter((c) => c.effectiveFrom && c.effectiveFrom > effectiveFrom);
   if (!later.length) return '';
-  const bits = later.map((c) => `${c.effectiveFrom.replaceAll('-', '.')}부터 ${comma(Number(c.hourlyWage) || 0)}원`);
+  const bits = later.map((c) => contractStartText(c));
   return `이 날짜 뒤에 시작하는 계약은 지우지 않고 남아요: ${bits.join(' · ')}`;
 }
 
 /**
  * choice.kind = 'new' | 'month' | 'beginning'
  * 고른 날이 첫 계약의 시작일과 같거나 앞이면 첫 계약만 고친다.
+ * 첫 계약의 시작일이 없으면 그 달 1일 계약을 더하고, 빈 계약은 그대로 둔다.
  * 그 날에 시작하는 계약이 있으면 그것만 고친다.
  * 아니면 그 날 계약을 더하고, 뒤에 있는 계약은 지우지 않는다.
  */
@@ -137,8 +157,8 @@ export function applyContractChange(contracts, draft, choice) {
   const date = choice?.effectiveFrom;
   if (!date) return { contracts: list, notice: '' };
   const first = list[0];
-  if (!first.effectiveFrom || date <= first.effectiveFrom) {
-    const from = first.effectiveFrom ?? null;
+  if (first.effectiveFrom && date <= first.effectiveFrom) {
+    const from = first.effectiveFrom;
     list[0] = cleanContract(draft, from);
     return { contracts: list, notice: laterContractNote(list, from) };
   }
@@ -148,8 +168,8 @@ export function applyContractChange(contracts, draft, choice) {
     return { contracts: list, notice: laterContractNote(list, date) };
   }
   list.push(cleanContract(draft, date));
-  list.sort((a, b) => String(a.effectiveFrom).localeCompare(String(b.effectiveFrom)));
-  return { contracts: list, notice: laterContractNote(list, date) };
+  const sorted = sortContracts(list);
+  return { contracts: sorted, notice: laterContractNote(sorted, date) };
 }
 
 /** confirmed 가 아니면 지우지 않는다. 확인 뒤에는 시작일이 가장 늦은 계약만 뺀다. */

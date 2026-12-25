@@ -94,10 +94,16 @@ export function createApp(root, { storage = globalThis.localStorage, now = () =>
     app.render();
   };
   let toastTimer = null;
+  let toastToken = 0;
   app.toast = (msg) => {
     app.ui.toast = msg;
+    const token = ++toastToken;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { app.ui.toast = null; app.render(); }, 3200);
+    toastTimer = setTimeout(() => {
+      if (token !== toastToken) return;
+      app.ui.toast = null;
+      root.querySelector('.toast')?.remove();
+    }, 3200);
     app.render();
   };
   app.download = (data, fileName, mime) => {
