@@ -418,9 +418,11 @@ export function lowWageNotice(wage, year) {
   return `${used}년 최저시급 ${comma(floor)}원보다 낮아요`;
 }
 
-/** 시급 경고에 쓸 해. 달을 고르면 그 달의 해, 아니면 계약·시작일·오늘. */
+/** 시급 경고에 쓸 해. 달이나 그 날을 고르면 그 해, 아니면 계약·시작일·오늘. */
 export function applicableWageYear({ choice, saved, draft, startDate, now = new Date() } = {}) {
-  if (choice?.kind === 'month' && choice.effectiveFrom) return Number(choice.effectiveFrom.slice(0, 4));
+  if ((choice?.kind === 'month' || choice?.kind === 'day') && choice.effectiveFrom) {
+    return Number(choice.effectiveFrom.slice(0, 4));
+  }
   const from = saved?.effectiveFrom || draft?.effectiveFrom || startDate || koreaDateIso(now);
   const year = Number(String(from).slice(0, 4));
   return Number.isFinite(year) && year > 0 ? year : koreaYear(now);
