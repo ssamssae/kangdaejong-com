@@ -61,11 +61,62 @@ function cleanContract(draft, effectiveFrom) {
   return out;
 }
 
-/** 한국 날짜의 이번 달부터 여섯 달, 그리고 「처음부터」. 첫 값이 기본이다. */
-export function changeStartChoices(now = new Date()) {
-  const iso = koreaYmd(now);
-  const y = Number(iso.slice(0, 4));
-  const m = Number(iso.slice(5, 7));
+function dayChoice(iso, today) {
+  const [ys, ms, ds] = iso.split('-');
+  const started = Boolean(today) && iso <= today;
+  return {
+    id: iso,
+    kind: 'day',
+    effectiveFrom: iso,
+    label: `${Number(ys)}년 ${Number(ms)}월 ${Number(ds)}일부터`,
+    warning: started ? `${iso.replaceAll('-', '.')}부터 급여가 바뀝니다.` : '',
+  };
+}
+
+function insertByDate(choices, choice) {
+  const i = choices.findIndex((c) => c.effectiveFrom > choice.effectiveFrom);
+  if (i < 0) choices.push(choice);
+  else choices.splice(i, 0, choice);
+}
+
+/** 계약이 하나면 지금 글. 둘 이상이면 마지막 계약만 고친다는 글. */
+function beginningChoice(list, today) {
+  if (!list || list.length < 2) {
+    return {
+      id: 'beginning',
+      kind: 'beginning',
+      effectiveFrom: null,
+      label: '처음부터(잘못 넣은 것 고침)',
+      warning: BEGINNING_WARNING,
+    };
+  }
+  const from = list[list.length - 1].effectiveFrom || null;
+  const started = !from || from <= today;
+  const label = from
+    ? `이 계약 고침(${from.replaceAll('-', '.')}부터)`
+    : '이 계약 고침(처음부터)';
+  let warning = '';
+  if (started) warning = from ? `${from.replaceAll('-', '.')}부터 급여가 바뀝니다.` : '처음부터 급여가 바뀝니다.';
+  return { id: 'beginning', kind: 'beginning', effectiveFrom: null, label, warning };
+}
+
+function choiceContext(ctx) {
+  if (!ctx) return { list: null, opened: null };
+  const list = sortContracts(ctx.contracts || (ctx.opened ? [ctx.opened] : []));
+  return { list, opened: ctx.opened || list.at(-1) || null };
+}
+
+/**
+ * 한국 날짜의 이번 달부터 여섯 달.
+ * 이번 달 1일 이후인 시작일이 목록에 없으면 그 날 칸을 더한다.
+ * 이번 달보다 앞인 시작일은 넣지 않는다. 그 달을 처음 값으로 주면 지난달 급여가 바뀐다.
+ * 계약이 하나면 「처음부터」. 둘 이상이면 마지막 계약만 고치는 칸.
+ * 그 칸이 시작일 칸과 하는 일이 같으면 시작일 칸만 남긴다.
+ */
+export function changeStartChoices(now = new Date(), ctx) {
+  const today = koreaYmd(now);
+  const y = Number(today.slice(0, 4));
+  const m = Number(today.slice(5, 7));
   const choices = [];
   for (let i = 0; i < 6; i += 1) {
     const dt = addMonths(y, m, i);
@@ -77,27 +128,58 @@ export function changeStartChoices(now = new Date()) {
       label: `${dt.y}년 ${dt.m}월부터`,
     });
   }
-  choices.push({
-    id: 'beginning',
-    kind: 'beginning',
-    effectiveFrom: null,
-    label: '처음부터(잘못 넣은 것 고침)',
-  });
+  const { list, opened } = choiceContext(ctx);
+  const start = opened?.effectiveFrom || null;
+  const monthStart = `${today.slice(0, 7)}-01`;
+  if (start && start >= monthStart && !choices.some((c) => c.effectiveFrom === start)) {
+    const day = Number(start.slice(8, 10));
+    const monthListed = choices.some((c) => c.id === start.slice(0, 7));
+    if (day !== 1 || !monthListed) insertByDate(choices, dayChoice(start, today));
+  }
+  const begin = beginningChoice(list, today);
+  const covered = Boolean(start) && choices.some((c) => c.effectiveFrom === start);
+  if (list && list.length >= 2 && covered) {
+    if (begin.warning) {
+      const chip = choices.find((c) => c.effectiveFrom === start);
+      if (chip) chip.warning = begin.warning;
+    }
+  } else {
+    choices.push(begin);
+  }
   return choices;
 }
 
-export function choiceFromId(id, now = new Date()) {
-  if (id === 'beginning') {
-    return { id, kind: 'beginning', effectiveFrom: null, label: '처음부터(잘못 넣은 것 고침)' };
+/** 아직 시작하지 않은 계약은 그 시작일. 이미 시작한 계약은 이번 달. */
+export function defaultChangeStartId(now = new Date(), ctx) {
+  const choices = changeStartChoices(now, ctx);
+  const today = koreaYmd(now);
+  const { opened } = choiceContext(ctx);
+  const start = opened?.effectiveFrom || null;
+  if (start && start > today) {
+    const hit = choices.find((c) => c.kind !== 'beginning' && c.effectiveFrom === start);
+    if (hit) return hit.id;
   }
-  const found = changeStartChoices(now).find((c) => c.id === id);
+  return choices.find((c) => c.kind === 'month')?.id || choices[0].id;
+}
+
+export function choiceWarning(choice) {
+  if (!choice) return '';
+  if (Object.hasOwn(choice, 'warning')) return choice.warning || '';
+  if (choice.kind === 'beginning') return BEGINNING_WARNING;
+  return '';
+}
+
+export function choiceFromId(id, now = new Date(), ctx) {
+  if (id === 'beginning') return beginningChoice(choiceContext(ctx).list, koreaYmd(now));
+  const found = changeStartChoices(now, ctx).find((c) => c.id === id);
   if (found) return found;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(id || '')) return dayChoice(id, koreaYmd(now));
   if (/^\d{4}-\d{2}$/.test(id || '')) {
     const year = Number(id.slice(0, 4));
     const month = Number(id.slice(5, 7));
     return { id, kind: 'month', effectiveFrom: `${id}-01`, label: `${year}년 ${month}월부터` };
   }
-  return changeStartChoices(now)[0];
+  return changeStartChoices(now, ctx)[0];
 }
 
 /** 계약 한 줄. 시작일이 없으면 「처음부터 10,320원」. */
@@ -152,7 +234,8 @@ export function applyContractChange(contracts, draft, choice) {
   if (choice?.kind === 'beginning') {
     const from = list[list.length - 1].effectiveFrom ?? null;
     list[list.length - 1] = cleanContract(draft, from);
-    return { contracts: list, notice: BEGINNING_WARNING };
+    const notice = choice.warning != null ? choice.warning : BEGINNING_WARNING;
+    return { contracts: list, notice };
   }
   const date = choice?.effectiveFrom;
   if (!date) return { contracts: list, notice: '' };

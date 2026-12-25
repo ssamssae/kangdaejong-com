@@ -9,6 +9,7 @@ import { newWorkerId } from '../../data/store.js';
 import {
   applyContractChange, payChanged, changeStartChoices, choiceFromId, sortContracts,
   contractHistoryItems, contractStartText, futureContractNote, laterContractNote, BEGINNING_WARNING,
+  defaultChangeStartId, choiceWarning,
 } from '../contract-change.js';
 import { applyWageTyping, applyWageBlur, wageSaveError, wageShown, wageFieldMessage, parseHourlyWage } from '../wage-input.js';
 
@@ -42,21 +43,24 @@ export function contractScreen(app, route) {
   const worker = app.state.workers.find((w) => w.id === route.workerId);
   if (!worker) { app.ui.stack.pop(); return h('div'); }
   const now = app.now();
+  const contractsNow = worker.contracts || [];
+  const opened = contractsNow.length ? contractFor(worker, '9999-12-31') : null;
   if (!route.draft) {
-    const c = (worker.contracts || []).length ? contractFor(worker, '9999-12-31') : null;
+    const c = opened;
     route.saved = c ? structuredClone(c) : null;
     route.isNew = !c;
     route.draft = structuredClone(c || defaultContract(worker, now));
     route.dirty = route.isNew;
-    route.when = changeStartChoices(now)[0].id;
+    route.when = defaultChangeStartId(now, { contracts: contractsNow, opened });
   }
   const d = route.draft;
-  const choice = choiceFromId(route.when, now);
+  const ctx = { contracts: worker.contracts || [], opened: route.saved || opened };
+  const choice = choiceFromId(route.when, now, ctx);
   const v = contractView(d, now);
   const showWhen = Boolean(route.saved) && payChanged(route.saved, d);
   // 시급을 치는 동안에는 화면을 다시 그리지 않는다. 경고의 해는 그 순간 고른 달을 본다.
   const wageYear = () => applicableWageYear({
-    choice: route.saved && payChanged(route.saved, d) ? choiceFromId(route.when, now) : null,
+    choice: route.saved && payChanged(route.saved, d) ? choiceFromId(route.when, now, ctx) : null,
     saved: route.saved,
     draft: d,
     startDate: worker.startDate,
@@ -79,7 +83,7 @@ export function contractScreen(app, route) {
         return;
       }
       if (!changed) return;
-      const picked = choiceFromId(route.when, app.now());
+      const picked = choiceFromId(route.when, app.now(), { contracts: w.contracts, opened: route.saved });
       const result = applyContractChange(list, d, picked);
       w.contracts = result.contracts;
       notice = result.notice || '';
@@ -96,23 +100,24 @@ export function contractScreen(app, route) {
       onchange: (e) => { d[key] = e.target.value; rerender(); },
     }));
   const history = contractHistoryItems(worker.contracts);
-  const opened = (worker.contracts || []).length ? contractFor(worker, '9999-12-31') : null;
   const future = futureContractNote(opened, now);
   const wageMessage = wageFieldMessage(d, wageYear());
   const help = h('div', { class: `helper wage-help${wageMessage ? ' warn' : ''}` }, wageMessage);
+  const warnText = choiceWarning(choice);
+  const dated = choice.kind === 'month' || choice.kind === 'day';
   const whenBox = h('div', { class: 'when-box', hidden: !showWhen },
     h('div', { class: 'field-label' }, '언제부터 바뀌나요?'),
     h('div', { class: 'when-choices', role: 'radiogroup', 'aria-label': '언제부터 바뀌나요?' },
-      changeStartChoices(now).map((c) => h('button', {
+      changeStartChoices(now, ctx).map((c) => h('button', {
         type: 'button',
         class: `chip when-choice${route.when === c.id ? ' on' : ''}`,
         role: 'radio',
         'aria-checked': route.when === c.id ? 'true' : 'false',
         onclick: () => { route.when = c.id; rerender(); },
       }, c.label))),
-    h('div', { class: 'helper warn beginning-warn', hidden: choice.kind !== 'beginning' }, BEGINNING_WARNING),
-    h('div', { class: 'helper later-note', hidden: !(choice.kind === 'month' && laterContractNote(worker.contracts, choice.effectiveFrom)) },
-      choice.kind === 'month' ? laterContractNote(worker.contracts, choice.effectiveFrom) : ''));
+    h('div', { class: 'helper warn beginning-warn', hidden: !warnText }, warnText),
+    h('div', { class: 'helper later-note', hidden: !(dated && laterContractNote(worker.contracts, choice.effectiveFrom)) },
+      dated ? laterContractNote(worker.contracts, choice.effectiveFrom) : ''));
   return h('div', { class: 'screen' },
     topbar({
       title: '근로계약 설정',
