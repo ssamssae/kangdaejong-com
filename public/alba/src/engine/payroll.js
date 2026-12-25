@@ -351,13 +351,14 @@ export function computeMonth(data, workerOrId, y, m) {
   const L = groups.reduce((a, g) => a + g.L, 0);
   const gross = K + L;
   const taxOn = header ? header.taxWithholding !== false : true;
-  const { incomeTax, localTax } = withholding(gross, taxOn);
+  const paidOn = payDate(y, m, data.storeSettings?.payDay ?? 10);
+  const { incomeTax, localTax } = withholding(gross, taxOn, paidOn);
   const extraPay = allLines.reduce((a, l) => a + (l.extraPay || 0), 0);
   const regular = groups.filter((g) => g.kind === 'regular');
   const carryIn = groups.find((g) => g.kind === 'carryIn') || null;
   const boundary = groups.find((g) => g.kind === 'boundary') || null;
   return {
-    worker, y, m, first, last, size: ctx.size, contract: header, times, weekly, policy,
+    worker, y, m, first, last, size: ctx.size, contract: header, times, weekly, policy, payOn: paidOn,
     groups, lines: allLines, carryIn, boundary, regular,
     totals: {
       G, H, K, L, gross, incomeTax, localTax, net: gross - incomeTax - localTax,

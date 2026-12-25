@@ -122,7 +122,7 @@ export function drawPayslip(ctx, model) {
   text(ctx, model.gross.amount, R, y, { size: 15, weight: 800, align: 'right' });
   y += 10;
 
-  // 공제 내역(세금 3.3% 공제를 끈 근무자는 없음)
+  // 공제 내역(세금 공제를 끈 근무자는 없음). 세율 글자는 지급일로 고른 settleView 를 따른다.
   if (model.deductions.length) {
     y += 26;
     text(ctx, '공제 내역', L, y, { size: 13, weight: 700 });
