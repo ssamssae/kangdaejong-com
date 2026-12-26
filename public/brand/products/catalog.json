@@ -1054,17 +1054,17 @@
         "page": "/tojeong/",
         "privacy": "/privacy-tojeong-app/"
       },
-      "source": "https://kangdaejong.com/product-icons/tojeong-9c77fe22-1024.png",
-      "sourceSha256": "9c77fe22e6d6b51a14eb903331a260dce51db358dfca1ecc1412494cbaf798a0",
-      "sourceNote": "대종님 2026-12-22 텔레그램 50785 「천원은 삭제하기로 했는데」 — 이름에서 「천원」을 떼며 글자를 「천」에서 「토」로 바꿈(T-261222-102). 만든 도구 = claude-skills app-icon/letter_icon.py make --char 토 --color '#2F6FEB', check 통과(글자 크기 58.8%, 표준 59.0%). 옛 그림 = /product-icons/tojeong-95282801-1024.png",
+      "source": "https://kangdaejong.com/product-icons/tojeong-a1c0a959-1024.png",
+      "sourceSha256": "a1c0a959868a0a6f3b8da892f8266fc5a3e2de73e5c62e9e7df68da2a1ccf490",
+      "sourceNote": "대종님 2026-12-26 카드(23:27:47 답)에서 「시안 1 달과 별」 — 다른 제품과 같은 입체 그림으로 바꿈(T-261226-157). 만든 도구 = 블렌더(아테나), 유료 그림 도구 안 씀. 토정비결 사이트의 탭·머리말 그림은 카드사 심사 뒤 같은 그림으로 바뀐다. 옛 그림 = /product-icons/tojeong-9c77fe22-1024.png",
       "files": {
         "icon": {
-          "source": "/product-icons/tojeong-9c77fe22-96.webp",
-          "sha256": "98d17f6e90cd0f719490a33a0f0d517e527d1caacea1e663cbf1df1bac4d841c"
+          "source": "/product-icons/tojeong-a1c0a959-96.webp",
+          "sha256": "61ca21ad133a67deb5d23ff1baf5a2248fca79dcd19d529295dff5b55dce8ab2"
         },
         "icon2x": {
-          "source": "/product-icons/tojeong-9c77fe22-192.webp",
-          "sha256": "7e7c5cbb63d495f39262e1ea4d07135da50cd2814676e6c74fd3b431b88740c1"
+          "source": "/product-icons/tojeong-a1c0a959-192.webp",
+          "sha256": "316bfefcf5db407425679b7bd903d6644b0c894354e42c17388c8d61aed24a48"
         }
       },
       "icon": "https://kangdaejong.com/brand/products/tojeong.webp",
