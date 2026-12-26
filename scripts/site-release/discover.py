@@ -4,8 +4,22 @@
 Used before Cloudflare releases. PR checks use the committed, independently
 collected snapshot plus current public navigation/GitHub Pages discovery.
 """
-import argparse, concurrent.futures, datetime, json, os, re, subprocess, tomllib, urllib.request
+import argparse, concurrent.futures, datetime, json, os, re, subprocess, sys, tomllib, urllib.parse, urllib.request
 from pathlib import Path
+
+# public/brand/sites.json is served to everyone, so a home-only address must not be written there.
+# The deploying computer keeps {"host": "reason"} here instead. Anything not listed still blocks the release.
+PRIVATE_HOSTS=Path.home()/'.config/kangdaejong-com/private-hosts.json'
+
+def drop_private(targets,path=PRIVATE_HOSTS):
+    path=Path(path)
+    if not path.is_file(): return targets
+    hosts=json.loads(path.read_text())
+    if not isinstance(hosts,dict) or not all(isinstance(r,str) and r.strip() for r in hosts.values()):
+        raise RuntimeError('private-hosts.json needs {"host": "reason"} with a reason for every host')
+    kept=[t for t in targets if urllib.parse.urlparse(t['url']).hostname not in hosts]
+    if len(kept)<len(targets): print(f'{len(targets)-len(kept)} private record(s) left out of the public inventory check',file=sys.stderr)
+    return kept
 
 def discover():
     token=os.environ.get('CLOUDFLARE_API_TOKEN')
@@ -53,5 +67,5 @@ def discover():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--output',required=True);args=parser.parse_args()
-    result=discover();Path(args.output).parent.mkdir(parents=True,exist_ok=True);Path(args.output).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    result=discover();result['targets']=drop_private(result['targets']);Path(args.output).parent.mkdir(parents=True,exist_ok=True);Path(args.output).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(f"Discovered {len(result['targets'])} deployment/DNS records; wrote {args.output}")
