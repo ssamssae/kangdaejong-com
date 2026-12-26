@@ -55,6 +55,8 @@
 :is(.simple-home,.book-page) .tb-tile{display:block;width:60px;height:60px;border-radius:var(--tone-radius-card);background:var(--bg) var(--tile) center/36px 36px no-repeat} /* tone:fixed: 앱 가게 아이콘 60px */
 :is(.simple-home,.book-page) .tb-store small{color:var(--fg-dim);font-weight:var(--tone-weight)}
 :is(.simple-home,.book-page) .tb-store--soon .tb-tile{opacity:.55}
+/* T-261226-087 피클은 표식이 아니라 앱 아이콘 통째다. 칸을 꽉 채운다(폰·넓은 화면 규칙보다 앞선다). */
+:is(.simple-home,.book-page) li[data-store="pickle"] .tb-tile{background-size:cover}
 .simple-home .mp-cards{display:grid;gap:var(--tone-space-2)}
 .simple-home .mp-card{min-width:0}
 .simple-home .mp-card .p-line{margin-top:var(--tone-space-3)!important}
