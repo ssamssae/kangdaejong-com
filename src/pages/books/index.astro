@@ -45,7 +45,7 @@ const won = (value) => `${value.toLocaleString('ko-KR')}원`;
         {free.map((p) => (
           <li>
             <a class="free-book mb-card" href={p.links.pdf} target="_blank" rel="noopener" type="application/pdf" data-product-id={p.id}>
-              <ProductMark p={p} size={64} />
+              <ProductMark p={p} size={96} />
               <span class="book-info"><strong>{p.name}</strong><span>{p.oneLine}</span><span class="book-size"><span>무료</span> · <span>{p.pages}쪽</span></span></span>
             </a>
           </li>

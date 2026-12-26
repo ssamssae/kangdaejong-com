@@ -53,6 +53,6 @@
 .simple-home .book-size{color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line)}
 .simple-home .book-card .tb-stores{grid-column:1/-1;margin-top:0}
 .simple-home .free-book{display:flex;align-items:flex-start;gap:var(--tone-space-3);height:100%}
-.simple-home .free-book .p-mark{flex:none}
+.simple-home .free-book .p-mark{width:96px;height:96px;flex:none;border-radius:var(--tone-radius-card)} /* tone:fixed: 표지 제목이 읽히는 무료 책 그림 96px (T-261226-186) */
 @media(hover:hover){.simple-home :is(.book-info h3 a:hover,.free-book:hover strong){text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}}
 @media(min-width:1100px){.simple-home .book-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
