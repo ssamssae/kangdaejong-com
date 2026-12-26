@@ -60,12 +60,12 @@ for (const width of [390, 1440]) {
   });
 }
 
-// 휴대폰 홈은 6.4화면 안(T-261226-166: 쉼표클럽·라인 이모티콘 칸 5.7 → 6.4화면, T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5.5화면, T-261222-102: 3D 폰 그림 5.7화면).
-test('home stays within 6.4 phone screens at 390px', async ({ page }) => {
+// 휴대폰 홈은 6.5화면 안(T-261226-180: 전자책 칸 6.4 → 6.5화면, T-261226-166: 쉼표클럽·라인 이모티콘 칸 5.7 → 6.4화면, T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5.5화면, T-261222-102: 3D 폰 그림 5.7화면).
+test('home stays within 6.5 phone screens at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 6.4);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 6.5);
 });
 
 test('the same main products appear on the home, products and organization pages', async ({ page }) => {

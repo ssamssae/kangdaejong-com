@@ -47,9 +47,11 @@ for(const width of [390,1440])test(`digital and closed pages render at ${width}`
 });
 
 test('products keeps books and the optional bridge video reachable on mobile',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/products/');
+ await page.setViewportSize({width:390,height:844});await page.goto('/books/');
  await expect(page.locator('main h1')).toBeVisible();
- await expectBooks(page.locator('#misc a[data-product-id][href$=".pdf"]'));
+ await expectBooks(page.locator('#free a[data-product-id][href$=".pdf"]'));
+ await page.goto('/products/');
+ await expect(page.locator('main [data-own-list="books"] a.own-main')).toBeVisible();
  // T-261208-062: 꼬리말 「전체 제품」은 회사 홈 /products/ 를 가리킨다.
  await expect(page.locator('mb-footer a[href$="/products/"]').first()).toBeAttached();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
