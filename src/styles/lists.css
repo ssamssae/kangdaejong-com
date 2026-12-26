@@ -1,0 +1,43 @@
+/* T-261226-166 따로 뺀 목록 둘(/line/·/shimpyo/)의 배치. 색은 tokens.css 이름, 모양·글자·간격은 공용 톤 값(--tone-*)만 쓴다. 홈 칸(.own-*)은 pages.css. */
+.simple-home .list-head{max-width:none;display:grid;gap:var(--tone-space-4)}
+.simple-home .list-cta{margin-top:var(--tone-space-4)}
+.simple-home .faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--tone-space-2);margin:0;padding:var(--tone-card-padding);border-radius:var(--tone-radius-card);background:var(--bg-elev);list-style:none}
+.simple-home .faces li{display:grid;justify-items:center;gap:var(--tone-space-1);color:var(--fg-dim);font:var(--tone-weight-bold) var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);text-align:center;word-break:keep-all}
+.simple-home .faces img{display:block;width:100%;max-width:112px;height:auto} /* tone:fixed: 캐릭터 얼굴 그림 폭 */
+.simple-home .list-jump{display:flex;flex-wrap:wrap;gap:var(--tone-space-1);margin-top:var(--tone-space-4)}
+.simple-home .pack-list,.simple-home .album-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tone-space-2);margin:0;padding:0;list-style:none}
+.simple-home .pack-list>li{min-width:0}
+.simple-home .pack{display:grid;gap:var(--tone-space-3);height:100%;align-content:start}
+.simple-home .pack-top,.simple-home .album-top{display:flex;align-items:center;gap:var(--tone-space-3)}
+.simple-home .pack-face{display:block;width:80px;height:80px;flex:none} /* tone:fixed: 묶음 대표 그림 80px */
+.simple-home .pack-id{display:grid;gap:2px;min-width:0} /* tone:fixed: 두 줄 글자 미세 간격 2px */
+.simple-home .pack-id strong{color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font);word-break:keep-all;overflow-wrap:anywhere}
+.simple-home .pack-ko{color:var(--fg)}
+.simple-home .pack-meta,.simple-home .album-top p{color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);word-break:keep-all}
+.simple-home .pack-set{display:block;width:100%;height:auto;border-radius:var(--tone-radius-control);background:var(--bg)}
+.simple-home .pack-go{color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)}
+.simple-home .list-note{word-break:keep-all}
+
+.simple-home .play-banner{display:grid;margin-top:var(--tone-space-5);overflow:hidden;border-radius:var(--tone-radius-card);background:var(--bg-elev)}
+.simple-home .play-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.simple-home .play-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--tone-space-1);padding:var(--tone-card-padding);color:var(--fg-dim)}
+.simple-home .play-copy strong{color:var(--fg);font:var(--tone-weight-bold) var(--tone-title-size)/var(--tone-title-line) var(--tone-font)}
+.simple-home .play-copy .mb-btn{margin-top:var(--tone-space-2)}
+.simple-home .album{min-width:0}
+.simple-home .album-top img{display:block;width:96px;height:96px;flex:none;border-radius:var(--tone-radius-control)} /* tone:fixed: 앨범 표지 96px */
+.simple-home .album-top div{min-width:0}
+.simple-home .album-top p{margin-top:var(--tone-space-1)}
+.simple-home .song-list,.simple-home .more-lists{margin:var(--tone-space-3) 0 0;padding:0;list-style:none}
+.simple-home .more-lists{margin-top:0}
+.simple-home :is(.song-list,.more-lists) li+li{border-top:1px solid var(--border)}
+.simple-home :is(.song-list,.more-lists) a{display:flex;align-items:center;justify-content:space-between;gap:var(--tone-space-2);min-height:var(--tone-tap-height);color:var(--fg);word-break:keep-all}
+.simple-home :is(.song-list time,.more-count){flex:none;color:var(--fg-dim);font-size:var(--tone-caption-size);font-variant-numeric:tabular-nums}
+@media(hover:hover){.simple-home .pack:hover .pack-go,.simple-home .play-banner:hover strong{text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}}
+@media(min-width:700px){
+  .simple-home :is(.pack-list,.album-list){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px){
+  .simple-home .list-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--tone-space-6);align-items:center}
+  .simple-home .play-banner{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .simple-home .play-copy{padding:var(--tone-space-5)}
+}

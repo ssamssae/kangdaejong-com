@@ -1969,18 +1969,19 @@
     },
     {
       "id": "shimi-sticker",
-      "name": "라인 스티커 「쉼이」",
+      "name": "라인 이모티콘",
       "kind": "content",
       "status": "live",
-      "statusNote": "1탄 판매 중 · 여러 세트 심사 중",
+      "statusNote": "라인 가게에서 판매 중",
       "order": 10,
-      "primary": "store",
-      "oneLine": "쉬는 캐릭터 쉼이의 스티커와 이모지예요. 일본어판·한국어판이 있어요. 그림은 그록으로 만들었어요. Created with Grok",
+      "primary": "page",
+      "oneLine": "쉼이·몽글토끼·모찌냥·마루시바 스티커와 이모지예요. 한국판과 일본판이 있어요. 그림은 그록으로 만들었어요. Created with Grok",
       "platforms": [
         "line"
       ],
       "links": {
-        "store": "https://line.me/S/sticker/38396236"
+        "page": "/line/",
+        "store": "https://store.line.me/stickershop/author/6869237/ko"
       },
       "icon": "https://kangdaejong.com/brand/products/shimi-sticker.webp",
       "icon2x": "https://kangdaejong.com/brand/products/shimi-sticker@2x.webp",
@@ -2003,14 +2004,15 @@
       "kind": "content",
       "status": "live",
       "order": 20,
-      "primary": "web",
-      "oneLine": "AI로 만든 노래예요. 유튜브에서 들어요.",
+      "primary": "page",
+      "oneLine": "AI로 만든 노래예요. 유튜브에서 이어서 들어요.",
       "platforms": [
         "youtube"
       ],
       "price": "무료 공개",
       "links": {
-        "web": "https://www.youtube.com/@쉼표클럽/videos"
+        "page": "/shimpyo/",
+        "web": "https://www.youtube.com/playlist?list=PLTwQJQtt5sKQ"
       },
       "icon": "https://kangdaejong.com/brand/products/shimpyo.webp",
       "icon2x": "https://kangdaejong.com/brand/products/shimpyo@2x.webp",

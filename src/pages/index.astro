@@ -10,6 +10,7 @@ import '../styles/pages.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import InviteBand from '../components/InviteBand.astro';
 import MainProducts from '../components/MainProducts.astro';
+import OwnLists from '../components/OwnLists.astro';
 import MiscShelf from '../components/MiscShelf.astro';
 import CompanySong from '../components/CompanySong.astro';
 import { counts } from '../lib/catalog.mjs';
@@ -58,6 +59,12 @@ const jsonLd = {
     <section id="projects" class="home-section home-feat" aria-labelledby="projects-title">
       <div class="section-title"><h2 id="projects-title">대표 제품</h2><span>로고를 누르면 바로 열려요</span></div>
       <div class="home-main"><MainProducts /></div>
+    </section>
+
+    {/* T-261226-166: 따로 뺀 두 목록 — 쉼표클럽 전곡 재생목록 배너와 라인 이모티콘. */}
+    <section id="lists" class="home-section home-lists" aria-labelledby="lists-title">
+      <div class="section-title"><h2 id="lists-title">노래와 이모티콘</h2><span>따로 모은 목록</span></div>
+      <OwnLists />
     </section>
 
     {/* T-261222-102: 잡탕 모음 — 큰 것 다섯을 뺀 운영 중 제품. */}
