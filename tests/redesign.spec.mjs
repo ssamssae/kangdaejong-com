@@ -41,15 +41,16 @@ for (const width of [390, 1440]) {
     await expect(roads).toHaveCount(4);
     expect(await roads.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(['/organization/', 'https://kangdaejong.com/work/', '/now/', '/revenue/']);
     await expect(page.locator('[data-road="now"] .cr-meta b')).toHaveText(String(c.retired));
-    // T-261222-102: 소개 → 초대장 → 큰 제품 → 잡탕 모음 → 노래 → 회사 이야기.
+    // T-261222-102: 소개 → 초대장 → 큰 제품 → 따로 뺀 두 목록(T-261226-166) → 잡탕 모음 → 노래 → 회사 이야기.
     notEmpty(mainProducts, 'main');
     expect(await mainIds(page)).toEqual(MAIN_CARDS);
     const logos = page.locator('#shelf .shelf-item');
     expect(await logos.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(shelf().map(shelfHref));
     for (const logo of await logos.all()) await expect(logo).toHaveAccessibleName(/\S/);
-    // 운영 중 제품은 큰 제품·브릿지·잡탕 모음 가운데 꼭 한 곳에 있다.
-    expect(shelf().length + groupItems('main').length + groupItems('bridges').length).toBe(c.live);
-    await expect(page.locator('#projects + #shelf')).toHaveCount(1);
+    // 운영 중 제품은 큰 제품·브릿지·따로 뺀 목록·잡탕 모음 가운데 꼭 한 곳에 있다.
+    expect(shelf().length + groupItems('main').length + groupItems('bridges').length + groupItems('lists').length).toBe(c.live);
+    await expect(page.locator('#projects + #lists')).toHaveCount(1);
+    await expect(page.locator('#lists + #shelf')).toHaveCount(1);
     await expect(page.locator('#shelf + #song')).toHaveCount(1);
     await expect(page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '제품', exact: true })).toHaveAttribute('href', '/products/');
     await noEmptyLinks(page);
@@ -59,12 +60,12 @@ for (const width of [390, 1440]) {
   });
 }
 
-// 휴대폰 홈은 5.7화면 안(T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5.5화면, T-261222-102: 3D 폰 그림 5.7화면).
-test('home stays within 5.7 phone screens at 390px', async ({ page }) => {
+// 휴대폰 홈은 6.4화면 안(T-261226-166: 쉼표클럽·라인 이모티콘 칸 5.7 → 6.4화면, T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5.5화면, T-261222-102: 3D 폰 그림 5.7화면).
+test('home stays within 6.4 phone screens at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 5.7);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 6.4);
 });
 
 test('the same main products appear on the home, products and organization pages', async ({ page }) => {
@@ -177,6 +178,8 @@ test('products: main products, the odds-and-ends list and one line for retired o
   // 한 제품은 이 쪽에 한 번만 나온다. 접은 제품은 없고 /now/ 로 가는 한 줄만 있다.
   const onPage = await page.locator('main [data-product-id]').evaluateAll((nodes) => nodes.map((node) => node.dataset.productId));
   expect(onPage.toSorted()).toEqual([...ids(groupItems('main')), ...ids(misc)].toSorted());
+  // T-261226-166: 따로 뺀 두 목록은 로고 줄이 아니라 배너 칸 하나씩이다.
+  expect(await page.locator('#lists [data-own-list]').evaluateAll((nodes) => nodes.map((node) => node.dataset.ownList))).toEqual(['shimpyo', 'line']);
   await expect(page.locator('#retired')).toContainText(`접은 것 ${c.retired}`);
   await noEmptyLinks(page);
 });
@@ -219,6 +222,8 @@ test('every running product is on /products/ or /bridge/', async ({ page }) => {
   for (const path of ['/products/', '/bridge/']) {
     await page.goto(path);
     found.push(...await page.locator('main [data-product-id]').evaluateAll((nodes) => nodes.map((node) => node.dataset.productId)));
+    // T-261226-166: 따로 뺀 목록은 배너 칸이다. 자기 쪽(links.page)으로 가는 링크가 있으면 그 제품이 보이는 것이다.
+    for (const p of groupItems('lists')) if (await page.locator(`main [data-own-list] a[href="${p.links.page}"]`).count()) found.push(p.id);
   }
   expect(found.toSorted()).toEqual(ids(shown).toSorted());
 });
@@ -247,7 +252,7 @@ test('now: numbers and lists come from the catalog, open repos are listed', asyn
   await expect(page.locator('.stat-value').nth(3)).toHaveText(String(c.retired));
   await expect(page.locator('[data-now-dropped] [data-dropped-id]')).toHaveCount(c.retired);
   // 「하는 중」 묶음은 제품 쪽과 같고, 제목은 그 묶음이 있는 자리로 간다.
-  expect(await page.locator('[data-now-group]').evaluateAll((nodes) => nodes.map((node) => node.dataset.nowGroup))).toEqual(['main', 'bridges', 'misc']);
+  expect(await page.locator('[data-now-group]').evaluateAll((nodes) => nodes.map((node) => node.dataset.nowGroup))).toEqual(['main', 'bridges', 'lists', 'misc']);
   for (const group of nowGroups()) {
     const box = page.locator(`[data-now-group="${group.key}"]`);
     await expect(box.locator('.name-list li')).toHaveCount(group.items.length);

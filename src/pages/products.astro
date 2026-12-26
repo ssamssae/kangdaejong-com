@@ -8,10 +8,12 @@ import '../styles/company.css';
 import '../styles/pages.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import MainProducts from '../components/MainProducts.astro';
+import OwnLists from '../components/OwnLists.astro';
 import MiscShelf from '../components/MiscShelf.astro';
 import { counts, GROUPS } from '../lib/catalog.mjs';
 
 const c = counts();
+const lists = GROUPS.find((g) => g.key === 'lists');
 const misc = GROUPS.find((g) => g.key === 'misc');
 ---
 <SiteLayout title="제품" description="마이너스베타스튜디오가 만든 듬뿍, 브릿지, 입타, 토정비결, 첫이름과 작은 도구 모음이에요." canonical="https://kangdaejong.com/products/" active="products" bodyClass="simple-home">
@@ -23,6 +25,10 @@ const misc = GROUPS.find((g) => g.key === 'misc');
     <section id="main" class="products-main" aria-labelledby="products-title">
       <span id="services" class="anchor-alias"></span>
       <MainProducts src="kdj-products" />
+    </section>
+    <section id="lists" class="split" aria-labelledby="lists-title">
+      <div class="split-head"><h2 id="lists-title">{lists.title}</h2><p>{lists.lead}</p></div>
+      <OwnLists />
     </section>
     <section id="misc" class="split" aria-labelledby="misc-title">
       <div class="split-head"><h2 id="misc-title">{misc.title}</h2><p>{misc.lead}</p></div>
