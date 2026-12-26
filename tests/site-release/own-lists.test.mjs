@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { AUTHOR_URL, CHECKED_AT as LINE_AT, LINE_FACES, LINE_GROUPS, linePacks, lineTotals, packKind } from '../../src/data/line-packs.mjs';
 import { ALBUMS, CHECKED_AT as SONG_AT, MORE_LISTS, PLAYLIST_ALL, songCount } from '../../src/data/shimpyo-songs.mjs';
-import { product } from '../../src/lib/catalog.mjs';
+import { newBooks } from '../../src/data/new-books.mjs';
+import { freeBooks, groupItems, product } from '../../src/lib/catalog.mjs';
 
 const file = (p) => new URL(`../../${p}`, import.meta.url);
 const has = (p) => fs.existsSync(file(p));
@@ -50,4 +51,13 @@ test('the counts and check dates written in sentences follow the data', () => {
     assert.ok(dict[key], key);
     assert.ok(dict[key].includes(String(key.includes('묶음') ? lineTotals.packs : songCount)), dict[key]);
   }
+});
+
+// T-261226-180: 전자책 목록(/books/) = 파는 책(new-books.mjs) + 무료 책(정본의 PDF 책). 정본의 책이 두 곳 가운데 꼭 한 곳에 있다.
+test('e-book list: every live book is either sold in stores or free, and the counts in sentences match', () => {
+  const [sold, free] = [newBooks.map((b) => b.slug), freeBooks().map((p) => p.id)];
+  assert.deepEqual([...sold, ...free].toSorted(), groupItems('books').map((p) => p.id).toSorted());
+  for (const b of newBooks) assert.equal(product(b.slug).links.page, `/books/${b.slug}/`);
+  for (const p of freeBooks()) assert.ok(has(`public${p.links.pdf}`) && p.pages > 0, p.id);
+  for (const key of [`전자책 ${sold.length + free.length}권`, `서점에서 파는 책 ${sold.length}권과 무료 책 ${free.length}권이에요.`]) assert.ok(dict[key], key);
 });

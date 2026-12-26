@@ -47,13 +47,13 @@ test('a broken catalog file is an input error', () => {
 });
 
 test('the /products/ groups, /now/ list and main products come from the catalog', () => {
-  // T-261222-102: 큰 제품 넷 · 브릿지 7 · 따로 뺀 목록 2(T-261226-166 쉼표클럽·라인 이모티콘) · 잡탕 모음 14 · 접은 것 47. 숫자는 정본의 실제 출력이다.
-  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['main', 4], ['bridges', 8], ['lists', 2], ['misc', 14], ['retired', 47]]);
+  // T-261222-102: 큰 제품 넷 · 브릿지 7 · 전자책 5(T-261226-180) · 따로 뺀 목록 2(T-261226-166 쉼표클럽·라인 이모티콘) · 잡탕 모음 9 · 접은 것 47. 숫자는 정본의 실제 출력이다.
+  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['main', 4], ['bridges', 8], ['books', 5], ['lists', 2], ['misc', 9], ['retired', 47]]);
   assert.deepEqual(groups(real.products)[0].items.map((p) => p.id), ['terran', 'ipta', 'tojeong', 'cheotireum']);
-  assert.deepEqual(nowGroups(real.products).map((g) => [g.key, g.items.length]), [['main', 4], ['bridges', 8], ['lists', 2], ['misc', 14]]);
-  assert.deepEqual(groups(real.products)[2].items.map((p) => [p.id, p.primary, p.links.page]), [['shimpyo', 'page', '/shimpyo/'], ['shimi-sticker', 'page', '/line/']]);
+  assert.deepEqual(nowGroups(real.products).map((g) => [g.key, g.items.length]), [['main', 4], ['bridges', 8], ['books', 5], ['lists', 2], ['misc', 9]]);
+  assert.deepEqual(groups(real.products)[3].items.map((p) => [p.id, p.primary, p.links.page]), [['shimpyo', 'page', '/shimpyo/'], ['shimi-sticker', 'page', '/line/']]);
   // /now/ 「하는 중」은 빈 묶음을 빼고 그린다.
-  assert.deepEqual(nowGroups(real.products.filter((p) => !p.id.startsWith('bridge-'))).map((g) => g.key), ['main', 'lists', 'misc']);
+  assert.deepEqual(nowGroups(real.products.filter((p) => !p.id.startsWith('bridge-'))).map((g) => g.key), ['main', 'books', 'lists', 'misc']);
   const items = nowItems(real.products);
   assert.equal(items.length, 28); // 운영 중 26 + 준비 중 책 2, 같은 제품은 한 번. T-261221-100: 무료 웹 도구 6개 숨김.
   for (const item of items) assert.match(item.href, /^https:\/\//);
@@ -66,9 +66,9 @@ test('the /products/ groups, /now/ list and main products come from the catalog'
 });
 
 test('every product belongs to exactly one group, and only hidden ones belong to none', () => {
-  // T-261222-102: 한 제품은 한 묶음에만 나온다. 새 제품은 종류와 상관없이 저절로 잡탕 모음에 들어간다.
+  // T-261222-102: 한 제품은 한 묶음에만 나온다. 새 제품은 저절로 잡탕 모음에, 새 책은 전자책 목록에 들어간다.
   for (const p of real.products) assert.equal(GROUPS.filter((g) => g.match(p)).length, p.hidden && p.status !== 'retired' ? 0 : 1, p.id);
-  for (const kind of new Set(real.products.map((p) => p.kind))) assert.deepEqual(GROUPS.filter((g) => g.match({ id: 'brand-new', kind, status: 'live' })).map((g) => g.key), ['misc'], kind);
+  for (const kind of new Set(real.products.map((p) => p.kind))) assert.deepEqual(GROUPS.filter((g) => g.match({ id: 'brand-new', kind, status: 'live' })).map((g) => g.key), [kind === 'book' ? 'books' : 'misc'], kind);
 });
 
 test('featured ranks and retired dates are checked', () => {

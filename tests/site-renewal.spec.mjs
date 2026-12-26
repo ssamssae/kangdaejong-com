@@ -3,7 +3,7 @@ import { brand, rgb } from './brand-colors.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PRODUCT_PAGES } from '../workshop-router/product-guides.mjs';
-import { groupItems } from '../src/lib/catalog.mjs';
+import { freeBooks, groupItems } from '../src/lib/catalog.mjs';
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://kangdaejong.com/mb-components.js', route => route.fulfill({
@@ -40,7 +40,7 @@ const retiredTemplateRoutes = [
 
 // T-261222-102: 큰 제품·책은 /products/, 브릿지는 /bridge/ 에 있다. T-261224-040: 무료 책과 브릿지의 수·이름표는 정본(src/lib/catalog.mjs)에서 센다.
 test("products and bridge pages present web services, every free book and every bridge", async ({ page }) => {
-  const books = groupItems('misc').filter((p) => p.links?.pdf).map((p) => p.id);
+  const books = freeBooks().map((p) => p.id);
   const bridges = groupItems('bridges').map((p) => p.id);
   expect(books.length, '정본에 무료 책이 있다').toBeGreaterThan(0);
   expect(bridges.length, '정본에 브릿지가 있다').toBeGreaterThan(0);
@@ -49,9 +49,6 @@ test("products and bridge pages present web services, every free book and every 
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator('#main [data-product-id="terran"]')).toBeVisible();
   await expect(page.locator('#misc a[data-product-id="yakguk"]')).toBeVisible();
-  const bookLinks = page.locator('#misc a[data-product-id][href$=".pdf"]');
-  await expect(bookLinks).toHaveCount(books.length);
-  expect(await idsOf(bookLinks)).toEqual(books);
   // T-261019-026: 10/18 닫은 초소 카드는 없다.
   await expect(page.locator('a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
   await page.locator('#main [data-main="bridge"] a').click();
@@ -69,6 +66,11 @@ test("products and bridge pages present web services, every free book and every 
   await expect(grokbot.locator('a[href="https://github.com/ssamssae/grokbot-telegram-bridge/blob/main/README.ko.md"]')).toBeVisible();
   await expect(grokbot.locator('a[href="https://github.com/ssamssae/grokbot-telegram-bridge/releases"]')).toBeVisible();
   await expect(page.locator('a[href*="choso.kangdaejong.com"]')).toHaveCount(0);
+  // T-261226-180: 무료 책은 전자책 목록에 있다.
+  await page.goto("/books/");
+  const bookLinks = page.locator('#free a[data-product-id][href$=".pdf"]');
+  await expect(bookLinks).toHaveCount(books.length);
+  expect(await idsOf(bookLinks)).toEqual(books);
 });
 
 test("organization explains public responsibility without publishing the internal roster", async ({ page }) => {

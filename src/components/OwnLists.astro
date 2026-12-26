@@ -1,13 +1,24 @@
 ---
-// T-261226-166: 잡탕 모음에서 따로 뺀 두 목록(쉼표클럽·라인 이모티콘). 홈과 /products/ 가 같은 칸을 쓴다.
+// T-261226-166·180: 잡탕 모음에서 따로 뺀 세 목록(전자책·쉼표클럽·라인 이모티콘). 홈과 /products/ 가 같은 칸을 쓴다.
 // 쉼표클럽 칸의 그림 = 유튜브 전곡 재생목록으로 바로 가는 배너, 아래 줄 = 곡 목록 쪽. 숫자는 자료 파일에서 센다.
 // 로고 대신 배너 그림을 쓰므로 제품 칸 이름표(data-product-id)를 달지 않는다 — 그 이름표가 있는 칸은 정본 로고가 꼭 있어야 한다.
+import { newBooks } from '../data/new-books.mjs';
+import { freeBooks } from '../lib/catalog.mjs';
 import { LINE_FACES, lineTotals } from '../data/line-packs.mjs';
 import { PLAYLIST_ALL, songCount } from '../data/shimpyo-songs.mjs';
+const free = freeBooks().length;
 ---
 <div class="own-lists">
+  <article class="own-card mb-card" data-own-list="books">
+    <a class="own-main" href="/books/">
+      <span class="own-art own-covers">{newBooks.slice(0, 2).map((book) => <img src={book.cover.small} srcset={`${book.cover.small} 320w, ${book.cover.large} 640w`} sizes="160px" width={book.cover.width} height={book.cover.height} alt="" loading="lazy" decoding="async" />)}</span>
+      <span class="own-name"><strong>전자책 {newBooks.length + free}권</strong><span aria-hidden="true"> →</span></span>
+      <span class="own-line">서점에서 파는 책 {newBooks.length}권과 무료 책 {free}권이에요.</span>
+    </a>
+    <a class="own-more" href="/books/#sale">파는 책<span aria-hidden="true"> →</span></a><a class="own-more" href="/books/#free">무료 책<span aria-hidden="true"> →</span></a>
+  </article>
   <article class="own-card mb-card" data-own-list="shimpyo">
-    <a class="own-main" href={PLAYLIST_ALL}>
+    <a class="own-main" href={PLAYLIST_ALL} target="_blank" rel="noopener">
       <img class="own-art" src="/shimpyo-covers/banner.webp" srcset="/shimpyo-covers/banner.webp 640w, /shimpyo-covers/banner@2x.webp 1280w" sizes="(min-width:760px) 520px, 100vw" width="640" height="256" alt="" loading="lazy" decoding="async" />
       <span class="own-name"><strong>쉼표클럽 전곡 듣기</strong><span aria-hidden="true"> ↗</span></span>
       <span class="own-line">AI로 만든 노래 {songCount}곡이 유튜브에서 이어서 나와요.</span>

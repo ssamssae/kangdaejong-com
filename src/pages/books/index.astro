@@ -1,0 +1,56 @@
+---
+// T-261226-180: 전자책 전체 목록 — 대종님 12/26 「홈페이지에 전자책은 왜 없어 첫화면에 두개」·「전자책 누르면 전체목록 나오게 구성해줘」.
+// 서점에서 파는 책 = src/data/new-books.mjs(표지·값·서점 주소), 무료 책 = 정본(catalog.json)에서 PDF 가 있는 책. 책이 늘면 저절로 여기에 들어온다.
+import '../../styles/home-simple.css';
+import '../../styles/company.css';
+import '../../styles/pages.css';
+import '../../styles/lists.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductMark from '../../components/ProductMark.astro';
+import { bookStores, newBooks } from '../../data/new-books.mjs';
+import { freeBooks } from '../../lib/catalog.mjs';
+
+const free = freeBooks();
+const won = (value) => `${value.toLocaleString('ko-KR')}원`;
+---
+<SiteLayout title="전자책" description="강대종이 쓴 전자책을 모두 모았어요. 서점에서 파는 책과 무료로 읽는 PDF 책이 있어요." canonical="https://kangdaejong.com/books/" active="products" bodyClass="simple-home">
+  <main id="main-content" class="home-width page-end" tabindex="-1">
+    <section class="page-head" aria-labelledby="books-title">
+      <h1 id="books-title">전자책</h1>
+      <p class="lead">AI와 앱을 만들고 컴퓨터에 일을 시킨 이야기예요.</p>
+    </section>
+    <section id="sale" class="split" aria-labelledby="sale-title">
+      <div class="split-head"><h2 id="sale-title">서점에서 파는 책 <span>{newBooks.length}</span></h2><p>로고를 누르면 그 서점의 책 쪽이 열려요.</p></div>
+      <ul class="book-list">
+        {newBooks.map((book) => (
+          <li class="book-card mb-card" data-book={book.slug}>
+            <a class="book-face" href={`/books/${book.slug}/`} aria-hidden="true" tabindex="-1"><img src={book.cover.small} srcset={`${book.cover.small} 320w, ${book.cover.large} 640w`} sizes="160px" width={book.cover.width} height={book.cover.height} alt="" loading="lazy" decoding="async" /></a>
+            <div class="book-info">
+              <h3><a href={`/books/${book.slug}/`}>{book.title}</a></h3>
+              <p>{book.shortDescription}</p>
+              <p class="book-size"><span>{won(book.price)}</span> · <span>{book.pages}쪽</span></p>
+              <a class="own-more" href={`/books/${book.slug}/`}>책 소개와 미리 읽기<span aria-hidden="true"> →</span></a>
+            </div>
+            <ul class="tb-stores">
+              {Object.entries(book.stores).map(([key, href]) => <li data-store={key}><a class="tb-store" href={href} target="_blank" rel="noopener" aria-label={`${bookStores[key].label}에서 『${book.title}』 사기`}><span class="tb-tile" style={`--tile:url(${bookStores[key].icon})`}></span><span>{bookStores[key].label}</span></a></li>)}
+              {book.soonStores.map((key) => <li data-store={key}><span class="tb-store tb-store--soon"><span class="tb-tile" style={`--tile:url(${bookStores[key].icon})`}></span><span>{bookStores[key].label}</span><small>준비 중</small></span></li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section id="free" class="split" aria-labelledby="free-title">
+      <div class="split-head"><h2 id="free-title">무료 책 <span>{free.length}</span></h2><p>누르면 PDF가 새 창에서 열려요.</p></div>
+      <ul class="book-list">
+        {free.map((p) => (
+          <li>
+            <a class="free-book mb-card" href={p.links.pdf} target="_blank" rel="noopener" type="application/pdf" data-product-id={p.id}>
+              <ProductMark p={p} size={64} />
+              <span class="book-info"><strong>{p.name}</strong><span>{p.oneLine}</span><span class="book-size"><span>무료</span> · <span>{p.pages}쪽</span></span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</SiteLayout>
