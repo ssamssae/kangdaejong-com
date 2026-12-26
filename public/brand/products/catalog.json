@@ -2105,16 +2105,16 @@
       },
       "icon": "https://kangdaejong.com/brand/products/book-solo-company.webp",
       "icon2x": "https://kangdaejong.com/brand/products/book-solo-company@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/book-solo-company-ccb53c2d-1024.png",
-      "sourceSha256": "ccb53c2dc0dbc82296b310c6ff2eb6dfa4412465d79b6efc7a6d184f83da3acf",
+      "source": "https://kangdaejong.com/product-icons/book-solo-company-5da8f09e-1024.png",
+      "sourceSha256": "5da8f09e8fc574de3e52777c05355f3c96644ad185e86ddb43beaaea2a1d4b9c",
       "files": {
         "icon": {
-          "source": "/product-icons/book-solo-company-ccb53c2d-96.webp",
-          "sha256": "9537d3e14841b16542ba7e57403e96f5f197fe6833034cf8ce5960cb2685ccfe"
+          "source": "/product-icons/book-solo-company-5da8f09e-96.webp",
+          "sha256": "967513ae97e81e2a1e8f11d4520babfc15f89fb786a7737c88e55ceb09d6fd0c"
         },
         "icon2x": {
-          "source": "/product-icons/book-solo-company-ccb53c2d-192.webp",
-          "sha256": "aaad491dfc73c68cd912a659709bbfbe5f02bc5c10c5468dc0cbe5ba52563036"
+          "source": "/product-icons/book-solo-company-5da8f09e-192.webp",
+          "sha256": "df80a7f0c2735c23f6120d09f669fbfe84e9bb0cc00e60d81fbf9611bf4cd43c"
         }
       }
     },
@@ -2136,16 +2136,16 @@
       },
       "icon": "https://kangdaejong.com/brand/products/book-solo-ai-team.webp",
       "icon2x": "https://kangdaejong.com/brand/products/book-solo-ai-team@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/book-solo-ai-team-5f464247-1024.png",
-      "sourceSha256": "5f464247d282b187258c428bef7e7c04b0db91f68f94bbd4bc015277509cc079",
+      "source": "https://kangdaejong.com/product-icons/book-solo-ai-team-fa34cb81-1024.png",
+      "sourceSha256": "fa34cb8132b79b7d5e5bbca4f6454c4d7f2e8c608751846ad677ebb0b4ed6fb3",
       "files": {
         "icon": {
-          "source": "/product-icons/book-solo-ai-team-5f464247-96.webp",
-          "sha256": "0119e865ec08e1a22b1c909e3d5de44bf5d81d29c909262b20c4c02ae94e54a4"
+          "source": "/product-icons/book-solo-ai-team-fa34cb81-96.webp",
+          "sha256": "a32fff701ea7717d0433735dc78f1cbf92aeb7d90242c8cdb1068bd35bd34510"
         },
         "icon2x": {
-          "source": "/product-icons/book-solo-ai-team-5f464247-192.webp",
-          "sha256": "8d7a621bd168b750c5c4b33d82a94b9415102511849cbf32eecc32eb6e17b284"
+          "source": "/product-icons/book-solo-ai-team-fa34cb81-192.webp",
+          "sha256": "ee80eb3a29534cc5f6e9b129bd1c20b6eecf31cf2c8ff1e5a9bcaf1e557d97d7"
         }
       }
     },
@@ -2167,16 +2167,16 @@
       },
       "icon": "https://kangdaejong.com/brand/products/book-phone-ai.webp",
       "icon2x": "https://kangdaejong.com/brand/products/book-phone-ai@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/book-phone-ai-a55a3902-1024.png",
-      "sourceSha256": "a55a3902cf210e3d84d50e03b507d750b5a4c75e3b7a097cc36b2d2923e9d908",
+      "source": "https://kangdaejong.com/product-icons/book-phone-ai-dcfca54c-1024.png",
+      "sourceSha256": "dcfca54c00776152f559196c4e8c525c8b4ae313bde6e08f8a3aa8cb87807b8d",
       "files": {
         "icon": {
-          "source": "/product-icons/book-phone-ai-a55a3902-96.webp",
-          "sha256": "9ee302ce5a8aae16c9625ad849586d14f20b36e0f959a7442af65bff3bdaf67d"
+          "source": "/product-icons/book-phone-ai-dcfca54c-96.webp",
+          "sha256": "09504d12960fb1fa7a994db7dbd8edd1e75eee52c106d474e1e29800ce8d286f"
         },
         "icon2x": {
-          "source": "/product-icons/book-phone-ai-a55a3902-192.webp",
-          "sha256": "a0748b706b0cfe985daf7701847ff983d1d4aed5bb5f0eafd150c7b39f4d32f5"
+          "source": "/product-icons/book-phone-ai-dcfca54c-192.webp",
+          "sha256": "66a2a47904fe7655e8e65402eee3d1cfbf8ad4c59428fa1dd4368001cf05e5e2"
         }
       }
     },
