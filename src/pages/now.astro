@@ -26,6 +26,15 @@ for (const month of months) month.reasons.sort((a, b) => b.items.length - a.item
 // 가장 최근 매출은 매출 쪽과 같은 자료(revenue.json)에서 읽는다.
 const latest = [...revenue].sort((a, b) => b.asOf.localeCompare(a.asOf))[0];
 const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" });
+// T-261226-160: 매출 기준일 = revenue.json. 글 기준일 = nowHead.asOf. /revenue/ 와 같은 날짜 모양이라 영어는 「December 22, 2026」로 바뀐다.
+//   「기준일」을 날짜 앞에 두면 영어도 「as of」가 날짜 앞에 온다.
+const koDate = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UTC" });
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const revenueAsOf = latest.asOf;
+const notesAsOf = nowHead.asOf;
+if (!isoDate.test(revenueAsOf) || !isoDate.test(notesAsOf)) throw new Error("now page as-of dates must be YYYY-MM-DD");
+const revenueLabel = koDate.format(new Date(revenueAsOf));
+const notesLabel = koDate.format(new Date(notesAsOf));
 ---
 <SiteLayout title="지금까지" description="강대종 1인 스튜디오가 해 본 것·접은 것·하는 중인 것과 매출을 한 장에 모았어요." canonical="https://kangdaejong.com/now/" minimal bodyClass="simple-home">
   <mb-header active="now" tone="studio" lang-toggle></mb-header>
@@ -42,7 +51,7 @@ const won = new Intl.NumberFormat("ko-KR", { style: "currency", currency: "KRW" 
           <li class="stat"><p class="stat-value">{stat.value}</p><p class="stat-label">{stat.label}</p></li>
         ))}
       </ul>
-      <p class="as-of"><span>숫자·목록</span> <time>{built}</time> <span>기준(제품 목록에서 자동) · 매출·글 {nowHead.asOf}</span></p>
+      <p class="as-of"><span>숫자·목록</span> <time>{built}</time> <span>기준(제품 목록에서 자동)</span><span> · 매출 기준일 </span><time datetime={revenueAsOf}>{revenueLabel}</time><span> · 글 기준일 </span><time datetime={notesAsOf}>{notesLabel}</time></p>
     </section>
 
     <section id="active" class="split" aria-labelledby="active-title">
