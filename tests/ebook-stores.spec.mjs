@@ -20,7 +20,16 @@ for (const width of [320, 390, 1440]) test(`book pages show the store logos with
       expect(icon).toContain(bookStores[key].icon);
       expect((await page.request.get(bookStores[key].icon)).headers()['content-type']).toContain('image/webp');
     }
-    await expect(page.locator('main')).not.toContainText('준비 중');
+    // T-261226-148: 아직 책이 없는 서점은 링크 없이 「준비 중」으로만 보인다.
+    const soon = page.locator('main .tb-stores .tb-store--soon');
+    await expect(soon).toHaveCount(book.soonStores.length);
+    for (const key of book.soonStores) {
+      const item = page.locator(`main .tb-stores [data-store="${key}"]`);
+      await expect(item).toHaveText(`${bookStores[key].label}준비 중`);
+      await expect(item.locator('a')).toHaveCount(0);
+      expect((await page.request.get(bookStores[key].icon)).headers()['content-type']).toContain('image/webp');
+    }
+    await expect(page.locator('main').getByText('준비 중')).toHaveCount(book.soonStores.length);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath(`${book.slug}-${width}.png`), fullPage: true });
   }
@@ -44,5 +53,6 @@ test('store buttons and the notice switch to English', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('mb-lang', 'en'));
   await page.goto(`${url(newBooks[0])}?lang=en`);
   await expect(page.locator('main .tb-stores')).toContainText('YES24');
+  await expect(page.locator('main .tb-store--soon')).toContainText('Coming soon');
   expect((await page.locator('main .book-buy').innerText()).match(/[가-힣]/)).toBeNull();
 });
