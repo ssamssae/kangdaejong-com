@@ -1732,16 +1732,16 @@
       ],
       "icon": "https://kangdaejong.com/brand/products/yeonmal.webp",
       "icon2x": "https://kangdaejong.com/brand/products/yeonmal@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/yeonmal-4ab022ff-1024.png",
-      "sourceSha256": "4ab022ff70870583b999a81f80383455e7dcb14cd802b7c56f4ad01c968a023a",
+      "source": "https://kangdaejong.com/product-icons/yeonmal-584aaa92-1024.png",
+      "sourceSha256": "584aaa92bbef1bf03454f7123e236aef16fcd02092a2125b1485f12dd4fd6708",
       "files": {
         "icon": {
-          "source": "/product-icons/yeonmal-4ab022ff-96.webp",
-          "sha256": "990e13b3e4ea33ef48fd220ebdca905ec52934393a9437349ccd916b02ac043d"
+          "source": "/product-icons/yeonmal-584aaa92-96.webp",
+          "sha256": "b1586164d31ed5526783b641f4c3f7e36ba3e7972566b8de72d7ecdaf24df4db"
         },
         "icon2x": {
-          "source": "/product-icons/yeonmal-4ab022ff-192.webp",
-          "sha256": "e12c8837597da572e8470daaa302d1f492816bfd5f72e5bed58739f52f655051"
+          "source": "/product-icons/yeonmal-584aaa92-192.webp",
+          "sha256": "f90b1ae77a16075de114a27f633ed063ca6111fa6ba6275b9dfe424975423927"
         }
       }
     },
@@ -1777,16 +1777,16 @@
       ],
       "icon": "https://kangdaejong.com/brand/products/toejik.webp",
       "icon2x": "https://kangdaejong.com/brand/products/toejik@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/toejik-7d505d92-1024.png",
-      "sourceSha256": "7d505d92e2e0879989a8c7d17e35144b40e91e91d1be6c9c88d266deb38e378a",
+      "source": "https://kangdaejong.com/product-icons/toejik-a12497d6-1024.png",
+      "sourceSha256": "a12497d68986a84937bff6b5f1b4fcd402ec0a93302394dc094826b8217a144d",
       "files": {
         "icon": {
-          "source": "/product-icons/toejik-7d505d92-96.webp",
-          "sha256": "fa334fc25a7956845eefcb93f3bcc014d5780142b6f93e13674e611fbb648a6a"
+          "source": "/product-icons/toejik-a12497d6-96.webp",
+          "sha256": "3510588f1ec5b9826bb7aa1306c05374f1b07b39f36934eb96cc22adb2f3f243"
         },
         "icon2x": {
-          "source": "/product-icons/toejik-7d505d92-192.webp",
-          "sha256": "c086dcf8d60b57161591593bc706c3a93307764a8806fb578cf0c5b9bdf722ae"
+          "source": "/product-icons/toejik-a12497d6-192.webp",
+          "sha256": "71c3a2a50aee5a29385e17f98365cf57aef09b8b2251835e75d62a8c863a2372"
         }
       }
     },
@@ -1822,16 +1822,16 @@
       ],
       "icon": "https://kangdaejong.com/brand/products/calendar.webp",
       "icon2x": "https://kangdaejong.com/brand/products/calendar@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/calendar-ba5481f8-1024.png",
-      "sourceSha256": "ba5481f8334aae522be093a94bc78c58eddd5307a8c4f73ccb58ea7c2dfc91c4",
+      "source": "https://kangdaejong.com/product-icons/calendar-2460fa53-1024.png",
+      "sourceSha256": "2460fa531602d2d3d5d140c66478ab6abf594717c5d5e79fb98c7324a82ad602",
       "files": {
         "icon": {
-          "source": "/product-icons/calendar-ba5481f8-96.webp",
-          "sha256": "efe0b91fbe60efc52ba125816a2c82a195cf1e00f9ecb0892f2f3e24ed22b672"
+          "source": "/product-icons/calendar-2460fa53-96.webp",
+          "sha256": "7e5afa19d675d2dc5aa49c7b91e7f95691f5c174b53ad7fb9f75c96e451035b3"
         },
         "icon2x": {
-          "source": "/product-icons/calendar-ba5481f8-192.webp",
-          "sha256": "092717a0f21b77bf10b18c9074474930079a2c08c53dde5d163908143ba810c0"
+          "source": "/product-icons/calendar-2460fa53-192.webp",
+          "sha256": "e25de528811a8e7a9dc9ef5e9a89f9d0d88fa77b758caf808576614b8728124a"
         }
       }
     },
@@ -1867,16 +1867,16 @@
       ],
       "icon": "https://kangdaejong.com/brand/products/jibang.webp",
       "icon2x": "https://kangdaejong.com/brand/products/jibang@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/jibang-5625bdc6-1024.png",
-      "sourceSha256": "5625bdc6e43514a8fba89c8e65b01f9fa1473ebe1785ead1df6ca8a94db818b9",
+      "source": "https://kangdaejong.com/product-icons/jibang-483a432d-1024.png",
+      "sourceSha256": "483a432da6785e86d6ba25d83e7af3166797f6674ef75dcc03256aa311d99f55",
       "files": {
         "icon": {
-          "source": "/product-icons/jibang-5625bdc6-96.webp",
-          "sha256": "332688a9de60301dc6228bdae4701333ee9bdad4833816d9e67e3066a3526391"
+          "source": "/product-icons/jibang-483a432d-96.webp",
+          "sha256": "62f25afa050fc873824f8563516b2d450a990b335386cd80fa9fecfcbe5c1869"
         },
         "icon2x": {
-          "source": "/product-icons/jibang-5625bdc6-192.webp",
-          "sha256": "c1a9294bb4ef5a23b6e88a1839e94dbd0e686f81389c83b097639248a293fa1c"
+          "source": "/product-icons/jibang-483a432d-192.webp",
+          "sha256": "fac98282d52ab2d4bad7b63fe62513228be15df3c39933147530ff307f90e4b5"
         }
       }
     },
@@ -1898,16 +1898,16 @@
       },
       "icon": "https://kangdaejong.com/brand/products/docbox.webp",
       "icon2x": "https://kangdaejong.com/brand/products/docbox@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/docbox-a454b74c-1024.png",
-      "sourceSha256": "a454b74ce31934850c7bc7bf9637f5b0b5305d793a479eafd5962ca4a7d4a05d",
+      "source": "https://kangdaejong.com/product-icons/docbox-9aedf5e2-1024.png",
+      "sourceSha256": "9aedf5e22a4a8135072cd2e1e6c7164f7f09f4216a68461dc68861b34ba0edaa",
       "files": {
         "icon": {
-          "source": "/product-icons/docbox-a454b74c-96.webp",
-          "sha256": "18933cd6bf633c954ee63ac65ef40716aa349000808959007f8e90ed45a11164"
+          "source": "/product-icons/docbox-9aedf5e2-96.webp",
+          "sha256": "a7c8283a07664da7a2f0d3a07cd45dab77cd7b4ad95286342b28c271b9d7b2a7"
         },
         "icon2x": {
-          "source": "/product-icons/docbox-a454b74c-192.webp",
-          "sha256": "8967e94fcc50434139763ffabb921abe12aff263b7756e209606a52b98dfe4fb"
+          "source": "/product-icons/docbox-9aedf5e2-192.webp",
+          "sha256": "040ec96822c5deed69b93be9dac5398eadeb211127c50dfb077d518c5b486a15"
         }
       }
     },
@@ -1935,16 +1935,16 @@
       ],
       "icon": "https://kangdaejong.com/brand/products/talkyear.webp",
       "icon2x": "https://kangdaejong.com/brand/products/talkyear@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/talkyear-f3b20c9e-1024.png",
-      "sourceSha256": "f3b20c9e0b994a6a9303f2fbdaaa5d44d5e9a56ab82f7669219bcaa49c1c594e",
+      "source": "https://kangdaejong.com/product-icons/talkyear-7a373266-1024.png",
+      "sourceSha256": "7a3732668689cbd511fb66a28001cd3c511bd1a03249d770a907514c96e6c649",
       "files": {
         "icon": {
-          "source": "/product-icons/talkyear-f3b20c9e-96.webp",
-          "sha256": "54926b8df8a787d60c112b1abdfc8a7911669a188184dc484801548d37cb91a0"
+          "source": "/product-icons/talkyear-7a373266-96.webp",
+          "sha256": "a65b63d6961381c3dbd3a39b86e28c2b7a49a945c947dc91e05dbc86a4f4936d"
         },
         "icon2x": {
-          "source": "/product-icons/talkyear-f3b20c9e-192.webp",
-          "sha256": "e387d01e989b074c01d0d0a77939292f2c42d688894e2362c30f056c66a9bed4"
+          "source": "/product-icons/talkyear-7a373266-192.webp",
+          "sha256": "7f59210078d561b3f4b7fb83e7221907a65952c79b681af87d020f342e3b53bb"
         }
       }
     },
