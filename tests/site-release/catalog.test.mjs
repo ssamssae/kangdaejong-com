@@ -56,7 +56,7 @@ test('the /products/ groups, /now/ list and main products come from the catalog'
   const items = nowItems(real.products);
   assert.equal(items.length, 28); // 운영 중 26 + 준비 중 책 2, 같은 제품은 한 번. T-261221-100: 무료 웹 도구 6개 숨김.
   for (const item of items) assert.match(item.href, /^https:\/\//);
-  assert.deepEqual(items.find((i) => i.name === '2027 신년 토정비결'), { id: 'tojeong', name: '2027 신년 토정비결', line: '띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 1,000원이에요.', status: '운영 중', href: 'https://tojeong.kangdaejong.com/' });
+  assert.deepEqual(items.find((i) => i.name === '2027 신년 토정비결'), { id: 'tojeong', name: '2027 신년 토정비결', line: '생일을 넣은 1년 풀이는 1,000원이에요.', status: '운영 중', href: 'https://tojeong.kangdaejong.com/' });
   // 공개 저장소 검사(#315)가 「/now/ 에 없음」으로 잡던 브릿지 5·LED 스위치·실시간 자막이 이제 목록에 있다.
   for (const id of ['bridge-unified', 'bridge-grok', 'bridge-codex', 'bridge-claude', 'bridge-cursor', 'bridge-local', 'bridge-grokbot', 'led-switch', 'live-subtitle', 'voice-mask']) assert.ok(items.some((i) => i.id === id), id);
   const dropped = nowDropped(real.products);

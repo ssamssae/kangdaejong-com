@@ -36,7 +36,7 @@ const { title, description, canonical, current = "" } = Astro.props;
   .seoul-station .ss-sources ul { margin: 0; padding-left: var(--tone-space-4); }
   .seoul-station .ss-filters { display: flex; flex-wrap: wrap; gap: var(--tone-space-1); margin: 0 0 var(--tone-space-3); }
   .seoul-station .ss-count { margin: 0 0 var(--tone-space-3); color: var(--fg-dim); }
-  .seoul-station .ss-food { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--tone-space-2); }
+  .seoul-station .ss-food { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tone-space-2); overflow-wrap: anywhere; }
   .seoul-station .ss-food li { padding: var(--tone-card-padding); border-radius: var(--tone-radius-card); background: var(--bg-elev); }
   .seoul-station .ss-food-name { margin: 0; font-weight: var(--tone-weight-bold); }
   .seoul-station .ss-food-type, .seoul-station .ss-food-addr { margin: var(--tone-space-1) 0 0; color: var(--fg-dim); word-break: keep-all; }
@@ -46,6 +46,6 @@ const { title, description, canonical, current = "" } = Astro.props;
   .seoul-station .ss-back { margin-top: var(--tone-space-4); }
   .seoul-station .ss-train { display: grid; gap: var(--tone-space-3); justify-items: start; }
   @media (max-width: 650px) {
-    .seoul-station :is(.ss-grid, .ss-list) { grid-template-columns: 1fr; }
+    .seoul-station :is(.ss-grid, .ss-list) { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

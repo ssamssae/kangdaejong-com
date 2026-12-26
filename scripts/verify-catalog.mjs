@@ -15,7 +15,7 @@ export const DEFAULT_CATALOG = `${ROOT}public/brand/products/catalog.json`;
 
 export const KINDS = ['toss', 'app', 'web', 'tool', 'content', 'book', 'service'];
 export const STATUSES = ['live', 'review', 'retired'];
-export const PLATFORMS = ['ios', 'android', 'toss', 'web', 'mac', 'windows', 'linux', 'chrome', 'line', 'youtube', 'blog', 'pdf', 'ebook'];
+export const PLATFORMS = ['ios', 'android', 'toss', 'web', 'mac', 'windows', 'wsl', 'linux', 'chrome', 'line', 'youtube', 'blog', 'pdf', 'ebook'];
 export const LINK_KEYS = ['toss', 'appStoreId', 'playPackage', 'web', 'page', 'support', 'privacy', 'iosPrivacy', 'release', 'guide', 'store', 'pdf', 'legacyWeb', 'pickle'];
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const APP_STORE_ID = /^\d{6,12}$/;

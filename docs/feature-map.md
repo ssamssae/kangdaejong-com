@@ -495,3 +495,13 @@
 - 검증: `npx playwright test tests/bridge-feedback.spec.mjs`(가짜 서버), `npm run build`, `npm run verify:i18n-coverage`.
 - 저장: 싱가포르(D1 `served_by_colo: SIN`), 90일 뒤 매일 지우기, 되돌리기 기록 30일(Workers Paid. 2026-12-24 실측: 27일 전은 되고 34일 전은 거절).
 - 공개 배포: 서버(`ssamssae/bridge-feedback`)를 먼저 올린 뒤 `npm run deploy:site`.
+
+## 화면의 말과 실제를 맞추는 검사 — T-261226-111
+
+- 근거: 2026-12-26 회사 홈 1바퀴 점검(볼칸 `~/reports/loops-1226/098/r1/result.md`). 화면의 말과 실제가 다른 곳, 폰에서 옆으로 밀리는 곳을 고쳤다.
+- 글 검사(짓기 전, PR 마다): `tests/site-release/site-truth.test.mjs`. 접은 앱의 「받을 수 있어요」, 「개인정보 쪽」 링크, 앱의 옛 이름, 토정비결의 「무료」, 건물 쪽과 조직도, 회사 목표, `/now/` 의 11월 매출, 제목의 회사 이름, 공용 메뉴의 영어를 본다.
+- 화면 검사(지은 뒤): `npx playwright test tests/site-truth.spec.mjs`. 폭 320·360·390, 한국어·영어, 글자 200% 에서 옆으로 안 밀리고 단추 글이 단추 안에 있는지 본다.
+- 접은 앱: `retiredReason` 에 「○년 ○월 ○일에 끝내요」가 있으면 지원 쪽이 「서비스 종료」 대신 「○년 ○월 ○일에 끝나요」를 보인다. 끝난 날 뒤에는 `retiredReason` 을 지난 말로 고친다.
+- 단추: `.mb-btn` 은 한 줄이면 56px 이고 글이 길면 높아진다. 회사 홈·작업장·대표 소개가 같은 `tokens.css` 를 읽는다.
+- 설명서로 갈 때: EN·KO 를 고르면 `/product/<이름>/` 주소에 `?lang=` 이 붙는다(`src/scripts/lang-toggle-core.js`).
+- 사이트맵: 301 로 넘기는 `/work/products/` 는 `workshop-router` 가 뺀다. `npm run deploy:work-route` 로 올려야 바뀐다.

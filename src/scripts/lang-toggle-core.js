@@ -134,6 +134,20 @@ export function startLangToggle(dict) {
     if (meta) meta.content = current === 'ko' ? saved.description : ((own && dict.__description) || toEnglish(norm(saved.description)) || saved.description);
   }
 
+  // T-261226-111: 브릿지 설명서(/product/<이름>/·founder 의 슬랙 설명서)는 다른 저장값을 쓰고, 주소의 ?lang= 을 먼저 본다. 여기서 고른 말을 그 주소에 붙인다.
+  //   그록봇 설명서는 깃허브 글이라 말마다 파일이 다르다(README.md = 영어, README.ko.md = 한국어).
+  const GUIDE_PATH = /^\/(?:product\/)?[a-z]+-(?:telegram|slack)-bridge\/$/;
+  const GUIDE_README = /^(\/ssamssae\/[\w-]+\/blob\/main\/README)(?:\.ko)?\.md$/;
+  function passLangToGuides() {
+    for (const link of document.querySelectorAll('a[href*="-bridge/"]')) {
+      const url = new URL(link.getAttribute('href'), location.href);
+      if (/(^|\.)kangdaejong\.com$|^(127\.0\.0\.1|localhost)$/.test(url.hostname) && GUIDE_PATH.test(url.pathname)) url.searchParams.set('lang', current);
+      else if (url.hostname === 'github.com' && GUIDE_README.test(url.pathname)) url.pathname = url.pathname.replace(GUIDE_README, current === 'en' ? '$1.md' : '$1.ko.md');
+      else continue;
+      link.setAttribute('href', url.origin === location.origin ? url.pathname + url.search + url.hash : url.href);
+    }
+  }
+
   function setLang(lang, { persist = true } = {}) {
     current = lang === 'en' ? 'en' : 'ko';
     applying = true;
@@ -141,6 +155,7 @@ export function startLangToggle(dict) {
       document.documentElement.lang = current;
       applyDocumentBlocks();
       for (const root of roots()) walk(root);
+      passLangToGuides();
       for (const host of document.querySelectorAll('mb-header')) host.setAttribute('lang', current);
     } finally {
       applying = false;

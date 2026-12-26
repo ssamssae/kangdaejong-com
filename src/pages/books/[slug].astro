@@ -152,12 +152,14 @@ const jsonLd = {
   }
   .book-facts {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--tone-space-1);
     margin: 0;
   }
   .book-facts div {
     display: flex;
-    gap: var(--tone-space-2);
+    flex-wrap: wrap;
+    gap: 0 var(--tone-space-2);
   }
   .book-facts dt {
     flex: none;
@@ -166,6 +168,8 @@ const jsonLd = {
   }
   .book-facts dd {
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: var(--tone-label-size);
     line-height: var(--tone-label-line);
   }
@@ -237,7 +241,7 @@ const jsonLd = {
   }
   @media (max-width: 640px) {
     .book-hero {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .book-cover {
       width: 60%;

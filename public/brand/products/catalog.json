@@ -16,7 +16,7 @@
         "ios",
         "android"
       ],
-      "price": "무료",
+      "price": "무료 · 첫이름과 토정비결은 유료",
       "category": "saas",
       "surfaces": [
         "home",
@@ -144,7 +144,7 @@
       "icon": "https://kangdaejong.com/brand/products/hanjul.webp",
       "icon2x": "https://kangdaejong.com/brand/products/hanjul@2x.webp",
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "memoyo",
@@ -330,7 +330,8 @@
         "android"
       ],
       "links": {
-        "support": "/support-calcalarm/"
+        "support": "/support-calcalarm/",
+        "privacy": "/work/privacy-calc-alarm.html"
       },
       "source": "https://github.com/ssamssae/motjayo/blob/6932b7c883f714a5144fc9d896afbd749e31d628/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "sourceSha256": "5714b3a3f675cc3e59e30cd7087f983d7738272cf4a5c28cab94ffcf77e8b3d6",
@@ -738,7 +739,7 @@
       "platforms": [
         "mac",
         "linux",
-        "windows"
+        "wsl"
       ],
       "price": "브릿지 무료 · 연결 서비스 비용 별도",
       "account": "Telegram · Grok 계정",
@@ -811,7 +812,8 @@
       "oneLine": "텔레그램·슬랙·디스코드에서 클로드·코덱스·그록 빌드·제미나이·로컬 모델을 쓰는 하나로 합친 브릿지.",
       "platforms": [
         "mac",
-        "linux"
+        "linux",
+        "wsl"
       ],
       "price": "브릿지 무료 · 연결 서비스 비용 별도",
       "account": "메신저 · AI 도구 계정",
@@ -883,7 +885,7 @@
       "platforms": [
         "mac",
         "linux",
-        "windows"
+        "wsl"
       ],
       "price": "브릿지 무료 · 연결 서비스 비용 별도",
       "account": "Slack · Claude 계정",
@@ -1042,11 +1044,11 @@
       "statusNote": "웹(나이스페이) 하나로 통일 — 토스 미니앱은 2027-01-18 운영 종료, 2026-12-19 결정",
       "order": 10,
       "primary": "web",
-      "oneLine": "띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 1,000원이에요.",
+      "oneLine": "생일을 넣은 1년 풀이는 1,000원이에요.",
       "platforms": [
         "web"
       ],
-      "price": "띠별 한 줄 무료 · 1년 풀이 1,000원",
+      "price": "1년 풀이 1,000원",
       "links": {
         "web": "https://tojeong.kangdaejong.com/",
         "page": "/tojeong/",
@@ -1099,7 +1101,7 @@
       "icon": "https://kangdaejong.com/brand/products/marriage-benefit.webp",
       "icon2x": "https://kangdaejong.com/brand/products/marriage-benefit@2x.webp",
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "baby-benefit",
@@ -1128,7 +1130,7 @@
       "icon": "https://kangdaejong.com/brand/products/baby-benefit.webp",
       "icon2x": "https://kangdaejong.com/brand/products/baby-benefit@2x.webp",
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "geulbang",
@@ -1160,7 +1162,7 @@
         "글방"
       ],
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "moyeoyo",
@@ -1174,7 +1176,8 @@
         "web"
       ],
       "links": {
-        "support": "/apps/moyeoyo/"
+        "support": "/apps/moyeoyo/",
+        "privacy": "/work/privacy-moyeoyo.html"
       },
       "source": "https://github.com/ssamssae/ssot-seongji-ait/blob/f8559270682769276ba6ad64873904482a31bd6c/app/public/icon.png",
       "sourceSha256": "a7c5c4475c93a5655744b0b7019f0d1b78a7548284f35e9b8a1fa2ce047eeff4",
@@ -1316,7 +1319,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "dallyeok-toss",
@@ -1345,7 +1348,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "nalja-toss",
@@ -1374,7 +1377,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "manai-toss",
@@ -1403,7 +1406,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "geuljasu-toss",
@@ -1432,7 +1435,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "peosenteu-toss",
@@ -1461,7 +1464,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "jeokgeum-toss",
@@ -1490,7 +1493,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "daechuliza-toss",
@@ -1519,7 +1522,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "pyeongsu-toss",
@@ -1548,7 +1551,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "hakjeom-toss",
@@ -1577,7 +1580,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "sireop-toss",
@@ -1606,7 +1609,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "juhyu-toss",
@@ -1635,7 +1638,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "sadae-toss",
@@ -1664,7 +1667,7 @@
         }
       },
       "retiredAt": "2026-12",
-      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(앱인마이너스베타)로 모으기로 2026년 12월에 정했어요."
+      "retiredReason": "토스 미니앱 운영을 2027년 1월 18일에 끝내요. 손님이 적은 앱을 정리하고, 앱 하나(듬뿍)로 모으기로 2026년 12월에 정했어요."
     },
     {
       "id": "yakguk",
@@ -2430,7 +2433,7 @@
       "kind": "app",
       "status": "retired",
       "retiredAt": "2026-12",
-      "retiredReason": "애플 심사에서 반려됐어요(4.3). 사다리는 나눠요 안에 있어요.",
+      "retiredReason": "애플 심사에서 반려됐어요(4.3). 사다리는 듬뿍 안에 있어요.",
       "order": 1060,
       "oneLine": "사다리타기 앱",
       "links": {},

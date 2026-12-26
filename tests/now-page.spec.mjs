@@ -8,7 +8,7 @@ const arrayBlock = (name) => nowSource.split(`export const ${name}`)[1].split("\
 // T-261208-062: 「접은 것」은 제품 정본(catalog.json)의 status retired 줄에서 자동으로 나온다.
 import { counts } from "../src/lib/catalog.mjs";
 const nowDropped = { length: counts().retired };
-const nowRevenue = arrayBlock("nowRevenue").match(/\{ period: /g);
+const nowRevenue = arrayBlock("nowRevenue").match(/\{ period: |revenueRow\(/g); // revenueRow = 매출 자료에서 읽는 줄(T-261226-111)
 
 async function visitNow(page) {
   const errors = [];
@@ -33,6 +33,7 @@ async function visitNow(page) {
   }
   await expect(page.locator("[data-now-revenue] tbody tr")).toHaveCount(nowRevenue.length);
   await expect(page.locator("[data-now-revenue] tbody tr", { hasText: "2026년 11월" })).toHaveCount(1);
+  await expect(page.locator("[data-now-revenue] tbody tr", { hasText: "2026년 11월" })).toContainText("19,434원");
 
   const external = page.locator('main a[href^="http"]');
   expect(await external.count()).toBeGreaterThan(0);

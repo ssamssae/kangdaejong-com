@@ -161,13 +161,14 @@ mb-footer {
   justify-content: center;
   gap: var(--tone-space-1);
   box-sizing: border-box;
-  height: var(--tone-control-height);
+  /* 한 줄이면 56px 그대로이고, 글이 두 줄이 되거나 글자를 키우면 글을 따라 높아진다(T-261226-111). */
   min-height: var(--tone-control-height);
-  padding: 0 var(--tone-control-padding);
+  padding: var(--tone-space-1) var(--tone-control-padding);
   border: 0;
   border-radius: var(--tone-radius-control);
   font: var(--tone-weight-bold) var(--tone-body-size)/var(--tone-body-line) var(--tone-font);
   letter-spacing: normal;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: transform var(--tone-press-ms) linear, background-color var(--tone-press-ms) linear;

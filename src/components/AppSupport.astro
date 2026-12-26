@@ -12,19 +12,24 @@ const { p, title, heading = title, description, canonical, langToggle = false, e
 const links = p.links;
 const privacyLabel = '개인정보처리방침 보기 ↗';
 const retired = p.status === 'retired';
+// T-261226-111: 토스 미니앱은 2027년 1월 18일까지 열려 있다. 접은 까닭(retiredReason)에 끝나는 날이 적혀 있으면 「서비스 종료」 대신 그 날을 보인다.
+const endsOn = retired && p.retiredReason.match(/(\d{4}년 \d{1,2}월 \d{1,2}일)에 끝내요/)?.[1];
+const endedLabel = endsOn ? `${endsOn}에 끝나요` : '서비스 종료';
+// T-261226-111: 처리방침 링크가 없는 앱은 「개인정보 쪽」이 있다고 말하지 않는다.
+const stillHave = links.privacy || links.iosPrivacy ? '이미 받은 분은 아래 안내와 개인정보 쪽을 볼 수 있어요.' : '이미 받은 분은 아래 안내를 볼 수 있어요.';
 // T-261223-019: 단독 앱은 내렸지만 다른 앱 안에서 이어지는 제품(살아있음 → 테란)은 「서비스 종료」 대신 moved = { label, notice } 를 보인다.
 // T-261223-024: 스토어에 아직 없는 앱(테란)은 기기 이름 대신 제품 줄(ProductRow)과 같은 말을 보인다.
-const meta = [moved ? null : retired ? '서비스 종료' : p.price, appSoon(p) ? '휴대폰 앱은 출시 준비 중' : platformLabel(p)].filter(Boolean).join(' · ');
+const meta = [moved ? null : retired ? endedLabel : p.price, appSoon(p) ? '휴대폰 앱은 출시 준비 중' : platformLabel(p)].filter(Boolean).join(' · ');
 ---
 <SiteLayout title={title} description={description} canonical={canonical} active="products" bodyClass="simple-home" langToggle={langToggle}>
   <main id="main-content" class="home-width support-page" data-app-name={p.name} data-product-id={p.id} data-retired={retired ? 'true' : undefined} tabindex="-1">
     <header class="page-head support-head">
       <ProductMark p={p} size={64} lazy={false} />
-      <p class="intro-label">{moved?.label ?? (retired ? '서비스 종료' : '앱 안내')}</p>
+      <p class="intro-label">{moved?.label ?? (retired ? endedLabel : '앱 안내')}</p>
       <h1>{heading}</h1>
       <p class="lead">{p.oneLine}</p>
       {moved && <p class="lead">{moved.notice}</p>}
-      {retired && !moved && <p class="lead">{p.retiredReason} 이미 받은 분은 아래 안내와 개인정보 쪽을 볼 수 있어요.</p>}
+      {retired && !moved && <p class="lead">{p.retiredReason} {stillHave}</p>}
       {meta && <p class="p-meta">{meta}</p>}
       {!retired && <div class="downloads">
         {links.appStoreId && <a class="mb-btn mb-btn--primary" href={appStoreHref(links.appStoreId)}>App Store ↗</a>}

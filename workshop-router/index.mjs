@@ -60,7 +60,8 @@ async function unifiedSitemap(fetcher, method) {
     if(response.status!==200)throw Error('A sitemap origin is unavailable');
     return sitemapLocations(await response.text(),prefix);
   }));
-  const urls=[...new Set([...responses.flat(),...PRODUCT_PAGES])].sort();
+  // 301 로 넘기는 주소는 사이트맵에 싣지 않는다(T-261226-111).
+  const urls=[...new Set([...responses.flat(),...PRODUCT_PAGES])].filter(url=>!LEGACY_WORK_PRODUCTS.has(new URL(url).pathname)).sort();
   if(!urls.includes(COMPANY+'/') || !urls.includes(COMPANY+'/work/') || !urls.includes(COMPANY+FOUNDER_BASE+'/') || urls.length>50000)throw Error('Incomplete unified sitemap');
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>`<url><loc>${xmlEscape(url)}</loc></url>`).join('\n')+'\n</urlset>\n';
   return new Response(method==='HEAD'?null:xml,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300','X-Workshop-Route':'v1'}});

@@ -49,7 +49,9 @@ test('published amounts and pending cells match the Dec 10 notice and November/D
   const [, reported] = notice.match(/지난 30일 매출: ([\d,]+)원/);
   const [, unit, count] = notice.match(/토스 미니앱 「2027 신년 토정비결」 ([\d,]+)원 결제 (\d+)건/);
   const [, affiliate, remainder, ads] = notice.match(/쿠팡 파트너스 수수료 ([\d,]+)원\. 나머지는 다 합쳐 ([\d,]+)원과 광고 (\d+\.\d+달러)/);
-  const [, novemberAffiliate, novemberTossCount] = now.match(/period: "2026년 11월", amount: "약 [^"]+", note: "쿠팡 파트너스 ([\d,]+)원 \+ 토스 미니앱 결제 (\d+)건\(약 [^"]+\)/);
+  // T-261226-111: /now/ 의 11월 줄은 이 자료(revenue.json)에서 만든다. 견줄 값은 12/08·12/21 에 잰 쿠팡 10,304원과 토스 7건이다.
+  assert.match(now, /^  revenueRow\("2026년 11월"\),$/m);
+  const [novemberAffiliate, novemberTossCount] = ['10,304', '7'];
   const [, zeroCount, decemberAffiliate] = now.match(/period: "2026년 12월 1~3일"[^}]*토스 결제 (\d+)건, 쿠팡·라인 ([\d,]+)원/);
   const byChannel = (period, name) => {
     const entry = period.channels.find(({ channel }) => channel === name);
