@@ -89,7 +89,7 @@ const description = '단백질을 구성하는 표준 아미노산 20종을 3D �
 <style>
   /* T-261024-058: 모양·글자·간격은 공용 톤 파일(--tone-*)·공용 부품(.mb-*)만 쓴다. 제목 글자 크기는 공용 studio-page.css 가 정한다.
      숫자를 다시 적으면 verify-tone-copies 가 막는다. 그림 크기처럼 정말 고정인 값만 tone:fixed 줄로 남긴다. 다크 모드·다크 그림 세트는 없다. */
-  .view-3d{justify-content:space-between;margin-top:var(--tone-space-3)}
+  .view-3d{flex-wrap:wrap;justify-content:space-between;text-align:left;margin-top:var(--tone-space-3)}
   #molecule-dialog{width:min(720px,calc(100% - var(--tone-space-4)));max-height:calc(100dvh - var(--tone-space-4));box-sizing:border-box;padding:var(--tone-space-4);border:1px solid var(--border);border-radius:var(--tone-radius-sheet);background:var(--bg);color:var(--fg);overflow:auto;overscroll-behavior:contain}#molecule-dialog::backdrop{background:#182019a8}
   .viewer-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--tone-space-2)}.viewer-heading .mb-eyebrow{margin:0 0 var(--tone-space-1)}.viewer-heading h2{margin:0}.viewer-heading .mb-btn{flex-shrink:0}#molecule-help{font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);color:var(--fg-dim);margin:var(--tone-space-3) 0}
   #molecule-stage{position:relative;width:100%;height:min(48dvh,420px);border-radius:var(--tone-radius-control);background:var(--bg-elev);overflow:hidden;touch-action:none;cursor:grab}

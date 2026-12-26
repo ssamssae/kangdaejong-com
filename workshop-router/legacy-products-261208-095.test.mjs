@@ -63,3 +63,12 @@ test('POST /product/ is still method not allowed',async()=>{
   const r=await handle(new Request('https://kangdaejong.com/product/',{method:'POST',body:'x'}),never);
   assert.equal(r.status,405);assert.equal(r.headers.get('Allow'),'GET, HEAD');
 });
+
+test('the shared sitemap never lists an address that only redirects',async()=>{
+  const xml=urls=>'<urlset>'+urls.map(u=>`<url><loc>${u}</loc></url>`).join('')+'</urlset>';
+  const r=await handle(new Request('https://kangdaejong.com/sitemap.xml'),async url=>new Response(xml(url.includes('pages.dev')?['https://kangdaejong.com/',list]:url.includes('founder.kangdaejong')?['https://kangdaejong.com/founder/']:['https://kangdaejong.com/work/','https://kangdaejong.com/work/products/','https://kangdaejong.com/work/products/memo/'])));
+  assert.equal(r.status,200);
+  const urls=[...(await r.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  assert.ok(!urls.includes('https://kangdaejong.com/work/products/'));
+  for(const url of [list,'https://kangdaejong.com/work/','https://kangdaejong.com/work/products/memo/'])assert.ok(urls.includes(url),url);
+});

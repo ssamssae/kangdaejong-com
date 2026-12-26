@@ -16,7 +16,7 @@
 }
 
 /* 3D 폰이 있는 쪽 머리. 넓은 화면은 글 왼쪽·폰 오른쪽. */
-.simple-home .mock-hero{display:grid;gap:var(--tone-space-4);align-items:center}
+.simple-home .mock-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tone-space-4);align-items:center}
 .simple-home .mock-hero img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 28px rgb(20 40 90 / .16))} /* tone:fixed: 3D 폰 그림자 */ /* tokens:fixed */
 .simple-home .hero-phones{justify-self:center;width:min(100%,420px)} /* tone:fixed: 폰 세 대 그림 폭 */
 @media(min-width:900px){
@@ -63,8 +63,9 @@
 /* T-261224-106 폰: 앱 자리가 넷(피클)이 되어도 한 줄에 들어가게 자리 폭을 나눠 쓴다. 아이콘은 60px 를 넘지 않는다. */
 @media(max-width:649px){
   .simple-home .tb{column-gap:var(--tone-space-3)}
-  .simple-home .tb-stores{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,60px)} /* tone:fixed: 앱 가게 아이콘 60px */
-  .simple-home .tb-store .tb-tile{width:100%;height:auto;aspect-ratio:1;background-size:60%}
+  /* T-261226-111: 자리의 가장 좁은 폭을 글자 크기에 묶는다. 글자를 두 배로 키우면 이름이 겹치지 않고 다음 줄로 내려간다. */
+  .simple-home .tb-stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.6em,1fr));max-width:calc(60px * 4 + var(--tone-space-2) * 3);font-size:var(--tone-caption-size)} /* tone:fixed: 앱 가게 아이콘 60px */
+  .simple-home .tb-store .tb-tile{width:100%;max-width:60px;height:auto;aspect-ratio:1;background-size:60%} /* tone:fixed: 앱 가게 아이콘 60px */
 }
 @media(hover:hover){.simple-home a.tb-web:hover .p-mark,:is(.simple-home,.book-page) a.tb-store:hover .tb-tile{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}
 @media(min-width:650px){

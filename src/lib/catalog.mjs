@@ -97,7 +97,7 @@ export function statusLabel(p) {
   return p.kind === 'tool' || p.kind === 'content' || p.kind === 'book' ? '공개' : '운영 중';
 }
 
-const PLATFORM = { ios: 'iPhone', android: 'Android', toss: '토스', web: '웹', mac: 'Mac', windows: 'Windows', linux: 'Linux', chrome: '크롬 확장', line: '라인', youtube: '유튜브', blog: '블로그', pdf: 'PDF', ebook: '전자책' };
+const PLATFORM = { ios: 'iPhone', android: 'Android', toss: '토스', web: '웹', mac: 'Mac', windows: 'Windows', wsl: 'Windows(WSL)', linux: 'Linux', chrome: '크롬 확장', line: '라인', youtube: '유튜브', blog: '블로그', pdf: 'PDF', ebook: '전자책' };
 // 스토어 한쪽만 나온 앱(듬뿍)은 나온 쪽 기기만 적는다. 다른 쪽은 정본에 주소가 생기면 저절로 붙는다.
 const isOut = (p, x) => !(webApp(p) && isStore(p)) || !((x === 'ios' && !p.links.appStoreId) || (x === 'android' && !p.links.playPackage));
 export const platformLabel = (p) => (p.platforms || []).filter((x) => isOut(p, x)).map((x) => PLATFORM[x]).join(' · ');

@@ -113,7 +113,7 @@ const ROOM=[
 ['품질검수실','half','#cfc6ea',320,shelf(24)+desk('owl',160,'#5b4a8a')+frame(232,12,60,40,'<path d="m244 32 10 10 22-22" stroke="#2c8a57" stroke-width="6" fill="none"/>')+plant(296),'아테나 클로드','실장 · 상무','모든 변경을 검수하고 합쳐요. 통과하지 못하면 고쳐 오라고 돌려보내요.'],
 ['개발팀','wide dev','#a9d8dc',480,desk('cloud',84,'#3b6fb5')+win(138)+plant(240)+shelf(290)+desk('arrow',396,'#5a6468'),'제우스 · 커서','차장 · 사원','앱과 웹의 코드를 짜고 고쳐요. 만든 것은 품질검수실로 올려 보내요.'],
 ['인턴실','','#e3dfa0',160,desk('bot',76,'#7aa79b')+plant(138),'로컬 모델','인턴','아이디어와 요약만 해요. 밖에 내기 전에는 클로드가 검수해요.'],
-['콘텐츠팀','half','#f6c9d3',320,frame(26,12,50,40,'<path d="M34 24h34M34 32h34M34 40h20" stroke="#a94830" stroke-width="4"/>')+desk('pencil',150,'#41474d')+shelf(232)+plant(294),'그록','대리','블로그와 스레드 원고를 맡아 왔어요. 지금은 쉬고 있고, 일은 커서가 이어받았어요.'],
+['콘텐츠팀','half','#f6c9d3',320,frame(26,12,50,40,'<path d="M34 24h34M34 32h34M34 40h20" stroke="#a94830" stroke-width="4"/>')+desk('pencil',150,'#41474d')+shelf(232)+plant(294),'그록','대리','글 원고와 코드를 함께 맡아요.'],
 ['비서실','','#c9e2a6',160,desk('berry',80,'#f1e6d8'),'베리','비서 · 대리','전화와 카톡으로 바깥 연락을 맡아요.'],
 ['로비','','#f2e3c6',160,`<rect x="34" y="26" width="92" height="94" fill="#2f7f86"/><rect x="41" y="33" width="36" height="87" fill="#bfe9ea"/><rect x="83" y="33" width="36" height="87" fill="#bfe9ea"/><path d="M71 76v16M89 76v16" stroke="#a94830" stroke-width="5" stroke-linecap="round"/><rect x="20" y="116" width="120" height="4" fill="#a94830"/>`,'손님','누구나','만든 것은 여기서 나가요. 무료로 끝까지 쓸 수 있는 앱을 늘리고 있어요.']];
 const show=i=>{const r=ROOM[i];$('#who').innerHTML=`<i>${r[0]} · ${r[6]}</i><b>${r[5]}</b><p>${r[7]}</p>`;document.querySelectorAll('#wall button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};

@@ -31,7 +31,7 @@ body.studio-page main#main-content .markdown-body h1{font-size:var(--tone-title-
 
 /* 첫이름 .btn-primary/.btn-secondary 와 같은 버튼. 올려도 색은 그대로, 누르는 동안만 눌린 파랑·살짝 작아짐. */
 body.studio-page a.r-button,body.studio-page a.r-button:hover,body.studio-page a.r-button:focus-visible{color:var(--cta-fg)}
-body.studio-page a.r-button{min-height:var(--tone-control-height);height:var(--tone-control-height);display:inline-flex;align-items:center;justify-content:center;gap:var(--tone-space-1);padding:0 var(--tone-control-padding);border:0;border-radius:var(--tone-radius-control);background:var(--cta-bg);font:var(--tone-weight-bold) var(--tone-body-size)/var(--tone-body-line) var(--tone-font);letter-spacing:normal;text-decoration:none;transition:transform var(--tone-press-ms) linear,background-color var(--tone-press-ms) linear}
+body.studio-page a.r-button{min-height:var(--tone-control-height);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--tone-space-1);padding:var(--tone-space-1) var(--tone-control-padding);text-align:center;border:0;border-radius:var(--tone-radius-control);background:var(--cta-bg);font:var(--tone-weight-bold) var(--tone-body-size)/var(--tone-body-line) var(--tone-font);letter-spacing:normal;text-decoration:none;transition:transform var(--tone-press-ms) linear,background-color var(--tone-press-ms) linear}
 body.studio-page a.r-button:hover{background:var(--cta-bg)}
 body.studio-page a.r-button:active{background:var(--accent-hover);transform:scale(var(--tone-press-scale))}
 body.studio-page a.r-button.secondary,body.studio-page a.r-button.secondary:hover,body.studio-page a.r-button.secondary:focus-visible,body.studio-page a.r-button.secondary:active{background:var(--bg-elev);color:var(--fg)}

@@ -81,12 +81,12 @@
   //   한 줄에 다 들어가는 너비 = 한국어 700px, 영어 900px. 그보다 좁으면 두 줄이다. 영어 화면은 host 의 lang="en" 으로 가린다.
   const EN = ':host([lang="en"])';
   // 첫이름 휴대전화 헤더처럼 두 줄: 상호·둘러보기 줄, 그 아래 메뉴 줄. 그래도 안 들어가면(글자 확대·320px 영어) 메뉴가 다음 줄로 넘어간다.
+  // T-261226-111: 글자를 두 배로 키우면 상호와 단추 묶음도 한 줄에 안 들어간다. 그때는 단추 묶음이 상호 아래 줄로 내려간다.
   const twoLines = (host = '') => `
-            ${host} .inner { width:calc(100% - 40px); min-height:0; padding-block:var(--tone-space-1); grid-template-columns:1fr auto; grid-template-areas:"brand actions" "links links"; gap:0 var(--tone-space-2); }
-            ${host} .brand { grid-area:brand; }
+            ${host} .inner { width:calc(100% - 40px); min-height:0; padding-block:var(--tone-space-1); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--tone-space-2); }
+            ${host} .brand { margin-right:auto; }
             ${host} .brand small { display:none; }
-            ${host} .actions { grid-area:actions; }
-            ${host} .links { grid-area:links; flex-wrap:wrap; justify-content:flex-start; gap:0; margin-left:calc(var(--tone-space-1) * -1); }`;
+            ${host} .links { order:3; flex:1 0 100%; flex-wrap:wrap; justify-content:flex-start; gap:0; margin-left:calc(var(--tone-space-1) * -1); }`;
   const smallBrand = (host = '') => `
             ${host} .brand { gap:var(--tone-space-1); font-size:var(--tone-label-size); line-height:var(--tone-label-line); }
             ${host} .brand img { width:24px; height:24px; } /* tone:fixed: 미세 간격(의장) */
@@ -176,6 +176,10 @@
           @media(max-width:380px) {${smallBrand()}
           }
           @media(max-width:411px) {${smallBrand(EN)}
+          }
+          @media(max-width:339px) {
+            /* 폭 320 영어: 상호·단추 묶음과 메뉴 여섯 개가 저마다 한 줄에 들어가게 양옆 빈칸을 줄인다(T-261226-111). */
+            ${EN} .inner { width:calc(100% - 20px); gap:0 var(--tone-space-1); } /* tone:fixed: 폭 320 양옆 10px */
           }
           @media(prefers-reduced-motion:reduce) { .chevron { transition:none; } }
         </style>

@@ -89,6 +89,15 @@ const date = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long", timeZone: "UT
   .channel-detail, .amount-note { display: block; font-size: var(--tone-caption-size); font-weight: var(--tone-weight); }
   .amount-note { white-space: normal; }
   .revenue-page a { color: var(--accent-hover); text-decoration: underline; text-underline-offset: var(--tone-underline-offset); }
+  /* T-261226-111: 좁은 폰은 세 칸이 안 들어가 「근거」가 한 글자씩 선다. 근거를 판매처·매출 아래 줄로 내린다. */
+  @media (max-width: 480px) {
+    .revenue-table, .revenue-table tbody { display: block; }
+    .revenue-table thead { display: none; }
+    .revenue-table tr { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(50%); padding-block: var(--tone-space-2); border-bottom: 1px solid var(--border); }
+    .revenue-table tr:last-child { border-bottom: 0; }
+    .revenue-table.mb-table tbody :is(th, td) { padding-block: 0; border-bottom: 0; }
+    .revenue-table.mb-table td:nth-child(3) { grid-column: 1 / -1; color: var(--fg-dim); word-break: keep-all; }
+  }
   /* 넓은 화면: 왼쪽 = 기간과 합계, 오른쪽 = 판매처 표. */
   @media (min-width: 900px) { .period-card { grid-template-columns: 220px minmax(0, 1fr); gap: var(--tone-space-5); } } /* tone:fixed: 기간·합계 칸 폭 */
 </style>

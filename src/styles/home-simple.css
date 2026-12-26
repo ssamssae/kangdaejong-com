@@ -72,7 +72,8 @@ html:has(.simple-home){background:var(--bg);scroll-padding-top:calc(var(--mb-hea
 .simple-home .service-row>span:first-child>span,.simple-home .service-note{color:var(--fg-dim);font-size:var(--tone-caption-size)}
 /* T-261129-019: 무료 웹 도구 줄 — 긴 설명은 낱말 단위로 줄을 바꾸고, 오른쪽 「열기 ↗」는 한 줄로 둔다. 이름은 다른 칸 제목처럼 본문색(올리면 링크색). */
 .simple-home .service-row>span:first-child>span{word-break:keep-all}
-.simple-home .service-note{flex:none;white-space:nowrap}
+/* T-261226-111: 한 줄 고정은 도구 줄의 「열기 ↗」 몫이다. 이름이 같은 유료 서비스 안내 문장(PaidServicePage)까지 걸리면 폰에서 쪽이 옆으로 밀린다. */
+.simple-home .service-row .service-note{flex:none;white-space:nowrap}
 /* 앱 카드(첫이름 landing .check-grid > .card). */
 .simple-home .app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-3);margin-top:var(--tone-space-4)}
 .simple-home .app-row{display:flex;gap:var(--tone-space-3);align-items:flex-start;border:0;border-radius:var(--tone-radius-card);background:var(--bg-elev);padding:var(--tone-card-padding)}

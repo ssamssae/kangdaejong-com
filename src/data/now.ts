@@ -1,5 +1,6 @@
 // T-261203-096: /now/ 「지금까지」 한눈 쪽 데이터 — 대종님이 준 글을 글자 그대로 옮겼다. 숫자·이름·문장을 바꾸지 않는다.
 import { counts, nowGroups, nowDropped as catalogDropped } from '../lib/catalog.mjs';
+import revenue from './revenue.json';
 
 export const nowHead = {
   eyebrow: "지금까지",
@@ -30,11 +31,19 @@ export type NowDropped = { id: string; name: string; what: string; when: string;
 export const nowDropped: NowDropped[] = catalogDropped();
 
 export type NowRevenue = { period: string; amount: string; note: string };
+// T-261226-111: 매출 쪽(/revenue/)에 합계가 있는 기간은 같은 자료(revenue.json)에서 읽는다. 여기에 손으로 다시 적으면 두 쪽이 어긋난다.
+const won = (amount: number) => `${amount.toLocaleString("ko-KR")}원`;
+const revenueRow = (period: string): NowRevenue => {
+  const entry = revenue.find((row) => row.period === period);
+  if (!entry || entry.total.amountKrw === null) throw Error(`revenue.json 에 「${period}」 합계가 없어요`);
+  const parts = entry.channels.flatMap(({ channel, amountKrw }) => (amountKrw ? [`${channel} ${won(amountKrw)}`] : []));
+  return { period, amount: won(entry.total.amountKrw), note: `${parts.join(" + ")}. 외화로 받은 광고 수익은 넣지 않았어요.` };
+};
 export const nowRevenue: NowRevenue[] = [
   { period: "2026년 5월", amount: "9,846원", note: "앱스토어" },
   { period: "2026년 6월", amount: "15,262원", note: "앱스토어·구글 플레이" },
   { period: "2026년 4월~10월 12일 누적", amount: "30,800원 + 광고 2.34달러", note: "스토어 결제·애드몹" },
-  { period: "2026년 11월", amount: "약 1만 7천 원", note: "쿠팡 파트너스 10,304원 + 토스 미니앱 결제 7건(약 7천 원). 스토어·광고는 아직 안 셌어요." },
+  revenueRow("2026년 11월"),
   { period: "2026년 12월 1~3일", amount: "0원", note: "토스 결제 0건, 쿠팡·라인 0원" },
 ];
 
