@@ -98,7 +98,7 @@ test('AI 회사 목록에 Google 이 없고 바뀐 날과 까닭을 적는다', 
   assert.match(companies, /Anthropic, PBC\(미국\)/);
   assert.match(companies, /OpenRouter, Inc\.\(미국\)/);
   assert.doesNotMatch(companies, /Google/);
-  assert.equal(page.split('시행일: 2026-12-24').length - 1, 2);
+  assert.equal(page.split('시행일: 2026-12-26').length - 1, 2);
   assert.match(page, /예비 AI 회사에서 Google LLC를 뺐습니다\(앞 판 2026-12-23\)/);
 });
 
@@ -109,6 +109,7 @@ test('AI 초대장이 보내고 저장하는 것을 밝힌다', () => {
   assert.match(page, /이 칸이 만든 기기 표시를 운영자 서버로 보내 이미 받은 초대장이 있는지 확인합니다/);
   assert.match(page, /초대 코드만 저장하고 나머지는 버립니다/);
   assert.match(page, /받은 시각, 기기 표시와 IP 주소를 바꾼 값, 「잘 됐어요·안 돼요·안 쓸래요」/);
+  assert.match(page, /버드와 부이는 받은 초대장이 30분 뒤 저절로 회수됐는지도 저장합니다/);
   assert.match(page, /원래 IP 주소와 기기 표시는 서버에 저장하지 않습니다/);
   assert.match(page, /버드·피클·부이의 초대 코드는 [^.]*각 회사의 초대 주소로 보냅니다/);
 });
@@ -118,7 +119,10 @@ test('AI 초대장의 맡긴 회사, 저장 위치, 지우는 법을 밝힌다',
   assert.match(companies(), /AI 초대장이 싱가포르이며/);
   assert.match(companies(), /이 칸을 열지 않으면 정보를 보내지 않습니다/);
   assert.match(page, /「내리기」를 누르면 함께 지웁니다/);
-  assert.match(page, /저절로 지우는 날은 정해져 있지 않습니다/);
+  // 근거 = agent-invites src/db.ts CLAIM_KEEP_MS(1년), src/app.ts purgeIfDue(날마다 04:30). 초대 코드를 저절로 지우는 길은 없다(T-261226-069).
+  assert.match(page, /받은 기록은 받은 지 1년 뒤 저절로 지웁니다/);
+  assert.match(page, /초대 코드는 올린 사람이 내릴 때까지 남습니다/);
+  assert.doesNotMatch(page, /저절로 지우는 날은 정해져 있지 않습니다/);
 });
 
 test('앱 1.0.1 이 새 칸을 묻고 받는 것과 그때 넘어가는 IP 주소를 밝힌다', () => {
