@@ -48,7 +48,7 @@ for (const width of [390, 1440]) {
     expect(await logos.evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(shelf().map(shelfHref));
     for (const logo of await logos.all()) await expect(logo).toHaveAccessibleName(/\S/);
     // 운영 중 제품은 큰 제품·브릿지·따로 뺀 목록·잡탕 모음 가운데 꼭 한 곳에 있다.
-    expect(shelf().length + groupItems('main').length + groupItems('bridges').length + groupItems('lists').length).toBe(c.live);
+    expect(shelf().length + groupItems('main').length + groupItems('bridges').length + groupItems('books').length + groupItems('lists').length).toBe(c.live);
     await expect(page.locator('#projects + #lists')).toHaveCount(1);
     await expect(page.locator('#lists + #shelf')).toHaveCount(1);
     await expect(page.locator('#shelf + #song')).toHaveCount(1);
@@ -60,12 +60,12 @@ for (const width of [390, 1440]) {
   });
 }
 
-// 휴대폰 홈은 6.4화면 안(T-261226-166: 쉼표클럽·라인 이모티콘 칸 5.7 → 6.4화면, T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5.5화면, T-261222-102: 3D 폰 그림 5.7화면).
-test('home stays within 6.4 phone screens at 390px', async ({ page }) => {
+// 휴대폰 홈은 6.5화면 안(T-261226-180: 전자책 칸 6.4 → 6.5화면, T-261226-166: 쉼표클럽·라인 이모티콘 칸 5.7 → 6.4화면, T-261216-125: 회사 노래 4 → 5화면, T-261222-098: 로고 선반 5.5화면, T-261222-102: 3D 폰 그림 5.7화면).
+test('home stays within 6.5 phone screens at 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 6.4);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844 * 6.5);
 });
 
 test('the same main products appear on the home, products and organization pages', async ({ page }) => {
@@ -131,13 +131,21 @@ test('terran shows one web icon and its app places, and a place without an addre
   }
 });
 
-for (const [from, to] of [['miniapps', 'misc'], ['web-tools', 'misc'], ['open-tools', 'misc'], ['everyday', 'misc'], ['books', 'misc'], ['new-books', 'misc'], ['products', 'main']]) {
+for (const [from, to] of [['miniapps', 'misc'], ['web-tools', 'misc'], ['open-tools', 'misc'], ['everyday', 'misc'], ['products', 'main']]) {
   test(`old home anchor #${from} lands on /products/#${to}`, async ({ page }) => {
     await page.goto(`/#${from}`);
     await expect(page).toHaveURL(new RegExp(`/products/#${to}$`));
     await expect(page.locator(`#${to}`)).toBeInViewport();
   });
 }
+
+test('old home book anchors land on the e-book list', async ({ page }) => {
+  for (const from of ['books', 'new-books']) {
+    await page.goto('about:blank');
+    await page.goto(`/#${from}`);
+    await expect(page).toHaveURL(/\/books\/$/);
+  }
+});
 
 test('old /products/ anchors still land on the section that took them over', async ({ page }) => {
   // 블로그·SNS·작업장에 남은 옛 주소다. 큰 제품 → #main, 나머지 묶음 → #misc, 접은 것 → /now/ 로 가는 한 줄.
@@ -178,8 +186,8 @@ test('products: main products, the odds-and-ends list and one line for retired o
   // 한 제품은 이 쪽에 한 번만 나온다. 접은 제품은 없고 /now/ 로 가는 한 줄만 있다.
   const onPage = await page.locator('main [data-product-id]').evaluateAll((nodes) => nodes.map((node) => node.dataset.productId));
   expect(onPage.toSorted()).toEqual([...ids(groupItems('main')), ...ids(misc)].toSorted());
-  // T-261226-166: 따로 뺀 두 목록은 로고 줄이 아니라 배너 칸 하나씩이다.
-  expect(await page.locator('#lists [data-own-list]').evaluateAll((nodes) => nodes.map((node) => node.dataset.ownList))).toEqual(['shimpyo', 'line']);
+  // T-261226-166·180: 따로 뺀 세 목록은 로고 줄이 아니라 배너 칸 하나씩이다.
+  expect(await page.locator('#lists [data-own-list]').evaluateAll((nodes) => nodes.map((node) => node.dataset.ownList))).toEqual(['books', 'shimpyo', 'line']);
   await expect(page.locator('#retired')).toContainText(`접은 것 ${c.retired}`);
   await noEmptyLinks(page);
 });
@@ -217,7 +225,7 @@ test('bridge: every bridge has one row with a logo button', async ({ page }) => 
   }
 });
 
-test('every running product is on /products/ or /bridge/', async ({ page }) => {
+test('every running product is on /products/, /bridge/ or /books/', async ({ page }) => {
   const found = [];
   for (const path of ['/products/', '/bridge/']) {
     await page.goto(path);
@@ -225,6 +233,9 @@ test('every running product is on /products/ or /bridge/', async ({ page }) => {
     // T-261226-166: 따로 뺀 목록은 배너 칸이다. 자기 쪽(links.page)으로 가는 링크가 있으면 그 제품이 보이는 것이다.
     for (const p of groupItems('lists')) if (await page.locator(`main [data-own-list] a[href="${p.links.page}"]`).count()) found.push(p.id);
   }
+  // T-261226-180: 책은 전자책 목록에 있다. 파는 책은 표지 칸(data-book), 무료 책은 로고 칸이다.
+  await page.goto('/books/');
+  found.push(...await page.locator('main :is([data-product-id],[data-book])').evaluateAll((nodes) => nodes.map((node) => node.dataset.productId ?? node.dataset.book)));
   expect(found.toSorted()).toEqual(ids(shown).toSorted());
 });
 
@@ -252,11 +263,11 @@ test('now: numbers and lists come from the catalog, open repos are listed', asyn
   await expect(page.locator('.stat-value').nth(3)).toHaveText(String(c.retired));
   await expect(page.locator('[data-now-dropped] [data-dropped-id]')).toHaveCount(c.retired);
   // 「하는 중」 묶음은 제품 쪽과 같고, 제목은 그 묶음이 있는 자리로 간다.
-  expect(await page.locator('[data-now-group]').evaluateAll((nodes) => nodes.map((node) => node.dataset.nowGroup))).toEqual(['main', 'bridges', 'lists', 'misc']);
+  expect(await page.locator('[data-now-group]').evaluateAll((nodes) => nodes.map((node) => node.dataset.nowGroup))).toEqual(['main', 'bridges', 'books', 'lists', 'misc']);
   for (const group of nowGroups()) {
     const box = page.locator(`[data-now-group="${group.key}"]`);
     await expect(box.locator('.name-list li')).toHaveCount(group.items.length);
-    await expect(box.locator('h3 a')).toHaveAttribute('href', group.key === 'bridges' ? '/bridge/' : `/products/#${group.key}`);
+    await expect(box.locator('h3 a')).toHaveAttribute('href', { bridges: '/bridge/', books: '/books/' }[group.key] ?? `/products/#${group.key}`);
   }
   for (const p of products.filter((p) => p.repo && p.status === 'live' && !p.hidden)) await expect(page.locator('[data-now-group] .name-list li', { hasText: p.name }).first()).toBeVisible();
 });

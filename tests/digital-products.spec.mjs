@@ -1,22 +1,24 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-import {groupItems} from '../src/lib/catalog.mjs';
-// T-261224-040: 무료 책 = 잡탕 모음에서 PDF 가 있는 책. 수·이름표·주소는 정본에서 센다.
-const books=groupItems('misc').filter(p=>p.links?.pdf);
+import {freeBooks} from '../src/lib/catalog.mjs';
+// T-261224-040: 무료 책 = 책 묶음에서 PDF 가 있는 책. 수·이름표·주소는 정본에서 센다.
+const books=freeBooks();
 const expectBooks=async links=>{
  expect(books.length,'정본에 무료 책이 있다').toBeGreaterThan(0);
  await expect(links).toHaveCount(books.length);
  expect(await links.evaluateAll(nodes=>nodes.map(node=>node.dataset.productId))).toEqual(books.map(p=>p.id));
 };
-// T-261222-102: 책은 /products/#misc(잡탕 모음)에 있다(접은 판매 기록은 /now/#dropped 에 남는다).
+// T-261226-180: 무료 책은 /books/#free 에 있다(접은 판매 기록은 /now/#dropped 에 남는다).
 test('products offers every free ebook as a PDF and no purchase links',async({page})=>{
  await page.goto('/products/');
  await expect(page.locator('a[href="/ai-setup/"]')).toHaveCount(0);
  await expect(page.locator('main')).not.toContainText('99,000');
- await expectBooks(page.locator('#misc a[href^="/books/"][href$=".pdf"]'));
  await expect(page.locator('#misc')).not.toContainText('판매 종료');
  await expect(page.locator('a[href*="kmong.com/gig"]')).toHaveCount(0);
  await expect(page.locator('main')).not.toContainText('10,000');
+ await expect(page.locator('main [data-own-list="books"] a.own-main')).toHaveAttribute('href','/books/');
+ await page.goto('/books/');
+ await expectBooks(page.locator('#free a[href^="/books/"][href$=".pdf"]'));
  for(const href of books.map(p=>p.links.pdf)){
   const res=await page.request.get(href);expect(res.status()).toBe(200);expect(res.headers()['content-type']).toContain('pdf');
  }
@@ -45,9 +47,11 @@ for(const width of [390,1440])test(`digital and closed pages render at ${width}`
 });
 
 test('products keeps books and the optional bridge video reachable on mobile',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/products/');
+ await page.setViewportSize({width:390,height:844});await page.goto('/books/');
  await expect(page.locator('main h1')).toBeVisible();
- await expectBooks(page.locator('#misc a[data-product-id][href$=".pdf"]'));
+ await expectBooks(page.locator('#free a[data-product-id][href$=".pdf"]'));
+ await page.goto('/products/');
+ await expect(page.locator('main [data-own-list="books"] a.own-main')).toBeVisible();
  // T-261208-062: 꼬리말 「전체 제품」은 회사 홈 /products/ 를 가리킨다.
  await expect(page.locator('mb-footer a[href$="/products/"]').first()).toBeAttached();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

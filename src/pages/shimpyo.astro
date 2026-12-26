@@ -16,7 +16,7 @@ const koDate = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: '
       <h1 id="shimpyo-title">쉼표클럽</h1>
       <p class="lead">일하다 잠깐 쉴 때 듣는 노래예요. 노래와 그림은 AI로 만들었어요.</p>
     </section>
-    <a class="play-banner" href={PLAYLIST_ALL}>
+    <a class="play-banner" href={PLAYLIST_ALL} target="_blank" rel="noopener">
       <img src="/shimpyo-covers/banner.webp" srcset="/shimpyo-covers/banner.webp 640w, /shimpyo-covers/banner@2x.webp 1280w" sizes="(min-width:900px) 640px, 100vw" width="640" height="256" alt="" decoding="async" fetchpriority="high" />
       <span class="play-copy"><strong>쉼표클럽 전곡</strong><span>{songCount}곡이 이어서 나와요.</span><span class="mb-btn mb-btn--primary">유튜브에서 전곡 듣기<span aria-hidden="true"> ↗</span></span></span>
     </a>

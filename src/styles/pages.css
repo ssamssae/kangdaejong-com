@@ -94,9 +94,12 @@
 .simple-home .own-art{display:block;width:100%;height:auto;aspect-ratio:5/2;object-fit:cover;border-radius:var(--tone-radius-control)}
 .simple-home .own-faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:var(--tone-space-1);padding:0 var(--tone-space-2);background:var(--accent-tint)}
 .simple-home .own-faces img{display:block;width:100%;height:auto}
+.simple-home .own-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--tone-space-3);overflow:hidden;padding:var(--tone-space-3) var(--tone-space-4) 0;background:var(--accent-tint)}
+.simple-home .own-covers img{display:block;width:100%;height:auto;border-radius:var(--tone-radius-control) var(--tone-radius-control) 0 0}
 .simple-home .own-name{display:block;margin-top:var(--tone-space-3);color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font)}
 .simple-home .own-name strong{color:var(--fg)}
 .simple-home .own-line{display:block;margin-top:var(--tone-space-1);color:var(--fg-dim)}
 .simple-home .own-more{display:inline-flex;align-items:center;gap:4px;min-height:var(--tone-tap-height);margin:var(--tone-space-1) var(--tone-space-4) 0 0;color:var(--accent-hover);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font)} /* tone:fixed: 글자·화살표 미세 간격 4px */
 @media(hover:hover){.simple-home .own-main:hover .own-art{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}.simple-home .own-more:hover{text-decoration:underline;text-underline-offset:var(--tone-underline-offset)}}
-@media(min-width:760px){.simple-home .own-lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.simple-home .own-lists{grid-template-columns:repeat(2,minmax(0,1fr))}.simple-home .own-card:first-child{grid-column:1/-1}}
+@media(min-width:1100px){.simple-home .own-lists{grid-template-columns:repeat(3,minmax(0,1fr))}.simple-home .own-card:first-child{grid-column:auto}}

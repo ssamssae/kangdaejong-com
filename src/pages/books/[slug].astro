@@ -45,7 +45,7 @@ const jsonLd = {
 
 <SiteLayout title={book.title} description={`${book.shortDescription} 예스24·알라딘·리디에서 파는 전자책이에요. 소개·목차·앞부분을 먼저 읽어 보세요.`} canonical={canonical} jsonLd={jsonLd}>
   <main id="main-content" class="book-page">
-    <p class="book-back"><a href="/#new-books">← 새로 쓴 책</a></p>
+    <p class="book-back"><a href="/books/">← 전자책 전체 목록</a></p>
     <header class="book-hero">
       <img class="book-cover" src={book.cover.large} srcset={`${book.cover.small} 320w, ${book.cover.large} 640w`} sizes={coverSizes} width={book.cover.width} height={book.cover.height} alt={`『${book.title}』 표지`} decoding="async" />
       <div class="book-head">
@@ -93,7 +93,7 @@ const jsonLd = {
     <nav class="book-others" aria-label="다른 책">
       <span>다른 책</span>
       {others.map((item) => <a href={`/books/${item.slug}/`}>{item.title}</a>)}
-      <a href="/#new-books">홈의 새로 쓴 책</a>
+      <a href="/books/">전자책 전체 목록</a>
     </nav>
   </main>
 </SiteLayout>

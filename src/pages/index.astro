@@ -61,9 +61,9 @@ const jsonLd = {
       <div class="home-main"><MainProducts /></div>
     </section>
 
-    {/* T-261226-166: 따로 뺀 두 목록 — 쉼표클럽 전곡 재생목록 배너와 라인 이모티콘. */}
+    {/* T-261226-166: 따로 뺀 세 목록 — 전자책(T-261226-180)·쉼표클럽 전곡 재생목록 배너·라인 이모티콘. */}
     <section id="lists" class="home-section home-lists" aria-labelledby="lists-title">
-      <div class="section-title"><h2 id="lists-title">노래와 이모티콘</h2><span>따로 모은 목록</span></div>
+      <div class="section-title"><h2 id="lists-title">책·노래·이모티콘</h2><span>따로 모은 목록</span></div>
       <OwnLists />
     </section>
 
@@ -98,10 +98,12 @@ const jsonLd = {
   <script>
     // T-261213-065: KO·EN 전환은 SiteLayout 이 모든 쪽에 같이 붙인다(lang-toggle.js).
     // 옛 홈 앵커 → /products/ 같은 칸. 블로그·SNS·작업장에 남은 옛 링크(kangdaejong.com/#web-tools 등)가 새 자리에 닿게 한다.
-    const MOVED: Record<string, string> = { miniapps: 'misc', 'web-tools': 'misc', 'open-tools': 'misc', products: 'main', everyday: 'misc', books: 'misc', 'new-books': 'misc' };
+    const MOVED: Record<string, string> = { miniapps: 'misc', 'web-tools': 'misc', 'open-tools': 'misc', products: 'main', everyday: 'misc' };
+    const BOOKS = ['books', 'new-books']; // T-261226-180: 책은 자기 목록 쪽이 있다.
     function follow() {
       let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-      if (MOVED[id]) location.replace(`/products/#${MOVED[id]}`);
+      if (BOOKS.includes(id)) location.replace('/books/');
+      else if (MOVED[id]) location.replace(`/products/#${MOVED[id]}`);
     }
     follow(); window.addEventListener('hashchange', follow);
   </script>

@@ -18,13 +18,16 @@ const webApp = (p) => p.kind === 'app' && Boolean(p.links?.web);
 export const MAIN = ['terran', 'ipta', 'tojeong', 'cheotireum'];
 // T-261226-166: 대종님 12/26 「라인 이모티콘도 따로 목록으로 빼서 …」·「쉼표클럽도 따로 목록으로 빼줘」 — 잡탕 모음에서 빼고 자기 쪽(/shimpyo/·/line/)을 둔다.
 export const OWN_LISTS = ['shimpyo', 'shimi-sticker'];
+// T-261226-180: 전자책도 자기 목록(/books/)을 둔다 — 대종님 12/26 「전자책 누르면 전체목록 나오게 구성해줘」. 새 책은 저절로 거기에 들어간다.
+export const isBook = (p) => p.kind === 'book';
 export const isBridge = (p) => p.id.startsWith('bridge-');
 export const BRIDGE = { name: '브릿지', line: '폰의 텔레그램·슬랙·디스코드에서 내 컴퓨터의 AI와 이야기해요.', href: '/bridge/', icon: '/product-3d/icon-bridge.webp', icon2x: '/product-3d/icon-bridge@2x.webp' };
 export const GROUPS = [
   { key: 'main', title: '대표 제품', lead: '로고를 누르면 바로 열려요.', match: (p) => shown(p) && MAIN.includes(p.id) },
   { key: 'bridges', title: '브릿지', lead: BRIDGE.line, match: (p) => shown(p) && isBridge(p) },
+  { key: 'books', title: '전자책', lead: '서점에서 파는 책과 무료 책이에요.', match: (p) => shown(p) && isBook(p) },
   { key: 'lists', title: '노래와 이모티콘', lead: '전체 목록을 따로 모아 두었어요.', match: (p) => shown(p) && OWN_LISTS.includes(p.id) },
-  { key: 'misc', title: '잡탕 모음', lead: '작게 만들어 본 것들을 한데 모았어요.', match: (p) => shown(p) && p.kind in KIND_RANK && !MAIN.includes(p.id) && !OWN_LISTS.includes(p.id) && !isBridge(p) },
+  { key: 'misc', title: '잡탕 모음', lead: '작게 만들어 본 것들을 한데 모았어요.', match: (p) => shown(p) && p.kind in KIND_RANK && !MAIN.includes(p.id) && !OWN_LISTS.includes(p.id) && !isBridge(p) && !isBook(p) },
   { key: 'retired', title: '접은 것', lead: '반응이 없거나 정책에 걸려 접은 것들이에요.', match: (p) => p.status === 'retired' },
 ];
 
@@ -48,6 +51,9 @@ export function groupItems(key, list = products) {
 }
 
 export const groups = (list = products) => GROUPS.map((g) => ({ ...g, items: groupItems(g.key, list) }));
+
+// 무료 책 = PDF 로 바로 읽는 책. 파는 책의 표지·값·서점은 src/data/new-books.mjs.
+export const freeBooks = (list = products) => groupItems('books', list).filter((p) => p.links?.pdf);
 
 // 홈 로고 선반 = 잡탕 모음 가운데 운영 중인 것(T-261222-098·102). 로고 하나가 대표 주소(primary)로 가는 단추다.
 export const shelf = (list = products) => groupItems('misc', list).filter((p) => p.status === 'live');
