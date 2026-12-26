@@ -16,12 +16,15 @@ const webApp = (p) => p.kind === 'app' && Boolean(p.links?.web);
 //   크게 보이는 것은 MAIN 넷 + 브릿지 한 묶음뿐이다. 나머지 운영 중 제품은 모두 「잡탕 모음」 한 칸에 작은 로고로 모은다.
 //   새 제품은 저절로 잡탕 모음에 들어간다. 크게 올리려면 MAIN 에 id 를 적는다. 한 제품은 한 묶음에만 나온다.
 export const MAIN = ['terran', 'ipta', 'tojeong', 'cheotireum'];
+// T-261226-166: 대종님 12/26 「라인 이모티콘도 따로 목록으로 빼서 …」·「쉼표클럽도 따로 목록으로 빼줘」 — 잡탕 모음에서 빼고 자기 쪽(/shimpyo/·/line/)을 둔다.
+export const OWN_LISTS = ['shimpyo', 'shimi-sticker'];
 export const isBridge = (p) => p.id.startsWith('bridge-');
 export const BRIDGE = { name: '브릿지', line: '폰의 텔레그램·슬랙·디스코드에서 내 컴퓨터의 AI와 이야기해요.', href: '/bridge/', icon: '/product-3d/icon-bridge.webp', icon2x: '/product-3d/icon-bridge@2x.webp' };
 export const GROUPS = [
   { key: 'main', title: '대표 제품', lead: '로고를 누르면 바로 열려요.', match: (p) => shown(p) && MAIN.includes(p.id) },
   { key: 'bridges', title: '브릿지', lead: BRIDGE.line, match: (p) => shown(p) && isBridge(p) },
-  { key: 'misc', title: '잡탕 모음', lead: '작게 만들어 본 것들을 한데 모았어요.', match: (p) => shown(p) && p.kind in KIND_RANK && !MAIN.includes(p.id) && !isBridge(p) },
+  { key: 'lists', title: '노래와 이모티콘', lead: '전체 목록을 따로 모아 두었어요.', match: (p) => shown(p) && OWN_LISTS.includes(p.id) },
+  { key: 'misc', title: '잡탕 모음', lead: '작게 만들어 본 것들을 한데 모았어요.', match: (p) => shown(p) && p.kind in KIND_RANK && !MAIN.includes(p.id) && !OWN_LISTS.includes(p.id) && !isBridge(p) },
   { key: 'retired', title: '접은 것', lead: '반응이 없거나 정책에 걸려 접은 것들이에요.', match: (p) => p.status === 'retired' },
 ];
 
@@ -40,7 +43,8 @@ export function groupItems(key, list = products) {
   const group = GROUPS.find((g) => g.key === key);
   if (!group) throw Error(`Unknown product group: ${key}`);
   const items = list.filter(group.match);
-  return items.sort(key === 'retired' ? byRetired : key === 'main' ? (a, b) => MAIN.indexOf(a.id) - MAIN.indexOf(b.id) : byOrder);
+  const fixed = { main: MAIN, lists: OWN_LISTS }[key];
+  return items.sort(key === 'retired' ? byRetired : fixed ? (a, b) => fixed.indexOf(a.id) - fixed.indexOf(b.id) : byOrder);
 }
 
 export const groups = (list = products) => GROUPS.map((g) => ({ ...g, items: groupItems(g.key, list) }));

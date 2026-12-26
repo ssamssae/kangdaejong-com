@@ -1,0 +1,52 @@
+---
+// T-261226-166: 라인 이모티콘 전체 목록 — 한국판·일본판·이모지를 묶음마다 이름·대표 그림·보기 그림·개수·움직임·상태·가게 주소로 보인다.
+// 자료 = src/data/line-packs.mjs(라인 공개 가게에서 읽은 값). 가격은 나라마다 달라 적지 않고 가게에서 보게 한다.
+import '../styles/home-simple.css';
+import '../styles/company.css';
+import '../styles/pages.css';
+import '../styles/lists.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { AUTHOR_URL, CHECKED_AT, LINE_FACES, LINE_GROUPS, linePacks, lineTotals, packKind } from '../data/line-packs.mjs';
+
+const koDate = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'UTC' });
+const packsOf = (key) => linePacks.filter((p) => p.group === key);
+---
+<SiteLayout title="라인 이모티콘" description={`쉼이·몽글토끼·모찌냥·마루시바 라인 스티커와 이모지 ${lineTotals.packs}묶음을 한국판과 일본판으로 나눠 모두 적었어요.`} canonical="https://kangdaejong.com/line/" active="products" bodyClass="simple-home">
+  <main id="main-content" class="home-width page-end" tabindex="-1">
+    <section class="page-head list-head" aria-labelledby="line-title">
+      <div>
+        <h1 id="line-title">라인 이모티콘</h1>
+        <p class="lead">쉼표를 닮은 쉼이와 몽글토끼·모찌냥·마루시바예요. 지금 라인 가게에서 팔고 있는 것을 모두 적었어요.</p>
+        <p class="list-cta"><a class="mb-btn mb-btn--primary" href={AUTHOR_URL}>라인 가게에서 모두 보기<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+      <ul class="faces">{LINE_FACES.map((f) => <li><img src={`/line-packs/${f.img}.webp`} width="200" height="200" alt="" decoding="async" /><span>{f.who}</span></li>)}</ul>
+    </section>
+    <nav class="list-jump" aria-label="판 고르기">
+      {LINE_GROUPS.map((g) => <a class="mb-btn mb-btn--secondary" href={`#${g.key}`}><span>{g.title}</span> {g.packs.length}</a>)}
+    </nav>
+    {LINE_GROUPS.map((g) => (
+      <section id={g.key} class="split" aria-labelledby={`${g.key}-title`}>
+        <div class="split-head"><h2 id={`${g.key}-title`}>{g.title} <span>{g.packs.length}</span></h2><p>{g.lead}</p></div>
+        <ul class="pack-list">
+          {packsOf(g.key).map((p) => (
+            <li>
+              <a class="pack mb-card" href={p.href} data-pack={p.id}>
+                <span class="pack-top">
+                  <picture>{p.move && <source media="(prefers-reduced-motion: no-preference)" srcset={`/line-packs/${p.img}-move.webp`} type="image/webp" />}<img class="pack-face" src={`/line-packs/${p.img}.webp`} width="200" height="200" alt="" loading="lazy" decoding="async" /></picture>
+                  <span class="pack-id">
+                    {p.ja && <strong lang="ja">{p.ja}</strong>}
+                    {p.ja ? <span class="pack-ko">{p.ko}</span> : <strong>{p.ko}</strong>}
+                    <span class="pack-meta"><span>{p.who}</span> · <span>{packKind(p)}</span> · <span>판매 중</span></span>
+                  </span>
+                </span>
+                <img class="pack-set" src={`/line-packs/${p.img}-set.webp`} width="800" height="380" alt="" loading="lazy" decoding="async" />
+                <span class="pack-go">라인 가게에서 보기<span aria-hidden="true"> ↗</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="quiet-line list-note"><time datetime={CHECKED_AT}>{koDate.format(new Date(CHECKED_AT))}</time><span>에 라인 가게에서 확인했어요. 가격은 나라마다 달라서 가게에 나와요. 그림은 그록으로 만들었어요. Created with Grok</span></p>
+  </main>
+</SiteLayout>
