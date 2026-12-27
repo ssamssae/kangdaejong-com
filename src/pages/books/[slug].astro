@@ -3,6 +3,7 @@
 // 서점 단추는 테란 앱 가게 단추(pages.css .tb-stores)와 같은 부품이다 — 로고가 단추이고, 마우스를 대면 외곽선이 생긴다.
 import "../../styles/pages.css";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import StoreTile from "../../components/StoreTile.astro";
 import { bookStores, newBooks } from "../../data/new-books.mjs";
 
 export function getStaticPaths() {
@@ -65,8 +66,8 @@ const jsonLd = {
       <h2 id="book-buy-title">서점에서 사기</h2>
       <p>로고를 누르면 그 서점의 책 쪽이 열려요. 쿠폰과 할인은 서점마다 다를 수 있어요.</p>
       <ul class="tb-stores">
-        {stores.map((store) => <li data-store={store.key}><a class="tb-store" href={store.href} aria-label={`${store.label}에서 『${book.title}』 사기`}><span class="tb-tile" style={`--tile:url(${store.icon})`}></span><span aria-hidden="true">{store.label}</span></a></li>)}
-        {soonStores.map((store) => <li data-store={store.key}><span class="tb-store tb-store--soon"><span class="tb-tile" style={`--tile:url(${store.icon})`}></span><span>{store.label}</span><small>준비 중</small></span></li>)}
+        {stores.map((store) => <li data-store={store.key}><a class="tb-store" href={store.href} aria-label={`${store.label}에서 『${book.title}』 사기`}><StoreTile icon={store.icon} /><span aria-hidden="true">{store.label}</span></a></li>)}
+        {soonStores.map((store) => <li data-store={store.key}><span class="tb-store tb-store--soon"><StoreTile icon={store.icon} /><span>{store.label}</span><small>준비 중</small></span></li>)}
       </ul>
     </section>
 
