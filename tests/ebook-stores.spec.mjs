@@ -16,8 +16,9 @@ for (const width of [320, 390, 1440]) test(`book pages show the store logos with
       const tile = await link.locator('.tb-tile').boundingBox();
       expect(tile.width).toBeGreaterThanOrEqual(44);
       expect(tile.height).toBeGreaterThanOrEqual(44);
-      const icon = await link.locator('.tb-tile').evaluate((el) => getComputedStyle(el).backgroundImage);
-      expect(icon).toContain(bookStores[key].icon);
+      const icon = link.locator('.tb-tile img');
+      await expect(icon).toHaveAttribute('src', bookStores[key].icon);
+      expect(await icon.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
       expect((await page.request.get(bookStores[key].icon)).headers()['content-type']).toContain('image/webp');
     }
     // T-261226-148: 아직 책이 없는 서점은 링크 없이 「준비 중」으로만 보인다.

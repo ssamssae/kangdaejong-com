@@ -3,6 +3,7 @@
 // 대종님 12/23 「테란 웹 / 앱 해서 앱에는 애플 구글 토스 3개 넣고 웹은 테란 웹 아이콘 덜렁 하나」·「브릿지 아이콘도 멋드러지게 만들어서 하나 놓고」.
 // 값은 모두 정본(catalog.json)과 src/lib/catalog.mjs 에서 온다. 앱 주소가 정본에 생기면 「곧 나와요」가 저절로 단추가 된다.
 import ProductMark from './ProductMark.astro';
+import StoreTile from './StoreTile.astro';
 import { BRIDGE, actionsFor, appStores, groupItems, product } from '../lib/catalog.mjs';
 const { src = 'kdj-card' } = Astro.props;
 const terran = product('terran');
@@ -28,8 +29,8 @@ const cards = [
       <p class="tb-label">앱</p>
       <ul class="tb-stores">
         {stores.map((s) => <li data-store={s.key}>{s.href
-          ? <a class="tb-store" href={s.href} aria-label={`듬뿍 ${s.label}에서 열기`}><span class="tb-tile" style={`--tile:url(${s.icon})`}></span><span aria-hidden="true">{s.label}</span></a>
-          : <span class="tb-store tb-store--soon"><span class="tb-tile" style={`--tile:url(${s.icon})`}></span><span>{s.label}</span><small>곧 나와요</small></span>}</li>)}
+          ? <a class="tb-store" href={s.href} aria-label={`듬뿍 ${s.label}에서 열기`}><StoreTile icon={s.icon} /><span aria-hidden="true">{s.label}</span></a>
+          : <span class="tb-store tb-store--soon"><StoreTile icon={s.icon} /><span>{s.label}</span><small>곧 나와요</small></span>}</li>)}
       </ul>
     </div>
   </article>

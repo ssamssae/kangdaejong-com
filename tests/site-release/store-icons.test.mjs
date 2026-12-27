@@ -25,5 +25,22 @@ test('the pickle place shows the Pickle app icon, not the pickle.com site mark',
 
 test('the pickle tile fills its place because it is a whole app icon', () => {
   const css = readFileSync(new URL('../../src/styles/pages.css', import.meta.url), 'utf8');
-  assert.match(css, /li\[data-store="pickle"\] \.tb-tile\{background-size:cover\}/);
+  assert.match(css, /li\[data-store="pickle"\] \.tb-tile img\{width:100%;height:100%;object-fit:cover\}/);
+});
+
+// T-261227-103: 화면을 어둡게 바꾸는 크롬 확장(Dark Reader 4.9.135 재현)이 background: var(--bg) var(--tile) 의 그림을 지웠다
+// (대종님 12/27 「애플 구글 토스 피클앱 아이콘 어디감?」). 가게 그림은 배경이 아니라 img 로 넣는다.
+test('store pictures are real images, not CSS backgrounds that dark mode extensions drop', () => {
+  const read = (f) => readFileSync(new URL(`../../src/${f}`, import.meta.url), 'utf8');
+  for (const f of ['components/MainProducts.astro', 'pages/books/index.astro', 'pages/books/[slug].astro']) {
+    assert.doesNotMatch(read(f), /--tile|class="tb-tile"/, `${f}: 그림 칸은 StoreTile 부품으로만`);
+    assert.equal((read(f).match(/<StoreTile icon=/g) ?? []).length, 2, f);
+  }
+  assert.doesNotMatch(read('styles/pages.css'), /--tile/);
+  const tile = read('components/StoreTile.astro');
+  assert.match(tile, /<img src=\{icon\} alt=""/);
+  // 검은 애플 그림은 글자색을 따라가야 어두운 화면에서도 보인다. 그림은 파일과 같은 것이다.
+  assert.match(tile, /fill="currentColor"/);
+  const path = readFileSync(pub('/store-icons/apple.svg'), 'utf8').match(/ d="([^"]+)"/)[1];
+  assert.ok(tile.includes(path), 'StoreTile 의 애플 그림이 apple.svg 와 다르다');
 });
