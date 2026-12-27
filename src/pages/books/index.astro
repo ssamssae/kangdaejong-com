@@ -6,6 +6,7 @@ import '../../styles/company.css';
 import '../../styles/pages.css';
 import '../../styles/lists.css';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import StoreTile from "../../components/StoreTile.astro";
 import ProductMark from '../../components/ProductMark.astro';
 import { bookStores, newBooks } from '../../data/new-books.mjs';
 import { freeBooks } from '../../lib/catalog.mjs';
@@ -32,8 +33,8 @@ const won = (value) => `${value.toLocaleString('ko-KR')}원`;
               <a class="own-more" href={`/books/${book.slug}/`}>책 소개와 미리 읽기<span aria-hidden="true"> →</span></a>
             </div>
             <ul class="tb-stores">
-              {Object.entries(book.stores).map(([key, href]) => <li data-store={key}><a class="tb-store" href={href} target="_blank" rel="noopener" aria-label={`${bookStores[key].label}에서 『${book.title}』 사기`}><span class="tb-tile" style={`--tile:url(${bookStores[key].icon})`}></span><span>{bookStores[key].label}</span></a></li>)}
-              {book.soonStores.map((key) => <li data-store={key}><span class="tb-store tb-store--soon"><span class="tb-tile" style={`--tile:url(${bookStores[key].icon})`}></span><span>{bookStores[key].label}</span><small>준비 중</small></span></li>)}
+              {Object.entries(book.stores).map(([key, href]) => <li data-store={key}><a class="tb-store" href={href} target="_blank" rel="noopener" aria-label={`${bookStores[key].label}에서 『${book.title}』 사기`}><StoreTile icon={bookStores[key].icon} /><span>{bookStores[key].label}</span></a></li>)}
+              {book.soonStores.map((key) => <li data-store={key}><span class="tb-store tb-store--soon"><StoreTile icon={bookStores[key].icon} /><span>{bookStores[key].label}</span><small>준비 중</small></span></li>)}
             </ul>
           </li>
         ))}
