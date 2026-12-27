@@ -172,6 +172,29 @@
         "amountKrw": null,
         "amountText": "0.72달러",
         "source": "애드몹 보고서 실측(2026-12-22)"
+      },
+      {
+        "channel": "토스 미니앱 광고",
+        "detail": "앱 안 광고 수익",
+        "amountKrw": 0,
+        "source": "앱인토스 정산 내역 실측(2026-12-27)"
+      }
+    ]
+  },
+  {
+    "asOf": "2026-10-31",
+    "period": "2026년 10월",
+    "total": {
+      "channel": "기간 합계",
+      "amountKrw": null,
+      "source": null
+    },
+    "channels": [
+      {
+        "channel": "토스 미니앱 광고",
+        "detail": "앱 안 광고 수익. 5,000원이 안 돼서 지급은 다음 달로 넘어갔어요.",
+        "amountKrw": 1,
+        "source": "앱인토스 정산 내역 실측(2026-12-27)"
       }
     ]
   }
