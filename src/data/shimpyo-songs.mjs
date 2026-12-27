@@ -26,5 +26,4 @@ export const songCount = ALBUMS.reduce((sum, a) => sum + a.songs.length, 0);
 export const MORE_LISTS = [
   { title: '일하는 우리를 위한 노래', count: 5, href: list('PLdy1fpq8hiSs') },
   { title: '「오늘은 쉼표」 뮤직비디오', count: 5, href: list('PLahw8FkRzeQ8') },
-  { title: '가사 영상 모음', count: 4, href: list('PLDCs9YaNQVtc') },
 ];
