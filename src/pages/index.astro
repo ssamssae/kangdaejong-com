@@ -96,6 +96,9 @@ const jsonLd = {
   </main>
   <mb-footer tone="studio" id="contact"></mb-footer>
   <script>
+    import { pingSrc } from '../lib/src-ping.mjs';
+    // T-261228-026: ?src= 가 있으면 같은 주소의 /in/<src> 를 이 화면에서 한 번만 부른다.
+    pingSrc({ search: location.search });
     // T-261213-065: KO·EN 전환은 SiteLayout 이 모든 쪽에 같이 붙인다(lang-toggle.js).
     // 옛 홈 앵커 → /products/ 같은 칸. 블로그·SNS·작업장에 남은 옛 링크(kangdaejong.com/#web-tools 등)가 새 자리에 닿게 한다.
     const MOVED: Record<string, string> = { miniapps: 'misc', 'web-tools': 'misc', 'open-tools': 'misc', products: 'main', everyday: 'misc' };
