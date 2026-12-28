@@ -42,3 +42,8 @@
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=0, must-revalidate
+
+# T-261228-026: /in/<src> 는 방문마다 다시 받고 검색에는 넣지 않는다.
+/in/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
