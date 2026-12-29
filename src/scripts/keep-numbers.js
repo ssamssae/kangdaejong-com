@@ -10,6 +10,7 @@ const RECORDS = '__keepNumberRecords';
 // 머리말·꼬리말의 안쪽은 shadow DOM이라 본문 순회에 안 들어온다. 여기 선택자는 그 호스트의 가벼운 자식까지 뺀다.
 // 다시 쓰는 칸: 단백질 3D 제목·상태·무대, 그림 확대 대화상자, 검색 개수, 서울역 음식 개수, 브릿지 판 번호, 초대·양식 복사 상태.
 // 회사 노래는 유튜브 프레임이라 본문 글 조각을 스크립트가 다시 쓰지 않는다. 로고꾸러미는 SiteLayout을 쓰지 않는 종료 쪽이라 이 스크립트가 안 붙는다.
+// 회사 건물(/building/)도 SiteLayout이 아니다. public/building/index.html 스크립트가 가격을 #list·#mon에 다시 쓴다. 쪽 파일은 이번 허용 경로 밖이라 여기서 묶지 못한다.
 const SKIP_SELECTOR = [
   'script', 'style', 'noscript', 'template', 'textarea', 'code', 'pre', 'svg',
   'input', 'select', 'option',
