@@ -65,7 +65,7 @@ nav a:hover{text-decoration:underline}nav .logo{margin-right:auto}nav svg{width:
 #list strong{display:block;font-size:17px;line-height:1.3}#list span{display:block;font-size:15px;line-height:1.5;color:var(--dim);margin-top:4px}#list em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--link);margin-top:6px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 #none{padding:26px 0;color:var(--dim)} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 #shut{background:var(--brick);color:#fff}#shut p.s{margin-top:12px;max-width:40em} /* tone:fixed: 건물 그림 쪽 자체 모양 · tokens:fixed: 그림 고유 색 */
-.mon{display:grid;gap:30px;margin-top:30px}.mon h3{margin:0;display:flex;align-items:baseline;gap:10px;font-size:18px;border-bottom:3px solid var(--sun);padding-bottom:8px}.mon .n{font-size:58px;color:var(--sun)} /* tone:fixed: 건물 그림 쪽 자체 모양 */
+.mon{display:grid;gap:30px;margin-top:30px}.mon h3{margin:0;display:flex;align-items:baseline;gap:10px;font-size:18px;border-bottom:3px solid var(--sun);padding-bottom:8px}.mon .n{font-size:58px;color:var(--sun);white-space:nowrap} /* tone:fixed: 건물 그림 쪽 자체 모양 */
 .mon ul{list-style:none;margin:0;padding:0}.mon li{padding:10px 0;border-bottom:1px solid #ffffff3d;font-size:15px;line-height:1.5}.mon li b{display:block;font-size:16px} /* tone:fixed: 건물 그림 쪽 자체 모양 · tokens:fixed: 그림 고유 색 */
 @media(min-width:860px){.mon{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #goal{background:var(--sun);color:#3a1c10}#goal .in{display:grid;gap:26px}#goal p{font-size:18px;max-width:34em;margin-top:14px} /* tone:fixed: 건물 그림 쪽 자체 모양 */
@@ -88,6 +88,8 @@ footer{padding-block:30px;font-size:15px;color:var(--dim)}footer .in{display:fle
 /* 제품 목록 = /building/data.json(src/pages/building/data.json.ts 가 정본 catalog.json 에서 빌드 때 만든다). */
 let P=[],R=[];
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+/* 아이폰은 「1,000원」을 쉼표에서 두 줄로 나눈다. 숫자 덩어리를 .k 로 싼다(규칙 = src/scripts/keep-numbers.js 와 같음). #list span 은 블록이라 bdi 를 쓴다. T-261229-066 */
+const num=s=>String(s??'').split(/(\d[\d.,]*\d(?:억|만|천)?[원%]?)/).map((x,i)=>i%2?`<bdi class="k">${x}</bdi>`:esc(x)).join('');
 const eyes=(y=0,c='#231a16')=>`<circle cx="-6" cy="${y}" r="2.2" fill="${c}"/><circle cx="6" cy="${y}" r="2.2" fill="${c}"/>`;
 const H={
 man:`<circle r="16" fill="#f2c29b"/><path d="M-17-1C-18-22 18-22 17-1 12-9 4-10-4-9-10-8-14-6-17-1Z" fill="#2b211d"/>${eyes(2)}<path d="M-4 8q4 3 8 0" stroke="#8a4a32" stroke-width="2" fill="none" stroke-linecap="round"/>`,
@@ -121,12 +123,12 @@ $('#wall').innerHTML=ROOM.map((r,i)=>`<button type="button" class="${r[1]}" styl
 $('#wall').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(1);
 const G=[['all','전체'],['main','대표 제품'],['bridges','브릿지'],['misc','잡탕 모음']];let g='all';
 const draw=()=>{const q=$('#q').value.trim().toLowerCase().replace(/\s/g,''),L=P.filter(p=>(g==='all'||p.g.includes(g))&&(p.n+p.d).toLowerCase().replace(/\s/g,'').includes(q));
-$('#list').innerHTML=L.map(p=>`<a href="${esc(p.u)}" target="_blank" rel="noopener"><img src="${esc(p.i)}" width="60" height="60" alt="" loading="lazy"><div><strong>${esc(p.n)}</strong><span>${esc(p.d)}</span>${p.p?`<em>${esc(p.p)}</em>`:''}</div></a>`).join('');$('#none').hidden=L.length>0};
+$('#list').innerHTML=L.map(p=>`<a href="${esc(p.u)}" target="_blank" rel="noopener"><img src="${esc(p.i)}" width="60" height="60" alt="" loading="lazy"><div><strong>${num(p.n)}</strong><span>${num(p.d)}</span>${p.p?`<em>${num(p.p)}</em>`:''}</div></a>`).join('');$('#none').hidden=L.length>0};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
 $('#q').oninput=draw;
 fetch('/building/data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{P=d.live;R=d.retired;$('#asof').textContent=d.asOf;
 $('#chips').innerHTML=G.filter(([k])=>k==='all'||P.some(p=>p.g.includes(k))).map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${k===g}">${n} ${P.filter(p=>k==='all'||p.g.includes(k)).length}</button>`).join('');draw();
 /* 까닭이 같은 것은 한 번만 적는다. */
-$('#mon').innerHTML=[...new Set(R.map(r=>r.m))].map(m=>{const L=R.filter(r=>r.m===m),W=[...new Set(L.map(r=>r.r))].map(w=>[w,L.filter(r=>r.r===w)]).sort((a,b)=>b[1].length-a[1].length);return`<div><h3><span class="n">${L.length}</span>${+m.slice(5)}월에 접은 것</h3><ul>${W.map(([w,l])=>`<li><b>${l.map(r=>esc(r.n)).join(' · ')}</b>${esc(w)}</li>`).join('')}</ul></div>`}).join('')})
+$('#mon').innerHTML=[...new Set(R.map(r=>r.m))].map(m=>{const L=R.filter(r=>r.m===m),W=[...new Set(L.map(r=>r.r))].map(w=>[w,L.filter(r=>r.r===w)]).sort((a,b)=>b[1].length-a[1].length);return`<div><h3><span class="n">${L.length}</span>${+m.slice(5)}월에 접은 것</h3><ul>${W.map(([w,l])=>`<li><b>${l.map(r=>num(r.n)).join(' · ')}</b>${num(w)}</li>`).join('')}</ul></div>`}).join('')})
 .catch(()=>{$('#none').hidden=false;$('#none').innerHTML='목록을 불러오지 못했어요. <a href="/products/">제품 쪽에서 볼 수 있어요.</a>'});
 }</script></body></html>
