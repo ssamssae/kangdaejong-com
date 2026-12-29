@@ -99,11 +99,11 @@ test('묶으면 실제 쪽의 2,000원이 nowrap span이고 되돌리면 같은 
     const sample = host.querySelector('#sample');
     const before = [...sample.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE);
     mod.wrapNumbers(host);
-    const span = sample.querySelector('span[data-keep-num]');
+    const span = [...sample.querySelectorAll('span[data-keep-num]')].find((item) => item.textContent === '2,000원');
     const result = {
       real: real.includes('2,000원'),
-      nowrap: getComputedStyle(span).whiteSpace,
-      text: span.textContent,
+      nowrap: span ? getComputedStyle(span).whiteSpace : '',
+      text: span ? span.textContent : '',
       code: Boolean(host.querySelector('code span[data-keep-num]')),
       area: Boolean(host.querySelector('textarea span')),
       count: Boolean(host.querySelector('#match-count span')),
