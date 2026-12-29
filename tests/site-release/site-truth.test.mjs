@@ -66,17 +66,17 @@ test('윈도에서 WSL 로만 쓰는 브릿지는 WSL 이라고 적는다', () =
   for (const id of ['bridge-unified', 'bridge-slack', 'bridge-grok']) assert.equal(platformLabel(product(id)), 'Mac · Linux · Windows(WSL)', id);
 });
 
-test('건물 쪽과 조직도가 직원 일을 같은 말로 적는다', () => {
+test('건물 쪽과 조직도가 직원을 같은 호칭 하나로 부른다', () => {
+  // T-261229-040: 한 사람에 호칭 하나(대종님 12/29). 두 쪽의 이름·호칭이 갈리면 막는다.
   const org = read('src/pages/organization.astro');
   const building = visible(read('public/building/index.html'));
-  const rooms = Object.fromEntries([...building.matchAll(/^\['([^']+)',.*,'([^']+)','([^']+)','([^']+)'\]/gm)].map(([, room, name, title, text]) => [room, { name, title, text }]));
-  const unit = (name) => org.slice(org.indexOf(`{ unit: "${name}"`)).split('{ unit: "').slice(0, 2).join('');
-  for (const [team, room] of [['콘텐츠팀', '콘텐츠팀'], ['개발팀', '개발팀'], ['인턴', '인턴실']]) {
-    const said = unit(team).match(/desc: "([^"]+)"/)[1];
-    assert.ok(rooms[room].text.includes(said), `${room}: 조직도 「${said}」 / 건물 「${rooms[room].text}」`);
-  }
-  for (const word of ['집중할 일 하나와 그만둘 일 하나']) for (const text of [org, building]) assert.ok(text.includes(word), word);
-  assert.doesNotMatch(building, /지금은 쉬고 있|이어받았어요/);
+  const rooms = [...building.matchAll(/^\['([^']+)',.*,'([^']+)','([^']+)','([^']+)'\]/gm)].map(([, , name, title]) => [name.split(' · '), title.split(' · ')]);
+  const inBuilding = Object.fromEntries(rooms.flatMap(([names, titles]) => names.map((name, i) => [name, titles[i]])));
+  const people = [...org.matchAll(/\{ name: "([^"]+)", title: "([^"]+)"/g)].map(([, name, title]) => [name, title]);
+  assert.equal(people.length, 8);
+  for (const [name, title] of [['강대종', '대표'], ['볼칸', '사장'], ...people]) assert.equal(inBuilding[name], title, name);
+  assert.ok(org.includes('볼칸 사장') && org.includes('강대종 대표'));
+  assert.doesNotMatch(building, /전무|상무|차장|지금은 쉬고 있|이어받았어요/);
 });
 
 test('회사 목표는 쓴 사람 수다', () => {
