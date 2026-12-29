@@ -895,7 +895,7 @@
  "아폴론 페이블": "Apollo Fable",
  "실장의 답을 실제 숫자로 확인하고, 출시 전 앱을 검수해요. 질문에 답하고 어려운 개발 일도 맡아요. 모델은 페이블(Claude Fable)로 고정이에요.": "Checks the office head's answers against real numbers, and reviews apps before launch. Answers questions and takes on hard development work. The model is fixed to Fable (Claude Fable).",
  "품질검수실": "Quality Review Office",
- "품질검수실장(반장) · 상무": "Head of Quality Review (Crew Lead) · Managing Director",
+ "반장": "Crew Lead",
  "아테나 클로드": "Athena Claude",
  "모든 변경을 검수하고 합쳐요(머지·설치).": "Reviews every change and brings it in (merge and install).",
  "팀과 비서실": "Teams and the Secretary's Office",
