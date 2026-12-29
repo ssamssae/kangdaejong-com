@@ -3,6 +3,9 @@
 // 새로고침 없이 본문·공용 헤더/푸터(shadow DOM)·aria-label 류 속성을 바꾸고, 선택은 localStorage 에 기억한다.
 // T-261012-029: 사전을 인자로 받는 공용 함수로 분리했다 — 홈(i18n-en.json)·단백질(i18n-protein-en.json)이 각자 사전을 쓴다.
 //   사전의 __title·__description·__intro_title_html 은 그 페이지 전용 키다(없으면 원문 유지).
+// T-261229-066: 숫자 묶음은 글 조각을 나누므로, 사전을 찾기 전에 되돌리고 한국어로 돌아온 뒤에 다시 묶는다.
+import { unwrapNumbers, wrapNumbers } from './keep-numbers.js';
+
 export function startLangToggle(dict) {
   const STORAGE_KEY = 'mb-lang';
   const ATTRS = ['aria-label', 'alt', 'title', 'label', 'data-quote', 'data-scene', 'placeholder']; // placeholder: T-261012-029 (단백질 검색칸)
@@ -152,11 +155,13 @@ export function startLangToggle(dict) {
     current = lang === 'en' ? 'en' : 'ko';
     applying = true;
     try {
+      if (document.body) unwrapNumbers(document.body);
       document.documentElement.lang = current;
       applyDocumentBlocks();
       for (const root of roots()) walk(root);
       passLangToGuides();
       for (const host of document.querySelectorAll('mb-header')) host.setAttribute('lang', current);
+      if (current === 'ko' && document.body) wrapNumbers(document.body);
     } finally {
       applying = false;
     }

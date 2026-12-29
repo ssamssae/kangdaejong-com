@@ -123,6 +123,9 @@ const componentsSrc = process.env.SITE_PREVIEW ? "/mb-components.js" : "https://
     {!minimal && <mb-footer tone="studio"></mb-footer>}
     <script>
       import "../scripts/lang-toggle.js";
+      import { installKeepNumbers } from "../scripts/keep-numbers.js";
+      // T-261229-066: 한국어로만 보는 쪽은 사전을 받지 않는다. 그 쪽도 여기서 숫자를 한 번 묶는다.
+      installKeepNumbers();
     </script>
   </body>
 </html>
