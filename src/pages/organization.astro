@@ -17,11 +17,17 @@ const leads = [
   { name: "아테나", title: "반장", face: "owl", desc: "만든 것을 검수하고 합쳐요." },
   { name: "제우스", title: "팀장", face: "cloud", desc: "앱과 웹을 만들고 고쳐요." },
 ];
+// T-261229-064: 베리 비서가 맡는 세 곳(대종님 12/29 「베리 사용하는거 자랑하는 내용도 넣고싶은데 … 전화비서 … 카톡비서 라인도 지금 되잖아 3개」). 지금 실제로 하는 일만 적는다.
+const berryJobs = [
+  { what: "전화", desc: "스튜디오 전화를 받아 용건을 들어요. 통화가 끝나면 대표에게 요약을 보내요. 못 받은 전화는 낮 시간에 한 번 다시 걸어요." },
+  { what: "카톡", desc: "초대받은 대화방에서 물음에 답해요. 통화 요약도 카톡으로 대표에게 보내요." },
+  { what: "라인", desc: "라인 공식 계정 「베리 AI봇」에 말을 걸면 답해요." },
+];
 const staff = [
   { name: "찰떡이", title: "실장", face: "mochi", desc: "이번 주 할 일을 같이 골라요." },
   { name: "그록", title: "대리", face: "pencil", desc: "글 원고와 코드를 맡아요." },
   { name: "그록 빌드", title: "사원", face: "arrow", desc: "코드를 짜고 고쳐요." },
-  { name: "베리", title: "비서", face: "berry", desc: "전화와 카톡을 맡아요." },
+  { name: "베리", title: "비서", face: "berry", desc: "전화, 카톡, 라인을 맡아요." },
   { name: "로컬 모델", title: "인턴", face: "bot", desc: "아이디어와 요약을 내요." },
 ];
 ---
@@ -60,6 +66,19 @@ const staff = [
       </div>
       <p class="org-note">새 돈이 드는 일, 미리 받은 권한 밖의 대외 연락, 되돌리기 어려운 일은 대표가 먼저 승인해요.</p>
     </section>
+    <section class="berry" aria-labelledby="berry-title">
+      <p class="eyebrow">AI 비서</p>
+      <div class="berry-head">
+        <img class="org-face" src="/crew/berry.svg" width="56" height="56" alt="" loading="lazy" />
+        <div><h2 id="berry-title">베리 비서는 전화, 카톡, 라인을 맡아요.</h2><p class="berry-lead">대표가 바로 답하지 못할 때, 베리가 먼저 받고 대표에게 알려요.</p></div>
+      </div>
+      <ul class="berry-list">
+        {berryJobs.map((one) => (
+          <li><p class="berry-what">{one.what}</p><p class="berry-desc">{one.desc}</p></li>
+        ))}
+      </ul>
+      <p class="berry-note">전화를 받으면 AI 비서라고 먼저 밝혀요. 중요한 결정은 대표가 해요.</p>
+    </section>
     <section class="products" aria-labelledby="now-title">
       <p class="eyebrow">지금</p>
       <h2 id="now-title">작은 도구를 만들어 운영하고 있어요.</h2>
@@ -86,5 +105,12 @@ const staff = [
 @media(min-width:1024px){.org-card--lead,.org-card--ceo{width:100%;max-width:var(--tone-flow-max);margin-inline:auto}.org-leads{position:relative;grid-template-columns:repeat(3,1fr);gap:var(--org-gap)}.org-leads>li::before{top:calc(-1 * var(--org-gap) / 2);left:50%;height:calc(var(--org-gap) / 2)}.org-leads::before{content:"";position:absolute;top:calc(-1 * var(--org-gap) / 2);left:calc((100% - 2 * var(--org-gap)) / 6);right:calc((100% - 2 * var(--org-gap)) / 6);border-top:1px solid var(--border)}.org-card--ceo::after{content:"";position:absolute;bottom:calc(-1 * var(--org-gap) / 2);left:50%;height:calc(var(--org-gap) / 2);border-left:1px solid var(--border)}.org-staff{grid-template-columns:repeat(5,1fr)}.org-staff>li{grid-template-columns:1fr;align-content:start;gap:var(--tone-space-1)}}
 @media(max-width:1023px){.org{--org-gap:var(--tone-space-3)}.org-leads{gap:var(--tone-space-2)}.org-leads>li:first-child::before{top:calc(-1 * var(--org-gap));left:50%;height:var(--org-gap)}}
 @media(max-width:760px){.org{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}}
+/* T-261229-064: 베리 비서 칸 — 조직도 아래, 세 곳(전화·카톡·라인)에서 하는 일. 숫자는 공용 톤 값만. */
+.berry{margin-top:var(--tone-section-gap);padding-top:var(--tone-section-gap);border-top:1px solid var(--border);word-break:keep-all}.berry h2{margin:0 0 var(--tone-space-2)}.berry p{margin:0}.berry-lead,.berry-note{color:var(--fg-dim);font-size:var(--tone-body-size);line-height:var(--tone-body-line)}
+.berry-head{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--tone-space-3)}
+.berry-list{display:grid;gap:var(--tone-space-3);margin:var(--tone-space-5) 0 var(--tone-space-4);padding:0;list-style:none}.berry-list>li{display:grid;gap:var(--tone-space-1);padding:var(--tone-card-padding);background:var(--bg-elev);border-radius:var(--tone-radius-card)}
+.berry-what{color:var(--fg);font:var(--tone-weight-bold) var(--tone-subtitle-size)/var(--tone-subtitle-line) var(--tone-font)}.berry-desc{color:var(--fg-dim);font-size:var(--tone-label-size);line-height:var(--tone-label-line)}
+@media(min-width:1024px){.berry-list{grid-template-columns:repeat(3,1fr);gap:var(--tone-space-5)}}
+@media(max-width:760px){.berry{margin-top:var(--tone-space-6);padding-top:var(--tone-space-6)}}
 .products{margin-top:var(--tone-section-gap);padding-top:var(--tone-section-gap);border-top:1px solid var(--border)}.products h2{margin:0 0 var(--tone-space-4)}.now-links{display:flex;flex-wrap:wrap;gap:0 var(--tone-space-3);margin-top:var(--tone-space-3)!important}
 </style>
