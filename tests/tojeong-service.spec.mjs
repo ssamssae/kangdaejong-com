@@ -23,5 +23,5 @@ test('tojeong service page has no Toss mini-app block and still shows the web st
   expect(html).not.toContain('토스 앱에서 열기');
   const text = await page.locator('main').innerText();
   expect(text.trim().length).toBeGreaterThan(80);
-  expect(text).toContain('1년 풀이는 1,000원이에요');
+  expect(text).toContain('1년 풀이는 2026년 12월 31일까지 1,000원이고, 2027년 1월 1일부터 2,000원이에요');
 });
