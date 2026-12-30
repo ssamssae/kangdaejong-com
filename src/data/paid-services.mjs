@@ -29,7 +29,7 @@ export const paidServices = [
     details:['한 해의 총운과 분야별 흐름을 읽어요.','열두 달의 이야기를 차례로 살펴봐요.','먼저 공개 예시에서 풀이의 구성을 확인할 수 있어요.'],
     action:'입력 화면 열기', start:'https://tojeong.kangdaejong.com/#start',
     sample:'https://tojeong.kangdaejong.com/example', sampleLabel:'풀이 예시 보기',
-    notice:'1년 풀이는 1,000원이에요. 입력 화면에서 바로 결제할 수 있어요.',
+    notice:'1년 풀이는 2026년 12월 31일까지 1,000원이고, 2027년 1월 1일부터 2,000원이에요. 입력 화면에서 바로 결제할 수 있어요.',
     saved:'기존 풀이를 보려면 주문할 때 사용한 브라우저에서 내 풀이를 열어 주세요.',
     history:'https://tojeong.kangdaejong.com/readings', historyLabel:'내 풀이 열기',
     policies:[['이용약관','terms'],['개인정보처리방침','privacy'],['취소·환불 안내','refund']],
