@@ -8,8 +8,8 @@ const checks = [
   ["current work is described without a coming-soon placeholder", source.includes('작은 도구를 만들어 운영하고 있어요') && !/새로운 서비스를 준비하고 있(습니다|어요)/.test(source)],
   // T-261208-062 U4: 꼬리말 첫 열 맨 위 = 「전체 제품」(/products/) — 옛 홈 #projects 자리를 잇는다.
   ["projects remain reachable from the footer", source.includes('<mb-footer tone="studio"') && footer.includes('https://kangdaejong.com/products/')],
-  // T-261208-058: 대종님이 사장 임명(직책·직급)을 조직도에 그려 공개하라고 해서 노드 이름(볼칸·아테나 등)은 허용한다. 내부 운영 식별자만 막는다.
-  ["appointed titles and the full rank ladder are published", ['대표이사', '사장(운영 총괄) · 전무', '전략기획실장 · 이사', '품질검수실장(반장) · 상무', '팀장 · 차장'].every(value => source.includes(value)) && /const ranks = \["인턴", "사원", "대리", "과장", "차장", "부장", "이사", "상무", "전무", "대표이사"\]/.test(source)],
+  // T-261229-040: 호칭은 한 사람에 하나. 볼칸 사장 · 아폴론 이사 · 아테나 반장 · 제우스 팀장(대종님 12/29). 직급을 겹쳐 붙이거나 직급 사다리를 되살리면 막는다.
+  ["each person has exactly one title", source.includes('볼칸 사장') && [["아폴론", "이사"], ["아테나", "반장"], ["제우스", "팀장"]].every(([name, title]) => source.includes(`{ name: "${name}", title: "${title}"`)) && !/(전무|상무|차장|직급은|const ranks)/.test(source.replace(/^\/\/.*$/gm, ""))],
   ["internal operation identifiers stay off the visitor page", !/(헤르메스|LEGAL OWNER|r-owner-map)/.test(source)],
 ];
 
