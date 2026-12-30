@@ -54,8 +54,8 @@ test('손님이 보는 글에 앱의 옛 이름이 없다(「옛 이름」이라
 test('토정비결은 열리는 웹에 없는 무료 풀이를 말하지 않는다', () => {
   const { oneLine, price } = product('tojeong');
   assert.doesNotMatch(oneLine + price, /무료|띠별/);
-  assert.match(oneLine, /1,000원/);
-  assert.match(price, /1,000원/);
+  assert.match(oneLine, /2,000원/);
+  assert.match(price, /2,000원/);
 });
 
 test('듬뿍은 무료라고 적을 때 유료 칸 둘을 함께 알린다', () => {
