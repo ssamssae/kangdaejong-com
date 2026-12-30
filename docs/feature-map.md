@@ -469,10 +469,10 @@
 
 ## 서점에서 파는 전자책 2권 — T-261223-016
 
-- 근거: 2026-12-18 출간. 12/23 에 예스24·알라딘·리디 책 쪽을 직접 읽어 판매 중·제목·정가(4,900원·5,900원)를 확인했다. 교보문고는 책 제목으로 찾아도 없어서 넣지 않았다. 직접 판매는 하지 않는다(e퍼플 문의 22906 답).
+- 근거: 2026-12-18 출간. 12/23 에 예스24·알라딘·리디 책 쪽을 직접 읽어 판매 중·제목·정가(4,900원·5,900원)를 확인했다. 교보문고는 12/30 에 두 권 다 올라와 상품 쪽을 확인하고 넣었다(T-261229-011). 직접 판매는 하지 않는다(e퍼플 문의 22906 답).
 - 진입점: `/books/ai-app-shift-worker/` · `/books/five-computers-one-assistant/`, 홈 로고 선반과 `/products/#misc`. 정본 = `src/data/new-books.mjs`(서점 주소·정가·ISBN) · `catalog.json`(목록 줄).
 - 조작: 책 소개 쪽 「서점에서 사기」의 로고를 누른다. 로고 단추는 듬뿍 앱 가게 단추(`.tb-stores`)와 같은 부품이다.
-- 기대 결과: 그 서점의 책 쪽이 열린다. 구조화 자료(Book)에 서점별 Offer 세 줄이 있다. 「준비 중」 글이 없다.
+- 기대 결과: 그 서점의 책 쪽이 열린다. 구조화 자료(Book)에 서점별 Offer 네 줄이 있다. 「준비 중」 글이 없다.
 - 검증: `npm run build`, `npm run verify:catalog`, `npm run verify:i18n-coverage`, `node --test tests/site-release/ebook-stores.test.mjs`, `npx playwright test tests/ebook-stores.spec.mjs`.
 
 ## 올인원 앱 이름 「듬뿍」 — T-261223-046

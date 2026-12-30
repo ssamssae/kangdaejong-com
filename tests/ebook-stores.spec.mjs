@@ -54,6 +54,6 @@ test('store buttons and the notice switch to English', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('mb-lang', 'en'));
   await page.goto(`${url(newBooks[0])}?lang=en`);
   await expect(page.locator('main .tb-stores')).toContainText('YES24');
-  await expect(page.locator('main .tb-store--soon')).toContainText('Coming soon');
+  await expect(page.locator('main .tb-stores')).toContainText('Kyobo Book Centre');
   expect((await page.locator('main .book-buy').innerText()).match(/[가-힣]/)).toBeNull();
 });
