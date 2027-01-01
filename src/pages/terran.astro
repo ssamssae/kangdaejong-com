@@ -10,7 +10,9 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 // null 이면 단추는 눌리지 않는 「곧 나와요」다(링크 없음, aria-disabled="true").
 // 검색에는 안 나온다(noindex). scripts/generate-sitemap.mjs 가 noindex 페이지를 사이트맵에서 뺀다. 제외 목록 파일은 없다.
 // 방문 신호(비콘)는 넣지 않는다.
-const [IOS_URL, ANDROID_URL, TOSS_URL] = appStores(product("terran")).map((store) => store.href ?? null);
+// T-270101-041: 피클은 홈과 같이 정본에 주소가 있을 때만 넷째 단추로 붙는다(「곧 나와요」로는 안 나온다).
+const href = Object.fromEntries(appStores(product("terran")).map((store) => [store.key, store.href ?? null]));
+const { apple: IOS_URL, google: ANDROID_URL, toss: TOSS_URL, pickle: PICKLE_URL = null } = href;
 const soon = IOS_URL && ANDROID_URL ? null
   : ANDROID_URL ? "안드로이드 앱이 나왔어요. 아이폰 앱은 곧 나와요."
   : IOS_URL ? "아이폰 앱이 나왔어요. 안드로이드 앱은 곧 나와요."
@@ -19,6 +21,7 @@ const stores = [
   { id: "ios", label: "아이폰(App Store)", url: IOS_URL },
   { id: "android", label: "안드로이드(Google Play)", url: ANDROID_URL },
   { id: "toss", label: "토스에서 열기", url: TOSS_URL },
+  ...(PICKLE_URL ? [{ id: "pickle", label: "피클에서 열기", url: PICKLE_URL }] : []),
 ];
 ---
 <SiteLayout title="듬뿍" description="계산기와 서류 도구를 한곳에 모았어요. 웹에서 바로 쓸 수 있어요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal bodyClass="simple-home">
@@ -46,7 +49,7 @@ const stores = [
 <script is:inline>
 (() => {
   // T-261221-033: 토스 앱 안이면 토스 단추를, 아이폰·아이패드면 아이폰 단추를, 안드로이드면 안드로이드 단추를 맨 위로.
-  // 그 밖은 HTML 순서(아이폰·안드로이드·토스) 그대로다. 스크립트가 꺼져도 세 단추는 다 보인다.
+  // 그 밖은 HTML 순서(아이폰·안드로이드·토스·피클) 그대로다. 스크립트가 꺼져도 단추는 다 보인다.
   const ua = navigator.userAgent || '';
   const root = document.querySelector('[data-terran-stores]');
   const first = /Toss/i.test(ua) ? 'toss'

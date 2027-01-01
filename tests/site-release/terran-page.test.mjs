@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { appStores } from '../../src/lib/catalog.mjs';
 
 // T-261221-033: 테란 안내 쪽(/terran/). 검색에는 안 나온다(noindex).
 // T-261221-023: 안드로이드는 2026-12-24 에 나왔다. 아이폰이 나오면 정본에 appStoreId 를 넣고 아래 시험을 고친다.
@@ -13,10 +14,19 @@ test('terran page file exists', () => {
 });
 
 test('store links come from the catalog: Android is out, iPhone is still in review', () => {
-  assert.match(source, /const \[IOS_URL, ANDROID_URL, TOSS_URL\] = appStores\(product\("terran"\)\)/);
+  assert.match(source, /appStores\(product\("terran"\)\)\.map\(\(store\) => \[store\.key, store\.href \?\? null\]\)/);
+  assert.match(source, /apple: IOS_URL, google: ANDROID_URL, toss: TOSS_URL, pickle: PICKLE_URL = null/);
   assert.equal(terran.links.appStoreId, undefined);
   assert.equal(terran.links.playPackage, 'com.daejongkang.appinminusbeta');
   assert.match(terran.links.toss, /^https:\/\/tossminiapp\.com\/d\/[a-z-]+$/);
+});
+
+test('피클 단추는 정본에 주소가 있을 때만 붙는다 (T-270101-041)', () => {
+  assert.match(source, /\.\.\.\(PICKLE_URL \? \[\{ id: "pickle", label: "피클에서 열기", url: PICKLE_URL \}\] : \[\]\)/);
+  assert.deepEqual(appStores(terran).map(({ key }) => key), ['apple', 'google', 'toss', 'pickle']);
+  const { pickle, ...links } = terran.links;
+  assert.match(pickle, /^https:\/\/pickle\.com\/s\//);
+  assert.deepEqual(appStores({ ...terran, links }).map(({ key }) => key), ['apple', 'google', 'toss']);
 });
 
 test('a null store renders the soon state with no link', () => {

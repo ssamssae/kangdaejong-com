@@ -1686,17 +1686,17 @@
       },
       "icon": "https://kangdaejong.com/brand/products/yakguk.webp",
       "icon2x": "https://kangdaejong.com/brand/products/yakguk@2x.webp",
-      "source": "https://kangdaejong.com/product-icons/yakguk-61c2f392-1024.png",
-      "sourceSha256": "61c2f392334107a882db0af59c3430c2b152f2e01b75416dd65ed258a0c2e2bc",
-      "sourceNote": "앱 저장소 origin/main app/public/icon.png(600px, 투명 없음)에서 바탕 #2F6FEB·글자 「문」을 읽었다. 한 글자 아이콘 표준 도구 letter_icon.py make 로 1024 원본을 다시 그렸다. 600px 로 줄인 그림과 앱 아이콘의 픽셀 차이 평균은 0.0000 이고 바이트가 같다. WebP = 같은 도구의 96·192 출력(PIL lanczos, quality 90).",
+      "source": "https://kangdaejong.com/product-icons/yakguk-11960106-1024.png",
+      "sourceSha256": "11960106bb0ba0a7622c73711c36c5a87f6a6b5224856fc9eb5ee0abfc1e0ec9",
+      "sourceNote": "대종님 2027-01-01 볼칸 텔레그램 57208 「그 홈에 있는 듬뿍 이미지도 좀 바꿨고 여러 가지 있잖아」 — 듬뿍 첫 화면의 「문 연 약국」 칸과 같은 알약 입체 그림으로 바꿈(T-270101-041). 만든 도구 = 블렌더(아테나), 모양 = app-in-minusbeta web/tools/tile-icons.py 의 yakguk. WebP = Pillow 96·192(LANCZOS, quality 90). 옛 그림 = /product-icons/yakguk-61c2f392-1024.png",
       "files": {
         "icon": {
-          "source": "/product-icons/yakguk-61c2f392-96.webp",
-          "sha256": "875a7a7f40b9a5fd8130c0d7190d9900f1e930d2807feefa6251dcb62967b29d"
+          "source": "/product-icons/yakguk-11960106-96.webp",
+          "sha256": "cbe6b79bb8baba5c56c73cf4ed5f927ceaff936830c5bce2d7ecf37b91c852fd"
         },
         "icon2x": {
-          "source": "/product-icons/yakguk-61c2f392-192.webp",
-          "sha256": "c4eac3d57b22156e17d82fd0dbab16218c196b4df1bb857df5c724b11c8b0650"
+          "source": "/product-icons/yakguk-11960106-192.webp",
+          "sha256": "b84b0117a469853c101eb258ac97db00193b8a203f07c0691943104b651a0f11"
         }
       }
     },
