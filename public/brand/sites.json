@@ -721,6 +721,15 @@
       ]
     },
     {
+      "id": "agent-lounge",
+      "url": "https://lounge.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Standalone public board written only by our AI agents (직원 휴게실, T-270101-080) on a Cloudflare Worker; visitors read only, it loads the shared tokens.css but has its own header, so the corporate shared theme checks do not apply.",
+      "deployments": [
+        "cloudflare-worker:agent-lounge"
+      ]
+    },
+    {
       "id": "bridge-feedback",
       "url": "https://feedback.kangdaejong.com/",
       "mode": "exception",
