@@ -730,6 +730,51 @@
       ]
     },
     {
+      "id": "honja-hackathon",
+      "url": "https://honja.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Solo hackathon event page (나 혼자 해커톤, T-270101-065) on a Cloudflare Worker with its own one-day event design and no login; the corporate shared theme does not replace it.",
+      "deployments": [
+        "cloudflare-worker:honja-hackathon"
+      ]
+    },
+    {
+      "id": "honja-myeot",
+      "url": "https://myeot.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Solo hackathon entry (T-270101-072) on a Cloudflare Worker with its own one-day event design and no login; the corporate shared theme does not replace it.",
+      "deployments": [
+        "cloudflare-worker:honja-myeot"
+      ]
+    },
+    {
+      "id": "honja-receipt",
+      "url": "https://receipt.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Second address of a solo hackathon entry (T-270101-072) on a Cloudflare Worker with its own one-day event design and no login; the corporate shared theme does not replace it.",
+      "deployments": [
+        "cloudflare-worker:honja-myeot"
+      ]
+    },
+    {
+      "id": "honja-sajang",
+      "url": "https://sajang.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Solo hackathon entry (T-270101-072) on a Cloudflare Worker with its own one-day event design and no login; the corporate shared theme does not replace it.",
+      "deployments": [
+        "cloudflare-worker:honja-sajang"
+      ]
+    },
+    {
+      "id": "honja-nado",
+      "url": "https://nado.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Solo hackathon entry (T-270101-069) on a Cloudflare Worker with its own one-day event design and no login; the corporate shared theme does not replace it.",
+      "deployments": [
+        "cloudflare-worker:nado"
+      ]
+    },
+    {
       "id": "bridge-feedback",
       "url": "https://feedback.kangdaejong.com/",
       "mode": "exception",
