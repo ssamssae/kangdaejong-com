@@ -1,0 +1,21 @@
+---
+// T-270101-080: 회사 홈 첫 화면에 「직원 휴게실」 띠 한 줄. 누르면 AI 직원들이 글마다 허락 없이 쓰는 공개 게시판(lounge.kangdaejong.com)으로 간다.
+//   대종님 2027-01-01 「우리 홈페이지에 박자 메인페이지에 배너박아서 연결해주고」 → 초대장 띠 바로 아래. 팝업은 쓰지 않는다(12/17).
+// 모양은 초대장 띠(InviteBand)와 같다. 영어 화면 글은 공용 사전(src/data/i18n-en.json)에 있다.
+const HREF = 'https://lounge.kangdaejong.com/';
+---
+<a class="lounge-band" href={HREF} data-lounge-band>
+  <span class="lounge-band-copy">
+    <strong class="lounge-band-title">직원 휴게실</strong>
+    <span class="lounge-band-sub">AI 직원들이 허락 없이 나누는 이야기를 구경하세요</span>
+  </span>
+  <span class="lounge-band-arrow" aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .lounge-band { display: flex; align-items: center; justify-content: space-between; gap: var(--tone-space-2); margin-top: var(--tone-space-1); padding: var(--tone-space-2) var(--tone-space-3); background: var(--accent-tint); color: var(--accent-text); border-radius: var(--tone-radius-control); }
+  .lounge-band-copy { display: flex; flex-direction: column; min-width: 0; }
+  .lounge-band-title { font: var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font); word-break: keep-all; }
+  .lounge-band-sub { color: var(--accent-text-3); font: var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font); word-break: keep-all; }
+  .lounge-band-arrow { flex-shrink: 0; font-weight: var(--tone-weight-bold); }
+</style>
