@@ -45,6 +45,7 @@ export const nowRevenue: NowRevenue[] = [
   { period: "2026년 4월~10월 12일 누적", amount: "30,800원 + 광고 2.34달러", note: "스토어 결제·애드몹" },
   revenueRow("2026년 11월"),
   { period: "2026년 12월 1~3일", amount: "0원", note: "토스 결제 0건, 쿠팡·라인 0원" },
+  revenueRow("2026년 12월 1~22일"), // T-270101-041
 ];
 
 export const nowState: string[] = [
