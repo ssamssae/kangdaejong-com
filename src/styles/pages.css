@@ -28,9 +28,9 @@
 .simple-home .logo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:var(--tone-space-1) var(--tone-space-3);margin:0;padding:0;list-style:none} /* tone:fixed: 이름 한 줄이 들어가는 칸 폭 */
 .simple-home .logo-list>li{min-width:0}
 @media(max-width:650px){.simple-home .name-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tone-space-1) var(--tone-space-2)}}
+@media(max-width:279px){.simple-home .name-list{grid-template-columns:minmax(0,1fr)}} /* T-270101-041 크게 키운 화면: 두 줄로 나누면 이름이 칸 밖으로 나간다 */
 .simple-home .logo-item{display:flex;align-items:center;gap:var(--tone-space-2);min-height:var(--tone-control-height);color:var(--fg);font:var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font);word-break:keep-all;overflow-wrap:anywhere}
 .simple-home .logo-item .p-mark{width:40px;height:40px;flex-basis:40px} /* tone:fixed: 작은 로고 40px */
-.simple-home .logo-item>span:last-child{min-width:0;overflow-wrap:anywhere} /* T-270101-041 크게 키운 화면에서 긴 이름이 칸 밖으로 나가지 않게 */
 .simple-home .logo-item .p-letter{font-size:var(--tone-body-size)}
 .simple-home .logo-item small{display:block;color:var(--fg-dim);font-size:var(--tone-caption-size);line-height:var(--tone-caption-line);font-weight:var(--tone-weight)}
 @media(hover:hover){.simple-home a.logo-item:hover .p-mark{outline:var(--tone-focus-width) solid var(--accent);outline-offset:var(--tone-focus-offset)}}
