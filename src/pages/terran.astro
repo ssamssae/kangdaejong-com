@@ -24,14 +24,14 @@ const stores = [
   ...(PICKLE_URL ? [{ id: "pickle", label: "피클에서 열기", url: PICKLE_URL }] : []),
 ];
 ---
-<SiteLayout title="듬뿍" description="계산기와 서류 도구를 한곳에 모았어요. 웹에서 바로 쓸 수 있어요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal bodyClass="simple-home">
+<SiteLayout title="듬뿍" description="서류 도구와 문 연 약국 찾기를 한곳에 모았어요. 웹에서 바로 쓸 수 있어요." canonical="https://kangdaejong.com/terran/" robots="noindex" minimal bodyClass="simple-home">
 <mb-header active="products" tone="studio" lang-toggle></mb-header>
 <main id="main-content" class="home-width page-end" data-terran>
 <section class="hero mock-hero terran-hero">
 <div>
 <p class="intro-label">웹 서비스 · 휴대폰 앱</p>
 <h1>듬뿍</h1>
-<p class="intro-description">계산기와 서류 도구를 한곳에 모았어요. 웹은 설치하지 않고 지금 바로 써요.</p>
+<p class="intro-description">서류 도구와 문 연 약국 찾기를 한곳에 모았어요. 웹은 설치하지 않고 지금 바로 써요.</p>
 {/* T-261222-098: 웹판(terran.kangdaejong.com)이 먼저 열렸다. 로고가 단추다. */}
 <a class="terran-launch feat-launch" href="https://terran.kangdaejong.com/?src=kdj-terran" aria-label="듬뿍 웹에서 시작하기"><img class="p-mark" src="/brand/products/terran@2x.webp" width="88" height="88" alt=""><span>웹에서 시작하기<span aria-hidden="true"> ↗</span></span></a>
 {soon && <p class="terran-soon">{soon}</p>}

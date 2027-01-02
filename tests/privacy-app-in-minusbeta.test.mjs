@@ -98,13 +98,18 @@ test('AI 회사 목록에 Google 이 없고 바뀐 날과 까닭을 적는다', 
   assert.match(companies, /Anthropic, PBC\(미국\)/);
   assert.match(companies, /OpenRouter, Inc\.\(미국\)/);
   assert.doesNotMatch(companies, /Google/);
-  assert.equal(page.split('시행일: 2026-12-26').length - 1, 2);
+  assert.equal(page.split('시행일: 2027-01-03').length - 1, 2);
   assert.match(page, /예비 AI 회사에서 Google LLC를 뺐습니다\(앞 판 2026-12-23\)/);
 });
 
 // T-261224-023: AI 초대장 칸. 근거 = agent-invites src/app.ts·db.ts(060eb3f), app-in-minusbeta #89 의 칸, D1 위치 실측(SIN).
 test('AI 초대장이 보내고 저장하는 것을 밝힌다', () => {
-  assert.match(page, /AI 초대장\(안드로이드 앱, 아이폰 앱 1\.0\.1부터, 듬뿍 웹\):/);
+  assert.match(page, /AI 초대장\(안드로이드 앱, 아이폰 앱 1\.0\.1부터\):/);
+  assert.doesNotMatch(page, /AI 초대장\(안드로이드 앱, 아이폰 앱 1\.0\.1부터, 듬뿍 웹\):/);
+  assert.match(page, /듬뿍 웹에서는 2027-01-02에 이 칸을 뺐습니다\. 그 전에 웹에서 올리거나 받은 기록은 아래 보관 기간을 따릅니다\./);
+  assert.match(page, /듬뿍 웹에서 올린 초대장은 그 칸이 없어져 직접 내릴 수 없습니다\. 초대 코드를 메일로 보내 주시면 지웁니다\./);
+  assert.match(page, /바뀐 점: 듬뿍 웹에서 AI 초대장을 뺐다는 것과, 그 전에 웹에서 올린 초대장을 지우는 방법을 적었습니다\(앞 판 2026-12-26\)\./);
+  assert.match(page, /2026-12-26에 바뀐 점: AI 초대장을 받은 기록을 1년 뒤 저절로 지운다는 것과, 회수된 초대장을 표시해 둔다는 것을 적었습니다\(앞 판 2026-12-24\)\./);
   assert.match(page, /아이폰 앱에는 1\.0\.1부터 있습니다/);
   assert.match(page, /이 칸이 만든 기기 표시를 운영자 서버로 보내 이미 받은 초대장이 있는지 확인합니다/);
   assert.match(page, /초대 코드만 저장하고 나머지는 버립니다/);
