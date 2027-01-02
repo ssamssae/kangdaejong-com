@@ -23,10 +23,13 @@ test('store links come from the catalog: Android is out, iPhone is still in revi
 
 test('피클 단추는 정본에 주소가 있을 때만 붙는다 (T-270101-041)', () => {
   assert.match(source, /\.\.\.\(PICKLE_URL \? \[\{ id: "pickle", label: "피클에서 열기", url: PICKLE_URL \}\] : \[\]\)/);
-  assert.deepEqual(appStores(terran).map(({ key }) => key), ['apple', 'google', 'toss', 'pickle']);
-  const { pickle, ...links } = terran.links;
-  assert.match(pickle, /^https:\/\/pickle\.com\/s\//);
-  assert.deepEqual(appStores({ ...terran, links }).map(({ key }) => key), ['apple', 'google', 'toss']);
+  // T-270102-079: 피클 듬뿍은 스토어에서 내렸다. 정본에는 주소가 없고 가게는 애플·구글·토스 셋이다.
+  assert.equal(terran.links.pickle, undefined);
+  assert.deepEqual(appStores(terran).map(({ key }) => key), ['apple', 'google', 'toss']);
+  const example = 'https://pickle.com/s/example';
+  const withPickle = appStores({ ...terran, links: { ...terran.links, pickle: example } });
+  assert.deepEqual(withPickle.map(({ key }) => key), ['apple', 'google', 'toss', 'pickle']);
+  assert.equal(withPickle.find((store) => store.key === 'pickle').href, example);
 });
 
 test('a null store renders the soon state with no link', () => {

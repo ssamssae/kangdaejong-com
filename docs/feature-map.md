@@ -517,3 +517,13 @@
 - 3D 폰 그림: 재료 `screen-terran.png`(1170x2532)와 장면 `trio.json`·`terran.json`. `scripts/blender/phones.py` 로 1800x1400·900x1300, 128샘플. 알파 테두리에 맞춰 자르고 기존 가로·세로(trio 600x485·1200x970, terran 280x588·560x1177)로 WebP quality 86.
 - 검증: `npm run build`, `npm run verify:i18n-coverage`, `npm run test:site-release`, `node --test tests/terran-home.test.mjs tests/terran-featured-home.test.mjs tests/privacy-app-in-minusbeta.test.mjs tests/support-deumppuk.test.mjs`, `git diff --check`.
 - 화면: 폭 390·1280 사진은 `/Users/user/reports/T-270102-075/shots/`. 이 작업에서는 웹을 공개하지 않는다.
+
+## 피클 듬뿍 단추를 뺌 — T-270102-079
+
+- 근거: 피클 듬뿍은 2027-01-02에 스토어에서 내렸다. 주소 `https://pickle.com/s/nvUXsCEsvz0rvNiS6gFCQA` 는 404다. 대종님 1/2 카드 「승인 (추천)」(T-270102-060).
+- 진입점: 홈 첫 화면 듬뿍 칸, `/products/` 듬뿍 칸, `/terran/`.
+- 조작: `public/brand/products/catalog.json` 의 `terran.links` 에서 `pickle` 한 줄만 뺀다. 단추 코드(`src/lib/catalog.mjs`, `src/pages/terran.astro`)와 피클 그림·스타일은 그대로다. 주소가 있을 때만 단추가 붙는다.
+- 기대 결과: 만든 사이트의 첫 화면·`/products/`·`/terran/`·`brand/products/catalog.json` 에 `pickle.com/s/` 가 0곳이다. 듬뿍 앱 자리는 애플·구글·토스 셋이다. 애플은 「곧 나와요」이고 링크가 없다. 구글·토스 단추는 그대로다. 초대장 띠와 개인정보 글의 피클은 다른 서비스 이야기라 그대로다.
+- 검증: `npm run build`, `npm run verify:i18n-coverage`, `npm run test:site-release`, `node --test tests/terran-home.test.mjs tests/terran-featured-home.test.mjs`, `npx playwright test tests/redesign.spec.mjs`, `git diff --check`. `redesign.spec.mjs` 의 첫 화면 높이 시험(5607 > 5486)은 main 에서도 떨어진다.
+- 화면: 폭 360·390·1280 사진은 `/home/ssamssae/reports/T-270102-079/shots/`. 이 작업에서는 웹을 공개하지 않는다.
+- 미확인: 운영 중인 kangdaejong.com 은 이 변경을 배포하기 전에는 옛 피클 단추가 남아 있다.
