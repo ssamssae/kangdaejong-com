@@ -18,7 +18,7 @@ test('the real catalog passes and keeps the schema number the workshop accepts',
   assert.equal(real.schema, 1);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Catalog checks passed: 82 products \(live 35 · review 0 · retired 47/);
+  assert.match(result.stdout, /Catalog checks passed: 82 products \(live 34 · review 0 · retired 48/);
 });
 
 test('a valid fixture passes', () => {
@@ -47,8 +47,8 @@ test('a broken catalog file is an input error', () => {
 });
 
 test('the /products/ groups, /now/ list and main products come from the catalog', () => {
-  // T-261222-102: 큰 제품 넷 · 브릿지 7 · 전자책 5(T-261226-180) · 따로 뺀 목록 2(T-261226-166 쉼표클럽·라인 이모티콘) · 잡탕 모음 9 · 접은 것 47. 숫자는 정본의 실제 출력이다.
-  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['main', 4], ['bridges', 8], ['books', 5], ['lists', 2], ['misc', 9], ['retired', 47]]);
+  // T-261222-102: 큰 제품 넷 · 브릿지 7 · 전자책 5(T-261226-180) · 따로 뺀 목록 2(T-261226-166 쉼표클럽·라인 이모티콘) · 잡탕 모음 9 · 접은 것 48(T-270102-066 달력). 숫자는 정본의 실제 출력이다.
+  assert.deepEqual(groups(real.products).map((g) => [g.key, g.items.length]), [['main', 4], ['bridges', 8], ['books', 5], ['lists', 2], ['misc', 9], ['retired', 48]]);
   assert.deepEqual(groups(real.products)[0].items.map((p) => p.id), ['terran', 'ipta', 'tojeong', 'cheotireum']);
   assert.deepEqual(nowGroups(real.products).map((g) => [g.key, g.items.length]), [['main', 4], ['bridges', 8], ['books', 5], ['lists', 2], ['misc', 9]]);
   assert.deepEqual(groups(real.products)[3].items.map((p) => [p.id, p.primary, p.links.page]), [['shimpyo', 'page', '/shimpyo/'], ['shimi-sticker', 'page', '/line/']]);
@@ -61,7 +61,13 @@ test('the /products/ groups, /now/ list and main products come from the catalog'
   // 공개 저장소 검사(#315)가 「/now/ 에 없음」으로 잡던 브릿지 5·LED 스위치·실시간 자막이 이제 목록에 있다.
   for (const id of ['bridge-unified', 'bridge-grok', 'bridge-codex', 'bridge-claude', 'bridge-cursor', 'bridge-local', 'bridge-grokbot', 'led-switch', 'live-subtitle', 'voice-mask']) assert.ok(items.some((i) => i.id === id), id);
   const dropped = nowDropped(real.products);
-  assert.equal(dropped.length, 47);
+  assert.equal(dropped.length, 48);
+  const calendar = real.products.find((p) => p.id === 'calendar');
+  assert.equal(calendar.status, 'retired');
+  assert.equal(calendar.retiredAt, '2027-01');
+  assert.equal(JSON.stringify(calendar).includes('calendar.kangdaejong.com'), false);
+  assert.equal(items.some((item) => item.id === 'calendar'), false);
+  assert.deepEqual(dropped.find((row) => row.id === 'calendar'), { id: 'calendar', name: '2027 달력 만들기', what: calendar.oneLine, when: '2027년 1월', why: calendar.retiredReason });
   assert.deepEqual(dropped[0], { id: 'retired-small-apps', name: '한컵 · 행운번호 생성기 · 포모도로 · 단어요', what: '작은 무료 앱 4개', when: '2026년 10월', why: '10월 3일에 한 번에 정리했어요.' });
 });
 
@@ -83,7 +89,7 @@ test('featured ranks and retired dates are checked', () => {
 
 test('counts for the home and /now/ numbers follow the catalog', () => {
   const c = counts(real);
-  assert.deepEqual(c, { live: 28, toss: 1, store: 1, retired: 47 }); // T-261221-023: 듬뿍 안드로이드가 나와 스토어 0 → 1. T-261222-039: 문 연 약국이 테란 웹 칸으로 옮겨 토스 2 → 1(테란만). T-261223-016: 전자책 2권이 서점에서 팔려 25 → 27. T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로).
+  assert.deepEqual(c, { live: 28, toss: 1, store: 1, retired: 48 }); // T-261221-023: 듬뿍 안드로이드가 나와 스토어 0 → 1. T-261222-039: 문 연 약국이 테란 웹 칸으로 옮겨 토스 2 → 1(테란만). T-261223-016: 전자책 2권이 서점에서 팔려 25 → 27. T-261222-102: 테란 토스가 열려 토스 1 → 2. T-261222-098: 테란 웹이 열려 24 → 25. T-261221-100: 무료 웹 도구 6개 숨김(사이트는 그대로). T-270102-066: 달력을 접어 47 → 48. 숨겨 둔 운영 중 수는 그대로다.
 });
 
 test('paired desktop programs say every system they were released for', () => {

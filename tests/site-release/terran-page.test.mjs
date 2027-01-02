@@ -40,10 +40,10 @@ test('a null store renders the soon state with no link', () => {
   );
 });
 
-test('?app table points at the three approved web apps', () => {
+test('?app table points at the web apps that are still open', () => {
   assert.match(source, /tojeong:\s*'https:\/\/tojeong\.kangdaejong\.com\/'/);
   assert.match(source, /cheotireum:\s*'https:\/\/cheotireum\.kangdaejong\.com\/'/);
-  assert.match(source, /calendar:\s*'https:\/\/calendar\.kangdaejong\.com\/'/);
+  assert.doesNotMatch(source, /calendar\.kangdaejong\.com/);
   assert.match(source, /지금은 웹에서 쓰기/);
 });
 
