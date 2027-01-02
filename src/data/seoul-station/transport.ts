@@ -1,5 +1,5 @@
 // 교통 탭 — 서울역 지하철 첫차·막차, 버스·택시 타는 곳. 운영기관 공식 안내 페이지나 신청 없이 받는 공개 파일에서 확인한 것만 넣는다(T-261204-089).
-// 확인 날짜 2026-12-04. 시각은 공식 표에 적힌 그대로(초 단위 포함)다. 1·4호선·경의중앙선은 행선지별 표에서 방향마다 가장 이른 첫차·가장 늦은 막차를 골랐다
+// 확인 날짜 2027-01-02(모든 줄을 다시 대조했고 바뀐 시각은 없었다, T-270102-031). 시각은 공식 표에 적힌 그대로(초 단위 포함)다. 1·4호선·경의중앙선은 행선지별 표에서 방향마다 가장 이른 첫차·가장 늦은 막차를 골랐다
 // (00:00:00 표기는 빈칸일 수 있어 막차 고르기에서 뺐다). 고른 방법과 원본 위치는 저장소 content/sources.md 에 적었다.
 import type { Source } from "./guide.ts";
 
@@ -15,7 +15,7 @@ export const LINE_TIMES: LineTimes[] = [
   {
     "line": "1호선",
     "operator": "서울교통공사",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2027-01-02",
     "rows": [
       {
         "direction": "상행",
@@ -59,7 +59,7 @@ export const LINE_TIMES: LineTimes[] = [
   {
     "line": "4호선",
     "operator": "서울교통공사",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2027-01-02",
     "rows": [
       {
         "direction": "상행",
@@ -103,7 +103,7 @@ export const LINE_TIMES: LineTimes[] = [
   {
     "line": "공항철도",
     "operator": "공항철도(주)",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2027-01-02",
     "rows": [
       {
         "direction": "인천공항2터미널행 일반열차",
@@ -151,7 +151,7 @@ export const LINE_TIMES: LineTimes[] = [
   {
     "line": "경의중앙선",
     "operator": "한국철도공사(코레일)",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2027-01-02",
     "rows": [
       {
         "direction": "하행",
@@ -182,7 +182,7 @@ export const PLACES: PlaceInfo[] = [
   {
     "title": "택시 타는 곳",
     "text": "서울시 택시승차대 목록(2026-11-10 파일)에 「서울역환승센터 1번, 2번 승강장」(한강대로 405)과 「서부역(서울역 공항철도 15번 출구앞)」(청파로 378) 택시승차대가 있어요.",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2027-01-02",
     "source": {
       "label": "서울 열린데이터광장 서울시 택시승차대 현황",
       "url": "https://data.seoul.go.kr/dataList/OA-22228/F/1/datasetView.do"
@@ -191,7 +191,7 @@ export const PLACES: PlaceInfo[] = [
   {
     "title": "택시 승차장과 하차장",
     "text": "서울시 교통 안내는 서울역 택시승강장을 승차장과 하차장이 따로 있는 곳으로 소개해요.",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2027-01-02",
     "source": {
       "label": "서울시 교통 안내(택시 정차 질서)",
       "url": "https://news.seoul.go.kr/traffic/archives/34713"
@@ -200,7 +200,7 @@ export const PLACES: PlaceInfo[] = [
   {
     "title": "서울역 버스환승센터",
     "text": "서울시 기사(2016-05-20)는 서울역 버스환승센터가 서울역 앞 광장을 활용해 흩어져 있던 버스 정류소를 한곳으로 모은 곳이라고 적어요.",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2027-01-02",
     "source": {
       "label": "서울시 내 손안에 서울 기사(2016-05-20)",
       "url": "https://mediahub.seoul.go.kr/archives/986869"
@@ -209,7 +209,7 @@ export const PLACES: PlaceInfo[] = [
 ];
 
 export const BUS_STOPS: BusStops = {
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2027-01-02",
   "fileDate": "2026-11-02",
   "source": {
     "label": "서울 열린데이터광장 서울시 버스노선별 정류소 정보",

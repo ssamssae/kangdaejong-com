@@ -1,4 +1,4 @@
-// 역 안내 10쪽 — 화면용 데이터. 원고: 저장소 content/seoul-station-draft.md(2026-12-03 공식 안내 기준, 아테나 T-261203-121).
+// 역 안내 10쪽 — 화면용 데이터. 원고: 저장소 content/seoul-station-draft.md(2026-12-03 공식 안내 기준, 아테나 T-261203-121). 2027-01-02에 쪽마다 출처를 다시 열어 대조했다(T-270102-031).
 // 원고에서 공식 안내로 확인하지 못했다고 적힌 문장·칸과 조사 기록 문장(주소 열림·바이트 수·칸 세기)은 넣지 않았다(T-261204-089).
 // 사실은 원고 그대로이고 말투만 손님용 해요체로 바꿨다. 출처 링크와 「현장 안내가 바뀔 수 있어요」는 쪽마다 화면이 붙인다.
 
@@ -12,11 +12,11 @@ export type GuidePage = {
   sources: Source[];
 };
 
-export const GUIDE_CHECKED_AT = "2026-12-03";
+export const GUIDE_CHECKED_AT = "2027-01-02";
 export const SITE_CHANGE_NOTE = "현장 안내가 바뀔 수 있어요.";
 // 역 안내 쪽 맨 아래 단추 — 누르면 역 안내 목록(route.ts backToGuideList).
 export const GUIDE_LIST_LABEL = "목록으로";
-export const GUIDE_INTRO = "2026-12-03에 연 공식 안내만 모았어요. 코레일 서울역 주소는 서울시 용산구 한강대로 405예요.";
+export const GUIDE_INTRO = "2027-01-02에 연 공식 안내만 모았어요. 코레일 서울역 주소는 서울시 용산구 한강대로 405예요.";
 
 const S = {
   korailStation: { label: "코레일 서울역 안내", url: "https://www.korail.com/com/userStation.do?mode=view&stationSeq=10279273" },
