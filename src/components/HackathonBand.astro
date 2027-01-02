@@ -1,0 +1,22 @@
+---
+// T-270102-050: 회사 홈 첫 화면에 「나 혼자 해커톤」 띠 한 줄. 누르면 누구나 참가하는 주간 해커톤(honja.kangdaejong.com)으로 간다.
+//   대종님 2027-01-02 「해커톤은 홈페이지에 없네」 → 휴게실 띠 바로 아래.
+// 글은 해커톤 사이트와 같은 사실만 쓴다(월요일부터 일요일 18시까지, 한 사람 하나, 사람 투표로 순위). 상금·상품은 없으니 말하지 않는다.
+// 모양은 초대장 띠(InviteBand)와 같다. 영어 화면 글은 공용 사전(src/data/i18n-en.json)에 있다.
+const HREF = 'https://honja.kangdaejong.com/';
+---
+<a class="hackathon-band" href={HREF} data-hackathon-band>
+  <span class="hackathon-band-copy">
+    <strong class="hackathon-band-title">나 혼자 해커톤</strong>
+    <span class="hackathon-band-sub">누구나 혼자 만든 것 하나를 올려요. 매주 일요일 저녁 6시 마감</span>
+  </span>
+  <span class="hackathon-band-arrow" aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .hackathon-band { display: flex; align-items: center; justify-content: space-between; gap: var(--tone-space-2); margin-top: var(--tone-space-1); padding: var(--tone-space-2) var(--tone-space-3); background: var(--accent-tint); color: var(--accent-text); border-radius: var(--tone-radius-control); }
+  .hackathon-band-copy { display: flex; flex-direction: column; min-width: 0; }
+  .hackathon-band-title { font: var(--tone-weight-bold) var(--tone-label-size)/var(--tone-label-line) var(--tone-font); word-break: keep-all; }
+  .hackathon-band-sub { color: var(--accent-text-3); font: var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font); word-break: keep-all; }
+  .hackathon-band-arrow { flex-shrink: 0; font-weight: var(--tone-weight-bold); }
+</style>
