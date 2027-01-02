@@ -694,7 +694,8 @@
       "id": "calendar",
       "url": "https://calendar.kangdaejong.com/",
       "mode": "exception",
-      "reason": "Standalone in-browser 2027 printable calendar maker (T-261124-009) with Korean public holidays and lunar dates, its own product identity and a strict no-network CSP; corporate shared theme and shared scripts are not loaded.",
+      "reason": "Retired on 2027-01-02 (T-270102-066). The origin answers HTTP 302 to the 듬뿍 home. The company home has no link to this site. No product reactivation.",
+      "lifecycle": "retired",
       "aliases": [
         "https://calendar-kangdaejong.pages.dev/"
       ],

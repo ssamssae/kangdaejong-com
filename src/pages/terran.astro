@@ -64,7 +64,6 @@ const stores = [
   const WEB = {
     tojeong: 'https://tojeong.kangdaejong.com/',
     cheotireum: 'https://cheotireum.kangdaejong.com/',
-    calendar: 'https://calendar.kangdaejong.com/',
   };
   const app = new URLSearchParams(location.search).get('app');
   const href = app && Object.hasOwn(WEB, app) ? WEB[app] : '';
