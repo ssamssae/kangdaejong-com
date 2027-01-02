@@ -730,6 +730,15 @@
       ]
     },
     {
+      "id": "makpangg",
+      "url": "https://makpangg.kangdaejong.com/",
+      "mode": "exception",
+      "reason": "Private match-record prototype (막판지지, T-270102-034) on a Cloudflare Worker; every path returns 404 without the owner's access key, and it has its own product brand, so the corporate shared theme does not apply.",
+      "deployments": [
+        "cloudflare-worker:lol-record"
+      ]
+    },
+    {
       "id": "honja-hackathon",
       "url": "https://honja.kangdaejong.com/",
       "mode": "exception",
