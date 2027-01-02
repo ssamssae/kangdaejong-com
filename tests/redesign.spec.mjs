@@ -109,7 +109,7 @@ test('terran app places stay inside the card on phones', async ({ page }) => {
 
 test('terran shows one web icon and its app places, and a place without an address is not a link', async ({ page }) => {
   const stores = appStores(product('terran'));
-  expect(stores.map((s) => s.key)).toEqual(['apple', 'google', 'toss', 'pickle']);
+  expect(stores.map((s) => s.key)).toEqual(['apple', 'google', 'toss']);
   for (const path of ['/', '/products/', '/organization/']) {
     await page.goto(path);
     const terran = page.locator('.main-products .tb');
