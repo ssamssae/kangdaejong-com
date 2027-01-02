@@ -28,7 +28,7 @@ test('terran is live on the web and Android, with the iPhone app still to come, 
   assert.equal(platformLabel({ ...terran, links: { ...terran.links, appStoreId: '1234567890' } }), '웹 · iPhone · Android');
   assert.equal(terran.links.playPackage, 'com.daejongkang.appinminusbeta');
   assert.equal(terran.links.web, 'https://terran.kangdaejong.com/');
-  assert.equal(terran.oneLine, '계산기와 서류 도구를 한곳에 모았어요.');
+  assert.equal(terran.oneLine, '서류 도구와 문 연 약국 찾기를 한곳에 모았어요.');
   assert.deepEqual(terran.platforms, ['web', 'ios', 'android']);
   assert.equal(groupItems('main', catalog.products)[0].id, 'terran', 'terran must lead the main products');
   assert.equal(terran.price, '무료 · 첫이름과 토정비결은 유료');

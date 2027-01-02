@@ -507,3 +507,13 @@
 - 단추: `.mb-btn` 은 한 줄이면 56px 이고 글이 길면 높아진다. 회사 홈·작업장·대표 소개가 같은 `tokens.css` 를 읽는다.
 - 설명서로 갈 때: EN·KO 를 고르면 `/product/<이름>/` 주소에 `?lang=` 이 붙는다(`src/scripts/lang-toggle-core.js`).
 - 사이트맵: 301 로 넘기는 `/work/products/` 는 `workshop-router` 가 뺀다. `npm run deploy:work-route` 로 올려야 바뀐다.
+
+## 줄인 듬뿍 웹에 맞춘 소개 — T-270102-075
+
+- 근거: 2027-01-02 듬뿍 웹(terran.kangdaejong.com)을 11칸으로 줄여 공개했다. 계산 칸·2027 달력·AI 초대장이 웹에서 빠졌다.
+- 진입점: 홈 첫 화면, `/products/`, `/terran/`(한국어·영어), `/privacy-app-in-minusbeta/`.
+- 기대 결과: 한 줄 소개는 「서류 도구와 문 연 약국 찾기를 한곳에 모았어요.」. 첫 화면 가운데 폰과 듬뿍 쪽 폰의 듬뿍 화면은 새 첫 화면(서류 칸, 계산 칸 없음)이다. 개인정보 맨 위와 아래 시행일은 2027-01-03 이다. 웹에서 AI 초대장을 뺐다는 것과, 그 전에 웹에서 올린 초대장은 초대 코드를 메일로 보내 지운다는 것이 적혀 있다.
+- 그대로 두는 것: 피클 단추, 지원 쪽(`/support-deumppuk/`), 개인정보 글의 앱 칸 표.
+- 3D 폰 그림: 재료 `screen-terran.png`(1170x2532)와 장면 `trio.json`·`terran.json`. `scripts/blender/phones.py` 로 1800x1400·900x1300, 128샘플. 알파 테두리에 맞춰 자르고 기존 가로·세로(trio 600x485·1200x970, terran 280x588·560x1177)로 WebP quality 86.
+- 검증: `npm run build`, `npm run verify:i18n-coverage`, `npm run test:site-release`, `node --test tests/terran-home.test.mjs tests/terran-featured-home.test.mjs tests/privacy-app-in-minusbeta.test.mjs tests/support-deumppuk.test.mjs`, `git diff --check`.
+- 화면: 폭 390·1280 사진은 `/Users/user/reports/T-270102-075/shots/`. 이 작업에서는 웹을 공개하지 않는다.
